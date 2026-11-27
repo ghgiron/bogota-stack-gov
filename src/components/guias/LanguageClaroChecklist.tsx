@@ -116,18 +116,18 @@ export const LanguageClaroChecklist: React.FC = () => {
   const StatusIcon = status.icon;
 
   return (
-    <div className="w-full bg-surface-container-low rounded-[15px] border border-surface-container-high p-5 sm:p-7 flex flex-col gap-6 shadow-xs">
+    <div className="w-full bg-surface-container-low rounded-[15px] border border-surface-container-high p-5 sm:p-7 flex flex-col gap-6 shadow-xs dark:bg-[#0F1623] dark:border-gray-800">
       {/* Header del Evaluador */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-surface-container-high">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-surface-container-high dark:border-gray-800">
         <div>
-          <div className="flex items-center gap-2 text-primary font-heading text-xs font-bold uppercase tracking-wider mb-1">
-            <ShieldCheck className="w-4 h-4 text-primary" />
+          <div className="flex items-center gap-2 text-primary font-heading text-xs font-bold uppercase tracking-wider mb-1 dark:text-[#F43F5E]">
+            <ShieldCheck className="w-4 h-4 text-primary dark:text-[#F43F5E]" />
             <span>Herramienta de Autoevaluación</span>
           </div>
-          <h3 className="font-heading text-lg sm:text-xl font-bold text-on-surface">
+          <h3 className="font-heading text-lg sm:text-xl font-bold text-on-surface dark:text-gray-50">
             Checklist de Lenguaje Claro
           </h3>
-          <p className="font-body text-xs sm:text-sm text-on-surface-variant mt-1">
+          <p className="font-body text-xs sm:text-sm text-on-surface-variant mt-1 dark:text-gray-400">
             Verifica que tus contenuidos cumplan los 6 filtros de lenguaje claro.
           </p>
         </div>
@@ -136,14 +136,14 @@ export const LanguageClaroChecklist: React.FC = () => {
           <button
             type="button"
             onClick={handleSelectAll}
-            className="px-3 py-1.5 text-xs font-heading font-semibold text-primary hover:bg-primary/10 rounded-[5px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0049AE]"
+            className="px-3 py-1.5 text-xs font-heading font-semibold text-primary hover:bg-primary/10 rounded-[5px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0049AE] dark:text-[#F43F5E]"
           >
             Marcar todos
           </button>
           <button
             type="button"
             onClick={handleReset}
-            className="px-3 py-1.5 text-xs font-heading font-semibold text-on-surface-variant hover:bg-surface-container-high rounded-[5px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0049AE]"
+            className="px-3 py-1.5 text-xs font-heading font-semibold text-on-surface-variant hover:bg-surface-container-high rounded-[5px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0049AE] dark:text-gray-400"
           >
             Reiniciar
           </button>
@@ -151,14 +151,14 @@ export const LanguageClaroChecklist: React.FC = () => {
       </div>
 
       {/* Barra de Progreso e Indicador de Madurez */}
-      <div className="flex flex-col gap-2.5 bg-surface-container-lowest p-4 rounded-[10px] border border-surface-container-high">
+      <div className="flex flex-col gap-2.5 bg-surface-container-lowest p-4 rounded-[10px] border border-surface-container-high dark:bg-[#111827] dark:border-gray-800">
         <div className="flex items-center justify-between flex-wrap gap-2 text-xs font-body">
           <div className="flex items-center gap-2">
-            <span className="font-bold text-on-surface font-heading text-sm">
+            <span className="font-bold text-on-surface font-heading text-sm dark:text-gray-50">
               Progreso
             </span>
-            <span className="font-mono font-bold text-base text-primary">{percentage}%</span>
-            <span className="text-on-surface-variant text-xs">
+            <span className="font-mono font-bold text-base text-primary dark:text-[#F43F5E]">{percentage}%</span>
+            <span className="text-on-surface-variant text-xs dark:text-gray-400">
               ({completedCount} de {totalCount} criterios validados)
             </span>
           </div>
@@ -175,7 +175,7 @@ export const LanguageClaroChecklist: React.FC = () => {
         <div className="w-full h-2.5 bg-[#E5E7EB] rounded-full overflow-hidden">
           <div
             className={`h-full transition-all duration-300 rounded-full ${
-              percentage === 100 ? "bg-[#1E1E1E]" : "bg-[#CC0E35]"
+              percentage === 100 ? "bg-[#1E1E1E]" : "bg-[#CC0E35] dark:bg-[#E11D48]"
             }`}
             style={{ width: `${percentage}%` }}
           />
@@ -201,15 +201,15 @@ export const LanguageClaroChecklist: React.FC = () => {
               aria-checked={isChecked}
               className={`p-4 rounded-[8px] border transition-colors cursor-pointer select-none flex items-start gap-3.5 ${
                 isChecked
-                  ? "bg-[#F8F9FA] border-[#1E1E1E]"
-                  : "bg-white border-[#E5E7EB] hover:bg-[#F8F9FA]"
+                  ? "bg-[#F8F9FA] border-[#1E1E1E] dark:bg-[#111827]"
+                  : "bg-white border-[#E5E7EB] hover:bg-[#F8F9FA] dark:bg-[#111827] dark:border-gray-800 dark:hover:bg-gray-800"
               }`}
             >
               <div
                 className={`w-5 h-5 rounded-[4px] mt-0.5 shrink-0 flex items-center justify-center transition-colors border ${
                   isChecked
                     ? "bg-[#1E1E1E] border-[#1E1E1E] text-white"
-                    : "border-[#E5E7EB] bg-white"
+                    : "border-[#E5E7EB] bg-white dark:border-gray-800 dark:bg-[#111827]"
                 }`}
               >
                 {isChecked && <Check className="w-3.5 h-3.5 stroke-[3]" />}
@@ -217,27 +217,27 @@ export const LanguageClaroChecklist: React.FC = () => {
 
               <div className="min-w-0 flex-1 flex flex-col gap-1">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500 font-heading">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500 font-heading dark:text-gray-400">
                     {item.category}
                   </span>
                   {isChecked && (
-                    <span className="text-[10px] font-bold text-[#1E1E1E] bg-white border border-[#E5E7EB] px-1.5 py-0.5 rounded shrink-0">
+                    <span className="text-[10px] font-bold text-[#1E1E1E] bg-white border border-[#E5E7EB] px-1.5 py-0.5 rounded shrink-0 dark:text-gray-50 dark:bg-[#111827] dark:border-gray-800">
                       Cumplido
                     </span>
                   )}
                 </div>
 
-                <h4 className="font-heading text-xs sm:text-sm font-bold text-[#1E1E1E]">
+                <h4 className="font-heading text-xs sm:text-sm font-bold text-[#1E1E1E] dark:text-gray-50">
                   {item.title}
                 </h4>
 
-                <p className="font-body text-xs text-on-surface-variant leading-relaxed">
+                <p className="font-body text-xs text-on-surface-variant leading-relaxed dark:text-gray-400">
                   {item.description}
                 </p>
 
-                <div className="mt-1 pt-1.5 border-t border-surface-container-high/60 text-[11px] text-on-surface font-medium flex items-center gap-1.5">
-                  <span className="text-primary font-bold">Pregunta de auditoría:</span>
-                  <span className="italic text-on-surface-variant">{item.auditQuestion}</span>
+                <div className="mt-1 pt-1.5 border-t border-surface-container-high/60 text-[11px] text-on-surface font-medium flex items-center gap-1.5 dark:text-gray-50">
+                  <span className="text-primary font-bold dark:text-[#F43F5E]">Pregunta de auditoría:</span>
+                  <span className="italic text-on-surface-variant dark:text-gray-400">{item.auditQuestion}</span>
                 </div>
               </div>
             </div>

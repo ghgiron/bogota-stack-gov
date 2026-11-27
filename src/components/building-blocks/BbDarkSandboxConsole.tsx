@@ -91,7 +91,7 @@ export const BbDarkSandboxConsole: React.FC = () => {
             onClick={() => setEnvironment("sandbox")}
             className={`px-3 py-1 rounded-[5px] text-xs font-semibold transition-all min-h-[32px] cursor-pointer ${
               environment === "sandbox"
-                ? "bg-primary text-on-primary shadow-xs"
+                ? "bg-primary text-on-primary shadow-xs dark:bg-[#E11D48]"
                 : "text-neutral-400 hover:text-neutral-200"
             }`}
           >
@@ -102,7 +102,7 @@ export const BbDarkSandboxConsole: React.FC = () => {
             onClick={() => setEnvironment("production")}
             className={`px-3 py-1 rounded-[5px] text-xs font-medium transition-all min-h-[32px] cursor-pointer ${
               environment === "production"
-                ? "bg-primary text-on-primary shadow-xs"
+                ? "bg-primary text-on-primary shadow-xs dark:bg-[#E11D48]"
                 : "text-neutral-400 hover:text-neutral-200"
             }`}
           >
@@ -126,7 +126,7 @@ export const BbDarkSandboxConsole: React.FC = () => {
                 onClick={() => setLanguage(lang)}
                 className={`px-2.5 py-1 rounded-[5px] font-mono text-xs font-medium transition-colors min-h-[30px] cursor-pointer ${
                   language === lang
-                    ? "bg-white/10 text-white font-semibold"
+                    ? "bg-white/10 text-white font-semibold dark:bg-[#111827]/95"
                     : "text-neutral-400 hover:text-neutral-200"
                 }`}
               >
@@ -140,7 +140,7 @@ export const BbDarkSandboxConsole: React.FC = () => {
       {/* Endpoint URL Bar */}
       <div className="px-4 py-2.5 flex items-center justify-between gap-2 bg-[#15171B] border-b border-[#24262B]">
         <div className="flex items-center gap-2 overflow-x-auto font-mono text-xs sm:text-sm">
-          <span className="px-2 py-0.5 rounded-[5px] text-xs font-bold text-white uppercase bg-[#CC0E35] shrink-0">
+          <span className="px-2 py-0.5 rounded-[5px] text-xs font-bold text-white uppercase bg-[#CC0E35] shrink-0 dark:bg-[#E11D48]">
             POST
           </span>
           <span className="text-neutral-400 truncate">{endpointUrl}</span>
@@ -189,7 +189,7 @@ export const BbDarkSandboxConsole: React.FC = () => {
           type="button"
           onClick={handleExecute}
           disabled={isExecuting}
-          className="px-5 py-2.5 rounded-[5px] font-heading text-xs sm:text-sm font-semibold text-white bg-primary hover:bg-primary-container transition-all flex items-center gap-2 shadow-lg min-h-[44px] cursor-pointer disabled:opacity-75 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-[#17191D]"
+          className="px-5 py-2.5 rounded-[5px] font-heading text-xs sm:text-sm font-semibold text-white bg-primary hover:bg-primary-container transition-all flex items-center gap-2 shadow-lg min-h-[44px] cursor-pointer disabled:opacity-75 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-[#17191D] dark:bg-[#E11D48]"
         >
           <span
             className={`material-symbols-outlined text-[18px] ${isExecuting ? "animate-spin" : ""}`}
@@ -209,7 +209,7 @@ export const BbDarkSandboxConsole: React.FC = () => {
       <div className="flex flex-col bg-[#0B0C0E] border-t border-[#202227]">
         <div className="px-4 py-2 flex items-center justify-between text-neutral-400 font-mono text-xs">
           <div className="flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">
+            <span className="material-symbols-outlined text-[16px] text-primary dark:text-[#F43F5E]" aria-hidden="true">
               terminal
             </span>
             <span>Simulación de Respuesta Distrital</span>

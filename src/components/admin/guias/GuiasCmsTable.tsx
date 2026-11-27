@@ -89,14 +89,14 @@ export const GuiasCmsTable: React.FC<GuiasCmsTableProps> = ({ initialGuias }) =>
       {notice && (
         <div
           role="status"
-          className="flex items-center justify-between rounded-[6px] border border-[#E5E7EB] border-l-2 border-l-[#CC0E35] bg-white px-4 py-3 text-xs font-medium text-[#1E1E1E]"
+          className="flex items-center justify-between rounded-[6px] border border-[#E5E7EB] border-l-2 border-l-[#CC0E35] bg-white px-4 py-3 text-xs font-medium text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
         >
           <span>{notice}</span>
           <button
             type="button"
             onClick={() => setNotice(null)}
             aria-label="Cerrar aviso"
-            className="text-gray-400 hover:text-[#1E1E1E]"
+            className="text-gray-400 hover:text-[#1E1E1E] dark:hover:text-gray-50"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -104,7 +104,7 @@ export const GuiasCmsTable: React.FC<GuiasCmsTableProps> = ({ initialGuias }) =>
       )}
 
       {/* Barra de búsqueda y filtros */}
-      <div className="flex flex-col gap-3 rounded-[8px] border border-[#E5E7EB] bg-white p-4 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-3 rounded-[8px] border border-[#E5E7EB] bg-white p-4 lg:flex-row lg:items-center lg:justify-between dark:border-gray-800 dark:bg-[#111827]">
         <search className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <label htmlFor={searchId} className="sr-only">
@@ -116,7 +116,7 @@ export const GuiasCmsTable: React.FC<GuiasCmsTableProps> = ({ initialGuias }) =>
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
               placeholder="Buscar por código (1.1), título..."
-              className="min-h-[40px] w-full rounded-[5px] border border-[#E5E7EB] bg-white px-3 py-2 text-xs sm:text-sm"
+              className="min-h-[40px] w-full rounded-[5px] border border-[#E5E7EB] bg-white px-3 py-2 text-xs sm:text-sm dark:border-gray-800 dark:bg-[#111827]"
             />
           </div>
 
@@ -128,7 +128,7 @@ export const GuiasCmsTable: React.FC<GuiasCmsTableProps> = ({ initialGuias }) =>
               id={estId}
               value={estadoFiltro}
               onChange={(e) => setEstadoFiltro(e.target.value)}
-              className="min-h-[40px] w-full rounded-[5px] border border-[#E5E7EB] bg-white px-3 py-2 text-xs"
+              className="min-h-[40px] w-full rounded-[5px] border border-[#E5E7EB] bg-white px-3 py-2 text-xs dark:border-gray-800 dark:bg-[#111827]"
             >
               <option value="Todos">Todos los estados</option>
               {ESTADOS_GUIA.map((st) => (
@@ -147,7 +147,7 @@ export const GuiasCmsTable: React.FC<GuiasCmsTableProps> = ({ initialGuias }) =>
               id={catId}
               value={categoriaFiltro}
               onChange={(e) => setCategoriaFiltro(e.target.value)}
-              className="min-h-[40px] w-full rounded-[5px] border border-[#E5E7EB] bg-white px-3 py-2 text-xs"
+              className="min-h-[40px] w-full rounded-[5px] border border-[#E5E7EB] bg-white px-3 py-2 text-xs dark:border-gray-800 dark:bg-[#111827]"
             >
               <option value="Todas">Todas las categorías</option>
               {CATEGORIAS_GUIA.map((cat) => (
@@ -166,7 +166,7 @@ export const GuiasCmsTable: React.FC<GuiasCmsTableProps> = ({ initialGuias }) =>
               id={audId}
               value={audienciaFiltro}
               onChange={(e) => setAudienciaFiltro(e.target.value)}
-              className="min-h-[40px] w-full rounded-[5px] border border-[#E5E7EB] bg-white px-3 py-2 text-xs"
+              className="min-h-[40px] w-full rounded-[5px] border border-[#E5E7EB] bg-white px-3 py-2 text-xs dark:border-gray-800 dark:bg-[#111827]"
             >
               <option value="Todas">Todas las audiencias</option>
               {AUDIENCIAS_GUIA.map((aud) => (
@@ -180,7 +180,7 @@ export const GuiasCmsTable: React.FC<GuiasCmsTableProps> = ({ initialGuias }) =>
 
         <Link
           href="/admin/guias/nueva"
-          className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-[5px] bg-[#CC0E35] px-4 py-2 font-heading text-xs font-semibold text-white hover:bg-[#a80b2b]"
+          className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-[5px] bg-[#CC0E35] px-4 py-2 font-heading text-xs font-semibold text-white hover:bg-[#a80b2b] dark:bg-[#E11D48] dark:hover:bg-[#BE123C]"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           <span>+ Nueva Guía</span>
@@ -192,11 +192,11 @@ export const GuiasCmsTable: React.FC<GuiasCmsTableProps> = ({ initialGuias }) =>
         tabIndex={0}
         role="region"
         aria-label="Tabla de guías y documentación técnica"
-        className="overflow-x-auto rounded-[6px] border border-[#E5E7EB] bg-white"
+        className="overflow-x-auto rounded-[6px] border border-[#E5E7EB] bg-white dark:border-gray-800 dark:bg-[#111827]"
       >
         <table className="w-full min-w-[760px] border-collapse text-left text-sm">
           <thead>
-            <tr className="border-b border-[#E5E7EB] bg-[#F8F9FA] font-heading text-xs font-semibold text-[#1E1E1E]">
+            <tr className="border-b border-[#E5E7EB] bg-[#F8F9FA] font-heading text-xs font-semibold text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50">
               <th scope="col" className="w-20 px-4 py-3">
                 Código
               </th>
@@ -220,27 +220,27 @@ export const GuiasCmsTable: React.FC<GuiasCmsTableProps> = ({ initialGuias }) =>
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#E5E7EB]">
+          <tbody className="divide-y divide-[#E5E7EB] dark:divide-gray-800">
             {filteredGuias.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-4 py-12 text-center text-xs text-gray-500">
+                <td colSpan={7} className="px-4 py-12 text-center text-xs text-gray-500 dark:text-gray-400">
                   No se encontraron guías para los criterios seleccionados.
                 </td>
               </tr>
             ) : (
               filteredGuias.map((guia) => (
-                <tr key={guia.id} className="align-top hover:bg-[#F8F9FA]/60">
-                  <td className="px-4 py-3.5 font-mono text-xs font-bold text-[#1E1E1E]">
+                <tr key={guia.id} className="align-top hover:bg-[#F8F9FA]/60 dark:hover:bg-gray-800">
+                  <td className="px-4 py-3.5 font-mono text-xs font-bold text-[#1E1E1E] dark:text-gray-50">
                     {guia.codigo}
                   </td>
                   <td className="px-4 py-3.5">
                     <Link
                       href={`/admin/guias/${guia.id}`}
-                      className="font-heading text-sm font-semibold text-[#1E1E1E] hover:text-[#CC0E35]"
+                      className="font-heading text-sm font-semibold text-[#1E1E1E] hover:text-[#CC0E35] dark:text-gray-50 dark:hover:text-[#F43F5E]"
                     >
                       {guia.titulo}
                     </Link>
-                    <p className="mt-0.5 max-w-md line-clamp-2 text-xs text-gray-600">
+                    <p className="mt-0.5 max-w-md line-clamp-2 text-xs text-gray-600 dark:text-gray-400">
                       {guia.resumen}
                     </p>
                     <span className="mt-1 inline-block font-mono text-[11px] text-gray-400">
@@ -250,10 +250,10 @@ export const GuiasCmsTable: React.FC<GuiasCmsTableProps> = ({ initialGuias }) =>
                         : `${guia.bloquesContenido.length} secciones`}
                     </span>
                   </td>
-                  <td className="px-4 py-3.5 text-xs text-gray-700 whitespace-nowrap">
+                  <td className="px-4 py-3.5 text-xs text-gray-700 whitespace-nowrap dark:text-gray-300">
                     {guia.categoria}
                   </td>
-                  <td className="px-4 py-3.5 text-xs text-gray-700 whitespace-nowrap">
+                  <td className="px-4 py-3.5 text-xs text-gray-700 whitespace-nowrap dark:text-gray-300">
                     {guia.audiencia}
                   </td>
                   <td className="px-4 py-3.5 whitespace-nowrap">
@@ -264,21 +264,21 @@ export const GuiasCmsTable: React.FC<GuiasCmsTableProps> = ({ initialGuias }) =>
                       id={`estado-${guia.id}`}
                       value={guia.estado}
                       onChange={(e) => handleStatusChange(guia, e.target.value as EstadoGuia)}
-                      className="min-h-[34px] rounded-[5px] border border-[#E5E7EB] bg-white px-2.5 py-1 text-xs font-medium text-[#1E1E1E]"
+                      className="min-h-[34px] rounded-[5px] border border-[#E5E7EB] bg-white px-2.5 py-1 text-xs font-medium text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
                     >
                       <option value="Publicado">● Publicado</option>
                       <option value="En Revisión">◐ En Revisión</option>
                       <option value="Borrador">○ Borrador</option>
                     </select>
                   </td>
-                  <td className="px-4 py-3.5 text-xs text-gray-600 whitespace-nowrap">
+                  <td className="px-4 py-3.5 text-xs text-gray-600 whitespace-nowrap dark:text-gray-400">
                     {formatDate(guia.fechaActualizacion)}
                   </td>
                   <td className="px-4 py-3.5 text-right whitespace-nowrap">
                     <div className="inline-flex items-center gap-1.5">
                       <Link
                         href={`/admin/guias/${guia.id}`}
-                        className="inline-flex min-h-[34px] items-center gap-1 rounded-[4px] border border-[#E5E7EB] bg-white px-2.5 py-1 text-xs font-medium text-[#1E1E1E] hover:border-[#CC0E35] hover:text-[#CC0E35]"
+                        className="inline-flex min-h-[34px] items-center gap-1 rounded-[4px] border border-[#E5E7EB] bg-white px-2.5 py-1 text-xs font-medium text-[#1E1E1E] hover:border-[#CC0E35] hover:text-[#CC0E35] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50 dark:hover:border-[#F43F5E] dark:hover:text-[#F43F5E]"
                       >
                         <Edit className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Editar</span>
@@ -291,7 +291,7 @@ export const GuiasCmsTable: React.FC<GuiasCmsTableProps> = ({ initialGuias }) =>
                         }
                         target="_blank"
                         aria-label={`Ver guía ${guia.titulo} en el portal`}
-                        className="inline-flex min-h-[34px] items-center rounded-[4px] border border-[#E5E7EB] bg-white px-2 py-1 text-xs text-gray-600 hover:text-[#1E1E1E]"
+                        className="inline-flex min-h-[34px] items-center rounded-[4px] border border-[#E5E7EB] bg-white px-2 py-1 text-xs text-gray-600 hover:text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-400 dark:hover:text-gray-50"
                       >
                         <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                       </Link>
@@ -299,7 +299,7 @@ export const GuiasCmsTable: React.FC<GuiasCmsTableProps> = ({ initialGuias }) =>
                         type="button"
                         onClick={() => setGuiaPorEliminar(guia)}
                         aria-label={`Eliminar guía ${guia.titulo}`}
-                        className="inline-flex min-h-[34px] items-center rounded-[4px] border border-[#E5E7EB] bg-white px-2 py-1 text-xs text-gray-500 hover:border-[#CC0E35] hover:text-[#CC0E35]"
+                        className="inline-flex min-h-[34px] items-center rounded-[4px] border border-[#E5E7EB] bg-white px-2 py-1 text-xs text-gray-500 hover:border-[#CC0E35] hover:text-[#CC0E35] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-400 dark:hover:border-[#F43F5E] dark:hover:text-[#F43F5E]"
                       >
                         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -311,7 +311,7 @@ export const GuiasCmsTable: React.FC<GuiasCmsTableProps> = ({ initialGuias }) =>
           </tbody>
         </table>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E5E7EB] bg-[#F8F9FA] px-4 py-3 text-xs text-gray-600">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E5E7EB] bg-[#F8F9FA] px-4 py-3 text-xs text-gray-600 dark:border-gray-800 dark:bg-[#111827] dark:text-gray-400">
           <span>
             Mostrando <strong>{filteredGuias.length}</strong> de <strong>{guias.length}</strong>{" "}
             guías registradas

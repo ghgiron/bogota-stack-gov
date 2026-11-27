@@ -117,7 +117,7 @@ export const CmsComponentCodeBlock: React.FC<CmsComponentCodeBlockProps> = ({
           >
             {copyState === "copied" ? (
               <>
-                <Check className="h-3.5 w-3.5 text-[#CC0E35]" aria-hidden="true" />
+                <Check className="h-3.5 w-3.5 text-[#CC0E35] dark:text-[#F43F5E]" aria-hidden="true" />
                 <span>Copiado</span>
               </>
             ) : (

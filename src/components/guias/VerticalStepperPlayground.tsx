@@ -31,19 +31,19 @@ export const VerticalStepperPlayground: React.FC = () => {
   };
 
   return (
-    <section className="bg-surface-container-lowest rounded-[15px] p-6 sm:p-8 shadow-sm flex flex-col gap-6 border border-surface-container-highest/60">
+    <section className="bg-surface-container-lowest rounded-[15px] p-6 sm:p-8 shadow-sm flex flex-col gap-6 border border-surface-container-highest/60 dark:bg-[#111827]">
       {/* Header y Selector de Pestañas */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
 
-          <h3 className="font-heading text-xl sm:text-2xl text-on-surface font-bold mt-1">
+          <h3 className="font-heading text-xl sm:text-2xl text-on-surface font-bold mt-1 dark:text-gray-50">
             2. Patrón de "pasos del trámite" (eje vertical)
           </h3>
         </div>
 
         {/* Interactive View Tabs */}
         <div
-          className="flex items-center bg-surface-container-low p-1 rounded-[5px] self-start"
+          className="flex items-center bg-surface-container-low p-1 rounded-[5px] self-start dark:bg-[#0F1623]"
           role="tablist"
           aria-label="Vistas del patrón transaccional"
         >
@@ -53,8 +53,8 @@ export const VerticalStepperPlayground: React.FC = () => {
             aria-selected={activeTab === "stepper"}
             onClick={() => setActiveTab("stepper")}
             className={`px-3.5 py-1.5 rounded-[5px] text-xs sm:text-sm font-semibold transition-all focus-visible:ring-2 focus-visible:ring-tertiary focus-visible:outline-none min-h-[36px] ${activeTab === "stepper"
-              ? "bg-surface-container-lowest text-on-surface shadow-xs"
-              : "text-on-surface-variant hover:text-on-surface"
+              ? "bg-surface-container-lowest text-on-surface shadow-xs dark:bg-[#111827] dark:text-gray-50"
+              : "text-on-surface-variant hover:text-on-surface dark:text-gray-400 dark:hover:text-gray-50"
               }`}
           >
             Stepper
@@ -65,8 +65,8 @@ export const VerticalStepperPlayground: React.FC = () => {
             aria-selected={activeTab === "decision"}
             onClick={() => setActiveTab("decision")}
             className={`px-3.5 py-1.5 rounded-[5px] text-xs sm:text-sm font-semibold transition-all focus-visible:ring-2 focus-visible:ring-tertiary focus-visible:outline-none min-h-[36px] ${activeTab === "decision"
-              ? "bg-surface-container-lowest text-on-surface shadow-xs"
-              : "text-on-surface-variant hover:text-on-surface"
+              ? "bg-surface-container-lowest text-on-surface shadow-xs dark:bg-[#111827] dark:text-gray-50"
+              : "text-on-surface-variant hover:text-on-surface dark:text-gray-400 dark:hover:text-gray-50"
               }`}
           >
             Criterios
@@ -75,7 +75,7 @@ export const VerticalStepperPlayground: React.FC = () => {
       </div>
 
       {/* Interactive Stepper Simulation Box */}
-      <div className="bg-surface-container-low rounded-[15px] p-4 sm:p-6 shadow-xs border border-surface-container-highest/60">
+      <div className="bg-surface-container-low rounded-[15px] p-4 sm:p-6 shadow-xs border border-surface-container-highest/60 dark:bg-[#0F1623]">
         <div className="flex flex-col gap-6">
           {/* STEP 1: IDENTIFICACIÓN DE LA CIUDADANÍA */}
           <div className="flex items-start gap-4">
@@ -93,15 +93,15 @@ export const VerticalStepperPlayground: React.FC = () => {
                 )}
               </div>
               <div
-                className={`w-0.5 h-14 my-1 transition-colors ${currentStep > 1 ? "bg-[#1B7A2E]/50" : "bg-surface-container-highest"
+                className={`w-0.5 h-14 my-1 transition-colors ${currentStep > 1 ? "bg-[#1B7A2E]/50" : "bg-surface-container-highest dark:bg-gray-800"
                   }`}
               />
             </div>
 
-            <div className="flex-1 bg-surface-container-lowest rounded-[10px] p-4 shadow-xs border border-surface-container-highest/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex-1 bg-surface-container-lowest rounded-[10px] p-4 shadow-xs border border-surface-container-highest/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 dark:bg-[#111827]">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-heading text-base font-bold text-on-surface">
+                  <span className="font-heading text-base font-bold text-on-surface dark:text-gray-50">
                     Paso 1: Identificación de la Ciudadanía
                   </span>
                   <span className="font-body text-xs bg-[#1B7A2E]/10 text-[#1B7A2E] px-2 py-0.5 rounded-[5px] font-semibold flex items-center gap-1">
@@ -109,7 +109,7 @@ export const VerticalStepperPlayground: React.FC = () => {
                     <span>Verificado Registraduría</span>
                   </span>
                 </div>
-                <p className="font-body text-xs sm:text-sm text-on-surface-variant mt-1">
+                <p className="font-body text-xs sm:text-sm text-on-surface-variant mt-1 dark:text-gray-400">
                   C.C. 1.020.884.219 • Sofía María Restrepo Gómez • Correo autenticado
                 </p>
               </div>
@@ -131,7 +131,7 @@ export const VerticalStepperPlayground: React.FC = () => {
                   ? "bg-tertiary text-on-primary ring-4 ring-tertiary/20"
                   : currentStep > 2
                     ? "bg-[#1B7A2E] text-on-primary"
-                    : "bg-surface-container-highest text-on-surface-variant"
+                    : "bg-surface-container-highest text-on-surface-variant dark:text-gray-400 dark:bg-gray-800"
                   }`}
               >
                 {currentStep > 2 ? (
@@ -142,12 +142,12 @@ export const VerticalStepperPlayground: React.FC = () => {
               </div>
               <div
                 className={`w-0.5 my-1 transition-all ${currentStep === 2 ? "h-64" : "h-12"
-                  } ${currentStep > 2 ? "bg-[#1B7A2E]/50" : "bg-surface-container-highest"}`}
+                  } ${currentStep > 2 ? "bg-[#1B7A2E]/50" : "bg-surface-container-highest dark:bg-gray-800"}`}
               />
             </div>
 
             {/* Active Form Container */}
-            <div className="flex-1 bg-surface-container-lowest rounded-[10px] p-4 sm:p-6 shadow-sm border border-surface-container-highest/80">
+            <div className="flex-1 bg-surface-container-lowest rounded-[10px] p-4 sm:p-6 shadow-sm border border-surface-container-highest/80 dark:bg-[#111827]">
               {currentStep === 2 ? (
                 <>
                   {/* Once-Only Notice Banner */}
@@ -159,10 +159,10 @@ export const VerticalStepperPlayground: React.FC = () => {
                       verified_user
                     </span>
                     <div>
-                      <h4 className="font-heading text-xs sm:text-sm font-bold text-on-surface">
+                      <h4 className="font-heading text-xs sm:text-sm font-bold text-on-surface dark:text-gray-50">
                         Principio &ldquo;Una Sola Vez&rdquo;
                       </h4>
-                      <p className="font-body text-xs text-on-surface-variant mt-0.5 leading-relaxed">
+                      <p className="font-body text-xs text-on-surface-variant mt-0.5 leading-relaxed dark:text-gray-400">
                         El Distrito ya cuenta con tu información básica y predial vinculada a tu
                         Cédula. Los datos no son editables.
                       </p>
@@ -174,7 +174,7 @@ export const VerticalStepperPlayground: React.FC = () => {
                     <div>
                       <label
                         htmlFor="f-cedula"
-                        className="block text-xs font-semibold text-on-surface uppercase mb-1"
+                        className="block text-xs font-semibold text-on-surface uppercase mb-1 dark:text-gray-50"
                       >
                         Número de Cédula de Ciudadanía
                       </label>
@@ -184,10 +184,10 @@ export const VerticalStepperPlayground: React.FC = () => {
                           type="text"
                           readOnly
                           value="1.020.884.219"
-                          className="w-full min-h-[44px] px-3.5 bg-surface-container text-on-surface-variant font-body text-sm rounded-[5px] cursor-not-allowed border border-surface-container-highest"
+                          className="w-full min-h-[44px] px-3.5 bg-surface-container text-on-surface-variant font-body text-sm rounded-[5px] cursor-not-allowed border border-surface-container-highest dark:bg-[#111827] dark:text-gray-400 dark:border-gray-700"
                         />
                         <span
-                          className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]"
+                          className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px] dark:text-gray-400"
                           title="Dato protegido y validado por RNEC"
                           aria-hidden="true"
                         >
@@ -202,7 +202,7 @@ export const VerticalStepperPlayground: React.FC = () => {
                     <div>
                       <label
                         htmlFor="f-catastro"
-                        className="block text-xs font-semibold text-on-surface uppercase mb-1"
+                        className="block text-xs font-semibold text-on-surface uppercase mb-1 dark:text-gray-50"
                       >
                         Código CHIP o Cédula Catastral
                       </label>
@@ -212,9 +212,9 @@ export const VerticalStepperPlayground: React.FC = () => {
                         value={chipCode}
                         onChange={(e) => setChipCode(e.target.value)}
                         placeholder="Ej. AAA0192XXXX"
-                        className="w-full min-h-[44px] px-3.5 bg-surface-container-lowest text-on-surface font-body text-sm rounded-[5px] border border-surface-container-highest focus:ring-2 focus:ring-tertiary focus:outline-none"
+                        className="w-full min-h-[44px] px-3.5 bg-surface-container-lowest text-on-surface font-body text-sm rounded-[5px] border border-surface-container-highest focus:ring-2 focus:ring-tertiary focus:outline-none dark:bg-[#111827] dark:text-gray-50 dark:border-gray-700"
                       />
-                      <span className="text-[11px] text-on-surface-variant mt-1 block">
+                      <span className="text-[11px] text-on-surface-variant mt-1 block dark:text-gray-400">
                         Consulta automatizada con Catastro Bogotá
                       </span>
                     </div>
@@ -222,7 +222,7 @@ export const VerticalStepperPlayground: React.FC = () => {
                     <div className="md:col-span-2">
                       <label
                         htmlFor="f-tipo-uso"
-                        className="block text-xs font-semibold text-on-surface uppercase mb-1"
+                        className="block text-xs font-semibold text-on-surface uppercase mb-1 dark:text-gray-50"
                       >
                         Uso del Inmueble para Solicitud de Certificación
                       </label>
@@ -230,7 +230,7 @@ export const VerticalStepperPlayground: React.FC = () => {
                         id="f-tipo-uso"
                         value={useType}
                         onChange={(e) => setUseType(e.target.value)}
-                        className="w-full min-h-[44px] px-3.5 bg-surface-container-lowest text-on-surface font-body text-sm rounded-[5px] border border-surface-container-highest focus:ring-2 focus:ring-tertiary focus:outline-none"
+                        className="w-full min-h-[44px] px-3.5 bg-surface-container-lowest text-on-surface font-body text-sm rounded-[5px] border border-surface-container-highest focus:ring-2 focus:ring-tertiary focus:outline-none dark:bg-[#111827] dark:text-gray-50 dark:border-gray-700"
                       >
                         <option value="hab">Habitacional / Residencial Unifamiliar</option>
                         <option value="com">Comercial de Bajo Impacto</option>
@@ -249,7 +249,7 @@ export const VerticalStepperPlayground: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setCurrentStep(1)}
-                        className="min-h-[44px] px-4 py-2 rounded-[5px] bg-surface-container hover:bg-surface-container-high text-on-surface font-heading text-xs sm:text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-tertiary focus-visible:outline-none"
+                        className="min-h-[44px] px-4 py-2 rounded-[5px] bg-surface-container hover:bg-surface-container-high text-on-surface font-heading text-xs sm:text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-tertiary focus-visible:outline-none dark:bg-[#111827] dark:text-gray-50"
                       >
                         Anterior
                       </button>
@@ -267,10 +267,10 @@ export const VerticalStepperPlayground: React.FC = () => {
               ) : (
                 <div className="flex items-center justify-between">
                   <div>
-                    <h4 className="font-heading text-base font-bold text-on-surface">
+                    <h4 className="font-heading text-base font-bold text-on-surface dark:text-gray-50">
                       Paso 2: Información Predial y Uso de Suelo
                     </h4>
-                    <p className="font-body text-xs text-on-surface-variant mt-0.5">
+                    <p className="font-body text-xs text-on-surface-variant mt-0.5 dark:text-gray-400">
                       CHIP: {chipCode} • Uso: {useType === "hab" ? "Habitacional" : "Comercial"}
                     </p>
                   </div>
@@ -294,7 +294,7 @@ export const VerticalStepperPlayground: React.FC = () => {
                   ? "bg-tertiary text-on-primary ring-4 ring-tertiary/20"
                   : currentStep > 3
                     ? "bg-[#1B7A2E] text-on-primary"
-                    : "bg-surface-container-highest text-on-surface-variant"
+                    : "bg-surface-container-highest text-on-surface-variant dark:text-gray-400 dark:bg-gray-800"
                   }`}
               >
                 {currentStep > 3 ? (
@@ -303,15 +303,15 @@ export const VerticalStepperPlayground: React.FC = () => {
                   "3"
                 )}
               </div>
-              <div className="w-0.5 h-12 bg-surface-container-highest my-1" />
+              <div className="w-0.5 h-12 bg-surface-container-highest my-1 dark:bg-gray-800" />
             </div>
 
-            <div className="flex-1 bg-surface-container-lowest rounded-[10px] p-4 shadow-xs border border-surface-container-highest/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex-1 bg-surface-container-lowest rounded-[10px] p-4 shadow-xs border border-surface-container-highest/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 dark:bg-[#111827]">
               <div>
-                <h4 className="font-heading text-sm sm:text-base font-semibold text-on-surface">
+                <h4 className="font-heading text-sm sm:text-base font-semibold text-on-surface dark:text-gray-50">
                   Paso 3: Liquidación y Pago
                 </h4>
-                <p className="font-body text-xs text-on-surface-variant mt-0.5">
+                <p className="font-body text-xs text-on-surface-variant mt-0.5 dark:text-gray-400">
                   Integración con BB - Pagos
                 </p>
               </div>
@@ -320,13 +320,13 @@ export const VerticalStepperPlayground: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setCurrentStep(4)}
-                    className="min-h-[44px] px-4 py-2 rounded-[5px] bg-primary text-on-primary text-xs font-semibold shadow-xs"
+                    className="min-h-[44px] px-4 py-2 rounded-[5px] bg-primary text-on-primary text-xs font-semibold shadow-xs dark:bg-[#E11D48]"
                   >
                     Iniciar pago $38.500 COP
                   </button>
                 </div>
               ) : (
-                <span className="font-body text-xs text-on-surface-variant bg-surface-container px-2.5 py-1 rounded-[5px]">
+                <span className="font-body text-xs text-on-surface-variant bg-surface-container px-2.5 py-1 rounded-[5px] dark:text-gray-400 dark:bg-[#111827]">
                   {currentStep > 3 ? "Completado" : "Pendiente"}
                 </span>
               )}
@@ -339,7 +339,7 @@ export const VerticalStepperPlayground: React.FC = () => {
               <div
                 className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm shadow-xs font-heading ${currentStep === 4
                   ? "bg-[#1B7A2E] text-on-primary ring-4 ring-green-200"
-                  : "bg-surface-container-highest text-on-surface-variant"
+                  : "bg-surface-container-highest text-on-surface-variant dark:text-gray-400 dark:bg-gray-800"
                   }`}
               >
                 {currentStep === 4 ? (
@@ -350,16 +350,16 @@ export const VerticalStepperPlayground: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex-1 bg-surface-container-lowest rounded-[10px] p-4 shadow-xs border border-surface-container-highest/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex-1 bg-surface-container-lowest rounded-[10px] p-4 shadow-xs border border-surface-container-highest/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 dark:bg-[#111827]">
               <div>
-                <h4 className="font-heading text-sm sm:text-base font-semibold text-on-surface">
+                <h4 className="font-heading text-sm sm:text-base font-semibold text-on-surface dark:text-gray-50">
                   Paso 4: Confirmación, Radicación y Entrega
                 </h4>
-                <p className="font-body text-xs text-on-surface-variant mt-0.5">
+                <p className="font-body text-xs text-on-surface-variant mt-0.5 dark:text-gray-400">
                   Generación de radicado único y disponibilidad en la Carpeta de la Ciudadanía
                 </p>
               </div>
-              <span className="font-body text-xs text-on-surface-variant bg-surface-container px-2.5 py-1 rounded-[5px]">
+              <span className="font-body text-xs text-on-surface-variant bg-surface-container px-2.5 py-1 rounded-[5px] dark:text-gray-400 dark:bg-[#111827]">
                 {currentStep === 4 ? "Radicado BOG-2026-948" : "Pendiente"}
               </span>
             </div>
@@ -369,7 +369,7 @@ export const VerticalStepperPlayground: React.FC = () => {
 
       {/* Technical Decision Rules Matrix */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
-        <div className="bg-surface-container-low rounded-[10px] p-5 border border-surface-container-highest/60">
+        <div className="bg-surface-container-low rounded-[10px] p-5 border border-surface-container-highest/60 dark:bg-[#0F1623]">
           <div className="flex items-center gap-2 mb-3">
             <span
               className="material-symbols-outlined text-primary-container text-[22px]"
@@ -377,17 +377,17 @@ export const VerticalStepperPlayground: React.FC = () => {
             >
               view_timeline
             </span>
-            <h4 className="font-heading text-base font-bold text-on-surface">
+            <h4 className="font-heading text-base font-bold text-on-surface dark:text-gray-50">
               ¿Cuándo implementar Stepper Vertical?
             </h4>
           </div>
-          <ul className="font-body text-xs sm:text-sm text-on-surface-variant space-y-2.5">
+          <ul className="font-body text-xs sm:text-sm text-on-surface-variant space-y-2.5 dark:text-gray-400">
             <li className="flex items-start gap-2">
               <span className="material-symbols-outlined text-primary-container text-[18px] shrink-0 mt-0.5">
                 check_circle
               </span>
               <span>
-                <strong className="text-on-surface">Más de 3 secciones lógicas:</strong> Trámites
+                <strong className="text-on-surface dark:text-gray-50">Más de 3 secciones lógicas:</strong> Trámites
                 que requieren recolección por fases o validaciones de terceros.
               </span>
             </li>
@@ -396,7 +396,7 @@ export const VerticalStepperPlayground: React.FC = () => {
                 check_circle
               </span>
               <span>
-                <strong className="text-on-surface">Dependencias intermedias:</strong> Cuando el
+                <strong className="text-on-surface dark:text-gray-50">Dependencias intermedias:</strong> Cuando el
                 paso siguiente requiere una respuesta síncrona o pago.
               </span>
             </li>
@@ -405,14 +405,14 @@ export const VerticalStepperPlayground: React.FC = () => {
                 check_circle
               </span>
               <span>
-                <strong className="text-on-surface">Sesión asíncrona:</strong> La ciudadanía puede
+                <strong className="text-on-surface dark:text-gray-50">Sesión asíncrona:</strong> La ciudadanía puede
                 abandonar el trámite y continuarlo días después sin perder progreso.
               </span>
             </li>
           </ul>
         </div>
 
-        <div className="bg-surface-container-low rounded-[10px] p-5 border border-surface-container-highest/60">
+        <div className="bg-surface-container-low rounded-[10px] p-5 border border-surface-container-highest/60 dark:bg-[#0F1623]">
           <div className="flex items-center gap-2 mb-3">
             <span
               className="material-symbols-outlined text-tertiary text-[22px]"
@@ -420,17 +420,17 @@ export const VerticalStepperPlayground: React.FC = () => {
             >
               feed
             </span>
-            <h4 className="font-heading text-base font-bold text-on-surface">
+            <h4 className="font-heading text-base font-bold text-on-surface dark:text-gray-50">
               ¿Cuándo usar Formulario Simple?
             </h4>
           </div>
-          <ul className="font-body text-xs sm:text-sm text-on-surface-variant space-y-2.5">
+          <ul className="font-body text-xs sm:text-sm text-on-surface-variant space-y-2.5 dark:text-gray-400">
             <li className="flex items-start gap-2">
               <span className="material-symbols-outlined text-tertiary text-[18px] shrink-0 mt-0.5">
                 check_circle
               </span>
               <span>
-                <strong className="text-on-surface">Menos de 5 campos directos:</strong> Consultas
+                <strong className="text-on-surface dark:text-gray-50">Menos de 5 campos directos:</strong> Consultas
                 de estado, peticiones de la ciudadanía puntuales o agendamiento simple.
               </span>
             </li>
@@ -439,7 +439,7 @@ export const VerticalStepperPlayground: React.FC = () => {
                 check_circle
               </span>
               <span>
-                <strong className="text-on-surface">Resolución en una sola pantalla:</strong> Cero
+                <strong className="text-on-surface dark:text-gray-50">Resolución en una sola pantalla:</strong> Cero
                 paginaciones innecesarias que incrementen la tasa de rebote.
               </span>
             </li>
@@ -448,7 +448,7 @@ export const VerticalStepperPlayground: React.FC = () => {
                 check_circle
               </span>
               <span>
-                <strong className="text-on-surface">Sin pasarela de pago obligatoria</strong> previa
+                <strong className="text-on-surface dark:text-gray-50">Sin pasarela de pago obligatoria</strong> previa
                 a la radicación del servicio.
               </span>
             </li>

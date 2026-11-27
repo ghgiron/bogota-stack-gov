@@ -33,7 +33,7 @@ const INITIAL_BLOCKS: BuildingBlock[] = [
     category: "Transaccional",
     status: "Activo",
     version: "v2.1.0",
-    endpoint: "https://api.alcaldiabogota.co/api/v1/pagos/iniciar",
+    endpoint: "https://api.alcaldiabogota.gov.co/api/v1/pagos/iniciar",
     description:
       "Módulo centralizado para recaudos distritales con conciliación automática de transacciones de la ciudadanía.",
   },
@@ -43,7 +43,7 @@ const INITIAL_BLOCKS: BuildingBlock[] = [
     category: "Identidad",
     status: "Activo",
     version: "v1.4.2",
-    endpoint: "https://api.alcaldiabogota.co/api/v1/carpeta",
+    endpoint: "https://api.alcaldiabogota.gov.co/api/v1/carpeta",
     description:
       "Autenticación única y entrega de notificaciones electrónicas estandarizadas para la ciudadanía.",
   },
@@ -53,19 +53,9 @@ const INITIAL_BLOCKS: BuildingBlock[] = [
     category: "Comunicación",
     status: "Activo",
     version: "v3.0.1",
-    endpoint: "https://api.alcaldiabogota.co/api/v1/notificaciones/enviar",
+    endpoint: "https://api.alcaldiabogota.gov.co/api/v1/notificaciones/enviar",
     description:
       "Despacho automatizado de mensajes SMS institucionales, correos transaccionales y alertas prioritarias.",
-  },
-  {
-    id: "bb-firma",
-    name: "Estampado Cronológico y Firma Electrónica",
-    category: "Seguridad",
-    status: "Piloto",
-    version: "v1.0.0-rc",
-    endpoint: "https://api.alcaldiabogota.co/api/v1/firma/estampar",
-    description:
-      "Servicio PKI distrital para suscripción y validación jurídica de actas y certificados oficiales.",
   },
 ];
 
@@ -83,13 +73,13 @@ export const BuildingBlocksGrid: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* Barra de Filtros */}
-      <div className="bg-surface p-4 rounded-card border border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xs">
+      <div className="bg-surface p-4 rounded-card border border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xs dark:border-gray-800 dark:bg-[#0B0F17]">
         <div className="relative w-full sm:w-80">
           <label htmlFor="search-blocks" className="sr-only">
             Buscar Building Blocks
           </label>
           <Search
-            className="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+            className="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none dark:text-gray-400"
             aria-hidden="true"
           />
           <input
@@ -98,12 +88,12 @@ export const BuildingBlocksGrid: React.FC = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Buscar APIs o componentes reutilizables..."
-            className="w-full pl-9 pr-3 py-2 text-xs bg-bg-main border border-gray-300 rounded-btn text-text-main focus:outline-none focus:ring-2 focus:ring-tertiary"
+            className="w-full pl-9 pr-3 py-2 text-xs bg-bg-main border border-gray-300 rounded-btn text-text-main focus:outline-none focus:ring-2 focus:ring-tertiary dark:bg-[#0B0F17] dark:border-gray-700 dark:text-gray-50"
           />
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="text-xs text-text-muted font-medium">
+          <span className="text-xs text-text-muted font-medium dark:text-gray-400">
             {filtered.length} Bloques disponibles
           </span>
           <ButtonBogota
@@ -122,15 +112,15 @@ export const BuildingBlocksGrid: React.FC = () => {
         {filtered.map((block) => (
           <div
             key={block.id}
-            className="bg-surface rounded-card border border-gray-200 p-5 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between"
+            className="bg-surface rounded-card border border-gray-200 p-5 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between dark:border-gray-800 dark:bg-[#0B0F17]"
           >
             <div>
               <div className="flex items-center justify-between gap-2 mb-3">
                 <span
                   className={`inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
                     block.status === "Activo"
-                      ? "bg-green-100 text-green-800"
-                      : "bg-amber-100 text-amber-800"
+                      ? "bg-green-100 text-green-800 dark:bg-emerald-950/60 dark:text-emerald-300"
+                      : "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300"
                   }`}
                 >
                   {block.status === "Activo" ? (
@@ -146,17 +136,17 @@ export const BuildingBlocksGrid: React.FC = () => {
                 </span>
               </div>
 
-              <h3 className="font-heading font-bold text-base text-text-main mb-1.5 flex items-center gap-2">
-                <Code2 className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+              <h3 className="font-heading font-bold text-base text-text-main mb-1.5 flex items-center gap-2 dark:text-gray-50">
+                <Code2 className="w-4 h-4 text-primary shrink-0 dark:text-[#F43F5E]" aria-hidden="true" />
                 <span>{block.name}</span>
               </h3>
 
-              <p className="text-xs text-text-muted leading-relaxed mb-4">{block.description}</p>
+              <p className="text-xs text-text-muted leading-relaxed mb-4 dark:text-gray-400">{block.description}</p>
             </div>
 
-            <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
-              <div className="font-mono text-[11px] text-text-muted flex items-center gap-1 truncate max-w-[240px]">
-                <Terminal className="w-3.5 h-3.5 text-text-muted shrink-0" aria-hidden="true" />
+            <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-xs dark:border-gray-800">
+              <div className="font-mono text-[11px] text-text-muted flex items-center gap-1 truncate max-w-[240px] dark:text-gray-400">
+                <Terminal className="w-3.5 h-3.5 text-text-muted shrink-0 dark:text-gray-400" aria-hidden="true" />
                 <span className="truncate">{block.endpoint}</span>
               </div>
 

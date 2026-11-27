@@ -33,7 +33,7 @@ export default function GuidesFilterBar({
     ];
 
   return (
-    <div className="w-full flex flex-col gap-4 bg-surface-container-lowest p-4 sm:p-6 rounded-[15px] border border-surface-container-high shadow-sm">
+    <div className="w-full flex flex-col gap-4 bg-surface-container-lowest p-4 sm:p-6 rounded-[15px] border border-surface-container-high shadow-sm dark:bg-[#111827] dark:border-gray-800">
       {/* Input de Búsqueda Ancho con Icono de Lupa */}
       <div className="w-full relative">
         <label htmlFor="guides-search" className="sr-only">
@@ -50,14 +50,14 @@ export default function GuidesFilterBar({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Busca por necesidad o tema (ej. interoperabilidad, lenguaje claro, accesibilidad)"
-            className="w-full pl-12 pr-11 py-3 bg-surface-container-low border border-surface-container-high rounded-[8px] text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:ring-2 focus:ring-[#0049AE] focus:bg-surface-container-lowest transition-all min-h-[44px]"
+            className="w-full pl-12 pr-11 py-3 bg-surface-container-low border border-surface-container-high rounded-[8px] text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:ring-2 focus:ring-[#0049AE] focus:bg-surface-container-lowest transition-all min-h-[44px] dark:bg-[#0F1623] dark:text-gray-50 dark:border-gray-800"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery("")}
               aria-label="Limpiar búsqueda"
-              className="absolute right-3 p-1.5 rounded-full hover:bg-surface-container-high text-on-surface-variant transition-colors focus:outline-none focus:ring-2 focus:ring-[#0049AE]"
+              className="absolute right-3 p-1.5 rounded-full hover:bg-surface-container-high text-on-surface-variant transition-colors focus:outline-none focus:ring-2 focus:ring-[#0049AE] dark:text-gray-400"
             >
               <X className="w-4 h-4" />
             </button>
@@ -85,12 +85,12 @@ export default function GuidesFilterBar({
                 type="button"
                 onClick={() => setSelectedRole(role.id)}
                 className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-[5px] text-xs sm:text-sm font-heading font-semibold transition-all min-h-[44px] focus:outline-none focus:ring-2 focus:ring-[#0049AE] focus:ring-offset-2 ${isSelected
-                  ? "bg-primary text-white shadow-sm ring-1 ring-primary"
-                  : "bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface border border-surface-container-high/70"
+                  ? "bg-primary text-white shadow-sm ring-1 ring-primary dark:bg-[#E11D48]"
+                  : "bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface border border-surface-container-high/70 dark:bg-[#0F1623] dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-50"
                   }`}
               >
                 <Icon
-                  className={`w-4 h-4 ${isSelected ? "text-secondary" : "text-on-surface-variant"}`}
+                  className={`w-4 h-4 ${isSelected ? "text-secondary" : "text-on-surface-variant dark:text-gray-400"}`}
                   aria-hidden="true"
                 />
                 <span>{role.label}</span>
@@ -100,9 +100,9 @@ export default function GuidesFilterBar({
         </div>
 
         {/* Contador de Resultados */}
-        <div className="text-xs text-on-surface-variant font-medium">
-          Mostrando <span className="font-bold text-on-surface">{filteredCount}</span> de{" "}
-          <span className="font-bold text-on-surface">{totalGuides}</span> guías
+        <div className="text-xs text-on-surface-variant font-medium dark:text-gray-400">
+          Mostrando <span className="font-bold text-on-surface dark:text-gray-50">{filteredCount}</span> de{" "}
+          <span className="font-bold text-on-surface dark:text-gray-50">{totalGuides}</span> guías
         </div>
       </div>
     </div>

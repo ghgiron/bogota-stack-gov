@@ -66,7 +66,7 @@ Para evitar la saturación cognitiva de la ciudadanía, estructuramos el trámit
 - Si el trámite tiene costo administrativo, se conecta directamente con la pasarela **B-Pay** para pago por PSE o billeteras digitales, sin redirecciones inseguras.
 
 #### Paso 4: Confirmación y Notificación
-- Generación de radicado oficial con código QR y estampado cronológico.
+- Generación de radicado oficial con código QR y trazabilidad de entrega.
 - Envío automático de confirmación a la **Carpeta Ciudadana** y vía SMS.`;
   } else if (q.includes("b-pay") || q.includes("pago") || q.includes("recaudo")) {
     responseText = `### Integración con la Solución Compartida B-Pay (Pasarela Distrital)
@@ -76,7 +76,7 @@ Para evitar la saturación cognitiva de la ciudadanía, estructuramos el trámit
 #### 1. Arquitectura de Integración
 \`\`\`bash
 # Endpoint oficial para iniciar una sesión de pago distrital
-POST https://api.alcaldiabogota.co/api/v1/pagos/iniciar
+POST https://api.alcaldiabogota.gov.co/api/v1/pagos/iniciar
 Content-Type: application/json
 Authorization: Bearer <token_distrital>
 
@@ -85,7 +85,7 @@ Authorization: Bearer <token_distrital>
   "referenciaDistrital": "RAD-893214",
   "valor": 32500,
   "descripcion": "Expedición Certificado Especial Distrital",
-  "urlRetorno": "https://api.alcaldiabogota.co/v1/tramites/confirmacion"
+  "urlRetorno": "https://api.alcaldiabogota.gov.co/v1/tramites/confirmacion"
 }
 \`\`\`
 

@@ -151,21 +151,21 @@ export const GuideEditor: React.FC<GuideEditorProps> = ({
       aria-labelledby="editor-dialog-title"
       className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-3 sm:p-6 backdrop-blur-xs w-full h-full max-w-none max-h-none m-0 border-0"
     >
-      <div className="bg-surface rounded-card max-w-4xl w-full h-[92vh] flex flex-col shadow-2xl border border-gray-200 overflow-hidden">
+      <div className="bg-surface rounded-card max-w-4xl w-full h-[92vh] flex flex-col shadow-2xl border border-gray-200 overflow-hidden dark:border-gray-800 dark:bg-[#0B0F17]">
         {/* Cabecera del Editor */}
-        <div className="p-5 border-b border-gray-200 flex items-center justify-between bg-bg-main">
+        <div className="p-5 border-b border-gray-200 flex items-center justify-between bg-bg-main dark:border-gray-800 dark:bg-[#0B0F17]">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-btn bg-primary text-white flex items-center justify-center font-bold">
+            <div className="w-9 h-9 rounded-btn bg-primary text-white flex items-center justify-center font-bold dark:bg-[#E11D48]">
               <Edit3 className="w-5 h-5" aria-hidden="true" />
             </div>
             <div>
               <h2
                 id="editor-dialog-title"
-                className="font-heading font-extrabold text-lg text-text-main"
+                className="font-heading font-extrabold text-lg text-text-main dark:text-gray-50"
               >
                 {initialGuide ? "Editar Guía de Vinculación" : "Crear Nueva Guía Distrital"}
               </h2>
-              <span className="text-[11px] text-text-muted">
+              <span className="text-[11px] text-text-muted dark:text-gray-400">
                 Persistencia en colección NoSQL /guides vía dbService.ts
               </span>
             </div>
@@ -175,7 +175,7 @@ export const GuideEditor: React.FC<GuideEditorProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Cerrar editor"
-            className="p-2 rounded-btn text-text-muted hover:text-text-main hover:bg-gray-200 transition-colors focus-visible:ring-2 focus-visible:ring-primary"
+            className="p-2 rounded-btn text-text-muted hover:text-text-main hover:bg-gray-200 transition-colors focus-visible:ring-2 focus-visible:ring-primary dark:text-gray-400"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -187,27 +187,27 @@ export const GuideEditor: React.FC<GuideEditorProps> = ({
           {errorMessage && (
             <div
               role="alert"
-              className="m-4 p-3.5 bg-red-50 border border-red-200 rounded-btn text-xs text-red-800 flex items-center gap-2"
+              className="m-4 p-3.5 bg-red-50 border border-red-200 rounded-btn text-xs text-red-800 flex items-center gap-2 dark:bg-rose-950/40 dark:border-rose-900/60 dark:text-rose-300"
             >
               <AlertCircle className="w-4 h-4 text-red-600 shrink-0" aria-hidden="true" />
               <span>{errorMessage}</span>
             </div>
           )}
           {successNotice && (
-            <output className="m-4 p-3.5 bg-green-50 border border-green-200 rounded-btn text-xs text-green-800 flex items-center gap-2 block">
+            <output className="m-4 p-3.5 bg-green-50 border border-green-200 rounded-btn text-xs text-green-800 flex items-center gap-2 block dark:bg-emerald-950/35 dark:border-emerald-900/60 dark:text-emerald-300">
               <CheckCircle2 className="w-4 h-4 text-green-600 shrink-0" aria-hidden="true" />
               <span>{successNotice}</span>
             </output>
           )}
 
           {/* Campos de Metadatos */}
-          <div className="p-5 border-b border-gray-200 space-y-4 bg-surface">
+          <div className="p-5 border-b border-gray-200 space-y-4 bg-surface dark:border-gray-800 dark:bg-[#0B0F17]">
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
               {/* Título */}
               <div className="sm:col-span-8">
                 <label
                   htmlFor="guide-editor-title"
-                  className="block text-xs font-semibold text-text-main mb-1"
+                  className="block text-xs font-semibold text-text-main mb-1 dark:text-gray-50"
                 >
                   Título de la Guía *
                 </label>
@@ -218,7 +218,7 @@ export const GuideEditor: React.FC<GuideEditorProps> = ({
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="Ej: Guía de Autenticación Centralizada"
-                  className="w-full px-3 py-2 text-sm bg-bg-main border border-gray-300 rounded-btn text-text-main focus:outline-none focus:ring-2 focus:ring-tertiary"
+                  className="w-full px-3 py-2 text-sm bg-bg-main border border-gray-300 rounded-btn text-text-main focus:outline-none focus:ring-2 focus:ring-tertiary dark:bg-[#0B0F17] dark:border-gray-700 dark:text-gray-50"
                 />
               </div>
 
@@ -226,7 +226,7 @@ export const GuideEditor: React.FC<GuideEditorProps> = ({
               <div className="sm:col-span-4">
                 <label
                   htmlFor="guide-editor-status"
-                  className="block text-xs font-semibold text-text-main mb-1"
+                  className="block text-xs font-semibold text-text-main mb-1 dark:text-gray-50"
                 >
                   Estado
                 </label>
@@ -234,7 +234,7 @@ export const GuideEditor: React.FC<GuideEditorProps> = ({
                   id="guide-editor-status"
                   value={status}
                   onChange={(e) => setStatus(e.target.value as GuideStatus)}
-                  className="w-full px-3 py-2 text-sm bg-bg-main border border-gray-300 rounded-btn text-text-main focus:outline-none focus:ring-2 focus:ring-tertiary"
+                  className="w-full px-3 py-2 text-sm bg-bg-main border border-gray-300 rounded-btn text-text-main focus:outline-none focus:ring-2 focus:ring-tertiary dark:bg-[#0B0F17] dark:border-gray-700 dark:text-gray-50"
                 >
                   <option value="Publicado">Publicado (Visible en portal)</option>
                   <option value="Borrador">Borrador (Interno)</option>
@@ -247,7 +247,7 @@ export const GuideEditor: React.FC<GuideEditorProps> = ({
               <div>
                 <label
                   htmlFor="guide-editor-category"
-                  className="block text-xs font-semibold text-text-main mb-1"
+                  className="block text-xs font-semibold text-text-main mb-1 dark:text-gray-50"
                 >
                   Categoría
                 </label>
@@ -255,7 +255,7 @@ export const GuideEditor: React.FC<GuideEditorProps> = ({
                   id="guide-editor-category"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-bg-main border border-gray-300 rounded-btn text-text-main focus:outline-none focus:ring-2 focus:ring-tertiary"
+                  className="w-full px-3 py-2 text-sm bg-bg-main border border-gray-300 rounded-btn text-text-main focus:outline-none focus:ring-2 focus:ring-tertiary dark:bg-[#0B0F17] dark:border-gray-700 dark:text-gray-50"
                 >
                   <option value="Interoperabilidad">Interoperabilidad</option>
                   <option value="Diseño y UX">Diseño y UX</option>
@@ -268,7 +268,7 @@ export const GuideEditor: React.FC<GuideEditorProps> = ({
               <div>
                 <label
                   htmlFor="guide-editor-author"
-                  className="block text-xs font-semibold text-text-main mb-1"
+                  className="block text-xs font-semibold text-text-main mb-1 dark:text-gray-50"
                 >
                   Autor Emisor
                 </label>
@@ -278,7 +278,7 @@ export const GuideEditor: React.FC<GuideEditorProps> = ({
                   value={author}
                   onChange={(e) => setAuthor(e.target.value)}
                   placeholder="Alcaldía de Bogotá"
-                  className="w-full px-3 py-2 text-sm bg-bg-main border border-gray-300 rounded-btn text-text-main focus:outline-none focus:ring-2 focus:ring-tertiary"
+                  className="w-full px-3 py-2 text-sm bg-bg-main border border-gray-300 rounded-btn text-text-main focus:outline-none focus:ring-2 focus:ring-tertiary dark:bg-[#0B0F17] dark:border-gray-700 dark:text-gray-50"
                 />
               </div>
 
@@ -286,7 +286,7 @@ export const GuideEditor: React.FC<GuideEditorProps> = ({
               <div>
                 <label
                   htmlFor="guide-editor-summary"
-                  className="block text-xs font-semibold text-text-main mb-1"
+                  className="block text-xs font-semibold text-text-main mb-1 dark:text-gray-50"
                 >
                   Resumen Ejecutivo
                 </label>
@@ -296,21 +296,21 @@ export const GuideEditor: React.FC<GuideEditorProps> = ({
                   value={summary}
                   onChange={(e) => setSummary(e.target.value)}
                   placeholder="Breve descripción del alcance..."
-                  className="w-full px-3 py-2 text-sm bg-bg-main border border-gray-300 rounded-btn text-text-main focus:outline-none focus:ring-2 focus:ring-tertiary"
+                  className="w-full px-3 py-2 text-sm bg-bg-main border border-gray-300 rounded-btn text-text-main focus:outline-none focus:ring-2 focus:ring-tertiary dark:bg-[#0B0F17] dark:border-gray-700 dark:text-gray-50"
                 />
               </div>
             </div>
           </div>
 
           {/* Barra de Herramientas Markdown y Alternador de Pestañas */}
-          <div className="px-5 py-2.5 bg-bg-main border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
+          <div className="px-5 py-2.5 bg-bg-main border-b border-gray-200 flex flex-wrap items-center justify-between gap-2 dark:bg-[#0B0F17] dark:border-gray-800">
             {/* Toolbar Buttons */}
             <div className="flex items-center gap-1">
               <button
                 type="button"
                 onClick={() => insertSnippet("# ")}
                 title="Título H1"
-                className="p-1.5 text-text-muted hover:text-text-main hover:bg-white rounded-btn border border-transparent hover:border-gray-300 transition-colors"
+                className="p-1.5 text-text-muted hover:text-text-main hover:bg-white rounded-btn border border-transparent hover:border-gray-300 transition-colors dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:border-gray-700"
               >
                 <Heading1 className="w-4 h-4" />
               </button>
@@ -318,7 +318,7 @@ export const GuideEditor: React.FC<GuideEditorProps> = ({
                 type="button"
                 onClick={() => insertSnippet("## ")}
                 title="Subtítulo H2"
-                className="p-1.5 text-text-muted hover:text-text-main hover:bg-white rounded-btn border border-transparent hover:border-gray-300 transition-colors"
+                className="p-1.5 text-text-muted hover:text-text-main hover:bg-white rounded-btn border border-transparent hover:border-gray-300 transition-colors dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:border-gray-700"
               >
                 <Heading2 className="w-4 h-4" />
               </button>
@@ -327,7 +327,7 @@ export const GuideEditor: React.FC<GuideEditorProps> = ({
                 type="button"
                 onClick={() => insertSnippet("**", "**")}
                 title="Negrita"
-                className="p-1.5 text-text-muted hover:text-text-main hover:bg-white rounded-btn border border-transparent hover:border-gray-300 transition-colors"
+                className="p-1.5 text-text-muted hover:text-text-main hover:bg-white rounded-btn border border-transparent hover:border-gray-300 transition-colors dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:border-gray-700"
               >
                 <Bold className="w-4 h-4" />
               </button>
@@ -335,7 +335,7 @@ export const GuideEditor: React.FC<GuideEditorProps> = ({
                 type="button"
                 onClick={() => insertSnippet("*", "*")}
                 title="Cursiva"
-                className="p-1.5 text-text-muted hover:text-text-main hover:bg-white rounded-btn border border-transparent hover:border-gray-300 transition-colors"
+                className="p-1.5 text-text-muted hover:text-text-main hover:bg-white rounded-btn border border-transparent hover:border-gray-300 transition-colors dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:border-gray-700"
               >
                 <Italic className="w-4 h-4" />
               </button>
@@ -344,7 +344,7 @@ export const GuideEditor: React.FC<GuideEditorProps> = ({
                 type="button"
                 onClick={() => insertSnippet("```\n", "\n```")}
                 title="Bloque de código"
-                className="p-1.5 text-text-muted hover:text-text-main hover:bg-white rounded-btn border border-transparent hover:border-gray-300 transition-colors"
+                className="p-1.5 text-text-muted hover:text-text-main hover:bg-white rounded-btn border border-transparent hover:border-gray-300 transition-colors dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:border-gray-700"
               >
                 <Code className="w-4 h-4" />
               </button>
@@ -352,7 +352,7 @@ export const GuideEditor: React.FC<GuideEditorProps> = ({
                 type="button"
                 onClick={() => insertSnippet("- ")}
                 title="Lista con viñetas"
-                className="p-1.5 text-text-muted hover:text-text-main hover:bg-white rounded-btn border border-transparent hover:border-gray-300 transition-colors"
+                className="p-1.5 text-text-muted hover:text-text-main hover:bg-white rounded-btn border border-transparent hover:border-gray-300 transition-colors dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:border-gray-700"
               >
                 <List className="w-4 h-4" />
               </button>
@@ -360,21 +360,21 @@ export const GuideEditor: React.FC<GuideEditorProps> = ({
                 type="button"
                 onClick={() => insertSnippet("> ")}
                 title="Cita"
-                className="p-1.5 text-text-muted hover:text-text-main hover:bg-white rounded-btn border border-transparent hover:border-gray-300 transition-colors"
+                className="p-1.5 text-text-muted hover:text-text-main hover:bg-white rounded-btn border border-transparent hover:border-gray-300 transition-colors dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:border-gray-700"
               >
                 <Quote className="w-4 h-4" />
               </button>
             </div>
 
             {/* Pestañas Editor / Vista Previa */}
-            <div className="inline-flex rounded-btn border border-gray-300 bg-white p-0.5">
+            <div className="inline-flex rounded-btn border border-gray-300 bg-white p-0.5 dark:border-gray-700 dark:bg-[#111827]">
               <button
                 type="button"
                 onClick={() => setActiveTab("editor")}
                 className={`px-3 py-1 text-xs font-medium rounded-btn flex items-center gap-1.5 transition-colors ${
                   activeTab === "editor"
-                    ? "bg-primary text-white"
-                    : "text-text-muted hover:text-text-main"
+                    ? "bg-primary text-white dark:bg-[#E11D48]"
+                    : "text-text-muted hover:text-text-main dark:text-gray-400"
                 }`}
               >
                 <Edit3 className="w-3.5 h-3.5" />
@@ -385,8 +385,8 @@ export const GuideEditor: React.FC<GuideEditorProps> = ({
                 onClick={() => setActiveTab("preview")}
                 className={`px-3 py-1 text-xs font-medium rounded-btn flex items-center gap-1.5 transition-colors ${
                   activeTab === "preview"
-                    ? "bg-primary text-white"
-                    : "text-text-muted hover:text-text-main"
+                    ? "bg-primary text-white dark:bg-[#E11D48]"
+                    : "text-text-muted hover:text-text-main dark:text-gray-400"
                 }`}
               >
                 <Eye className="w-3.5 h-3.5" />
@@ -396,7 +396,7 @@ export const GuideEditor: React.FC<GuideEditorProps> = ({
           </div>
 
           {/* Área de Trabajo: Editor vs Preview */}
-          <div className="flex-1 overflow-hidden p-5 bg-surface">
+          <div className="flex-1 overflow-hidden p-5 bg-surface dark:bg-[#0B0F17]">
             {activeTab === "editor" ? (
               <textarea
                 id="guide-markdown-input"
@@ -404,18 +404,18 @@ export const GuideEditor: React.FC<GuideEditorProps> = ({
                 onChange={(e) => setContent(e.target.value)}
                 required
                 placeholder="Escribe aquí el contenido en formato Markdown..."
-                className="w-full h-full p-4 font-mono text-xs bg-bg-main border border-gray-300 rounded-btn text-text-main focus:outline-none focus:ring-2 focus:ring-tertiary resize-none leading-relaxed"
+                className="w-full h-full p-4 font-mono text-xs bg-bg-main border border-gray-300 rounded-btn text-text-main focus:outline-none focus:ring-2 focus:ring-tertiary resize-none leading-relaxed dark:bg-[#0B0F17] dark:border-gray-700 dark:text-gray-50"
               />
             ) : (
-              <div className="w-full h-full p-6 bg-bg-main border border-gray-300 rounded-btn overflow-y-auto font-body text-sm leading-relaxed text-text-main whitespace-pre-wrap font-mono">
+              <div className="w-full h-full p-6 bg-bg-main border border-gray-300 rounded-btn overflow-y-auto font-body text-sm leading-relaxed text-text-main whitespace-pre-wrap font-mono dark:bg-[#0B0F17] dark:border-gray-700 dark:text-gray-50">
                 {content}
               </div>
             )}
           </div>
 
           {/* Pie del Editor con Acciones */}
-          <div className="p-4 border-t border-gray-200 bg-bg-main flex items-center justify-between">
-            <span className="text-[11px] text-text-muted">
+          <div className="p-4 border-t border-gray-200 bg-bg-main flex items-center justify-between dark:border-gray-800 dark:bg-[#0B0F17]">
+            <span className="text-[11px] text-text-muted dark:text-gray-400">
               {content.length} caracteres • Formato Markdown
             </span>
 

@@ -187,9 +187,9 @@ export function AuthJsonViewerTabs() {
   const activeTab = PAYLOAD_TABS[selectedIndex];
 
   return (
-    <div className="rounded-[8px] border border-[#E5E7EB] bg-white">
+    <div className="rounded-[8px] border border-[#E5E7EB] bg-white dark:border-gray-800 dark:bg-[#111827]">
       {/* Barra de pestañas y botón de copiar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] bg-[#F8F9FA] px-2 pr-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] bg-[#F8F9FA] px-2 pr-3 dark:border-gray-800 dark:bg-[#111827]">
         <div
           role="tablist"
           aria-label="Contratos JSON de integración de identidad"
@@ -216,7 +216,7 @@ export function AuthJsonViewerTabs() {
                 onClick={() => selectTab(idx)}
                 onKeyDown={(e) => handleKeyDown(e, idx)}
                 className={`bogota-tab min-h-[44px] flex-none whitespace-nowrap px-3.5 py-3 font-heading text-xs sm:text-sm transition-colors ${
-                  isSelected ? "text-[#CC0E35]" : "text-gray-600 hover:text-[#1E1E1E]"
+                  isSelected ? "text-[#CC0E35] dark:text-[#F43F5E]" : "text-gray-600 hover:text-[#1E1E1E] dark:text-gray-400 dark:hover:text-gray-50"
                 }`}
               >
                 {tab.label}
@@ -229,7 +229,7 @@ export function AuthJsonViewerTabs() {
           <span
             role="status"
             data-visible={copyState !== "idle" ? "true" : "false"}
-            className="copy-status-tip text-xs font-medium text-[#1E1E1E]"
+            className="copy-status-tip text-xs font-medium text-[#1E1E1E] dark:text-gray-50"
           >
             {statusMessage}
           </span>
@@ -237,12 +237,12 @@ export function AuthJsonViewerTabs() {
             type="button"
             onClick={() => handleCopy(activeTab)}
             aria-label={`Copiar JSON de ${activeTab.label}`}
-            className="inline-flex min-h-[36px] min-w-[36px] items-center gap-1.5 rounded-[5px] border border-[#E5E7EB] bg-white px-3 py-1.5 font-heading text-xs font-semibold text-[#1E1E1E] transition-colors hover:bg-[#F8F9FA]"
+            className="inline-flex min-h-[36px] min-w-[36px] items-center gap-1.5 rounded-[5px] border border-[#E5E7EB] bg-white px-3 py-1.5 font-heading text-xs font-semibold text-[#1E1E1E] transition-colors hover:bg-[#F8F9FA] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50 dark:hover:bg-gray-800"
           >
             {copyState === "copied" ? (
-              <Check className="h-3.5 w-3.5 text-[#CC0E35]" aria-hidden="true" />
+              <Check className="h-3.5 w-3.5 text-[#CC0E35] dark:text-[#F43F5E]" aria-hidden="true" />
             ) : (
-              <Copy className="h-3.5 w-3.5 text-gray-600" aria-hidden="true" />
+              <Copy className="h-3.5 w-3.5 text-gray-600 dark:text-gray-400" aria-hidden="true" />
             )}
             <span>Copiar JSON</span>
           </button>
@@ -267,8 +267,8 @@ export function AuthJsonViewerTabs() {
             >
               <div className="p-4 sm:p-5">
                 <div className="mb-3 flex flex-col justify-between gap-1 sm:flex-row sm:items-center">
-                  <p className="text-xs leading-relaxed text-gray-600">{tab.summary}</p>
-                  <code className="shrink-0 rounded-[4px] border border-[#E5E7EB] bg-[#F8F9FA] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#1E1E1E]">
+                  <p className="text-xs leading-relaxed text-gray-600 dark:text-gray-400">{tab.summary}</p>
+                  <code className="shrink-0 rounded-[4px] border border-[#E5E7EB] bg-[#F8F9FA] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50">
                     {tab.endpoint}
                   </code>
                 </div>

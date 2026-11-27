@@ -71,7 +71,7 @@ export const OnceOnlyPlayground: React.FC<OnceOnlyPlaygroundProps> = ({
   return (
     <section className="lg:col-span-6 flex flex-col gap-4">
       {/* Header del Sandbox */}
-      <div className="bg-surface-container-lowest p-6 rounded-[15px] shadow-sm border border-surface-container-highest/60 flex flex-col gap-3">
+      <div className="bg-surface-container-lowest p-6 rounded-[15px] shadow-sm border border-surface-container-highest/60 flex flex-col gap-3 dark:bg-[#111827]">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2 font-body text-xs">
             <span className="px-2.5 py-0.5 rounded-[5px] bg-[#1B7A2E]/10 text-[#1B7A2E] font-semibold">
@@ -84,7 +84,7 @@ export const OnceOnlyPlayground: React.FC<OnceOnlyPlaygroundProps> = ({
               Cero Papel / No Fotocopia
             </span>
           </div>
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-on-surface-variant font-body">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-on-surface-variant font-body dark:text-gray-400">
             <span
               className="material-symbols-outlined text-[16px] text-tertiary"
               aria-hidden="true"
@@ -96,10 +96,10 @@ export const OnceOnlyPlayground: React.FC<OnceOnlyPlaygroundProps> = ({
         </div>
 
         <div className="flex flex-col gap-1">
-          <h2 className="font-heading text-xl sm:text-2xl text-on-surface font-bold">
+          <h2 className="font-heading text-xl sm:text-2xl text-on-surface font-bold dark:text-gray-50">
             Componente Transaccional: Formulario Once-Only
           </h2>
-          <p className="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+          <p className="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed dark:text-gray-400">
             Previene la duplicidad de captura autocompletando información ya validada por la
             Registraduría Nacional y Catastro Distrital.
           </p>
@@ -107,7 +107,7 @@ export const OnceOnlyPlayground: React.FC<OnceOnlyPlaygroundProps> = ({
       </div>
 
       {/* CANVAS DE PREVISUALIZACIÓN INTERACTIVA (Simulación de trámite) */}
-      <div className="bg-surface-container-lowest rounded-[15px] p-6 shadow-sm border border-surface-container-highest/60 flex flex-col gap-6">
+      <div className="bg-surface-container-lowest rounded-[15px] p-6 shadow-sm border border-surface-container-highest/60 flex flex-col gap-6 dark:bg-[#111827]">
         {/* Banner de Estado Once-Only en Formulario */}
         <div className="p-4 rounded-[10px] bg-tertiary/5 border border-tertiary/20 flex items-start gap-3">
           <span
@@ -120,7 +120,7 @@ export const OnceOnlyPlayground: React.FC<OnceOnlyPlaygroundProps> = ({
             <h3 className="font-heading text-sm font-bold text-tertiary">
               Principio Once-Only Activo
             </h3>
-            <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+            <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed dark:text-gray-400">
               La identidad del solicitante y la referencia del inmueble han sido sincronizadas
               automáticamente con la base de datos distrital. No requieres adjuntar fotocopia de
               cédula ni certificado catastral.
@@ -134,7 +134,7 @@ export const OnceOnlyPlayground: React.FC<OnceOnlyPlaygroundProps> = ({
             id={errorBannerId}
             role="alert"
             aria-live="assertive"
-            className="p-3.5 rounded-[10px] bg-red-50 text-red-900 border border-red-200 flex items-center gap-2.5 animate-in fade-in duration-200"
+            className="p-3.5 rounded-[10px] bg-red-50 text-red-900 border border-red-200 flex items-center gap-2.5 animate-in fade-in duration-200 dark:bg-rose-950/40 dark:border-rose-900/60"
           >
             <span
               className="material-symbols-outlined text-[#BA1A1A] text-[20px] shrink-0"
@@ -145,7 +145,7 @@ export const OnceOnlyPlayground: React.FC<OnceOnlyPlaygroundProps> = ({
             <p className="font-body text-xs sm:text-sm">
               <strong className="font-semibold">Error de Validación (ARIA live):</strong> El formato
               del correo electrónico institucional no pertenece al dominio permitido
-              (@alcaldiabogota.co).
+              (@alcaldiabogota.gov.co).
             </p>
           </div>
         )}
@@ -157,11 +157,11 @@ export const OnceOnlyPlayground: React.FC<OnceOnlyPlaygroundProps> = ({
             <div className="flex items-center justify-between">
               <label
                 htmlFor="input-doc"
-                className="text-xs font-semibold text-on-surface flex items-center gap-1.5 uppercase"
+                className="text-xs font-semibold text-on-surface flex items-center gap-1.5 uppercase dark:text-gray-50"
               >
                 <span>Documento de Identidad</span>
                 <span
-                  className="material-symbols-outlined text-[16px] text-on-surface-variant"
+                  className="material-symbols-outlined text-[16px] text-on-surface-variant dark:text-gray-400"
                   title={
                     isOnceOnlyLocked ? "Dato inmutable bloqueado" : "Campo editable para pruebas"
                   }
@@ -179,10 +179,10 @@ export const OnceOnlyPlayground: React.FC<OnceOnlyPlaygroundProps> = ({
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <div className="h-11 px-3.5 rounded-[5px] bg-surface-container text-on-surface-variant text-sm font-medium flex items-center border border-surface-container-highest">
+              <div className="h-11 px-3.5 rounded-[5px] bg-surface-container text-on-surface-variant text-sm font-medium flex items-center border border-surface-container-highest dark:bg-[#111827] dark:text-gray-400 dark:border-gray-700">
                 {isSSOAutofill ? actorData.docType : "Seleccionar..."}
               </div>
-              <div className="sm:col-span-2 h-11 px-3.5 rounded-[5px] bg-surface-container text-on-surface font-mono font-medium flex items-center justify-between border border-surface-container-highest">
+              <div className="sm:col-span-2 h-11 px-3.5 rounded-[5px] bg-surface-container text-on-surface font-mono font-medium flex items-center justify-between border border-surface-container-highest dark:bg-[#111827] dark:text-gray-50 dark:border-gray-700">
                 <span>{isSSOAutofill ? actorData.docNumber : "---"}</span>
                 <span
                   className="material-symbols-outlined text-[18px] text-tertiary"
@@ -193,7 +193,7 @@ export const OnceOnlyPlayground: React.FC<OnceOnlyPlaygroundProps> = ({
                 </span>
               </div>
             </div>
-            <p className="text-xs text-on-surface-variant">
+            <p className="text-xs text-on-surface-variant dark:text-gray-400">
               Dato inmutable certificado mediante cédula digital y .
             </p>
           </div>
@@ -203,7 +203,7 @@ export const OnceOnlyPlayground: React.FC<OnceOnlyPlaygroundProps> = ({
             <div className="flex items-center justify-between">
               <label
                 htmlFor="input-name"
-                className="text-xs font-semibold text-on-surface uppercase"
+                className="text-xs font-semibold text-on-surface uppercase dark:text-gray-50"
               >
                 Nombre Completo / Razón Social
               </label>
@@ -218,10 +218,10 @@ export const OnceOnlyPlayground: React.FC<OnceOnlyPlaygroundProps> = ({
                 readOnly={isOnceOnlyLocked}
                 value={isSSOAutofill ? actorData.name : ""}
                 placeholder="Nombre oficial..."
-                className={`w-full h-11 px-3.5 pr-10 rounded-[5px] font-body text-sm text-on-surface border border-surface-container-highest focus:outline-none ${
+                className={`w-full h-11 px-3.5 pr-10 rounded-[5px] font-body text-sm text-on-surface border border-surface-container-highest focus:outline-none dark:text-gray-50 dark:border-gray-700 ${
                   isOnceOnlyLocked
-                    ? "bg-surface-container cursor-not-allowed select-all"
-                    : "bg-surface-container-lowest focus:ring-2 focus:ring-tertiary"
+                    ? "bg-surface-container cursor-not-allowed select-all dark:bg-[#111827]"
+                    : "bg-surface-container-lowest focus:ring-2 focus:ring-tertiary dark:bg-[#111827]"
                 }`}
               />
               <span
@@ -237,7 +237,7 @@ export const OnceOnlyPlayground: React.FC<OnceOnlyPlaygroundProps> = ({
           <div className="flex flex-col gap-1">
             <label
               htmlFor="input-email"
-              className="text-xs font-semibold text-on-surface uppercase"
+              className="text-xs font-semibold text-on-surface uppercase dark:text-gray-50"
             >
               Correo Electrónico de Contacto Institucional
             </label>
@@ -250,16 +250,16 @@ export const OnceOnlyPlayground: React.FC<OnceOnlyPlaygroundProps> = ({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="sofia.restrepo@bogotastack.co"
-                className="w-full h-11 px-3.5 pr-10 rounded-[5px] bg-surface-container-lowest font-body text-sm text-on-surface border border-surface-container-highest focus:outline-none focus:ring-2 focus:ring-tertiary"
+                className="w-full h-11 px-3.5 pr-10 rounded-[5px] bg-surface-container-lowest font-body text-sm text-on-surface border border-surface-container-highest focus:outline-none focus:ring-2 focus:ring-tertiary dark:bg-[#111827] dark:text-gray-50 dark:border-gray-700"
               />
               <span
-                className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px] pointer-events-none"
+                className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px] pointer-events-none dark:text-gray-400"
                 aria-hidden="true"
               >
                 mail
               </span>
             </div>
-            <p id={emailHintId} className="text-xs text-on-surface-variant">
+            <p id={emailHintId} className="text-xs text-on-surface-variant dark:text-gray-400">
               Se enviará una confirmación transaccional con hash de trazabilidad.
             </p>
           </div>
@@ -269,7 +269,7 @@ export const OnceOnlyPlayground: React.FC<OnceOnlyPlaygroundProps> = ({
             <div className="flex items-center justify-between">
               <label
                 htmlFor="input-chip"
-                className="text-xs font-semibold text-on-surface uppercase"
+                className="text-xs font-semibold text-on-surface uppercase dark:text-gray-50"
               >
                 CHIP Predial Asociado al Trámite
               </label>
@@ -287,20 +287,20 @@ export const OnceOnlyPlayground: React.FC<OnceOnlyPlaygroundProps> = ({
                 readOnly={isOnceOnlyLocked}
                 value={isSSOAutofill ? actorData.chip : ""}
                 placeholder="CHIP catastral..."
-                className={`w-full h-11 px-3.5 pr-10 rounded-[5px] font-mono text-sm text-on-surface border border-surface-container-highest focus:outline-none ${
+                className={`w-full h-11 px-3.5 pr-10 rounded-[5px] font-mono text-sm text-on-surface border border-surface-container-highest focus:outline-none dark:text-gray-50 dark:border-gray-700 ${
                   isOnceOnlyLocked
-                    ? "bg-surface-container cursor-not-allowed select-all"
-                    : "bg-surface-container-lowest focus:ring-2 focus:ring-tertiary"
+                    ? "bg-surface-container cursor-not-allowed select-all dark:bg-[#111827]"
+                    : "bg-surface-container-lowest focus:ring-2 focus:ring-tertiary dark:bg-[#111827]"
                 }`}
               />
               <span
-                className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px] pointer-events-none"
+                className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px] pointer-events-none dark:text-gray-400"
                 aria-hidden="true"
               >
                 location_city
               </span>
             </div>
-            <div className="flex items-center justify-between text-xs text-on-surface-variant pt-0.5">
+            <div className="flex items-center justify-between text-xs text-on-surface-variant pt-0.5 dark:text-gray-400">
               <span>Predio: {actorData.property}</span>
               <span className="text-tertiary font-medium">Folio: {actorData.folio}</span>
             </div>
@@ -308,7 +308,7 @@ export const OnceOnlyPlayground: React.FC<OnceOnlyPlaygroundProps> = ({
 
           {/* Autoguardado Kafka Notice */}
           {isKafkaEnabled && (
-            <div className="flex items-center justify-between bg-surface-container-low p-3 rounded-[5px] border border-surface-container text-xs text-on-surface">
+            <div className="flex items-center justify-between bg-surface-container-low p-3 rounded-[5px] border border-surface-container text-xs text-on-surface dark:bg-[#0F1623] dark:text-gray-50 dark:border-gray-800">
               <div className="flex items-center gap-2">
                 <span
                   className="w-2 h-2 rounded-full bg-[#1B7A2E] animate-pulse"
@@ -318,7 +318,7 @@ export const OnceOnlyPlayground: React.FC<OnceOnlyPlaygroundProps> = ({
                   Sincronización en caliente activa: <strong>Kafka EventStore</strong>
                 </span>
               </div>
-              <span className="text-on-surface-variant">Snapshot cada 15 seg.</span>
+              <span className="text-on-surface-variant dark:text-gray-400">Snapshot cada 15 seg.</span>
             </div>
           )}
 
@@ -327,13 +327,13 @@ export const OnceOnlyPlayground: React.FC<OnceOnlyPlaygroundProps> = ({
             <button
               type="button"
               onClick={handleSaveDraft}
-              className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-[5px] bg-surface-container text-on-surface hover:bg-surface-container-high font-heading text-xs sm:text-sm font-semibold transition-colors border border-surface-container-highest focus-visible:ring-2 focus-visible:ring-tertiary focus-visible:outline-none"
+              className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-[5px] bg-surface-container text-on-surface hover:bg-surface-container-high font-heading text-xs sm:text-sm font-semibold transition-colors border border-surface-container-highest focus-visible:ring-2 focus-visible:ring-tertiary focus-visible:outline-none dark:bg-[#111827] dark:text-gray-50 dark:border-gray-700"
             >
               Guardar Borrador (Pausa Programada)
             </button>
             <button
               type="submit"
-              className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 rounded-[5px] bg-primary text-on-primary hover:bg-primary-container font-heading text-xs sm:text-sm font-semibold transition-all shadow-sm focus-visible:ring-2 focus-visible:ring-tertiary focus-visible:outline-none"
+              className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 rounded-[5px] bg-primary text-on-primary hover:bg-primary-container font-heading text-xs sm:text-sm font-semibold transition-all shadow-sm focus-visible:ring-2 focus-visible:ring-tertiary focus-visible:outline-none dark:bg-[#E11D48]"
             >
               Continuar Trámite Seguro
             </button>
@@ -357,17 +357,17 @@ export const OnceOnlyPlayground: React.FC<OnceOnlyPlaygroundProps> = ({
           aria-labelledby={modalTitleId}
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs w-full h-full border-none m-0"
         >
-          <div className="bg-surface rounded-[15px] max-w-md w-full p-6 shadow-2xl border border-surface-container-highest flex flex-col gap-4 animate-in fade-in zoom-in duration-150">
-            <div className="flex items-start justify-between gap-4 border-b border-surface-container-highest pb-3">
+          <div className="bg-surface rounded-[15px] max-w-md w-full p-6 shadow-2xl border border-surface-container-highest flex flex-col gap-4 animate-in fade-in zoom-in duration-150 dark:bg-[#0B0F17] dark:border-gray-700">
+            <div className="flex items-start justify-between gap-4 border-b border-surface-container-highest pb-3 dark:border-gray-700">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-[5px] bg-[#1B7A2E]/10 text-[#1B7A2E] flex items-center justify-center shrink-0">
                   <span className="material-symbols-outlined text-[24px]">verified</span>
                 </div>
                 <div>
-                  <h3 id={modalTitleId} className="font-heading text-lg font-bold text-on-surface">
+                  <h3 id={modalTitleId} className="font-heading text-lg font-bold text-on-surface dark:text-gray-50">
                     Simulación Exitosa
                   </h3>
-                  <span className="text-xs text-on-surface-variant font-body">
+                  <span className="text-xs text-on-surface-variant font-body dark:text-gray-400">
                     Trámite Verificado Once-Only
                   </span>
                 </div>
@@ -376,32 +376,32 @@ export const OnceOnlyPlayground: React.FC<OnceOnlyPlaygroundProps> = ({
                 type="button"
                 onClick={() => setSuccessModalOpen(false)}
                 aria-label="Cerrar modal de simulación"
-                className="w-9 h-9 flex items-center justify-center rounded-[5px] text-on-surface-variant hover:bg-surface-container"
+                className="w-9 h-9 flex items-center justify-center rounded-[5px] text-on-surface-variant hover:bg-surface-container dark:text-gray-400 dark:hover:bg-gray-800"
               >
                 <span className="material-symbols-outlined text-[22px]">close</span>
               </button>
             </div>
 
-            <p className="text-xs sm:text-sm text-on-surface-variant font-body leading-relaxed">
+            <p className="text-xs sm:text-sm text-on-surface-variant font-body leading-relaxed dark:text-gray-400">
               El formulario Once-Only validó las credenciales contra la base de datos maestra y
               emitió el evento a{" "}
-              <code className="bg-surface-container px-1 py-0.5 rounded text-primary font-mono font-bold">
+              <code className="bg-surface-container px-1 py-0.5 rounded text-primary font-mono font-bold dark:bg-[#111827] dark:text-[#F43F5E]">
                 EventStore Kafka
               </code>
               .
             </p>
 
-            <div className="p-3 bg-surface-container-low rounded-[8px] text-xs font-mono space-y-1">
-              <p className="text-on-surface font-semibold">Trazabilidad Distrital:</p>
-              <p className="text-on-surface-variant">Hash: 8f94e2...a90b1</p>
-              <p className="text-on-surface-variant">Titular: {actorData.name}</p>
+            <div className="p-3 bg-surface-container-low rounded-[8px] text-xs font-mono space-y-1 dark:bg-[#0F1623]">
+              <p className="text-on-surface font-semibold dark:text-gray-50">Trazabilidad Distrital:</p>
+              <p className="text-on-surface-variant dark:text-gray-400">Hash: 8f94e2...a90b1</p>
+              <p className="text-on-surface-variant dark:text-gray-400">Titular: {actorData.name}</p>
             </div>
 
             <div className="pt-2 flex justify-end">
               <button
                 type="button"
                 onClick={() => setSuccessModalOpen(false)}
-                className="min-h-[44px] px-5 py-2 rounded-[5px] bg-primary text-on-primary text-xs font-semibold"
+                className="min-h-[44px] px-5 py-2 rounded-[5px] bg-primary text-on-primary text-xs font-semibold dark:bg-[#E11D48]"
               >
                 Aceptar y Continuar
               </button>

@@ -109,15 +109,15 @@ export const CodeSnippetViewer: React.FC = () => {
     <section aria-labelledby="code-implementation-heading" className="flex flex-col gap-3">
       <div className="flex items-center justify-between flex-wrap gap-2">
         <h3
-          className="font-heading text-xl sm:text-2xl font-bold text-on-surface flex items-center gap-2"
+          className="font-heading text-xl sm:text-2xl font-bold text-on-surface flex items-center gap-2 dark:text-gray-50"
           id="code-implementation-heading"
         >
-          <span className="material-symbols-outlined text-primary text-[24px]" aria-hidden="true">
+          <span className="material-symbols-outlined text-primary text-[24px] dark:text-[#F43F5E]" aria-hidden="true">
             code_blocks
           </span>
           Implementación en Código
         </h3>
-        <span className="text-xs text-on-surface-variant font-mono">
+        <span className="text-xs text-on-surface-variant font-mono dark:text-gray-400">
           WCAG 2.2 AA Mandatory Spec
         </span>
       </div>
@@ -131,7 +131,7 @@ export const CodeSnippetViewer: React.FC = () => {
               type="button"
               onClick={() => setActiveTab("html")}
               className={`px-3 py-1.5 rounded-[5px] text-xs font-semibold flex items-center gap-1.5 focus:outline-none transition-colors ${
-                activeTab === "html" ? "bg-primary text-white" : "text-[#A6ACCD] hover:text-white"
+                activeTab === "html" ? "bg-primary text-white dark:bg-[#E11D48]" : "text-[#A6ACCD] hover:text-white"
               }`}
             >
               <span className="material-symbols-outlined text-[16px]">html</span>
@@ -141,7 +141,7 @@ export const CodeSnippetViewer: React.FC = () => {
               type="button"
               onClick={() => setActiveTab("react")}
               className={`px-3 py-1.5 rounded-[5px] text-xs font-semibold transition-colors focus:outline-none ${
-                activeTab === "react" ? "bg-primary text-white" : "text-[#A6ACCD] hover:text-white"
+                activeTab === "react" ? "bg-primary text-white dark:bg-[#E11D48]" : "text-[#A6ACCD] hover:text-white"
               }`}
             >
               React (JSX / Tailwind)
@@ -150,7 +150,7 @@ export const CodeSnippetViewer: React.FC = () => {
               type="button"
               onClick={() => setActiveTab("lit")}
               className={`px-3 py-1.5 rounded-[5px] text-xs font-semibold transition-colors focus:outline-none ${
-                activeTab === "lit" ? "bg-primary text-white" : "text-[#A6ACCD] hover:text-white"
+                activeTab === "lit" ? "bg-primary text-white dark:bg-[#E11D48]" : "text-[#A6ACCD] hover:text-white"
               }`}
             >
               Lit Element
@@ -159,7 +159,7 @@ export const CodeSnippetViewer: React.FC = () => {
               type="button"
               onClick={() => setActiveTab("vue")}
               className={`px-3 py-1.5 rounded-[5px] text-xs font-semibold transition-colors focus:outline-none ${
-                activeTab === "vue" ? "bg-primary text-white" : "text-[#A6ACCD] hover:text-white"
+                activeTab === "vue" ? "bg-primary text-white dark:bg-[#E11D48]" : "text-[#A6ACCD] hover:text-white"
               }`}
             >
               Vue 3

@@ -4,10 +4,12 @@
 
 @layer base {
   :root {
+    color-scheme: light dark;
     --color-primary: #cc0e35;
     --color-secondary: #fab62d;
     --color-tertiary: #1e1e1e;
     --color-text-main: #1e1e1e;
+    --color-text-muted: #4b5563;
     --color-bg-main: #ffffff;
     --color-surface: #ffffff;
     --color-surface-muted: #f8f9fa;
@@ -16,59 +18,305 @@
     --radius-card: 8px;
   }
 
-  /* Modo de Alto Contraste Accesible */
+  /* Reflejar el override del <meta name="color-scheme"> en CSS */
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Paleta Modo Oscuro Institucional (Alto contraste y descanso visual) */
+  html.dark {
+    color-scheme: dark;
+    --color-primary: #f43f5e;
+    --color-tertiary: #f9fafb;
+    --color-text-main: #f9fafb;
+    --color-text-muted: #9ca3af;
+    --color-bg-main: #0b0f17;
+    --color-surface: #111827;
+    --color-surface-muted: #111827;
+    --color-border: #1f2937;
+  }
+
+  /* Modo de Alto Contraste Monocromático Extremo (#000000 / #FFFFFF / #FFD600) */
   html.high-contrast {
-    --color-text-main: #000000;
-    --color-bg-main: #ffffff;
-    --color-surface: #ffffff;
-    --color-surface-muted: #ffffff;
-    --color-border: #000000;
+    color-scheme: dark;
+    --color-primary: #ffd600;
+    --color-text-main: #ffffff;
+    --color-text-muted: #ffffff;
+    --color-bg-main: #000000;
+    --color-surface: #000000;
+    --color-surface-muted: #000000;
+    --color-border: #ffd600;
   }
 
+  html.high-contrast,
   html.high-contrast body {
-    background-color: #ffffff !important;
-    color: #000000 !important;
-  }
-
-  html.high-contrast a,
-  html.high-contrast button {
-    text-decoration-thickness: 2px;
+    background-color: #000000 !important;
+    color: #ffffff !important;
   }
 
   html.high-contrast header,
   html.high-contrast footer,
+  html.high-contrast main,
   html.high-contrast section,
+  html.high-contrast article,
+  html.high-contrast aside,
+  html.high-contrast nav,
+  html.high-contrast div,
+  html.high-contrast dialog,
   html.high-contrast table,
+  html.high-contrast thead,
+  html.high-contrast tbody,
+  html.high-contrast tr,
   html.high-contrast th,
   html.high-contrast td,
-  html.high-contrast aside {
-    border-color: #000000 !important;
+  html.high-contrast pre,
+  html.high-contrast code,
+  html.high-contrast ul,
+  html.high-contrast ol,
+  html.high-contrast li {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border-color: #ffd600 !important;
+    box-shadow: none !important;
   }
 
-  /* Reducción de animaciones según preferencia del usuario (WCAG 2.2 AA) */
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
+  html.high-contrast h1,
+  html.high-contrast h2,
+  html.high-contrast h3,
+  html.high-contrast h4,
+  html.high-contrast h5,
+  html.high-contrast h6,
+  html.high-contrast p,
+  html.high-contrast span,
+  html.high-contrast label,
+  html.high-contrast legend,
+  html.high-contrast strong {
+    color: #ffffff !important;
   }
 
+  html.high-contrast .hc-accent {
+    color: #ffd600 !important;
+  }
+
+  html.high-contrast a {
+    color: #ffd600 !important;
+    text-decoration: underline !important;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  html.high-contrast a span,
+  html.high-contrast a svg {
+    color: #ffd600 !important;
+  }
+
+  html.high-contrast button,
+  html.high-contrast [role="switch"] {
+    background-color: #000000 !important;
+    color: #ffd600 !important;
+    border: 2px solid #ffd600 !important;
+  }
+
+  html.high-contrast button span,
+  html.high-contrast button svg {
+    color: #ffd600 !important;
+  }
+
+  html.high-contrast button[aria-pressed="true"],
+  html.high-contrast button[aria-checked="true"],
+  html.high-contrast a[aria-current="page"],
+  html.high-contrast a.bg-\[\#CC0E35\],
+  html.high-contrast button.bg-\[\#CC0E35\] {
+    background-color: #ffd600 !important;
+    color: #000000 !important;
+    border-color: #ffd600 !important;
+  }
+
+  html.high-contrast button[aria-pressed="true"] span,
+  html.high-contrast button[aria-pressed="true"] svg,
+  html.high-contrast button[aria-checked="true"] span,
+  html.high-contrast button[aria-checked="true"] svg,
+  html.high-contrast a[aria-current="page"] span,
+  html.high-contrast a.bg-\[\#CC0E35\] span,
+  html.high-contrast a.bg-\[\#CC0E35\] svg,
+  html.high-contrast button.bg-\[\#CC0E35\] span,
+  html.high-contrast button.bg-\[\#CC0E35\] svg {
+    color: #000000 !important;
+  }
+
+  html.high-contrast input,
+  html.high-contrast textarea,
+  html.high-contrast select,
+  html.high-contrast kbd {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border: 2px solid #ffd600 !important;
+  }
+
+  html.high-contrast ::placeholder {
+    color: #ffd600 !important;
+    opacity: 0.9;
+  }
+
+  html.high-contrast :focus-visible {
+    outline: 3px solid #ffd600 !important;
+    outline-offset: 3px !important;
+  }
+
+  /* Control 3: Resaltado de Foco y Enlaces */
+  html.a11y-focus-links :focus-visible {
+    outline: 3px solid #cc0e35 !important;
+    outline-offset: 3px !important;
+  }
+
+  html.dark.a11y-focus-links :focus-visible {
+    outline: 3px solid #f43f5e !important;
+    outline-offset: 3px !important;
+  }
+
+  html.high-contrast.a11y-focus-links :focus-visible {
+    outline: 4px solid #ffd600 !important;
+    outline-offset: 3px !important;
+  }
+
+  html.a11y-focus-links a:any-link {
+    text-decoration: underline !important;
+    text-decoration-thickness: 2px !important;
+    text-underline-offset: 3px !important;
+  }
+
+  /* Control 4: Espaciado de Lectura (Dislexia / Fatiga Visual) */
+  html.a11y-reading-spacing body {
+    line-height: 1.8 !important;
+    letter-spacing: 0.04em !important;
+    word-spacing: 0.06em !important;
+  }
+
+  html.a11y-reading-spacing p,
+  html.a11y-reading-spacing li,
+  html.a11y-reading-spacing dd,
+  html.a11y-reading-spacing td,
+  html.a11y-reading-spacing blockquote {
+    line-height: 1.8 !important;
+    letter-spacing: 0.04em !important;
+  }
+
+  html.a11y-reading-spacing p {
+    margin-bottom: 1.15em;
+  }
+
+  /* Control 5: Reducir Movimiento (forzado en DOM y preferencia del sistema) */
   html,
   body {
-    scroll-behavior: smooth;
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-x: clip;
     color: var(--color-text-main);
     background-color: var(--color-bg-main);
     font-family: var(--font-work-sans), sans-serif;
   }
 
-  /* Selección de texto de máximo contraste (Negro #1E1E1E / Blanco #FFFFFF) */
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.a11y-reduce-motion) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  html.a11y-reduce-motion,
+  html.a11y-reduce-motion * {
+    scroll-behavior: auto !important;
+  }
+
+  html.a11y-reduce-motion *,
+  html.a11y-reduce-motion *::before,
+  html.a11y-reduce-motion *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  @keyframes heroCharReveal {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes heroWordIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero-char-reveal {
+    display: inline-block;
+    white-space: pre;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.a11y-reduce-motion) .hero-char-reveal {
+      opacity: 0;
+      animation: heroCharReveal 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    html:not(.a11y-reduce-motion) .hero-word-enter {
+      animation: heroWordIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+  }
+
+  /* ScrollReveal accesible (garantiza estado final visible en movimiento reducido) */
+  .scroll-reveal {
+    transition:
+      opacity 400ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-reveal,
+    .hero-char-reveal,
+    .hero-word-enter {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+
+  html.a11y-reduce-motion .scroll-reveal,
+  html.a11y-reduce-motion .hero-char-reveal,
+  html.a11y-reduce-motion .hero-word-enter {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Selección de texto de máximo contraste */
   ::selection {
     background-color: #1e1e1e;
     color: #ffffff;
+  }
+
+  html.dark ::selection {
+    background-color: #f9fafb;
+    color: #0b0f17;
+  }
+
+  html.high-contrast ::selection {
+    background-color: #ffd600;
+    color: #000000;
   }
 
   h1,
@@ -82,10 +330,22 @@
     font-weight: 700;
   }
 
-  /* Foco de teclado reservado en Rojo Bogotá (#CC0E35) */
+  /* Foco de teclado reservado en Rojo Bogotá (#CC0E35 / #F43F5E en oscuro) */
   :focus-visible {
     outline: 2px solid #cc0e35;
     outline-offset: 2px;
+  }
+
+  html.dark :focus-visible {
+    outline: 2px solid #f43f5e;
+    outline-offset: 2px;
+  }
+
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline: 3px solid Highlight;
+      outline-offset: 2px;
+    }
   }
 
   /* Contención de scroll para modales nativos <dialog> */
@@ -96,37 +356,11 @@
   dialog::backdrop {
     overflow: hidden;
     overscroll-behavior: contain;
-    background-color: rgba(30, 30, 30, 0.45);
+    background-color: rgba(11, 15, 23, 0.55);
   }
 }
 
 @layer utilities {
-  /* Enlace de salto accesible para lectores de pantalla y navegación por teclado */
-  .skip-link {
-    position: absolute;
-    left: -9999px;
-    top: auto;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    z-index: 9999;
-  }
-
-  .skip-link:focus {
-    position: fixed;
-    top: 1rem;
-    left: 1rem;
-    width: auto;
-    height: auto;
-    padding: 0.75rem 1.25rem;
-    background-color: #cc0e35;
-    color: #ffffff;
-    font-weight: 700;
-    border-radius: 5px;
-    outline: 2px solid #1e1e1e;
-    outline-offset: 2px;
-  }
-
   /* Seguimiento de scroll nativo + fallback para índice lateral ("En esta página") */
   .toc-scrollspy {
     scroll-target-group: auto;
@@ -136,6 +370,11 @@
     color: #cc0e35;
     border-left-color: #cc0e35;
     font-weight: 600;
+  }
+
+  html.dark .toc-scrollspy a:is(:target-current, .target-current) {
+    color: #f43f5e;
+    border-left-color: #f43f5e;
   }
 
   /* Ocultar barra de desplazamiento manteniendo funcionalidad de scroll */
@@ -157,6 +396,16 @@
     position: absolute;
     inset: auto 0 0;
     border-block-end: 2px solid #cc0e35;
+  }
+
+  html.dark .bogota-tab[aria-selected="true"]::after {
+    border-block-end-color: #f43f5e;
+  }
+
+  @media (forced-colors: active) {
+    .bogota-tab[aria-selected="true"]::after {
+      border-block-end-color: Highlight;
+    }
   }
 
   /* Región viva de confirmación de copiado (transición por opacity sin remover del árbol A11y) */

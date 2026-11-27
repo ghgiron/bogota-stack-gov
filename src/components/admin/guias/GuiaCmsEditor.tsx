@@ -233,11 +233,11 @@ export const GuiaCmsEditor: React.FC<GuiaCmsEditorProps> = ({ initialGuia }) => 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-6 pb-16">
       {/* Barra superior de acciones rápidas y estado */}
-      <div className="flex flex-col gap-4 rounded-[8px] border border-[#E5E7EB] bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 rounded-[8px] border border-[#E5E7EB] bg-white p-5 sm:flex-row sm:items-center sm:justify-between dark:border-gray-800 dark:bg-[#111827]">
         <div className="flex flex-wrap items-center gap-3">
           <Link
             href="/admin/guias"
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[5px] border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-medium text-[#1E1E1E] hover:bg-[#F8F9FA]"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[5px] border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-medium text-[#1E1E1E] hover:bg-[#F8F9FA] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50 dark:hover:bg-gray-800"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Volver al listado</span>
@@ -251,7 +251,7 @@ export const GuiaCmsEditor: React.FC<GuiaCmsEditorProps> = ({ initialGuia }) => 
                   : `/guias-de-vinculacion/${slug || initialGuia.slug}`
               }
               target="_blank"
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[5px] border border-[#E5E7EB] bg-[#F8F9FA] px-3 py-1.5 text-xs font-medium text-[#1E1E1E] hover:text-[#CC0E35]"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[5px] border border-[#E5E7EB] bg-[#F8F9FA] px-3 py-1.5 text-xs font-medium text-[#1E1E1E] hover:text-[#CC0E35] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50 dark:hover:text-[#F43F5E]"
             >
               <span>Ver en portal público</span>
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -260,7 +260,7 @@ export const GuiaCmsEditor: React.FC<GuiaCmsEditorProps> = ({ initialGuia }) => 
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <label htmlFor={`${baseId}-estado`} className="text-xs font-semibold text-gray-600">
+          <label htmlFor={`${baseId}-estado`} className="text-xs font-semibold text-gray-600 dark:text-gray-400">
             Estado:
           </label>
           <select
@@ -268,7 +268,7 @@ export const GuiaCmsEditor: React.FC<GuiaCmsEditorProps> = ({ initialGuia }) => 
             name="estado"
             value={estado}
             onChange={(e) => setEstado(e.target.value as EstadoGuia)}
-            className="min-h-[40px] rounded-[5px] border border-[#E5E7EB] bg-white px-3 py-2 text-xs font-semibold text-[#1E1E1E]"
+            className="min-h-[40px] rounded-[5px] border border-[#E5E7EB] bg-white px-3 py-2 text-xs font-semibold text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
           >
             {ESTADOS_GUIA.map((st) => (
               <option key={st} value={st}>
@@ -281,7 +281,7 @@ export const GuiaCmsEditor: React.FC<GuiaCmsEditorProps> = ({ initialGuia }) => 
             type="button"
             disabled={saving}
             onClick={() => persistGuia("Borrador")}
-            className="inline-flex min-h-[40px] items-center justify-center rounded-[5px] border border-[#E5E7EB] bg-white px-4 py-2 font-heading text-xs font-semibold text-[#1E1E1E] hover:bg-[#F8F9FA] disabled:opacity-60"
+            className="inline-flex min-h-[40px] items-center justify-center rounded-[5px] border border-[#E5E7EB] bg-white px-4 py-2 font-heading text-xs font-semibold text-[#1E1E1E] hover:bg-[#F8F9FA] disabled:opacity-60 dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50 dark:hover:bg-gray-800"
           >
             Guardar Borrador
           </button>
@@ -289,7 +289,7 @@ export const GuiaCmsEditor: React.FC<GuiaCmsEditorProps> = ({ initialGuia }) => 
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-[5px] bg-[#CC0E35] px-4 py-2 font-heading text-xs font-semibold text-white hover:bg-[#a80b2b] disabled:opacity-60"
+            className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-[5px] bg-[#CC0E35] px-4 py-2 font-heading text-xs font-semibold text-white hover:bg-[#a80b2b] disabled:opacity-60 dark:bg-[#E11D48] dark:hover:bg-[#BE123C]"
           >
             {saving && <RefreshCw className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />}
             <span>{estado === "Publicado" ? "Guardar y Publicar" : "Guardar cambios"}</span>
@@ -300,7 +300,7 @@ export const GuiaCmsEditor: React.FC<GuiaCmsEditorProps> = ({ initialGuia }) => 
       {notice && (
         <div
           role="status"
-          className="rounded-[6px] border border-[#E5E7EB] border-l-2 border-l-[#CC0E35] bg-white px-4 py-3 text-xs font-medium text-[#1E1E1E]"
+          className="rounded-[6px] border border-[#E5E7EB] border-l-2 border-l-[#CC0E35] bg-white px-4 py-3 text-xs font-medium text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
         >
           {notice}
         </div>
@@ -309,21 +309,21 @@ export const GuiaCmsEditor: React.FC<GuiaCmsEditorProps> = ({ initialGuia }) => 
       {errors.form && (
         <div
           role="status"
-          className="rounded-[6px] border border-[#E5E7EB] border-l-2 border-l-[#CC0E35] bg-white px-4 py-3 text-xs font-medium text-[#CC0E35]"
+          className="rounded-[6px] border border-[#E5E7EB] border-l-2 border-l-[#CC0E35] bg-white px-4 py-3 text-xs font-medium text-[#CC0E35] dark:border-gray-800 dark:bg-[#111827] dark:text-[#F43F5E]"
         >
           Error: {errors.form}
         </div>
       )}
 
       {/* Bloque 1: Metadatos de la Guía */}
-      <fieldset className="space-y-4 rounded-[8px] border border-[#E5E7EB] bg-white p-6">
-        <legend className="px-1 font-heading text-sm font-bold text-[#1E1E1E]">
+      <fieldset className="space-y-4 rounded-[8px] border border-[#E5E7EB] bg-white p-6 dark:border-gray-800 dark:bg-[#111827]">
+        <legend className="px-1 font-heading text-sm font-bold text-[#1E1E1E] dark:text-gray-50">
           1. Identificación y clasificación editorial
         </legend>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
           <div className="flex flex-col gap-1 sm:col-span-2">
-            <label htmlFor={`${baseId}-codigo`} className="text-xs font-semibold text-[#1E1E1E]">
+            <label htmlFor={`${baseId}-codigo`} className="text-xs font-semibold text-[#1E1E1E] dark:text-gray-50">
               Código
             </label>
             <input
@@ -335,13 +335,13 @@ export const GuiaCmsEditor: React.FC<GuiaCmsEditorProps> = ({ initialGuia }) => 
               autoCorrect="off"
               spellCheck={false}
               placeholder="1.1"
-              className="min-h-[44px] rounded-[5px] border border-[#E5E7EB] bg-white px-3 py-2 font-mono text-sm font-semibold text-[#1E1E1E]"
+              className="min-h-[44px] rounded-[5px] border border-[#E5E7EB] bg-white px-3 py-2 font-mono text-sm font-semibold text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
             />
           </div>
 
           <div className="flex flex-col gap-1 sm:col-span-6">
-            <label htmlFor={`${baseId}-titulo`} className="text-xs font-semibold text-[#1E1E1E]">
-              Título de la Guía <span className="text-[#CC0E35]" aria-hidden="true">*</span>
+            <label htmlFor={`${baseId}-titulo`} className="text-xs font-semibold text-[#1E1E1E] dark:text-gray-50">
+              Título de la Guía <span className="text-[#CC0E35] dark:text-[#F43F5E]" aria-hidden="true">*</span>
             </label>
             <input
               ref={tituloInputRef}
@@ -362,17 +362,17 @@ export const GuiaCmsEditor: React.FC<GuiaCmsEditorProps> = ({ initialGuia }) => 
               aria-invalid={Boolean(errors.titulo)}
               aria-describedby={errors.titulo ? `${baseId}-titulo-err` : undefined}
               placeholder="Ej. Lineamiento de Interoperabilidad para Trámites"
-              className="min-h-[44px] rounded-[5px] border border-[#E5E7EB] bg-white px-3.5 py-2 text-sm text-[#1E1E1E]"
+              className="min-h-[44px] rounded-[5px] border border-[#E5E7EB] bg-white px-3.5 py-2 text-sm text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
             />
             {errors.titulo && (
-              <p id={`${baseId}-titulo-err`} className="text-xs font-medium text-[#CC0E35]">
+              <p id={`${baseId}-titulo-err`} className="text-xs font-medium text-[#CC0E35] dark:text-[#F43F5E]">
                 Error: {errors.titulo}
               </p>
             )}
           </div>
 
           <div className="flex flex-col gap-1 sm:col-span-4">
-            <label htmlFor={`${baseId}-slug`} className="text-xs font-semibold text-[#1E1E1E]">
+            <label htmlFor={`${baseId}-slug`} className="text-xs font-semibold text-[#1E1E1E] dark:text-gray-50">
               Ruta amigable (slug)
             </label>
             <input
@@ -385,14 +385,14 @@ export const GuiaCmsEditor: React.FC<GuiaCmsEditorProps> = ({ initialGuia }) => 
               autoCapitalize="none"
               spellCheck={false}
               placeholder="lineamiento-interoperabilidad"
-              className="min-h-[44px] rounded-[5px] border border-[#E5E7EB] bg-[#F8F9FA] px-3 py-2 font-mono text-xs text-[#1E1E1E]"
+              className="min-h-[44px] rounded-[5px] border border-[#E5E7EB] bg-[#F8F9FA] px-3 py-2 font-mono text-xs text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="flex flex-col gap-1">
-            <label htmlFor={`${baseId}-cat`} className="text-xs font-semibold text-[#1E1E1E]">
+            <label htmlFor={`${baseId}-cat`} className="text-xs font-semibold text-[#1E1E1E] dark:text-gray-50">
               Categoría Temática
             </label>
             <select
@@ -400,7 +400,7 @@ export const GuiaCmsEditor: React.FC<GuiaCmsEditorProps> = ({ initialGuia }) => 
               name="categoria"
               value={categoria}
               onChange={(e) => setCategoria(e.target.value as CategoriaGuia)}
-              className="min-h-[44px] rounded-[5px] border border-[#E5E7EB] bg-white px-3 py-2 text-sm text-[#1E1E1E]"
+              className="min-h-[44px] rounded-[5px] border border-[#E5E7EB] bg-white px-3 py-2 text-sm text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
             >
               {CATEGORIAS_GUIA.map((c) => (
                 <option key={c} value={c}>
@@ -411,7 +411,7 @@ export const GuiaCmsEditor: React.FC<GuiaCmsEditorProps> = ({ initialGuia }) => 
           </div>
 
           <fieldset className="flex flex-col gap-1.5">
-            <legend className="text-xs font-semibold text-[#1E1E1E]">Audiencia Principal</legend>
+            <legend className="text-xs font-semibold text-[#1E1E1E] dark:text-gray-50">Audiencia Principal</legend>
             <div className="flex flex-wrap items-center gap-4 pt-1.5">
               {AUDIENCIAS_GUIA.map((aud) => (
                 <div key={aud} className="flex items-center gap-2">
@@ -424,7 +424,7 @@ export const GuiaCmsEditor: React.FC<GuiaCmsEditorProps> = ({ initialGuia }) => 
                     onChange={() => setAudiencia(aud)}
                     className="h-4 w-4 accent-[#CC0E35]"
                   />
-                  <label htmlFor={`${baseId}-aud-${aud}`} className="text-sm text-[#1E1E1E]">
+                  <label htmlFor={`${baseId}-aud-${aud}`} className="text-sm text-[#1E1E1E] dark:text-gray-50">
                     {aud}
                   </label>
                 </div>
@@ -434,7 +434,7 @@ export const GuiaCmsEditor: React.FC<GuiaCmsEditorProps> = ({ initialGuia }) => 
         </div>
 
         <div className="flex flex-col gap-1">
-          <label htmlFor={`${baseId}-resumen`} className="text-xs font-semibold text-[#1E1E1E]">
+          <label htmlFor={`${baseId}-resumen`} className="text-xs font-semibold text-[#1E1E1E] dark:text-gray-50">
             Resumen Ejecutivo (máximo 3 líneas)
           </label>
           <textarea
@@ -444,22 +444,22 @@ export const GuiaCmsEditor: React.FC<GuiaCmsEditorProps> = ({ initialGuia }) => 
             value={resumen}
             onChange={(e) => setResumen(e.target.value)}
             placeholder="Síntesis clara del alcance de la guía para los equipos de las entidades y beneficio para la ciudadanía..."
-            className="rounded-[5px] border border-[#E5E7EB] bg-white p-3 text-sm text-[#1E1E1E]"
+            className="rounded-[5px] border border-[#E5E7EB] bg-white p-3 text-sm text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
           />
         </div>
       </fieldset>
 
       {/* Bloque 2: Contenido Modular SGAB (sin pérdida) o Secciones Markdown */}
-      <fieldset className="space-y-4 rounded-[8px] border border-[#E5E7EB] bg-white p-6">
+      <fieldset className="space-y-4 rounded-[8px] border border-[#E5E7EB] bg-white p-6 dark:border-gray-800 dark:bg-[#111827]">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <legend className="px-1 font-heading text-sm font-bold text-[#1E1E1E]">
+          <legend className="px-1 font-heading text-sm font-bold text-[#1E1E1E] dark:text-gray-50">
             {editorMode === "modular"
               ? `2. Bloques modulares SGAB (${bloquesModulares.length})`
               : `2. Secciones de contenido (${secciones.length})`}
           </legend>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex rounded-[5px] border border-[#E5E7EB] bg-[#F8F9FA] p-0.5">
+            <div className="inline-flex rounded-[5px] border border-[#E5E7EB] bg-[#F8F9FA] p-0.5 dark:border-gray-800 dark:bg-[#111827]">
               <button
                 type="button"
                 onClick={() => {
@@ -470,8 +470,8 @@ export const GuiaCmsEditor: React.FC<GuiaCmsEditorProps> = ({ initialGuia }) => 
                 }}
                 className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-[4px] px-3 py-1 text-xs font-heading font-semibold transition-colors ${
                   editorMode === "modular"
-                    ? "bg-[#CC0E35] text-white"
-                    : "text-gray-600 hover:text-[#1E1E1E]"
+                    ? "bg-[#CC0E35] text-white dark:bg-[#E11D48]"
+                    : "text-gray-600 hover:text-[#1E1E1E] dark:text-gray-400 dark:hover:text-gray-50"
                 }`}
               >
                 <Layers className="h-3.5 w-3.5" aria-hidden="true" />
@@ -488,8 +488,8 @@ export const GuiaCmsEditor: React.FC<GuiaCmsEditorProps> = ({ initialGuia }) => 
                 onClick={() => setEditorMode("secciones")}
                 className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-[4px] px-3 py-1 text-xs font-heading font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
                   editorMode === "secciones"
-                    ? "bg-[#CC0E35] text-white"
-                    : "text-gray-600 hover:text-[#1E1E1E]"
+                    ? "bg-[#CC0E35] text-white dark:bg-[#E11D48]"
+                    : "text-gray-600 hover:text-[#1E1E1E] dark:text-gray-400 dark:hover:text-gray-50"
                 }`}
               >
                 <span>Secciones simples</span>
@@ -500,7 +500,7 @@ export const GuiaCmsEditor: React.FC<GuiaCmsEditorProps> = ({ initialGuia }) => 
               <button
                 type="button"
                 onClick={handleAddSection}
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[5px] bg-[#CC0E35] px-3.5 py-2 font-heading text-xs font-semibold text-white hover:bg-[#a80b2b]"
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[5px] bg-[#CC0E35] px-3.5 py-2 font-heading text-xs font-semibold text-white hover:bg-[#a80b2b] dark:bg-[#E11D48] dark:hover:bg-[#BE123C]"
               >
                 <Plus className="h-4 w-4" aria-hidden="true" />
                 <span>Agregar sección</span>
@@ -512,7 +512,7 @@ export const GuiaCmsEditor: React.FC<GuiaCmsEditorProps> = ({ initialGuia }) => 
         {editorMode === "modular" ? (
           <BlockEditor blocks={bloquesModulares} onChange={setBloquesModulares} />
         ) : secciones.length === 0 ? (
-          <p className="rounded-[6px] border border-[#E5E7EB] bg-[#F8F9FA] p-6 text-center text-xs text-gray-500">
+          <p className="rounded-[6px] border border-[#E5E7EB] bg-[#F8F9FA] p-6 text-center text-xs text-gray-500 dark:border-gray-800 dark:bg-[#111827] dark:text-gray-400">
             Esta guía aún no tiene secciones. Haz clic en &ldquo;Agregar sección&rdquo; para iniciar.
           </p>
         ) : (
@@ -520,11 +520,11 @@ export const GuiaCmsEditor: React.FC<GuiaCmsEditorProps> = ({ initialGuia }) => 
             {secciones.map((sec, index) => (
               <div
                 key={sec.rowKey}
-                className="space-y-4 rounded-[6px] border border-[#E5E7EB] bg-[#F8F9FA] p-4 sm:p-5"
+                className="space-y-4 rounded-[6px] border border-[#E5E7EB] bg-[#F8F9FA] p-4 sm:p-5 dark:border-gray-800 dark:bg-[#111827]"
               >
                 {/* Barra de orden y acciones de la sección */}
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-3">
-                  <span className="font-heading text-xs font-bold text-[#1E1E1E]">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-3 dark:border-gray-800">
+                  <span className="font-heading text-xs font-bold text-[#1E1E1E] dark:text-gray-50">
                     Sección #{index + 1}
                   </span>
 
@@ -534,7 +534,7 @@ export const GuiaCmsEditor: React.FC<GuiaCmsEditorProps> = ({ initialGuia }) => 
                       disabled={index === 0}
                       onClick={() => handleMoveSection(index, -1)}
                       aria-label={`Subir sección ${index + 1}`}
-                      className="inline-flex min-h-[34px] items-center gap-1 rounded-[4px] border border-[#E5E7EB] bg-white px-2.5 py-1 text-xs text-[#1E1E1E] hover:bg-[#F8F9FA] disabled:opacity-40"
+                      className="inline-flex min-h-[34px] items-center gap-1 rounded-[4px] border border-[#E5E7EB] bg-white px-2.5 py-1 text-xs text-[#1E1E1E] hover:bg-[#F8F9FA] disabled:opacity-40 dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50 dark:hover:bg-gray-800"
                     >
                       <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Subir</span>
@@ -545,7 +545,7 @@ export const GuiaCmsEditor: React.FC<GuiaCmsEditorProps> = ({ initialGuia }) => 
                       disabled={index === secciones.length - 1}
                       onClick={() => handleMoveSection(index, 1)}
                       aria-label={`Bajar sección ${index + 1}`}
-                      className="inline-flex min-h-[34px] items-center gap-1 rounded-[4px] border border-[#E5E7EB] bg-white px-2.5 py-1 text-xs text-[#1E1E1E] hover:bg-[#F8F9FA] disabled:opacity-40"
+                      className="inline-flex min-h-[34px] items-center gap-1 rounded-[4px] border border-[#E5E7EB] bg-white px-2.5 py-1 text-xs text-[#1E1E1E] hover:bg-[#F8F9FA] disabled:opacity-40 dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50 dark:hover:bg-gray-800"
                     >
                       <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Bajar</span>
@@ -559,8 +559,8 @@ export const GuiaCmsEditor: React.FC<GuiaCmsEditorProps> = ({ initialGuia }) => 
                       aria-pressed={sec.mostrarCodigo}
                       className={`inline-flex min-h-[34px] items-center gap-1 rounded-[4px] border px-2.5 py-1 text-xs font-medium ${
                         sec.mostrarCodigo
-                          ? "border-[#CC0E35] bg-white text-[#CC0E35]"
-                          : "border-[#E5E7EB] bg-white text-gray-600 hover:text-[#1E1E1E]"
+                          ? "border-[#CC0E35] bg-white text-[#CC0E35] dark:border-[#F43F5E] dark:bg-[#111827] dark:text-[#F43F5E]"
+                          : "border-[#E5E7EB] bg-white text-gray-600 hover:text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-400 dark:hover:text-gray-50"
                       }`}
                     >
                       <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -571,7 +571,7 @@ export const GuiaCmsEditor: React.FC<GuiaCmsEditorProps> = ({ initialGuia }) => 
                       type="button"
                       onClick={() => handleRemoveSection(sec.rowKey)}
                       aria-label={`Eliminar sección ${index + 1}`}
-                      className="inline-flex min-h-[34px] items-center rounded-[4px] border border-[#E5E7EB] bg-white px-2 py-1 text-xs text-gray-500 hover:border-[#CC0E35] hover:text-[#CC0E35]"
+                      className="inline-flex min-h-[34px] items-center rounded-[4px] border border-[#E5E7EB] bg-white px-2 py-1 text-xs text-gray-500 hover:border-[#CC0E35] hover:text-[#CC0E35] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-400 dark:hover:border-[#F43F5E] dark:hover:text-[#F43F5E]"
                     >
                       <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
@@ -582,7 +582,7 @@ export const GuiaCmsEditor: React.FC<GuiaCmsEditorProps> = ({ initialGuia }) => 
                 <div className="flex flex-col gap-1">
                   <label
                     htmlFor={`${sec.rowKey}-sub`}
-                    className="text-xs font-semibold text-[#1E1E1E]"
+                    className="text-xs font-semibold text-[#1E1E1E] dark:text-gray-50"
                   >
                     Subtítulo de la sección
                   </label>
@@ -592,7 +592,7 @@ export const GuiaCmsEditor: React.FC<GuiaCmsEditorProps> = ({ initialGuia }) => 
                     value={sec.subtitulo}
                     onChange={(e) => handleUpdateSection(sec.rowKey, "subtitulo", e.target.value)}
                     placeholder="Ej. 1. Requisitos técnicos de integración"
-                    className="min-h-[42px] rounded-[5px] border border-[#E5E7EB] bg-white px-3.5 py-2 text-sm font-medium text-[#1E1E1E]"
+                    className="min-h-[42px] rounded-[5px] border border-[#E5E7EB] bg-white px-3.5 py-2 text-sm font-medium text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
                   />
                 </div>
 
@@ -600,7 +600,7 @@ export const GuiaCmsEditor: React.FC<GuiaCmsEditorProps> = ({ initialGuia }) => 
                 <div className="flex flex-col gap-1">
                   <label
                     htmlFor={`${sec.rowKey}-md`}
-                    className="text-xs font-semibold text-[#1E1E1E]"
+                    className="text-xs font-semibold text-[#1E1E1E] dark:text-gray-50"
                   >
                     Texto / Contenido Markdown
                   </label>
@@ -612,7 +612,7 @@ export const GuiaCmsEditor: React.FC<GuiaCmsEditorProps> = ({ initialGuia }) => 
                       handleUpdateSection(sec.rowKey, "cuerpoMarkdown", e.target.value)
                     }
                     placeholder="Redacta el contenido en párrafos breves (usa '- ' para listas con viñetas)..."
-                    className="rounded-[5px] border border-[#E5E7EB] bg-white p-3 text-sm leading-relaxed text-[#1E1E1E]"
+                    className="rounded-[5px] border border-[#E5E7EB] bg-white p-3 text-sm leading-relaxed text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
                   />
                 </div>
 
@@ -621,7 +621,7 @@ export const GuiaCmsEditor: React.FC<GuiaCmsEditorProps> = ({ initialGuia }) => 
                   <div className="flex flex-col gap-1">
                     <label
                       htmlFor={`${sec.rowKey}-code`}
-                      className="text-xs font-semibold text-[#1E1E1E]"
+                      className="text-xs font-semibold text-[#1E1E1E] dark:text-gray-50"
                     >
                       Bloque de código opcional
                     </label>
@@ -634,7 +634,7 @@ export const GuiaCmsEditor: React.FC<GuiaCmsEditorProps> = ({ initialGuia }) => 
                       }
                       spellCheck={false}
                       placeholder="// Ejemplo TypeScript, JSON o comando cURL..."
-                      className="rounded-[5px] border border-[#E5E7EB] bg-white p-3 font-mono text-xs leading-relaxed text-[#1E1E1E]"
+                      className="rounded-[5px] border border-[#E5E7EB] bg-white p-3 font-mono text-xs leading-relaxed text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
                     />
                   </div>
                 )}

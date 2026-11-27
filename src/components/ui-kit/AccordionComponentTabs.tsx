@@ -29,7 +29,7 @@ export const AccordionComponentTabs: React.FC = () => {
     <div className="flex flex-col gap-8 w-full">
       {/* Barra de Pestañas Superiores (Estilo Obelisco BA & SGDS Singapur) */}
       <div
-        className="border-b-2 border-surface-container-high flex items-center gap-2 sm:gap-6 overflow-x-auto no-scrollbar"
+        className="border-b-2 border-surface-container-high flex items-center gap-2 sm:gap-6 overflow-x-auto no-scrollbar dark:border-gray-800"
         role="tablist"
         aria-label="Pestañas de documentación del componente Colapsables"
       >
@@ -42,8 +42,8 @@ export const AccordionComponentTabs: React.FC = () => {
           onClick={() => setActiveTab("playground")}
           className={`pb-3 px-2 sm:px-3 text-xs sm:text-sm font-heading font-bold transition-all whitespace-nowrap flex items-center gap-2 border-b-4 -mb-[2px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CC0E35] ${
             activeTab === "playground"
-              ? "border-[#CC0E35] text-[#CC0E35]"
-              : "border-transparent text-on-surface-variant hover:text-on-surface"
+              ? "border-[#CC0E35] text-[#CC0E35] dark:border-[#F43F5E] dark:text-[#F43F5E]"
+              : "border-transparent text-on-surface-variant hover:text-on-surface dark:text-gray-400 dark:hover:text-gray-50"
           }`}
         >
           <span className="material-symbols-outlined text-[18px]">palette</span>
@@ -59,8 +59,8 @@ export const AccordionComponentTabs: React.FC = () => {
           onClick={() => setActiveTab("codigo")}
           className={`pb-3 px-2 sm:px-3 text-xs sm:text-sm font-heading font-bold transition-all whitespace-nowrap flex items-center gap-2 border-b-4 -mb-[2px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CC0E35] ${
             activeTab === "codigo"
-              ? "border-[#CC0E35] text-[#CC0E35]"
-              : "border-transparent text-on-surface-variant hover:text-on-surface"
+              ? "border-[#CC0E35] text-[#CC0E35] dark:border-[#F43F5E] dark:text-[#F43F5E]"
+              : "border-transparent text-on-surface-variant hover:text-on-surface dark:text-gray-400 dark:hover:text-gray-50"
           }`}
         >
           <span className="material-symbols-outlined text-[18px]">terminal</span>
@@ -76,8 +76,8 @@ export const AccordionComponentTabs: React.FC = () => {
           onClick={() => setActiveTab("guia")}
           className={`pb-3 px-2 sm:px-3 text-xs sm:text-sm font-heading font-bold transition-all whitespace-nowrap flex items-center gap-2 border-b-4 -mb-[2px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CC0E35] ${
             activeTab === "guia"
-              ? "border-[#CC0E35] text-[#CC0E35]"
-              : "border-transparent text-on-surface-variant hover:text-on-surface"
+              ? "border-[#CC0E35] text-[#CC0E35] dark:border-[#F43F5E] dark:text-[#F43F5E]"
+              : "border-transparent text-on-surface-variant hover:text-on-surface dark:text-gray-400 dark:hover:text-gray-50"
           }`}
         >
           <span className="material-symbols-outlined text-[18px]">menu_book</span>
@@ -93,8 +93,8 @@ export const AccordionComponentTabs: React.FC = () => {
           onClick={() => setActiveTab("accesibilidad")}
           className={`pb-3 px-2 sm:px-3 text-xs sm:text-sm font-heading font-bold transition-all whitespace-nowrap flex items-center gap-2 border-b-4 -mb-[2px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CC0E35] ${
             activeTab === "accesibilidad"
-              ? "border-[#CC0E35] text-[#CC0E35]"
-              : "border-transparent text-on-surface-variant hover:text-on-surface"
+              ? "border-[#CC0E35] text-[#CC0E35] dark:border-[#F43F5E] dark:text-[#F43F5E]"
+              : "border-transparent text-on-surface-variant hover:text-on-surface dark:text-gray-400 dark:hover:text-gray-50"
           }`}
         >
           <span className="material-symbols-outlined text-[18px]">accessibility_new</span>

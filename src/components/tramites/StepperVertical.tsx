@@ -65,7 +65,7 @@ export const StepperVertical: React.FC<StepperVerticalProps> = ({
                 <div
                   aria-hidden="true"
                   className={`absolute left-5 top-10 -ml-px w-0.5 h-[calc(100%-1.25rem)] transition-colors duration-300 ${
-                    index < currentStepIndex ? "bg-emerald-500" : "bg-gray-200"
+                    index < currentStepIndex ? "bg-emerald-500" : "bg-gray-200 dark:bg-gray-700"
                   }`}
                 />
               )}
@@ -78,7 +78,7 @@ export const StepperVertical: React.FC<StepperVerticalProps> = ({
                   onClick={() => isClickable && onStepClick(index)}
                   className={`flex items-start text-left w-full group/btn rounded-btn p-1 -m-1 transition-all ${
                     isClickable
-                      ? "cursor-pointer hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary"
+                      ? "cursor-pointer hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary dark:hover:bg-gray-800"
                       : "cursor-default focus:outline-none"
                   }`}
                   aria-label={`${accessibleStateText}: Paso ${stepNumber}, ${step.title}`}
@@ -100,7 +100,7 @@ export const StepperVertical: React.FC<StepperVerticalProps> = ({
                     )}
 
                     {isPending && (
-                      <span className="w-10 h-10 rounded-full bg-gray-100 border-2 border-gray-300 text-gray-500 flex items-center justify-center font-heading font-medium text-sm">
+                      <span className="w-10 h-10 rounded-full bg-gray-100 border-2 border-gray-300 text-gray-500 flex items-center justify-center font-heading font-medium text-sm dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400">
                         {stepNumber}
                         <span className="sr-only">Pendiente</span>
                       </span>
@@ -113,7 +113,7 @@ export const StepperVertical: React.FC<StepperVerticalProps> = ({
                       <span
                         className={`text-xs uppercase tracking-wider font-semibold font-body ${
                           isCompleted
-                            ? "text-emerald-700"
+                            ? "text-emerald-700 dark:text-emerald-300"
                             : isCurrent
                               ? "text-tertiary"
                               : "text-gray-400"
@@ -122,7 +122,7 @@ export const StepperVertical: React.FC<StepperVerticalProps> = ({
                         Paso {stepNumber}
                       </span>
                       {step.optional && (
-                        <span className="text-[10px] text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded">
+                        <span className="text-[10px] text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded dark:text-gray-400 dark:bg-gray-800">
                           Opcional
                         </span>
                       )}
@@ -131,10 +131,10 @@ export const StepperVertical: React.FC<StepperVerticalProps> = ({
                     <h3
                       className={`font-heading text-sm sm:text-base leading-tight mt-0.5 transition-colors ${
                         isCurrent
-                          ? "font-bold text-text-main"
+                          ? "font-bold text-text-main dark:text-gray-50"
                           : isCompleted
-                            ? "font-semibold text-text-main group-hover/btn:text-tertiary"
-                            : "font-normal text-gray-500"
+                            ? "font-semibold text-text-main group-hover/btn:text-tertiary dark:text-gray-50"
+                            : "font-normal text-gray-500 dark:text-gray-400"
                       }`}
                     >
                       {step.title}
@@ -144,9 +144,9 @@ export const StepperVertical: React.FC<StepperVerticalProps> = ({
                       <p
                         className={`text-xs mt-1 font-body leading-relaxed ${
                           isCurrent
-                            ? "text-text-muted"
+                            ? "text-text-muted dark:text-gray-400"
                             : isCompleted
-                              ? "text-gray-500"
+                              ? "text-gray-500 dark:text-gray-400"
                               : "text-gray-400"
                         }`}
                       >

@@ -137,18 +137,18 @@ export const GuidesSidebarNav: React.FC<GuidesSidebarNavProps> = ({ activeGuideS
     >
       <nav aria-label="Índice jerárquico de guías" className="flex flex-col gap-5">
         <div>
-          <p className="mb-2 font-heading text-xs font-bold tracking-wider text-[#1E1E1E] uppercase">
+          <p className="mb-2 font-heading text-xs font-bold tracking-wider text-[#1E1E1E] uppercase dark:text-gray-50">
             Guías de Vinculación
           </p>
-          <ul className="flex flex-col border-l border-[#E5E7EB]">
+          <ul className="flex flex-col border-l border-[#E5E7EB] dark:border-gray-800">
             <li>
               <Link
                 href="/guias-de-vinculacion"
                 aria-current={isOverviewActive ? "page" : undefined}
                 className={`-ml-px flex items-baseline gap-2 border-l-2 py-2 pl-3 text-sm transition-colors ${
                   isOverviewActive
-                    ? "border-[#CC0E35] font-semibold text-[#CC0E35]"
-                    : "border-transparent text-gray-600 hover:text-[#1E1E1E]"
+                    ? "border-[#CC0E35] font-semibold text-[#CC0E35] dark:border-[#F43F5E] dark:text-[#F43F5E]"
+                    : "border-transparent text-gray-600 hover:text-[#1E1E1E] dark:text-gray-400 dark:hover:text-gray-50"
                 }`}
               >
                 <span className="shrink-0 font-mono text-xs tabular-nums">1.0</span>
@@ -171,8 +171,8 @@ export const GuidesSidebarNav: React.FC<GuidesSidebarNavProps> = ({ activeGuideS
                     aria-current={isCurrent ? "page" : undefined}
                     className={`-ml-px flex items-baseline gap-2 border-l-2 py-2 pl-3 text-sm transition-colors ${
                       isCurrent
-                        ? "border-[#CC0E35] font-semibold text-[#CC0E35]"
-                        : "border-transparent text-gray-600 hover:text-[#1E1E1E]"
+                        ? "border-[#CC0E35] font-semibold text-[#CC0E35] dark:border-[#F43F5E] dark:text-[#F43F5E]"
+                        : "border-transparent text-gray-600 hover:text-[#1E1E1E] dark:text-gray-400 dark:hover:text-gray-50"
                     }`}
                   >
                     <span className="shrink-0 font-mono text-xs tabular-nums">{guide.number}</span>
@@ -184,13 +184,13 @@ export const GuidesSidebarNav: React.FC<GuidesSidebarNavProps> = ({ activeGuideS
           </ul>
         </div>
 
-        <div className="border-t border-[#E5E7EB] pt-4 text-xs text-gray-600">
-          <p className="font-heading font-semibold text-[#1E1E1E]">Soporte técnico</p>
+        <div className="border-t border-[#E5E7EB] pt-4 text-xs text-gray-600 dark:border-gray-800 dark:text-gray-400">
+          <p className="font-heading font-semibold text-[#1E1E1E] dark:text-gray-50">Soporte técnico</p>
           <a
-            href="mailto:bogotastack@alcaldiabogota.co"
-            className="mt-1 block break-all text-[#CC0E35] underline underline-offset-2"
+            href="mailto:bogotastack@alcaldiabogota.gov.co"
+            className="mt-1 block break-all text-[#CC0E35] underline underline-offset-2 dark:text-[#F43F5E]"
           >
-            bogotastack@alcaldiabogota.co
+            bogotastack@alcaldiabogota.gov.co
           </a>
         </div>
       </nav>

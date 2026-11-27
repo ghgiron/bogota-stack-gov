@@ -70,7 +70,7 @@ export const CromaApiCodePanel: React.FC<CromaApiCodePanelProps> = ({
   });
 
   const cleanEndpoint = api.endpoint.startsWith("/") ? api.endpoint : `/${api.endpoint}`;
-  const fullUrl = `https://api.alcaldiabogota.co${cleanEndpoint}`;
+  const fullUrl = `https://api.alcaldiabogota.gov.co${cleanEndpoint}`;
 
   const snippets: Record<CodeTabId, string> = {
     curl:
@@ -184,7 +184,7 @@ export const CromaApiCodePanel: React.FC<CromaApiCodePanelProps> = ({
               {api.metodo}
             </span>
             <span className="truncate text-gray-300" title={fullUrl}>
-              api.alcaldiabogota.co{cleanEndpoint}
+              api.alcaldiabogota.gov.co{cleanEndpoint}
             </span>
           </div>
         </div>
@@ -231,7 +231,7 @@ export const CromaApiCodePanel: React.FC<CromaApiCodePanelProps> = ({
             >
               {copyState === "copied" ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-[#CC0E35]" aria-hidden="true" />
+                  <Check className="h-3.5 w-3.5 text-[#CC0E35] dark:text-[#F43F5E]" aria-hidden="true" />
                   <span>Copiado</span>
                 </>
               ) : (

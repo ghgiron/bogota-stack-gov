@@ -156,7 +156,7 @@ const RenderMarkdown: React.FC<{ content: string }> = ({ content }) => {
                 return (
                   <h3
                     key={item.id}
-                    className="font-heading font-extrabold text-base text-text-main mt-3 mb-1"
+                    className="font-heading font-extrabold text-base text-text-main mt-3 mb-1 dark:text-gray-50"
                   >
                     {item.text}
                   </h3>
@@ -166,7 +166,7 @@ const RenderMarkdown: React.FC<{ content: string }> = ({ content }) => {
                 return (
                   <h4
                     key={item.id}
-                    className="font-heading font-bold text-sm text-text-main mt-2 mb-1"
+                    className="font-heading font-bold text-sm text-text-main mt-2 mb-1 dark:text-gray-50"
                   >
                     {item.text}
                   </h4>
@@ -174,7 +174,7 @@ const RenderMarkdown: React.FC<{ content: string }> = ({ content }) => {
               }
               if (item.type === "list") {
                 return (
-                  <ul key={item.id} className="list-disc pl-5 space-y-1 text-sm text-text-main">
+                  <ul key={item.id} className="list-disc pl-5 space-y-1 text-sm text-text-main dark:text-gray-50">
                     {item.items.map((li) => (
                       <li key={li.id}>{li.text}</li>
                     ))}
@@ -185,7 +185,7 @@ const RenderMarkdown: React.FC<{ content: string }> = ({ content }) => {
                 return (
                   <blockquote
                     key={item.id}
-                    className="border-l-4 border-primary pl-3 py-1 my-2 italic text-xs text-text-muted bg-primary/5 rounded-r"
+                    className="border-l-4 border-primary pl-3 py-1 my-2 italic text-xs text-text-muted bg-primary/5 rounded-r dark:text-gray-400"
                   >
                     {item.text}
                   </blockquote>
@@ -193,7 +193,7 @@ const RenderMarkdown: React.FC<{ content: string }> = ({ content }) => {
               }
 
               return (
-                <p key={item.id} className="text-text-main leading-relaxed">
+                <p key={item.id} className="text-text-main leading-relaxed dark:text-gray-50">
                   {item.text}
                 </p>
               );
@@ -212,14 +212,14 @@ export const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming =
     <div
       className={`flex gap-3.5 sm:gap-4 p-4 sm:p-5 rounded-card transition-colors ${
         isAssistant
-          ? "bg-surface border border-gray-200 shadow-xs"
-          : "bg-bg-main border border-gray-200/80 ml-6 sm:ml-12"
+          ? "bg-surface border border-gray-200 shadow-xs dark:border-gray-800 dark:bg-[#0B0F17]"
+          : "bg-bg-main border border-gray-200/80 ml-6 sm:ml-12 dark:bg-[#0B0F17] dark:border-gray-800"
       }`}
     >
       {/* Avatar */}
       <div className="shrink-0">
         {isAssistant ? (
-          <div className="w-9 h-9 rounded-btn bg-white border border-gray-200 p-1 flex items-center justify-center shadow-xs">
+          <div className="w-9 h-9 rounded-btn bg-white border border-gray-200 p-1 flex items-center justify-center shadow-xs dark:bg-[#111827] dark:border-gray-800">
             <Image
               src="/images/logo_bogota_color.png"
               alt="Bogotá Stack AI"
@@ -229,7 +229,7 @@ export const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming =
             />
           </div>
         ) : (
-          <div className="w-9 h-9 rounded-btn bg-primary text-white flex items-center justify-center font-bold shadow-xs">
+          <div className="w-9 h-9 rounded-btn bg-primary text-white flex items-center justify-center font-bold shadow-xs dark:bg-[#E11D48]">
             <User className="w-5 h-5" aria-hidden="true" />
           </div>
         )}
@@ -238,7 +238,7 @@ export const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming =
       {/* Contenido del Mensaje */}
       <div className="flex-1 min-w-0 space-y-1.5">
         <div className="flex items-center gap-2">
-          <span className="font-heading font-bold text-xs text-text-main">
+          <span className="font-heading font-bold text-xs text-text-main dark:text-gray-50">
             {isAssistant ? "Arquitecto Jefe — Bogotá Stack" : "Funcionario Distrital"}
           </span>
           {isAssistant && (
@@ -253,7 +253,7 @@ export const ChatMessage: React.FC<ChatMessageProps> = ({ message, isStreaming =
         <div className="text-sm">
           <RenderMarkdown content={message.content} />
           {isStreaming && (
-            <span className="inline-block w-2 h-4 ml-1 bg-primary animate-pulse align-middle" />
+            <span className="inline-block w-2 h-4 ml-1 bg-primary animate-pulse align-middle dark:bg-[#E11D48]" />
           )}
         </div>
       </div>

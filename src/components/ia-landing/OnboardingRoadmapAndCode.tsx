@@ -6,7 +6,7 @@ import { useState } from "react";
 export const OnboardingRoadmapAndCode: React.FC = () => {
   const [copied, setCopied] = useState(false);
 
-  const curlCode = `curl -X POST https://api.alcaldiabogota.co/api/v1/ia/consulta \\
+  const curlCode = `curl -X POST https://api.alcaldiabogota.gov.co/api/v1/ia/consulta \\
   -H "Authorization: Bearer sec_distrital_98a72b..." \\
   -H "X-Entity-ID: ALCALDIA-BOGOTA-MOVILIDAD" \\
   -H "Content-Type: application/json" \\
@@ -25,10 +25,10 @@ export const OnboardingRoadmapAndCode: React.FC = () => {
   };
 
   return (
-    <section className="w-full bg-surface py-12 sm:py-16" id="ruta-adopcion">
+    <section className="w-full bg-surface py-12 sm:py-16 dark:bg-[#0B0F17]" id="ruta-adopcion">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-8 sm:mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[5px] bg-surface-container text-on-surface-variant text-xs font-semibold mb-2 border border-outline-variant/30">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[5px] bg-surface-container text-on-surface-variant text-xs font-semibold mb-2 border border-outline-variant/30 dark:bg-[#111827] dark:text-gray-400 dark:border-gray-800">
             <span
               className="material-symbols-outlined text-[16px] text-tertiary"
               aria-hidden="true"
@@ -38,11 +38,11 @@ export const OnboardingRoadmapAndCode: React.FC = () => {
             <span>Ruta Institucional</span>
           </div>
 
-          <h2 className="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl text-[#1E1E1E] tracking-tight mb-3">
+          <h2 className="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl text-[#1E1E1E] tracking-tight mb-3 dark:text-gray-50">
             Ruta de Adopción: De la Solicitud a Producción en 4 Pasos
           </h2>
 
-          <p className="font-sans text-sm sm:text-base text-on-surface-variant leading-relaxed">
+          <p className="font-sans text-sm sm:text-base text-on-surface-variant leading-relaxed dark:text-gray-400">
             Procedimiento estructurado y coordinado por la Alcaldía de Bogotá para acompañar a las
             entidades en la integración segura del modelo.
           </p>
@@ -51,77 +51,77 @@ export const OnboardingRoadmapAndCode: React.FC = () => {
         {/* Ruta de 4 Pasos Requeridos */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-10 sm:mb-12">
           {/* Paso 1 */}
-          <div className="rounded-[15px] bg-surface-container-low p-6 flex flex-col justify-between border border-outline-variant/20 hover:border-primary/40 transition-colors">
+          <div className="rounded-[15px] bg-surface-container-low p-6 flex flex-col justify-between border border-outline-variant/20 hover:border-primary/40 transition-colors dark:bg-[#0F1623] dark:border-gray-800">
             <div>
-              <span className="font-heading text-4xl sm:text-5xl text-primary font-bold opacity-30 leading-none block">
+              <span className="font-heading text-4xl sm:text-5xl text-primary font-bold opacity-30 leading-none block dark:text-[#F43F5E]">
                 01
               </span>
-              <h3 className="font-heading text-base sm:text-lg font-bold text-[#1E1E1E] mt-3 mb-1.5">
+              <h3 className="font-heading text-base sm:text-lg font-bold text-[#1E1E1E] mt-3 mb-1.5 dark:text-gray-50">
                 Solicitud formal y diagnóstico de viabilidad técnica de la entidad
               </h3>
-              <p className="font-sans text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+              <p className="font-sans text-xs sm:text-sm text-on-surface-variant leading-relaxed dark:text-gray-400">
                 Radicación de la solicitud institucional y evaluación conjunta de la arquitectura y
                 necesidades de atención con el equipo técnico de la Alcaldía de Bogotá.
               </p>
             </div>
-            <div className="mt-5 pt-3 border-t border-outline-variant/20 text-xs font-semibold text-on-surface-variant font-sans">
+            <div className="mt-5 pt-3 border-t border-outline-variant/20 text-xs font-semibold text-on-surface-variant font-sans dark:text-gray-400 dark:border-gray-800">
               Fase 1: Diagnóstico inicial
             </div>
           </div>
 
           {/* Paso 2 */}
-          <div className="rounded-[15px] bg-surface-container-low p-6 flex flex-col justify-between border border-outline-variant/20 hover:border-tertiary/40 transition-colors">
+          <div className="rounded-[15px] bg-surface-container-low p-6 flex flex-col justify-between border border-outline-variant/20 hover:border-tertiary/40 transition-colors dark:bg-[#0F1623] dark:border-gray-800">
             <div>
               <span className="font-heading text-4xl sm:text-5xl text-tertiary font-bold opacity-30 leading-none block">
                 02
               </span>
-              <h3 className="font-heading text-base sm:text-lg font-bold text-[#1E1E1E] mt-3 mb-1.5">
+              <h3 className="font-heading text-base sm:text-lg font-bold text-[#1E1E1E] mt-3 mb-1.5 dark:text-gray-50">
                 Parametrización y conexión de fuentes oficiales documentales
               </h3>
-              <p className="font-sans text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+              <p className="font-sans text-xs sm:text-sm text-on-surface-variant leading-relaxed dark:text-gray-400">
                 Indexación rigurosa del repositorio normativo específico de la entidad, trámites oficiales
                 validados y datos maestros correspondientes.
               </p>
             </div>
-            <div className="mt-5 pt-3 border-t border-outline-variant/20 text-xs font-semibold text-on-surface-variant font-sans">
+            <div className="mt-5 pt-3 border-t border-outline-variant/20 text-xs font-semibold text-on-surface-variant font-sans dark:text-gray-400 dark:border-gray-800">
               Fase 2: Conexión documental
             </div>
           </div>
 
           {/* Paso 3 */}
-          <div className="rounded-[15px] bg-surface-container-low p-6 flex flex-col justify-between border border-outline-variant/20 hover:border-secondary/40 transition-colors">
+          <div className="rounded-[15px] bg-surface-container-low p-6 flex flex-col justify-between border border-outline-variant/20 hover:border-secondary/40 transition-colors dark:bg-[#0F1623] dark:border-gray-800">
             <div>
               <span className="font-heading text-4xl sm:text-5xl text-secondary font-bold opacity-30 leading-none block">
                 03
               </span>
-              <h3 className="font-heading text-base sm:text-lg font-bold text-[#1E1E1E] mt-3 mb-1.5">
+              <h3 className="font-heading text-base sm:text-lg font-bold text-[#1E1E1E] mt-3 mb-1.5 dark:text-gray-50">
                 Validación de tono, precisión normativa y pruebas de lenguaje claro
               </h3>
-              <p className="font-sans text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+              <p className="font-sans text-xs sm:text-sm text-on-surface-variant leading-relaxed dark:text-gray-400">
                 Pruebas de precisión jurídica con casos reales, asegurando que las respuestas sigan las pautas
                 de lenguaje claro, empatía y accesibilidad para la ciudadanía.
               </p>
             </div>
-            <div className="mt-5 pt-3 border-t border-outline-variant/20 text-xs font-semibold text-on-surface-variant font-sans">
+            <div className="mt-5 pt-3 border-t border-outline-variant/20 text-xs font-semibold text-on-surface-variant font-sans dark:text-gray-400 dark:border-gray-800">
               Fase 3: Calibración y pruebas
             </div>
           </div>
 
           {/* Paso 4 */}
-          <div className="rounded-[15px] bg-surface-container-low p-6 flex flex-col justify-between border border-outline-variant/20 hover:border-primary/40 transition-colors">
+          <div className="rounded-[15px] bg-surface-container-low p-6 flex flex-col justify-between border border-outline-variant/20 hover:border-primary/40 transition-colors dark:bg-[#0F1623] dark:border-gray-800">
             <div>
-              <span className="font-heading text-4xl sm:text-5xl text-primary font-bold opacity-30 leading-none block">
+              <span className="font-heading text-4xl sm:text-5xl text-primary font-bold opacity-30 leading-none block dark:text-[#F43F5E]">
                 04
               </span>
-              <h3 className="font-heading text-base sm:text-lg font-bold text-[#1E1E1E] mt-3 mb-1.5">
+              <h3 className="font-heading text-base sm:text-lg font-bold text-[#1E1E1E] mt-3 mb-1.5 dark:text-gray-50">
                 Habilitación en canales distritales y seguimiento operativo
               </h3>
-              <p className="font-sans text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+              <p className="font-sans text-xs sm:text-sm text-on-surface-variant leading-relaxed dark:text-gray-400">
                 Despliegue controlado en las plataformas de atención de la entidad, con monitoreo técnico y
                 acompañamiento operativo continuo.
               </p>
             </div>
-            <div className="mt-5 pt-3 border-t border-outline-variant/20 text-xs font-semibold text-on-surface-variant font-sans">
+            <div className="mt-5 pt-3 border-t border-outline-variant/20 text-xs font-semibold text-on-surface-variant font-sans dark:text-gray-400 dark:border-gray-800">
               Fase 4: Producción y monitoreo
             </div>
           </div>
@@ -143,7 +143,7 @@ export const OnboardingRoadmapAndCode: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-2 text-xs font-mono">
-              <span className="px-2 py-0.5 rounded bg-white/10 text-white font-semibold">
+              <span className="px-2 py-0.5 rounded bg-white/10 text-white font-semibold dark:bg-[#111827]/95">
                 POST /v1/consulta
               </span>
               <span className="px-2 py-0.5 rounded bg-primary/40 text-white font-semibold">
@@ -152,7 +152,7 @@ export const OnboardingRoadmapAndCode: React.FC = () => {
               <button
                 type="button"
                 onClick={handleCopy}
-                className="ml-2 px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-xs transition-colors flex items-center gap-1 cursor-pointer"
+                className="ml-2 px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-xs transition-colors flex items-center gap-1 cursor-pointer dark:bg-[#111827]/95"
                 title="Copiar comando cURL"
               >
                 <span className="material-symbols-outlined text-[15px]">
@@ -189,7 +189,7 @@ export const OnboardingRoadmapAndCode: React.FC = () => {
     { "tipo": "Decreto Distrital", "id": "Decreto Distrital 019 de 2022" }
   ],
   "texto_lenguaje_claro": "Para impugnar un comparendo en Bogotá, cuentas con 11 días hábiles para agendar audiencia virtual gratuita...",
-  "enlace_oficial": "https://api.alcaldiabogota.co/v1/movilidad/audiencias",
+  "enlace_oficial": "https://api.alcaldiabogota.gov.co/v1/movilidad/audiencias",
   "datos_anonimizados": true,
   "escalado_humano": false
 }`}</code>

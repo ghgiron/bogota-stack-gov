@@ -95,13 +95,6 @@ export const REGISTERED_COMPONENTS = [
     badge: "Ingeniería",
   },
   {
-    id: "formula",
-    name: "Calculadora de Fórmula IAI (Índice de Adopción)",
-    description: "Evaluador cuantitativo de cumplimiento de los 8 principios del Kit UI Bogotá.",
-    icon: Sparkles,
-    badge: "Métricas",
-  },
-  {
     id: "bwallet-oid4vci-simulator",
     name: "Simulador Dual: Emisión OID4VCI (Portal / Sisbén) + BWallet Móvil [Identidad]",
     description:
@@ -523,19 +516,19 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
   return (
     <div className="space-y-6">
       {/* Explicación y encabezado del Block Editor */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-card bg-surface-container-low border border-gray-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-card bg-surface-container-low border border-gray-200 dark:bg-[#0F1623] dark:border-gray-800">
         <div>
-          <h4 className="font-heading font-bold text-sm text-text-main flex items-center gap-2">
-            <Layers className="w-4 h-4 text-primary" />
+          <h4 className="font-heading font-bold text-sm text-text-main flex items-center gap-2 dark:text-gray-50">
+            <Layers className="w-4 h-4 text-primary dark:text-[#F43F5E]" />
             Editor Multibloque Modular
           </h4>
-          <p className="text-xs text-text-muted mt-0.5">
+          <p className="text-xs text-text-muted mt-0.5 dark:text-gray-400">
             Estructura el cuerpo de la guía apilando bloques independientes de texto, código,
             componentes y alertas.
           </p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
-          <span className="text-xs font-semibold px-2.5 py-1 rounded bg-white text-text-main border border-gray-200 shadow-2xs">
+          <span className="text-xs font-semibold px-2.5 py-1 rounded bg-white text-text-main border border-gray-200 shadow-2xs dark:bg-[#111827] dark:text-gray-50 dark:border-gray-800">
             {blocks.length} {blocks.length === 1 ? "bloque" : "bloques"}
           </span>
         </div>
@@ -543,14 +536,14 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
 
       {/* Lista de Bloques */}
       {blocks.length === 0 ? (
-        <div className="text-center py-12 px-6 border-2 border-dashed border-gray-300 rounded-card bg-white">
-          <div className="w-12 h-12 rounded-full bg-primary/10 text-primary mx-auto flex items-center justify-center mb-3">
+        <div className="text-center py-12 px-6 border-2 border-dashed border-gray-300 rounded-card bg-white dark:border-gray-700 dark:bg-[#111827]">
+          <div className="w-12 h-12 rounded-full bg-primary/10 text-primary mx-auto flex items-center justify-center mb-3 dark:text-[#F43F5E]">
             <Plus className="w-6 h-6" />
           </div>
-          <h5 className="font-heading font-bold text-base text-text-main">
+          <h5 className="font-heading font-bold text-base text-text-main dark:text-gray-50">
             La guía aún no tiene bloques de contenido
           </h5>
-          <p className="text-xs text-text-muted max-w-md mx-auto mt-1 mb-6">
+          <p className="text-xs text-text-muted max-w-md mx-auto mt-1 mb-6 dark:text-gray-400">
             Selecciona a continuación el tipo de bloque con el que deseas comenzar la redacción de
             este lineamiento distrital.
           </p>
@@ -558,15 +551,15 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
             <button
               type="button"
               onClick={() => handleAddBlock("texto")}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-white hover:bg-gray-50 border border-gray-300 text-xs font-heading font-bold text-text-main shadow-2xs transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-white hover:bg-gray-50 border border-gray-300 text-xs font-heading font-bold text-text-main shadow-2xs transition-colors dark:bg-[#111827] dark:hover:bg-gray-800 dark:border-gray-700 dark:text-gray-50"
             >
-              <Type className="w-4 h-4 text-primary" />
+              <Type className="w-4 h-4 text-primary dark:text-[#F43F5E]" />
               <span>+ Bloque Texto</span>
             </button>
             <button
               type="button"
               onClick={() => handleAddBlock("codigo")}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-white hover:bg-gray-50 border border-gray-300 text-xs font-heading font-bold text-text-main shadow-2xs transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-white hover:bg-gray-50 border border-gray-300 text-xs font-heading font-bold text-text-main shadow-2xs transition-colors dark:bg-[#111827] dark:hover:bg-gray-800 dark:border-gray-700 dark:text-gray-50"
             >
               <Code2 className="w-4 h-4 text-tertiary" />
               <span>+ Bloque Código</span>
@@ -574,7 +567,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
             <button
               type="button"
               onClick={() => handleAddBlock("componente")}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-white hover:bg-gray-50 border border-gray-300 text-xs font-heading font-bold text-text-main shadow-2xs transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-white hover:bg-gray-50 border border-gray-300 text-xs font-heading font-bold text-text-main shadow-2xs transition-colors dark:bg-[#111827] dark:hover:bg-gray-800 dark:border-gray-700 dark:text-gray-50"
             >
               <Layers className="w-4 h-4 text-purple-600" />
               <span>+ Componente UI</span>
@@ -582,7 +575,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
             <button
               type="button"
               onClick={() => handleAddBlock("alerta")}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-white hover:bg-gray-50 border border-gray-300 text-xs font-heading font-bold text-text-main shadow-2xs transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-white hover:bg-gray-50 border border-gray-300 text-xs font-heading font-bold text-text-main shadow-2xs transition-colors dark:bg-[#111827] dark:hover:bg-gray-800 dark:border-gray-700 dark:text-gray-50"
             >
               <AlertTriangle className="w-4 h-4 text-secondary" />
               <span>+ Alerta / Tip</span>
@@ -590,7 +583,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
             <button
               type="button"
               onClick={() => handleAddBlock("diagram")}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-white hover:bg-gray-50 border border-gray-300 text-xs font-heading font-bold text-text-main shadow-2xs transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-white hover:bg-gray-50 border border-gray-300 text-xs font-heading font-bold text-text-main shadow-2xs transition-colors dark:bg-[#111827] dark:hover:bg-gray-800 dark:border-gray-700 dark:text-gray-50"
             >
               <Network className="w-4 h-4 text-blue-600" />
               <span>+ Diagrama / Arquitectura</span>
@@ -598,7 +591,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
             <button
               type="button"
               onClick={() => handleAddBlock("matrix")}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-white hover:bg-gray-50 border border-gray-300 text-xs font-heading font-bold text-text-main shadow-2xs transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-white hover:bg-gray-50 border border-gray-300 text-xs font-heading font-bold text-text-main shadow-2xs transition-colors dark:bg-[#111827] dark:hover:bg-gray-800 dark:border-gray-700 dark:text-gray-50"
             >
               <Table className="w-4 h-4 text-emerald-600" />
               <span>+ Matriz / Tabla Técnica</span>
@@ -615,19 +608,19 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
             return (
               <div
                 key={block.id}
-                className="bg-white rounded-card border border-gray-200 shadow-2xs overflow-hidden transition-all hover:border-gray-300"
+                className="bg-white rounded-card border border-gray-200 shadow-2xs overflow-hidden transition-all hover:border-gray-300 dark:bg-[#111827] dark:border-gray-800 dark:hover:border-gray-700"
               >
                 {/* Barra de cabecera del bloque */}
-                <div className="flex items-center justify-between px-4 py-2.5 bg-gray-50/80 border-b border-gray-200">
+                <div className="flex items-center justify-between px-4 py-2.5 bg-gray-50/80 border-b border-gray-200 dark:bg-[#111827] dark:border-gray-800">
                   <div className="flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-full bg-gray-200 text-gray-700 text-[11px] font-bold font-mono flex items-center justify-center">
+                    <span className="w-5 h-5 rounded-full bg-gray-200 text-gray-700 text-[11px] font-bold font-mono flex items-center justify-center dark:bg-gray-700 dark:text-gray-300">
                       {index + 1}
                     </span>
                     <span className="inline-flex items-center gap-1.5 text-xs font-heading font-bold uppercase tracking-wider">
                       {blockKind === "texto" && (
                         <>
-                          <Type className="w-3.5 h-3.5 text-primary" />
-                          <span className="text-primary">Bloque de Texto / WYSIWYG</span>
+                          <Type className="w-3.5 h-3.5 text-primary dark:text-[#F43F5E]" />
+                          <span className="text-primary dark:text-[#F43F5E]">Bloque de Texto / WYSIWYG</span>
                         </>
                       )}
                       {blockKind === "codigo" && (
@@ -671,7 +664,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                       onClick={() => handleMoveUp(index)}
                       title="Mover arriba"
                       aria-label="Mover bloque hacia arriba"
-                      className="p-1.5 rounded hover:bg-gray-200 text-gray-500 disabled:opacity-30 disabled:hover:bg-transparent transition-colors"
+                      className="p-1.5 rounded hover:bg-gray-200 text-gray-500 disabled:opacity-30 disabled:hover:bg-transparent transition-colors dark:text-gray-400"
                     >
                       <ArrowUp className="w-3.5 h-3.5" />
                     </button>
@@ -681,7 +674,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                       onClick={() => handleMoveDown(index)}
                       title="Mover abajo"
                       aria-label="Mover bloque hacia abajo"
-                      className="p-1.5 rounded hover:bg-gray-200 text-gray-500 disabled:opacity-30 disabled:hover:bg-transparent transition-colors"
+                      className="p-1.5 rounded hover:bg-gray-200 text-gray-500 disabled:opacity-30 disabled:hover:bg-transparent transition-colors dark:text-gray-400"
                     >
                       <ArrowDown className="w-3.5 h-3.5" />
                     </button>
@@ -690,7 +683,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                       onClick={() => handleDuplicateBlock(block)}
                       title="Duplicar bloque"
                       aria-label="Duplicar bloque"
-                      className="p-1.5 rounded hover:bg-gray-200 text-gray-500 transition-colors"
+                      className="p-1.5 rounded hover:bg-gray-200 text-gray-500 transition-colors dark:text-gray-400"
                     >
                       <Copy className="w-3.5 h-3.5" />
                     </button>
@@ -699,7 +692,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                       onClick={() => handleRemoveBlock(block.id)}
                       title="Eliminar bloque"
                       aria-label="Eliminar bloque"
-                      className="p-1.5 rounded hover:bg-red-50 text-red-600 transition-colors ml-1"
+                      className="p-1.5 rounded hover:bg-red-50 text-red-600 transition-colors ml-1 dark:hover:bg-rose-950/40"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -712,12 +705,12 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                   {blockKind === "texto" && (
                     <div className="space-y-3">
                       {/* Barra de herramientas WYSIWYG */}
-                      <div className="flex flex-wrap items-center gap-1 p-1.5 bg-gray-100 rounded-md border border-gray-200">
+                      <div className="flex flex-wrap items-center gap-1 p-1.5 bg-gray-100 rounded-md border border-gray-200 dark:bg-gray-800 dark:border-gray-800">
                         <button
                           type="button"
                           onClick={() => applyTextFormat(block.id, "<strong>", "</strong>")}
                           title="Negrita"
-                          className="p-1.5 rounded hover:bg-white text-gray-700 text-xs font-bold transition-colors"
+                          className="p-1.5 rounded hover:bg-white text-gray-700 text-xs font-bold transition-colors dark:hover:bg-gray-800 dark:text-gray-300"
                         >
                           <Bold className="w-3.5 h-3.5" />
                         </button>
@@ -725,7 +718,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                           type="button"
                           onClick={() => applyTextFormat(block.id, "<em>", "</em>")}
                           title="Cursiva"
-                          className="p-1.5 rounded hover:bg-white text-gray-700 text-xs italic transition-colors"
+                          className="p-1.5 rounded hover:bg-white text-gray-700 text-xs italic transition-colors dark:hover:bg-gray-800 dark:text-gray-300"
                         >
                           <Italic className="w-3.5 h-3.5" />
                         </button>
@@ -734,7 +727,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                           type="button"
                           onClick={() => applyTextFormat(block.id, "<h2>", "</h2>")}
                           title="Encabezado H2"
-                          className="px-2 py-1 rounded hover:bg-white text-gray-700 text-xs font-bold transition-colors"
+                          className="px-2 py-1 rounded hover:bg-white text-gray-700 text-xs font-bold transition-colors dark:hover:bg-gray-800 dark:text-gray-300"
                         >
                           H2
                         </button>
@@ -742,7 +735,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                           type="button"
                           onClick={() => applyTextFormat(block.id, "<h3>", "</h3>")}
                           title="Encabezado H3"
-                          className="px-2 py-1 rounded hover:bg-white text-gray-700 text-xs font-bold transition-colors"
+                          className="px-2 py-1 rounded hover:bg-white text-gray-700 text-xs font-bold transition-colors dark:hover:bg-gray-800 dark:text-gray-300"
                         >
                           H3
                         </button>
@@ -751,7 +744,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                           type="button"
                           onClick={() => applyTextFormat(block.id, "<ul>\n  <li>", "</li>\n</ul>")}
                           title="Lista con viñetas"
-                          className="p-1.5 rounded hover:bg-white text-gray-700 text-xs transition-colors"
+                          className="p-1.5 rounded hover:bg-white text-gray-700 text-xs transition-colors dark:hover:bg-gray-800 dark:text-gray-300"
                         >
                           <List className="w-3.5 h-3.5" />
                         </button>
@@ -759,7 +752,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                           type="button"
                           onClick={() => applyTextFormat(block.id, "<blockquote>", "</blockquote>")}
                           title="Cita"
-                          className="p-1.5 rounded hover:bg-white text-gray-700 text-xs transition-colors"
+                          className="p-1.5 rounded hover:bg-white text-gray-700 text-xs transition-colors dark:hover:bg-gray-800 dark:text-gray-300"
                         >
                           <Quote className="w-3.5 h-3.5" />
                         </button>
@@ -769,7 +762,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                             applyTextFormat(block.id, '<a href="https://bogotastack.co">', "</a>")
                           }
                           title="Enlace"
-                          className="px-2 py-1 rounded hover:bg-white text-gray-700 text-xs font-semibold transition-colors"
+                          className="px-2 py-1 rounded hover:bg-white text-gray-700 text-xs font-semibold transition-colors dark:hover:bg-gray-800 dark:text-gray-300"
                         >
                           Enlace
                         </button>
@@ -779,7 +772,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                         <div>
                           <label
                             htmlFor={`text-input-${block.id}`}
-                            className="block text-[11px] font-semibold text-text-muted uppercase tracking-wider mb-1"
+                            className="block text-[11px] font-semibold text-text-muted uppercase tracking-wider mb-1 dark:text-gray-400"
                           >
                             Editor HTML / Markdown
                           </label>
@@ -789,15 +782,15 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                             value={block.content.text?.html || ""}
                             onChange={(e) => handleUpdateText(block.id, e.target.value)}
                             placeholder="Redacta el contenido en lenguaje claro..."
-                            className="w-full p-3 text-xs sm:text-sm font-mono rounded-md border border-gray-300 bg-white text-text-main focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35] transition-all resize-y"
+                            className="w-full p-3 text-xs sm:text-sm font-mono rounded-md border border-gray-300 bg-white text-text-main focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35] transition-all resize-y dark:border-gray-700 dark:bg-[#111827] dark:text-gray-50"
                           />
                         </div>
                         <div>
-                          <span className="block text-[11px] font-semibold text-text-muted uppercase tracking-wider mb-1">
+                          <span className="block text-[11px] font-semibold text-text-muted uppercase tracking-wider mb-1 dark:text-gray-400">
                             Previsualización Renderizada
                           </span>
                           <div
-                            className="w-full h-[152px] p-3 text-xs sm:text-sm rounded-md border border-gray-200 bg-gray-50/60 overflow-y-auto prose prose-sm max-w-none"
+                            className="w-full h-[152px] p-3 text-xs sm:text-sm rounded-md border border-gray-200 bg-gray-50/60 overflow-y-auto prose prose-sm max-w-none dark:border-gray-800 dark:bg-[#111827]"
                             // biome-ignore lint/security/noDangerouslySetInnerHtml: Previsualización controlada de texto enriquecido en backoffice
                             dangerouslySetInnerHTML={{
                               __html: block.content.text?.html || "<em>Sin contenido</em>",
@@ -815,7 +808,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                         <div>
                           <label
                             htmlFor={`code-lang-${block.id}`}
-                            className="block text-xs font-semibold text-text-main mb-1"
+                            className="block text-xs font-semibold text-text-main mb-1 dark:text-gray-50"
                           >
                             Lenguaje de Programación
                           </label>
@@ -825,7 +818,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                             onChange={(e) =>
                               handleUpdateCode(block.id, { language: e.target.value })
                             }
-                            className="w-full h-10 px-3 text-xs sm:text-sm rounded-md border border-gray-300 bg-white text-text-main focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35]"
+                            className="w-full h-10 px-3 text-xs sm:text-sm rounded-md border border-gray-300 bg-white text-text-main focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35] dark:border-gray-700 dark:bg-[#111827] dark:text-gray-50"
                           >
                             {CODE_LANGUAGES.map((lang) => (
                               <option key={lang.value} value={lang.value}>
@@ -837,7 +830,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                         <div>
                           <label
                             htmlFor={`code-file-${block.id}`}
-                            className="block text-xs font-semibold text-text-main mb-1"
+                            className="block text-xs font-semibold text-text-main mb-1 dark:text-gray-50"
                           >
                             Nombre de archivo o ruta (Opcional)
                           </label>
@@ -851,7 +844,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                                 handleUpdateCode(block.id, { filename: e.target.value })
                               }
                               placeholder="ej. src/lib/api-client.ts"
-                              className="w-full h-10 pl-9 pr-3 text-xs sm:text-sm rounded-md border border-gray-300 bg-white text-text-main focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35]"
+                              className="w-full h-10 pl-9 pr-3 text-xs sm:text-sm rounded-md border border-gray-300 bg-white text-text-main focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35] dark:border-gray-700 dark:bg-[#111827] dark:text-gray-50"
                             />
                           </div>
                         </div>
@@ -861,7 +854,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                         <div className="flex items-center justify-between mb-1">
                           <label
                             htmlFor={`code-editor-${block.id}`}
-                            className="text-xs font-semibold text-text-main"
+                            className="text-xs font-semibold text-text-main dark:text-gray-50"
                           >
                             Snippet de Código
                           </label>
@@ -903,7 +896,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                       <div>
                         <label
                           htmlFor={`component-select-${block.id}`}
-                          className="block text-xs font-semibold text-text-main mb-1"
+                          className="block text-xs font-semibold text-text-main mb-1 dark:text-gray-50"
                         >
                           Seleccionar Componente Registrado en Bogotá Stack
                         </label>
@@ -911,7 +904,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                           id={`component-select-${block.id}`}
                           value={block.content.component?.componentId || "stepper"}
                           onChange={(e) => handleUpdateComponent(block.id, e.target.value)}
-                          className="w-full h-10 px-3 text-xs sm:text-sm rounded-md border border-gray-300 bg-white text-text-main font-semibold focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35]"
+                          className="w-full h-10 px-3 text-xs sm:text-sm rounded-md border border-gray-300 bg-white text-text-main font-semibold focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35] dark:border-gray-700 dark:bg-[#111827] dark:text-gray-50"
                         >
                           {block.content.component?.componentId &&
                             !REGISTERED_COMPONENTS.some(
@@ -946,14 +939,14 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                             </div>
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center gap-2">
-                                <h5 className="font-heading font-bold text-sm text-text-main">
+                                <h5 className="font-heading font-bold text-sm text-text-main dark:text-gray-50">
                                   {selectedComp.name}
                                 </h5>
                                 <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-200 text-purple-800">
                                   {selectedComp.badge}
                                 </span>
                               </div>
-                              <p className="text-xs text-text-muted mt-1 leading-relaxed">
+                              <p className="text-xs text-text-muted mt-1 leading-relaxed dark:text-gray-400">
                                 {selectedComp.description}
                               </p>
                               <div className="mt-2 text-[11px] text-purple-700 font-mono font-medium">
@@ -974,7 +967,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                         <div>
                           <label
                             htmlFor={`alert-type-${block.id}`}
-                            className="block text-xs font-semibold text-text-main mb-1"
+                            className="block text-xs font-semibold text-text-main mb-1 dark:text-gray-50"
                           >
                             Tipo de Alerta
                           </label>
@@ -986,7 +979,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                                 variant: e.target.value as AlertBlockContent["variant"],
                               })
                             }
-                            className="w-full h-10 px-3 text-xs sm:text-sm rounded-md border border-gray-300 bg-white text-text-main focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35]"
+                            className="w-full h-10 px-3 text-xs sm:text-sm rounded-md border border-gray-300 bg-white text-text-main focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35] dark:border-gray-700 dark:bg-[#111827] dark:text-gray-50"
                           >
                             <option value="info">Información (Azul)</option>
                             <option value="warning">Advertencia (Amarillo)</option>
@@ -997,7 +990,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                         <div className="sm:col-span-2">
                           <label
                             htmlFor={`alert-title-${block.id}`}
-                            className="block text-xs font-semibold text-text-main mb-1"
+                            className="block text-xs font-semibold text-text-main mb-1 dark:text-gray-50"
                           >
                             Título del Bloque de Alerta
                           </label>
@@ -1007,7 +1000,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                             value={block.content.alert?.title || ""}
                             onChange={(e) => handleUpdateAlert(block.id, { title: e.target.value })}
                             placeholder="ej. Requisito Mandatorio para Entidades"
-                            className="w-full h-10 px-3 text-xs sm:text-sm rounded-md border border-gray-300 bg-white text-text-main focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35]"
+                            className="w-full h-10 px-3 text-xs sm:text-sm rounded-md border border-gray-300 bg-white text-text-main focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35] dark:border-gray-700 dark:bg-[#111827] dark:text-gray-50"
                           />
                         </div>
                       </div>
@@ -1015,7 +1008,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                       <div>
                         <label
                           htmlFor={`alert-msg-${block.id}`}
-                          className="block text-xs font-semibold text-text-main mb-1"
+                          className="block text-xs font-semibold text-text-main mb-1 dark:text-gray-50"
                         >
                           Mensaje / Explicación
                         </label>
@@ -1025,7 +1018,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                           value={block.content.alert?.message || ""}
                           onChange={(e) => handleUpdateAlert(block.id, { message: e.target.value })}
                           placeholder="Describe claramente la pauta o consecuencia..."
-                          className="w-full p-3 text-xs sm:text-sm rounded-md border border-gray-300 bg-white text-text-main focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35] resize-y"
+                          className="w-full p-3 text-xs sm:text-sm rounded-md border border-gray-300 bg-white text-text-main focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35] resize-y dark:border-gray-700 dark:bg-[#111827] dark:text-gray-50"
                         />
                       </div>
 
@@ -1073,7 +1066,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                         <div>
                           <label
                             htmlFor={`diag-type-${block.id}`}
-                            className="block text-xs font-semibold text-text-main mb-1"
+                            className="block text-xs font-semibold text-text-main mb-1 dark:text-gray-50"
                           >
                             Tipo de Diagrama
                           </label>
@@ -1085,7 +1078,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                                 type: e.target.value as DiagramType,
                               })
                             }
-                            className="w-full h-10 px-3 text-xs sm:text-sm rounded-md border border-gray-300 bg-white text-text-main focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35]"
+                            className="w-full h-10 px-3 text-xs sm:text-sm rounded-md border border-gray-300 bg-white text-text-main focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35] dark:border-gray-700 dark:bg-[#111827] dark:text-gray-50"
                           >
                             <option value="c4">C4 Contexto / Contenedores</option>
                             <option value="sequence">Diagrama de Secuencia</option>
@@ -1095,7 +1088,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                         <div className="sm:col-span-2">
                           <label
                             htmlFor={`diag-title-${block.id}`}
-                            className="block text-xs font-semibold text-text-main mb-1"
+                            className="block text-xs font-semibold text-text-main mb-1 dark:text-gray-50"
                           >
                             Título del Diagrama Arquitectónico
                           </label>
@@ -1107,7 +1100,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                               handleUpdateDiagram(block.id, { title: e.target.value })
                             }
                             placeholder="ej. Mapa de Contextos y Frontera de Autenticación"
-                            className="w-full h-10 px-3 text-xs sm:text-sm rounded-md border border-gray-300 bg-white text-text-main focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35]"
+                            className="w-full h-10 px-3 text-xs sm:text-sm rounded-md border border-gray-300 bg-white text-text-main focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35] dark:border-gray-700 dark:bg-[#111827] dark:text-gray-50"
                           />
                         </div>
                       </div>
@@ -1115,7 +1108,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                       <div>
                         <label
                           htmlFor={`diag-boundary-${block.id}`}
-                          className="block text-xs font-semibold text-text-main mb-1"
+                          className="block text-xs font-semibold text-text-main mb-1 dark:text-gray-50"
                         >
                           Descripción de Frontera y Bounded Context
                         </label>
@@ -1127,7 +1120,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                             handleUpdateDiagram(block.id, { boundaryDescription: e.target.value })
                           }
                           placeholder="ej. Frontera entre bb-identity-access, Proveedor OIDC y Autenticador Walt.id"
-                          className="w-full h-10 px-3 text-xs sm:text-sm rounded-md border border-gray-300 bg-white text-text-main focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35]"
+                          className="w-full h-10 px-3 text-xs sm:text-sm rounded-md border border-gray-300 bg-white text-text-main focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35] dark:border-gray-700 dark:bg-[#111827] dark:text-gray-50"
                         />
                       </div>
 
@@ -1135,11 +1128,11 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                         <div className="flex items-center justify-between mb-1">
                           <label
                             htmlFor={`diag-code-${block.id}`}
-                            className="text-xs font-semibold text-text-main"
+                            className="text-xs font-semibold text-text-main dark:text-gray-50"
                           >
                             Código Fuente (Mermaid / SVG estructurado)
                           </label>
-                          <span className="text-[11px] text-text-muted">
+                          <span className="text-[11px] text-text-muted dark:text-gray-400">
                             Sintaxis Mermaid: graph TB, sequenceDiagram o stateDiagram
                           </span>
                         </div>
@@ -1151,29 +1144,29 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                             handleUpdateDiagram(block.id, { code: e.target.value })
                           }
                           placeholder="graph TB&#10;  A[bb-identity-access] -->|Autorización| B[Walt.id Issuer]..."
-                          className="w-full p-3 font-mono text-xs rounded-md border border-gray-300 bg-gray-900 text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35] resize-y"
+                          className="w-full p-3 font-mono text-xs rounded-md border border-gray-300 bg-gray-900 text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35] resize-y dark:border-gray-700"
                         />
                       </div>
 
                       {/* Live Preview del Diagrama */}
-                      <div className="p-4 rounded-card bg-surface-container-low border border-blue-200">
+                      <div className="p-4 rounded-card bg-surface-container-low border border-blue-200 dark:bg-[#0F1623] dark:border-blue-900/60">
                         <div className="flex items-center justify-between mb-2">
                           <div className="flex items-center gap-2">
-                            <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-800 uppercase tracking-wider">
+                            <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-800 uppercase tracking-wider dark:bg-blue-950/60 dark:text-blue-300">
                               Vista Previa: {block.content.diagram?.type || "c4"}
                             </span>
-                            <span className="font-heading font-bold text-xs text-text-main">
+                            <span className="font-heading font-bold text-xs text-text-main dark:text-gray-50">
                               {block.content.diagram?.title || "Diagrama de Arquitectura"}
                             </span>
                           </div>
                           {block.content.diagram?.boundaryDescription && (
-                            <span className="text-[11px] text-blue-700 font-medium">
+                            <span className="text-[11px] text-blue-700 font-medium dark:text-blue-300">
                               Frontera: {block.content.diagram.boundaryDescription}
                             </span>
                           )}
                         </div>
-                        <div className="p-4 rounded-md bg-white border border-gray-200 font-mono text-xs overflow-x-auto">
-                          <pre className="text-gray-800 whitespace-pre-wrap">
+                        <div className="p-4 rounded-md bg-white border border-gray-200 font-mono text-xs overflow-x-auto dark:bg-[#111827] dark:border-gray-800">
+                          <pre className="text-gray-800 whitespace-pre-wrap dark:text-gray-100">
                             {block.content.diagram?.code || "// Código de diagrama vacío"}
                           </pre>
                         </div>
@@ -1188,7 +1181,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                         <div>
                           <label
                             htmlFor={`matrix-title-${block.id}`}
-                            className="block text-xs font-semibold text-text-main mb-1"
+                            className="block text-xs font-semibold text-text-main mb-1 dark:text-gray-50"
                           >
                             Título de la Matriz / Tabla
                           </label>
@@ -1200,13 +1193,13 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                               handleUpdateMatrix(block.id, { title: e.target.value })
                             }
                             placeholder="ej. Matriz de Tratamiento de Datos y Retención"
-                            className="w-full h-10 px-3 text-xs sm:text-sm rounded-md border border-gray-300 bg-white text-text-main focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35]"
+                            className="w-full h-10 px-3 text-xs sm:text-sm rounded-md border border-gray-300 bg-white text-text-main focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35] dark:border-gray-700 dark:bg-[#111827] dark:text-gray-50"
                           />
                         </div>
                         <div>
                           <label
                             htmlFor={`matrix-desc-${block.id}`}
-                            className="block text-xs font-semibold text-text-main mb-1"
+                            className="block text-xs font-semibold text-text-main mb-1 dark:text-gray-50"
                           >
                             Descripción / Criterio Normativo
                           </label>
@@ -1218,7 +1211,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                               handleUpdateMatrix(block.id, { description: e.target.value })
                             }
                             placeholder="ej. Estándar de Identidad Distrital / Ley 1581 de 2012"
-                            className="w-full h-10 px-3 text-xs sm:text-sm rounded-md border border-gray-300 bg-white text-text-main focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35]"
+                            className="w-full h-10 px-3 text-xs sm:text-sm rounded-md border border-gray-300 bg-white text-text-main focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35] dark:border-gray-700 dark:bg-[#111827] dark:text-gray-50"
                           />
                         </div>
                       </div>
@@ -1226,13 +1219,13 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                       {/* Filas de la matriz */}
                       <div className="space-y-2">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-semibold text-text-main">
+                          <span className="text-xs font-semibold text-text-main dark:text-gray-50">
                             Filas Registradas ({block.content.matrix?.rows?.length || 0})
                           </span>
                           <button
                             type="button"
                             onClick={() => handleAddMatrixRow(block.id)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-heading font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded border border-emerald-300 transition-colors"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-heading font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded border border-emerald-300 transition-colors dark:text-emerald-300 dark:bg-emerald-950/35"
                           >
                             <Plus className="w-3.5 h-3.5" />
                             <span>Añadir Fila</span>
@@ -1243,16 +1236,16 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                           {block.content.matrix?.rows?.map((row, rIdx) => (
                             <div
                               key={row.id || rIdx}
-                              className="p-3 rounded-md bg-gray-50 border border-gray-200 space-y-2"
+                              className="p-3 rounded-md bg-gray-50 border border-gray-200 space-y-2 dark:bg-[#111827] dark:border-gray-800"
                             >
                               <div className="flex items-center justify-between">
-                                <span className="text-[11px] font-bold text-gray-500 uppercase tracking-wider">
+                                <span className="text-[11px] font-bold text-gray-500 uppercase tracking-wider dark:text-gray-400">
                                   Fila {rIdx + 1}
                                 </span>
                                 <div className="flex items-center gap-2">
                                   <label
                                     htmlFor={`row-status-${block.id}-${row.id}`}
-                                    className="text-[11px] font-medium text-text-muted"
+                                    className="text-[11px] font-medium text-text-muted dark:text-gray-400"
                                   >
                                     Estado:
                                   </label>
@@ -1266,7 +1259,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                                         e.target.value as MatrixRow["status"],
                                       )
                                     }
-                                    className="h-7 px-2 text-xs rounded border border-gray-300 bg-white"
+                                    className="h-7 px-2 text-xs rounded border border-gray-300 bg-white dark:border-gray-700 dark:bg-[#111827]"
                                   >
                                     <option value="success">✅ Conforme / Permitido / Sí</option>
                                     <option value="error">❌ No / Prohibido / Crítico</option>
@@ -1276,7 +1269,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                                   <button
                                     type="button"
                                     onClick={() => handleRemoveMatrixRow(block.id, row.id)}
-                                    className="p-1 text-red-500 hover:text-red-700 hover:bg-red-50 rounded"
+                                    className="p-1 text-red-500 hover:text-red-700 hover:bg-red-50 rounded dark:hover:bg-rose-950/40"
                                     title="Eliminar fila"
                                   >
                                     <Trash2 className="w-3.5 h-3.5" />
@@ -1288,7 +1281,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                                   <div key={col.key}>
                                     <label
                                       htmlFor={`cell-${block.id}-${row.id}-${col.key}`}
-                                      className="block text-[10px] font-medium text-gray-500 mb-0.5"
+                                      className="block text-[10px] font-medium text-gray-500 mb-0.5 dark:text-gray-400"
                                     >
                                       {col.label}
                                     </label>
@@ -1304,7 +1297,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                                           e.target.value,
                                         )
                                       }
-                                      className="w-full h-8 px-2 text-xs rounded border border-gray-300 bg-white"
+                                      className="w-full h-8 px-2 text-xs rounded border border-gray-300 bg-white dark:border-gray-700 dark:bg-[#111827]"
                                     />
                                   </div>
                                 ))}
@@ -1315,20 +1308,20 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                       </div>
 
                       {/* Live Preview de la Matriz */}
-                      <div className="p-4 rounded-card bg-surface-container-low border border-emerald-200">
+                      <div className="p-4 rounded-card bg-surface-container-low border border-emerald-200 dark:bg-[#0F1623] dark:border-emerald-900/60">
                         <div className="mb-2">
                           <h6 className="font-heading font-bold text-xs text-emerald-900">
                             Vista Previa: {block.content.matrix?.title || "Matriz Técnica"}
                           </h6>
                           {block.content.matrix?.description && (
-                            <p className="text-[11px] text-text-muted">
+                            <p className="text-[11px] text-text-muted dark:text-gray-400">
                               {block.content.matrix.description}
                             </p>
                           )}
                         </div>
-                        <div className="overflow-x-auto rounded-md border border-gray-200 bg-white">
+                        <div className="overflow-x-auto rounded-md border border-gray-200 bg-white dark:border-gray-800 dark:bg-[#111827]">
                           <table className="w-full text-left text-xs">
-                            <thead className="bg-gray-50 border-b border-gray-200 font-heading font-bold text-gray-700">
+                            <thead className="bg-gray-50 border-b border-gray-200 font-heading font-bold text-gray-700 dark:bg-[#111827] dark:border-gray-800 dark:text-gray-300">
                               <tr>
                                 {block.content.matrix?.columns?.map((col) => (
                                   <th key={col.key} className="px-3 py-2">
@@ -1338,32 +1331,32 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                                 <th className="px-3 py-2 text-right">Estado</th>
                               </tr>
                             </thead>
-                            <tbody className="divide-y divide-gray-100">
+                            <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
                               {block.content.matrix?.rows?.map((row, rIdx) => (
-                                <tr key={row.id || rIdx} className="hover:bg-gray-50/50">
+                                <tr key={row.id || rIdx} className="hover:bg-gray-50/50 dark:hover:bg-gray-800">
                                   {block.content.matrix?.columns?.map((col) => (
-                                    <td key={col.key} className="px-3 py-2 text-text-main">
+                                    <td key={col.key} className="px-3 py-2 text-text-main dark:text-gray-50">
                                       {row.cells[col.key] || "—"}
                                     </td>
                                   ))}
                                   <td className="px-3 py-2 text-right">
                                     {row.status === "success" && (
-                                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[5px] bg-emerald-50 text-emerald-700 font-medium text-[11px]">
+                                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[5px] bg-emerald-50 text-emerald-700 font-medium text-[11px] dark:bg-emerald-950/35 dark:text-emerald-300">
                                         <Check className="w-3 h-3" /> Conforme
                                       </span>
                                     )}
                                     {row.status === "error" && (
-                                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[5px] bg-red-50 text-red-700 font-medium text-[11px]">
+                                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[5px] bg-red-50 text-red-700 font-medium text-[11px] dark:bg-rose-950/40 dark:text-rose-300">
                                         <X className="w-3 h-3" /> Restringido
                                       </span>
                                     )}
                                     {row.status === "warning" && (
-                                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[5px] bg-amber-50 text-amber-700 font-medium text-[11px]">
+                                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[5px] bg-amber-50 text-amber-700 font-medium text-[11px] dark:bg-amber-950/35 dark:text-amber-300">
                                         <AlertTriangle className="w-3 h-3" /> Condicional
                                       </span>
                                     )}
                                     {(!row.status || row.status === "neutral") && (
-                                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[5px] bg-gray-100 text-gray-600 font-medium text-[11px]">
+                                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[5px] bg-gray-100 text-gray-600 font-medium text-[11px] dark:bg-gray-800 dark:text-gray-400">
                                         N/A
                                       </span>
                                     )}
@@ -1384,23 +1377,23 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
       )}
 
       {/* Botonera para agregar nuevos bloques */}
-      <div className="p-4 rounded-card bg-surface-container-low border border-dashed border-gray-300 flex flex-col sm:flex-row items-center justify-between gap-3">
-        <span className="text-xs font-heading font-bold text-text-muted">
+      <div className="p-4 rounded-card bg-surface-container-low border border-dashed border-gray-300 flex flex-col sm:flex-row items-center justify-between gap-3 dark:bg-[#0F1623] dark:border-gray-700">
+        <span className="text-xs font-heading font-bold text-text-muted dark:text-gray-400">
           Añadir nuevo bloque de contenido:
         </span>
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => handleAddBlock("texto")}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white hover:bg-gray-50 border border-gray-300 text-xs font-heading font-semibold text-text-main shadow-2xs transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white hover:bg-gray-50 border border-gray-300 text-xs font-heading font-semibold text-text-main shadow-2xs transition-colors dark:bg-[#111827] dark:hover:bg-gray-800 dark:border-gray-700 dark:text-gray-50"
           >
-            <Type className="w-3.5 h-3.5 text-primary" />
+            <Type className="w-3.5 h-3.5 text-primary dark:text-[#F43F5E]" />
             <span>+ Texto WYSIWYG</span>
           </button>
           <button
             type="button"
             onClick={() => handleAddBlock("codigo")}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white hover:bg-gray-50 border border-gray-300 text-xs font-heading font-semibold text-text-main shadow-2xs transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white hover:bg-gray-50 border border-gray-300 text-xs font-heading font-semibold text-text-main shadow-2xs transition-colors dark:bg-[#111827] dark:hover:bg-gray-800 dark:border-gray-700 dark:text-gray-50"
           >
             <Code2 className="w-3.5 h-3.5 text-tertiary" />
             <span>+ Código</span>
@@ -1408,7 +1401,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
           <button
             type="button"
             onClick={() => handleAddBlock("componente")}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white hover:bg-gray-50 border border-gray-300 text-xs font-heading font-semibold text-text-main shadow-2xs transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white hover:bg-gray-50 border border-gray-300 text-xs font-heading font-semibold text-text-main shadow-2xs transition-colors dark:bg-[#111827] dark:hover:bg-gray-800 dark:border-gray-700 dark:text-gray-50"
           >
             <Layers className="w-3.5 h-3.5 text-purple-600" />
             <span>+ Componente UI</span>
@@ -1416,7 +1409,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
           <button
             type="button"
             onClick={() => handleAddBlock("alerta")}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white hover:bg-gray-50 border border-gray-300 text-xs font-heading font-semibold text-text-main shadow-2xs transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white hover:bg-gray-50 border border-gray-300 text-xs font-heading font-semibold text-text-main shadow-2xs transition-colors dark:bg-[#111827] dark:hover:bg-gray-800 dark:border-gray-700 dark:text-gray-50"
           >
             <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
             <span>+ Alerta</span>
@@ -1424,7 +1417,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
           <button
             type="button"
             onClick={() => handleAddBlock("diagram")}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white hover:bg-gray-50 border border-gray-300 text-xs font-heading font-semibold text-text-main shadow-2xs transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white hover:bg-gray-50 border border-gray-300 text-xs font-heading font-semibold text-text-main shadow-2xs transition-colors dark:bg-[#111827] dark:hover:bg-gray-800 dark:border-gray-700 dark:text-gray-50"
           >
             <Network className="w-3.5 h-3.5 text-blue-600" />
             <span>+ Diagrama / Arquitectura</span>
@@ -1432,7 +1425,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
           <button
             type="button"
             onClick={() => handleAddBlock("matrix")}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white hover:bg-gray-50 border border-gray-300 text-xs font-heading font-semibold text-text-main shadow-2xs transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white hover:bg-gray-50 border border-gray-300 text-xs font-heading font-semibold text-text-main shadow-2xs transition-colors dark:bg-[#111827] dark:hover:bg-gray-800 dark:border-gray-700 dark:text-gray-50"
           >
             <Table className="w-3.5 h-3.5 text-emerald-600" />
             <span>+ Matriz / Tabla Técnica</span>

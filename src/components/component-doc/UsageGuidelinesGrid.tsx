@@ -5,15 +5,15 @@ export const UsageGuidelinesGrid: React.FC = () => {
     <section aria-labelledby="guidelines-heading" className="flex flex-col gap-4">
       <div>
         <h3
-          className="font-heading text-xl sm:text-2xl font-bold text-on-surface flex items-center gap-2"
+          className="font-heading text-xl sm:text-2xl font-bold text-on-surface flex items-center gap-2 dark:text-gray-50"
           id="guidelines-heading"
         >
-          <span className="material-symbols-outlined text-primary text-[24px]" aria-hidden="true">
+          <span className="material-symbols-outlined text-primary text-[24px] dark:text-[#F43F5E]" aria-hidden="true">
             rule
           </span>
           Pautas de Uso: Cuándo usar y cuándo NO usar
         </h3>
-        <p className="text-xs sm:text-sm text-on-surface-variant mt-1">
+        <p className="text-xs sm:text-sm text-on-surface-variant mt-1 dark:text-gray-400">
           Directrices oficiales para diseñadores de experiencia y desarrolladores de soluciones
           tecnológicas distritales.
         </p>
@@ -22,7 +22,7 @@ export const UsageGuidelinesGrid: React.FC = () => {
       {/* 2 Columnas Simétricas (Do's & Don'ts) */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* DO: Columna Verde Recomendada */}
-        <div className="bg-surface-container-lowest rounded-[15px] p-5 sm:p-6 border border-surface-container-high border-t-4 border-t-[#1B7A2E] shadow-xs flex flex-col justify-between">
+        <div className="bg-surface-container-lowest rounded-[15px] p-5 sm:p-6 border border-surface-container-high border-t-4 border-t-[#1B7A2E] shadow-xs flex flex-col justify-between dark:bg-[#111827] dark:border-gray-800">
           <div>
             <div className="flex items-center gap-2.5 mb-4 text-[#1B7A2E]">
               <span className="w-8 h-8 rounded-full bg-[#EAF5EC] flex items-center justify-center shrink-0">
@@ -33,12 +33,12 @@ export const UsageGuidelinesGrid: React.FC = () => {
                   check
                 </span>
               </span>
-              <h4 className="font-heading text-base sm:text-lg font-bold text-on-surface">
+              <h4 className="font-heading text-base sm:text-lg font-bold text-on-surface dark:text-gray-50">
                 Cuándo SÍ usarlo (Recomendado)
               </h4>
             </div>
 
-            <ul className="flex flex-col gap-3 text-xs sm:text-sm text-on-surface">
+            <ul className="flex flex-col gap-3 text-xs sm:text-sm text-on-surface dark:text-gray-50">
               <li className="flex items-start gap-2.5">
                 <span
                   className="material-symbols-outlined text-[#1B7A2E] text-[18px] shrink-0 mt-0.5"
@@ -90,7 +90,7 @@ export const UsageGuidelinesGrid: React.FC = () => {
             </ul>
           </div>
 
-          <div className="mt-5 pt-3 border-t border-surface-container-high text-xs text-[#1B7A2E] font-semibold flex items-center gap-1.5">
+          <div className="mt-5 pt-3 border-t border-surface-container-high text-xs text-[#1B7A2E] font-semibold flex items-center gap-1.5 dark:border-gray-800">
             <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
               task_alt
             </span>
@@ -99,7 +99,7 @@ export const UsageGuidelinesGrid: React.FC = () => {
         </div>
 
         {/* DON'T: Columna Roja Errores Frecuentes */}
-        <div className="bg-surface-container-lowest rounded-[15px] p-5 sm:p-6 border border-surface-container-high border-t-4 border-t-primary-container shadow-xs flex flex-col justify-between">
+        <div className="bg-surface-container-lowest rounded-[15px] p-5 sm:p-6 border border-surface-container-high border-t-4 border-t-primary-container shadow-xs flex flex-col justify-between dark:bg-[#111827] dark:border-gray-800">
           <div>
             <div className="flex items-center gap-2.5 mb-4 text-primary-container">
               <span className="w-8 h-8 rounded-full bg-[#FAE7EB] flex items-center justify-center shrink-0">
@@ -110,12 +110,12 @@ export const UsageGuidelinesGrid: React.FC = () => {
                   close
                 </span>
               </span>
-              <h4 className="font-heading text-base sm:text-lg font-bold text-on-surface">
+              <h4 className="font-heading text-base sm:text-lg font-bold text-on-surface dark:text-gray-50">
                 Cuándo NO usarlo (Errores Frecuentes)
               </h4>
             </div>
 
-            <ul className="flex flex-col gap-3 text-xs sm:text-sm text-on-surface">
+            <ul className="flex flex-col gap-3 text-xs sm:text-sm text-on-surface dark:text-gray-50">
               <li className="flex items-start gap-2.5">
                 <span
                   className="material-symbols-outlined text-primary-container text-[18px] shrink-0 mt-0.5"
@@ -167,7 +167,7 @@ export const UsageGuidelinesGrid: React.FC = () => {
             </ul>
           </div>
 
-          <div className="mt-5 pt-3 border-t border-surface-container-high text-xs text-primary font-semibold flex items-center gap-1.5">
+          <div className="mt-5 pt-3 border-t border-surface-container-high text-xs text-primary font-semibold flex items-center gap-1.5 dark:text-[#F43F5E] dark:border-gray-800">
             <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
               warning
             </span>

@@ -217,8 +217,8 @@ export const DropdownSearchDemo = () => {
 
   return (
     <div className="flex flex-col gap-1.5 w-full max-w-md">
-      <label htmlFor={buttonId} className="font-body text-[18px] font-medium text-[#1B1C1C]">
-        Localidad de Bogotá <span className="text-primary">*</span>
+      <label htmlFor={buttonId} className="font-body text-[18px] font-medium text-[#1B1C1C] dark:text-gray-50">
+        Localidad de Bogotá <span className="text-primary dark:text-[#F43F5E]">*</span>
       </label>
 
       <div className="relative">
@@ -230,12 +230,12 @@ export const DropdownSearchDemo = () => {
           aria-haspopup="listbox"
           aria-controls={listboxId}
           onClick={() => setIsOpen(!isOpen)}
-          className="h-[40px] sm:h-[44px] w-full bg-white border border-[#B0B0B0] rounded-[5px] px-4 flex items-center justify-between text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0049AE] focus-visible:ring-offset-2"
+          className="h-[40px] sm:h-[44px] w-full bg-white border border-[#B0B0B0] rounded-[5px] px-4 flex items-center justify-between text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0049AE] focus-visible:ring-offset-2 dark:bg-[#111827]"
         >
           <span className={selected ? 'text-[#1B1C1C] font-medium' : 'text-[#8A8A8A]'}>
             {selected || 'Selecciona una localidad'}
           </span>
-          <div className="w-[17px] h-[17px] rounded-full bg-[#FAB62D] flex items-center justify-center text-[#1B1C1C] shrink-0">
+          <div className="w-[17px] h-[17px] rounded-full bg-[#FAB62D] flex items-center justify-center text-[#1B1C1C] shrink-0 dark:text-gray-50">
             <ChevronDown className="w-3 h-3 stroke-[2.5]" />
           </div>
         </button>
@@ -244,10 +244,10 @@ export const DropdownSearchDemo = () => {
           <div
             id={listboxId}
             role="listbox"
-            className="absolute left-0 right-0 top-full mt-1 bg-white border border-[#B0B0B0] rounded-[5px] shadow-lg z-30 overflow-hidden flex flex-col"
+            className="absolute left-0 right-0 top-full mt-1 bg-white border border-[#B0B0B0] rounded-[5px] shadow-lg z-30 overflow-hidden flex flex-col dark:bg-[#111827]"
           >
             {/* Input de Búsqueda Tipo Typeahead */}
-            <div className="p-2 border-b border-[#E5E7EB] flex items-center gap-2 bg-[#FAF9F5]">
+            <div className="p-2 border-b border-[#E5E7EB] flex items-center gap-2 bg-[#FAF9F5] dark:border-gray-800">
               <Search className="w-4 h-4 text-[#8A8A8A] shrink-0" />
               <input
                 ref={searchInputRef}
@@ -255,7 +255,7 @@ export const DropdownSearchDemo = () => {
                 placeholder="Buscar localidad..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full text-xs font-body bg-transparent outline-none text-[#1B1C1C]"
+                className="w-full text-xs font-body bg-transparent outline-none text-[#1B1C1C] dark:text-gray-50"
               />
             </div>
 
@@ -308,7 +308,7 @@ export const DropdownErrorDemo = () => {
   return (
     <div className="flex flex-col gap-1.5 w-full max-w-md">
       <label htmlFor={buttonId} className="font-body text-[18px] font-medium text-[#BA1A1A]">
-        Sede de atención presencial <span className="text-primary">*</span>
+        Sede de atención presencial <span className="text-primary dark:text-[#F43F5E]">*</span>
       </label>
 
       <div className="relative">
@@ -320,7 +320,7 @@ export const DropdownErrorDemo = () => {
           aria-invalid="true"
           aria-describedby={errorId}
           onClick={() => setIsOpen(!isOpen)}
-          className="h-[44px] w-full bg-white border-2 border-[#BA1A1A] rounded-[5px] px-4 flex items-center justify-between text-left text-[#BA1A1A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0049AE]"
+          className="h-[44px] w-full bg-white border-2 border-[#BA1A1A] rounded-[5px] px-4 flex items-center justify-between text-left text-[#BA1A1A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0049AE] dark:bg-[#111827]"
         >
           <span>{selected || 'Selecciona una sede'}</span>
           <div className="flex items-center gap-1.5">
@@ -361,8 +361,8 @@ export const DropdownBasicDemo = () => {
 
   return (
     <div className="flex flex-col gap-1.5 w-full max-w-md">
-      <label htmlFor={buttonId} className="font-body text-[18px] font-medium text-[#1B1C1C]">
-        Trámite requerido <span className="text-primary">*</span>
+      <label htmlFor={buttonId} className="font-body text-[18px] font-medium text-[#1B1C1C] dark:text-gray-50">
+        Trámite requerido <span className="text-primary dark:text-[#F43F5E]">*</span>
       </label>
 
       <div className="relative">
@@ -374,12 +374,12 @@ export const DropdownBasicDemo = () => {
           aria-haspopup="listbox"
           aria-controls={listboxId}
           onClick={() => setIsOpen(!isOpen)}
-          className="h-[40px] sm:h-[44px] w-full bg-white border border-[#B0B0B0] rounded-[5px] px-4 flex items-center justify-between text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0049AE] focus-visible:ring-offset-2"
+          className="h-[40px] sm:h-[44px] w-full bg-white border border-[#B0B0B0] rounded-[5px] px-4 flex items-center justify-between text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0049AE] focus-visible:ring-offset-2 dark:bg-[#111827]"
         >
           <span className={selected ? 'text-[#1B1C1C] font-medium' : 'text-[#8A8A8A]'}>
             {selected || 'Selecciona un trámite'}
           </span>
-          <div className="w-[17px] h-[17px] rounded-full bg-[#FAB62D] flex items-center justify-center text-[#1B1C1C] shrink-0">
+          <div className="w-[17px] h-[17px] rounded-full bg-[#FAB62D] flex items-center justify-center text-[#1B1C1C] shrink-0 dark:text-gray-50">
             <ChevronDown className="w-3 h-3 stroke-[2.5]" />
           </div>
         </button>
@@ -388,7 +388,7 @@ export const DropdownBasicDemo = () => {
           <div
             id={listboxId}
             role="listbox"
-            className="absolute left-0 right-0 top-full mt-1 bg-white border border-[#B0B0B0] rounded-[5px] shadow-lg z-30 overflow-hidden"
+            className="absolute left-0 right-0 top-full mt-1 bg-white border border-[#B0B0B0] rounded-[5px] shadow-lg z-30 overflow-hidden dark:bg-[#111827]"
           >
             {OPCIONES.map((opt) => (
               <button
@@ -533,7 +533,7 @@ export const DropdownBasicDemo = () => {
   return (
     <div className="flex flex-col gap-8 w-full">
       {/* 1. SELECTOR DE VARIANTES */}
-      <div className="flex items-center justify-between border-b border-surface-container-high pb-4 gap-4 flex-wrap">
+      <div className="flex items-center justify-between border-b border-surface-container-high pb-4 gap-4 flex-wrap dark:border-gray-800">
         <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
           {[
             { id: "basico", label: "Dropdown Básico" },
@@ -563,8 +563,8 @@ export const DropdownBasicDemo = () => {
               }}
               className={`px-3 py-1.5 rounded-[5px] text-xs font-heading font-semibold transition-all whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0049AE] ${
                 variant === item.id
-                  ? "bg-primary text-white shadow-xs"
-                  : "bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                  ? "bg-primary text-white shadow-xs dark:bg-[#E11D48]"
+                  : "bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface dark:bg-[#111827] dark:text-gray-400 dark:hover:text-gray-50"
               }`}
             >
               {item.label}
@@ -575,7 +575,7 @@ export const DropdownBasicDemo = () => {
         <button
           type="button"
           onClick={resetPlayground}
-          className="flex items-center gap-1.5 text-xs font-body font-medium text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0049AE] px-2 py-1 rounded"
+          className="flex items-center gap-1.5 text-xs font-body font-medium text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0049AE] px-2 py-1 rounded dark:text-gray-400"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           <span>Restablecer</span>
@@ -592,7 +592,7 @@ export const DropdownBasicDemo = () => {
               <label
                 htmlFor={buttonId}
                 className={`font-body text-[18px] font-medium leading-[24px] ${
-                  isCurrentError ? "text-[#BA1A1A]" : "text-[#1B1C1C]"
+                  isCurrentError ? "text-[#BA1A1A]" : "text-[#1B1C1C] dark:text-gray-50"
                 }`}
               >
                 {variant === "busqueda"
@@ -601,7 +601,7 @@ export const DropdownBasicDemo = () => {
                     ? "Sector de Interés Distrital"
                     : "Trámite Distrital Solicitado"}
                 {isRequired && (
-                  <span className="text-primary ml-1" aria-hidden="true">
+                  <span className="text-primary ml-1 dark:text-[#F43F5E]" aria-hidden="true">
                     *
                   </span>
                 )}
@@ -629,12 +629,12 @@ export const DropdownBasicDemo = () => {
                 onKeyDown={handleKeyDown}
                 className={`h-[40px] sm:h-[44px] w-full rounded-[5px] px-4 flex items-center justify-between text-left transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0049AE] focus-visible:ring-offset-2 ${
                   isCurrentDisabled
-                    ? "bg-[#E4E2E1] border border-[#B0B0B0] text-[#8A8A8A] cursor-not-allowed"
+                    ? "bg-[#E4E2E1] border border-[#B0B0B0] text-[#8A8A8A] cursor-not-allowed dark:bg-gray-800"
                     : isCurrentError
-                      ? "bg-white border-2 border-[#BA1A1A] text-[#BA1A1A]"
+                      ? "bg-white border-2 border-[#BA1A1A] text-[#BA1A1A] dark:bg-[#111827]"
                       : isOpen
-                        ? "bg-white border-2 border-[#FAB62D] rounded-b-none text-[#1B1C1C] shadow-sm"
-                        : "bg-white border border-[#B0B0B0] text-[#1B1C1C] hover:border-[#8A8A8A] shadow-xs"
+                        ? "bg-white border-2 border-[#FAB62D] rounded-b-none text-[#1B1C1C] shadow-sm dark:bg-[#111827] dark:text-gray-50"
+                        : "bg-white border border-[#B0B0B0] text-[#1B1C1C] hover:border-[#8A8A8A] shadow-xs dark:bg-[#111827] dark:text-gray-50"
                 }`}
               >
                 <div className="flex items-center gap-2 truncate">
@@ -646,7 +646,7 @@ export const DropdownBasicDemo = () => {
                   <span
                     className={`font-body text-[16px] truncate ${
                       selectedValue
-                        ? "text-[#1B1C1C] font-normal"
+                        ? "text-[#1B1C1C] font-normal dark:text-gray-50"
                         : isCurrentError
                           ? "text-[#BA1A1A]"
                           : "text-[#8A8A8A]"
@@ -669,7 +669,7 @@ export const DropdownBasicDemo = () => {
                         ? "bg-[#C4C7C5] text-[#747775]"
                         : isCurrentError
                           ? "bg-[#BA1A1A] text-white"
-                          : "bg-[#FAB62D] text-[#1B1C1C]"
+                          : "bg-[#FAB62D] text-[#1B1C1C] dark:text-gray-50"
                     } ${isOpen ? "rotate-180" : ""}`}
                   >
                     <ChevronDown className="w-3 h-3 stroke-[2.5]" />
@@ -684,11 +684,11 @@ export const DropdownBasicDemo = () => {
                   role="listbox"
                   aria-label="Opciones disponibles"
                   tabIndex={-1}
-                  className="absolute left-0 right-0 top-full bg-white border border-[#B0B0B0] border-t-0 rounded-b-[5px] shadow-lg z-30 flex flex-col overflow-hidden text-sm"
+                  className="absolute left-0 right-0 top-full bg-white border border-[#B0B0B0] border-t-0 rounded-b-[5px] shadow-lg z-30 flex flex-col overflow-hidden text-sm dark:bg-[#111827]"
                 >
                   {/* Buscador Integrado si es Typeahead */}
                   {variant === "busqueda" && (
-                    <div className="p-2 border-b border-[#E5E7EB] bg-[#FAF9F5] flex items-center gap-2">
+                    <div className="p-2 border-b border-[#E5E7EB] bg-[#FAF9F5] flex items-center gap-2 dark:border-gray-800">
                       <Search className="w-4 h-4 text-[#8A8A8A] shrink-0" />
                       <input
                         ref={searchInputRef}
@@ -699,7 +699,7 @@ export const DropdownBasicDemo = () => {
                           setSearchQuery(e.target.value);
                           setFocusedIndex(0);
                         }}
-                        className="w-full text-xs font-body bg-transparent outline-none text-[#1B1C1C]"
+                        className="w-full text-xs font-body bg-transparent outline-none text-[#1B1C1C] dark:text-gray-50"
                       />
                       {searchQuery && (
                         <button
@@ -717,7 +717,7 @@ export const DropdownBasicDemo = () => {
                   {/* Lista de Opciones */}
                   <div className="max-h-56 overflow-y-auto no-scrollbar">
                     {filteredOptions.length === 0 ? (
-                      <div className="p-4 text-center text-xs font-body text-on-surface-variant">
+                      <div className="p-4 text-center text-xs font-body text-on-surface-variant dark:text-gray-400">
                         No se encontraron opciones para "{searchQuery}".
                       </div>
                     ) : (
@@ -741,8 +741,8 @@ export const DropdownBasicDemo = () => {
                               isSelected
                                 ? "bg-[#FFF8EA] text-[#694C13] font-bold border-l-4 border-[#FAB62D]"
                                 : isFocused
-                                  ? "bg-[#F5F5F5] text-[#1B1C1C]"
-                                  : "text-[#1B1C1C] hover:bg-[#FFF8EA]"
+                                  ? "bg-[#F5F5F5] text-[#1B1C1C] dark:text-gray-50"
+                                  : "text-[#1B1C1C] hover:bg-[#FFF8EA] dark:text-gray-50"
                             }`}
                           >
                             <div className="flex items-center gap-2.5">
@@ -777,12 +777,12 @@ export const DropdownBasicDemo = () => {
         </div>
 
         {/* Panel de Controles / Modificadores */}
-        <div className="lg:col-span-4 bg-surface-container-lowest border border-surface-container-high rounded-[15px] p-6 flex flex-col gap-6 shadow-xs">
-          <div className="border-b border-surface-container-high pb-3">
-            <h4 className="font-heading text-sm font-bold text-on-surface">
+        <div className="lg:col-span-4 bg-surface-container-lowest border border-surface-container-high rounded-[15px] p-6 flex flex-col gap-6 shadow-xs dark:bg-[#111827] dark:border-gray-800">
+          <div className="border-b border-surface-container-high pb-3 dark:border-gray-800">
+            <h4 className="font-heading text-sm font-bold text-on-surface dark:text-gray-50">
               Modificadores del Dropdown
             </h4>
-            <p className="font-body text-xs text-on-surface-variant">
+            <p className="font-body text-xs text-on-surface-variant dark:text-gray-400">
               Simula condiciones de formulario en tiempo real.
             </p>
           </div>
@@ -790,34 +790,34 @@ export const DropdownBasicDemo = () => {
           <div className="flex flex-col gap-4 text-xs font-body">
             {/* Switch Requerido */}
             <label className="flex items-center justify-between cursor-pointer">
-              <span className="text-on-surface font-medium">Campo Requerido (*)</span>
+              <span className="text-on-surface font-medium dark:text-gray-50">Campo Requerido (*)</span>
               <input
                 type="checkbox"
                 checked={isRequired}
                 onChange={(e) => setIsRequired(e.target.checked)}
-                className="w-4 h-4 rounded text-primary focus:ring-primary accent-[#CC0E35]"
+                className="w-4 h-4 rounded text-primary focus:ring-primary accent-[#CC0E35] dark:text-[#F43F5E]"
               />
             </label>
 
             {/* Switch Deshabilitado */}
             <label className="flex items-center justify-between cursor-pointer">
-              <span className="text-on-surface font-medium">Estado Inactivo (Disabled)</span>
+              <span className="text-on-surface font-medium dark:text-gray-50">Estado Inactivo (Disabled)</span>
               <input
                 type="checkbox"
                 checked={isCurrentDisabled}
                 onChange={(e) => setIsDisabled(e.target.checked)}
-                className="w-4 h-4 rounded text-primary focus:ring-primary accent-[#CC0E35]"
+                className="w-4 h-4 rounded text-primary focus:ring-primary accent-[#CC0E35] dark:text-[#F43F5E]"
               />
             </label>
 
             {/* Switch Texto de Ayuda */}
             <label className="flex items-center justify-between cursor-pointer">
-              <span className="text-on-surface font-medium">Mostrar Texto Inferior (12px)</span>
+              <span className="text-on-surface font-medium dark:text-gray-50">Mostrar Texto Inferior (12px)</span>
               <input
                 type="checkbox"
                 checked={showHelper}
                 onChange={(e) => setShowHelper(e.target.checked)}
-                className="w-4 h-4 rounded text-primary focus:ring-primary accent-[#CC0E35]"
+                className="w-4 h-4 rounded text-primary focus:ring-primary accent-[#CC0E35] dark:text-[#F43F5E]"
               />
             </label>
 
@@ -828,21 +828,21 @@ export const DropdownBasicDemo = () => {
                 type="checkbox"
                 checked={isCurrentError}
                 onChange={(e) => setForceError(e.target.checked)}
-                className="w-4 h-4 rounded text-primary focus:ring-primary accent-[#BA1A1A]"
+                className="w-4 h-4 rounded text-primary focus:ring-primary accent-[#BA1A1A] dark:text-[#F43F5E]"
               />
             </label>
           </div>
 
           {/* Información del Estado Actual */}
-          <div className="p-3 rounded-[8px] bg-surface-container border border-surface-container-high text-[11px] font-mono flex flex-col gap-1">
-            <span className="text-on-surface-variant font-semibold">Telemetría de Estado:</span>
-            <div className="text-on-surface truncate">
+          <div className="p-3 rounded-[8px] bg-surface-container border border-surface-container-high text-[11px] font-mono flex flex-col gap-1 dark:bg-[#111827] dark:border-gray-800">
+            <span className="text-on-surface-variant font-semibold dark:text-gray-400">Telemetría de Estado:</span>
+            <div className="text-on-surface truncate dark:text-gray-50">
               Valor: <span className="font-bold">{selectedValue || '""'}</span>
             </div>
-            <div className="text-on-surface">
+            <div className="text-on-surface dark:text-gray-50">
               Abierto: <span className="font-bold">{isOpen ? "true" : "false"}</span>
             </div>
-            <div className="text-on-surface">
+            <div className="text-on-surface dark:text-gray-50">
               Válido: <span className="font-bold">{!isCurrentError ? "true" : "false"}</span>
             </div>
           </div>
@@ -850,15 +850,15 @@ export const DropdownBasicDemo = () => {
       </div>
 
       {/* 3. VISOR DE CÓDIGO FUENTE (REACT / HTML / CSS) */}
-      <div className="bg-surface-container-lowest border border-surface-container-high rounded-[15px] overflow-hidden shadow-xs">
+      <div className="bg-surface-container-lowest border border-surface-container-high rounded-[15px] overflow-hidden shadow-xs dark:bg-[#111827] dark:border-gray-800">
         {/* Cabecera del Visor */}
-        <div className="bg-[#1B1C1C] text-white px-6 py-3 flex items-center justify-between border-b border-surface-container-highest">
+        <div className="bg-[#1B1C1C] text-white px-6 py-3 flex items-center justify-between border-b border-surface-container-highest dark:border-gray-700">
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setCodeTab("react")}
               className={`px-3 py-1 rounded text-xs font-mono font-medium transition-colors ${
-                codeTab === "react" ? "bg-primary text-white" : "text-gray-400 hover:text-white"
+                codeTab === "react" ? "bg-primary text-white dark:bg-[#E11D48]" : "text-gray-400 hover:text-white"
               }`}
             >
               React / Next.js
@@ -867,7 +867,7 @@ export const DropdownBasicDemo = () => {
               type="button"
               onClick={() => setCodeTab("html")}
               className={`px-3 py-1 rounded text-xs font-mono font-medium transition-colors ${
-                codeTab === "html" ? "bg-primary text-white" : "text-gray-400 hover:text-white"
+                codeTab === "html" ? "bg-primary text-white dark:bg-[#E11D48]" : "text-gray-400 hover:text-white"
               }`}
             >
               HTML WAI-ARIA
@@ -876,7 +876,7 @@ export const DropdownBasicDemo = () => {
               type="button"
               onClick={() => setCodeTab("css")}
               className={`px-3 py-1 rounded text-xs font-mono font-medium transition-colors ${
-                codeTab === "css" ? "bg-primary text-white" : "text-gray-400 hover:text-white"
+                codeTab === "css" ? "bg-primary text-white dark:bg-[#E11D48]" : "text-gray-400 hover:text-white"
               }`}
             >
               Tokens Tailwind
@@ -894,7 +894,7 @@ export const DropdownBasicDemo = () => {
                     : getGeneratedCssCode();
               handleCopyCode(code);
             }}
-            className="flex items-center gap-1.5 text-xs font-mono text-gray-300 hover:text-white bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded transition-colors focus:outline-none focus:ring-2 focus:ring-primary"
+            className="flex items-center gap-1.5 text-xs font-mono text-gray-300 hover:text-white bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded transition-colors focus:outline-none focus:ring-2 focus:ring-primary dark:bg-[#111827]/95"
           >
             {copied ? (
               <>

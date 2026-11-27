@@ -99,14 +99,14 @@ export const Kyc4StepsWizard: React.FC = () => {
   ];
 
   return (
-    <div className="w-full overflow-hidden rounded-[8px] border border-[#E5E7EB] bg-white font-body">
+    <div className="w-full overflow-hidden rounded-[8px] border border-[#E5E7EB] bg-white font-body dark:border-gray-800 dark:bg-[#111827]">
       {/* Cabecera compacta */}
-      <div className="flex flex-col justify-between gap-3 border-b border-[#E5E7EB] bg-[#F8F9FA] p-4 sm:flex-row sm:items-center sm:px-5">
+      <div className="flex flex-col justify-between gap-3 border-b border-[#E5E7EB] bg-[#F8F9FA] p-4 sm:flex-row sm:items-center sm:px-5 dark:border-gray-800 dark:bg-[#111827]">
         <div>
-          <p className="font-mono text-[11px] font-semibold text-gray-500 uppercase">
+          <p className="font-mono text-[11px] font-semibold text-gray-500 uppercase dark:text-gray-400">
             Flujo de Enrolamiento · Guía 1.5
           </p>
-          <h3 className="mt-0.5 font-heading text-base font-bold text-[#1E1E1E]">
+          <h3 className="mt-0.5 font-heading text-base font-bold text-[#1E1E1E] dark:text-gray-50">
             Simulador interactivo de verificación en 4 pasos
           </h3>
         </div>
@@ -117,15 +117,15 @@ export const Kyc4StepsWizard: React.FC = () => {
             setCurrentStep(1);
             setSubstepExecution({ isRunning: false, completed: 0 });
           }}
-          className="inline-flex min-h-[38px] items-center gap-1.5 self-start rounded-[5px] border border-[#E5E7EB] bg-white px-3 py-1.5 font-heading text-xs font-semibold text-[#1E1E1E] transition-colors hover:bg-[#F8F9FA] sm:self-auto"
+          className="inline-flex min-h-[38px] items-center gap-1.5 self-start rounded-[5px] border border-[#E5E7EB] bg-white px-3 py-1.5 font-heading text-xs font-semibold text-[#1E1E1E] transition-colors hover:bg-[#F8F9FA] sm:self-auto dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50 dark:hover:bg-gray-800"
         >
-          <RefreshCw className="h-3.5 w-3.5 text-[#CC0E35]" aria-hidden="true" />
+          <RefreshCw className="h-3.5 w-3.5 text-[#CC0E35] dark:text-[#F43F5E]" aria-hidden="true" />
           <span>Reiniciar</span>
         </button>
       </div>
 
       {/* Selector de pasos */}
-      <div className="border-b border-[#E5E7EB] bg-white px-4 py-3 sm:px-5">
+      <div className="border-b border-[#E5E7EB] bg-white px-4 py-3 sm:px-5 dark:border-gray-800 dark:bg-[#111827]">
         <nav aria-label="Progreso de verificación de identidad">
           <ol className="grid grid-cols-2 gap-2 lg:grid-cols-4">
             {steps.map((s) => {
@@ -139,17 +139,17 @@ export const Kyc4StepsWizard: React.FC = () => {
                     aria-current={isCurrent ? "step" : undefined}
                     className={`flex w-full items-center gap-2.5 rounded-[6px] border p-2.5 text-left transition-colors ${
                       isCurrent
-                        ? "border-[#CC0E35] bg-white text-[#1E1E1E]"
-                        : "border-[#E5E7EB] bg-[#F8F9FA] text-gray-600 hover:text-[#1E1E1E]"
+                        ? "border-[#CC0E35] bg-white text-[#1E1E1E] dark:border-[#F43F5E] dark:bg-[#111827] dark:text-gray-50"
+                        : "border-[#E5E7EB] bg-[#F8F9FA] text-gray-600 hover:text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-400 dark:hover:text-gray-50"
                     }`}
                   >
                     <span
                       className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold ${
                         isCurrent
-                          ? "bg-[#CC0E35] text-white"
+                          ? "bg-[#CC0E35] text-white dark:bg-[#E11D48]"
                           : isDone
                             ? "bg-[#1E1E1E] text-white"
-                            : "bg-[#E5E7EB] text-[#1E1E1E]"
+                            : "bg-[#E5E7EB] text-[#1E1E1E] dark:text-gray-50"
                       }`}
                     >
                       {isDone ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : s.num}
@@ -167,12 +167,12 @@ export const Kyc4StepsWizard: React.FC = () => {
       <div className="p-4 sm:p-5">
         {currentStep === 1 && (
           <div className="space-y-4">
-            <div className="flex flex-col justify-between gap-3 rounded-[6px] border border-[#E5E7EB] bg-[#F8F9FA] p-3.5 sm:flex-row sm:items-center">
+            <div className="flex flex-col justify-between gap-3 rounded-[6px] border border-[#E5E7EB] bg-[#F8F9FA] p-3.5 sm:flex-row sm:items-center dark:border-gray-800 dark:bg-[#111827]">
               <div>
-                <h4 className="font-heading text-sm font-bold text-[#1E1E1E]">
+                <h4 className="font-heading text-sm font-bold text-[#1E1E1E] dark:text-gray-50">
                   Paso 1: Validación documental y biométrica (6 controles)
                 </h4>
-                <p className="mt-0.5 text-xs text-gray-600">
+                <p className="mt-0.5 text-xs text-gray-600 dark:text-gray-400">
                   Verificación efímera contra fuentes autoritativas sin almacenamiento de imágenes.
                 </p>
               </div>
@@ -180,7 +180,7 @@ export const Kyc4StepsWizard: React.FC = () => {
                 type="button"
                 disabled={substepExecution.isRunning}
                 onClick={runSubstepsSim}
-                className="inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-[5px] bg-[#CC0E35] px-4 py-2 font-heading text-xs font-semibold text-white transition-colors hover:bg-[#A60B2B] disabled:opacity-50"
+                className="inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-[5px] bg-[#CC0E35] px-4 py-2 font-heading text-xs font-semibold text-white transition-colors hover:bg-[#A60B2B] disabled:opacity-50 dark:bg-[#E11D48] dark:hover:bg-[#BE123C]"
               >
                 {substepExecution.isRunning ? (
                   <>
@@ -204,24 +204,24 @@ export const Kyc4StepsWizard: React.FC = () => {
                   <div
                     key={sub.code}
                     className={`rounded-[6px] border p-3.5 transition-colors ${
-                      isDone ? "border-[#1E1E1E] bg-[#F8F9FA]" : "border-[#E5E7EB] bg-white"
+                      isDone ? "border-[#1E1E1E] bg-[#F8F9FA] dark:bg-[#111827]" : "border-[#E5E7EB] bg-white dark:border-gray-800 dark:bg-[#111827]"
                     }`}
                   >
                     <div className="mb-1.5 flex items-center justify-between gap-2">
-                      <span className="font-mono text-[11px] font-semibold text-gray-500">
+                      <span className="font-mono text-[11px] font-semibold text-gray-500 dark:text-gray-400">
                         {sub.code}
                       </span>
                       {isDone ? (
-                        <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#1E1E1E]">
-                          <Check className="h-3 w-3 text-[#CC0E35]" aria-hidden="true" />
+                        <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#1E1E1E] dark:text-gray-50">
+                          <Check className="h-3 w-3 text-[#CC0E35] dark:text-[#F43F5E]" aria-hidden="true" />
                           {sub.doneLabel}
                         </span>
                       ) : (
                         <Icon className="h-3.5 w-3.5 text-gray-400" aria-hidden="true" />
                       )}
                     </div>
-                    <h5 className="font-heading text-xs font-bold text-[#1E1E1E]">{sub.title}</h5>
-                    <p className="mt-1 text-[11px] leading-relaxed text-gray-600">{sub.desc}</p>
+                    <h5 className="font-heading text-xs font-bold text-[#1E1E1E] dark:text-gray-50">{sub.title}</h5>
+                    <p className="mt-1 text-[11px] leading-relaxed text-gray-600 dark:text-gray-400">{sub.desc}</p>
                   </div>
                 );
               })}
@@ -231,7 +231,7 @@ export const Kyc4StepsWizard: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setCurrentStep(2)}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[5px] bg-[#CC0E35] px-4 py-2 font-heading text-xs font-semibold text-white transition-colors hover:bg-[#A60B2B]"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[5px] bg-[#CC0E35] px-4 py-2 font-heading text-xs font-semibold text-white transition-colors hover:bg-[#A60B2B] dark:bg-[#E11D48] dark:hover:bg-[#BE123C]"
               >
                 <span>Siguiente: Desafío OTP</span>
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -243,25 +243,25 @@ export const Kyc4StepsWizard: React.FC = () => {
         {currentStep === 2 && (
           <div className="mx-auto max-w-xl space-y-4">
             <div className="flex items-start gap-3">
-              <MessageSquare className="mt-0.5 h-5 w-5 shrink-0 text-[#CC0E35]" aria-hidden="true" />
+              <MessageSquare className="mt-0.5 h-5 w-5 shrink-0 text-[#CC0E35] dark:text-[#F43F5E]" aria-hidden="true" />
               <div>
-                <h4 className="font-heading text-sm font-bold text-[#1E1E1E]">
+                <h4 className="font-heading text-sm font-bold text-[#1E1E1E] dark:text-gray-50">
                   Paso 2: Verificación de canales de contacto (OTP)
                 </h4>
-                <p className="mt-0.5 text-xs text-gray-600">
+                <p className="mt-0.5 text-xs text-gray-600 dark:text-gray-400">
                   Validación de posesión efectiva de teléfono celular y correo electrónico con
                   código de un solo uso.
                 </p>
               </div>
             </div>
 
-            <div className="space-y-3 rounded-[6px] border border-[#E5E7EB] bg-[#F8F9FA] p-4">
-              <div className="flex items-center justify-between rounded-[6px] border border-[#E5E7EB] bg-white p-3 text-xs">
+            <div className="space-y-3 rounded-[6px] border border-[#E5E7EB] bg-[#F8F9FA] p-4 dark:border-gray-800 dark:bg-[#111827]">
+              <div className="flex items-center justify-between rounded-[6px] border border-[#E5E7EB] bg-white p-3 text-xs dark:border-gray-800 dark:bg-[#111827]">
                 <div className="flex items-center gap-2">
-                  <Smartphone className="h-4 w-4 text-[#1E1E1E]" aria-hidden="true" />
-                  <span className="font-medium text-[#1E1E1E]">+57 312 ••• ••89</span>
+                  <Smartphone className="h-4 w-4 text-[#1E1E1E] dark:text-gray-50" aria-hidden="true" />
+                  <span className="font-medium text-[#1E1E1E] dark:text-gray-50">+57 312 ••• ••89</span>
                 </div>
-                <span className="font-mono text-[11px] font-semibold text-gray-600">
+                <span className="font-mono text-[11px] font-semibold text-gray-600 dark:text-gray-400">
                   SMS enviado
                 </span>
               </div>
@@ -269,7 +269,7 @@ export const Kyc4StepsWizard: React.FC = () => {
               <div>
                 <label
                   htmlFor="otp-code-input"
-                  className="mb-1.5 block font-heading text-xs font-semibold text-[#1E1E1E]"
+                  className="mb-1.5 block font-heading text-xs font-semibold text-[#1E1E1E] dark:text-gray-50"
                 >
                   Código OTP de 6 dígitos
                 </label>
@@ -280,19 +280,19 @@ export const Kyc4StepsWizard: React.FC = () => {
                     maxLength={6}
                     value={otpCode}
                     onChange={(e) => setOtpCode(e.target.value)}
-                    className="min-h-[40px] w-36 rounded-[5px] border border-[#E5E7EB] bg-white px-3 text-center font-mono text-base font-bold tracking-widest text-[#1E1E1E]"
+                    className="min-h-[40px] w-36 rounded-[5px] border border-[#E5E7EB] bg-white px-3 text-center font-mono text-base font-bold tracking-widest text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
                   />
                   <button
                     type="button"
                     onClick={() => setOtpVerified(true)}
-                    className="min-h-[40px] rounded-[5px] bg-[#CC0E35] px-4 font-heading text-xs font-semibold text-white hover:bg-[#A60B2B]"
+                    className="min-h-[40px] rounded-[5px] bg-[#CC0E35] px-4 font-heading text-xs font-semibold text-white hover:bg-[#A60B2B] dark:bg-[#E11D48] dark:hover:bg-[#BE123C]"
                   >
                     Verificar
                   </button>
                 </div>
                 {otpVerified && (
-                  <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-[#1E1E1E]">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-[#CC0E35]" aria-hidden="true" />
+                  <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-[#1E1E1E] dark:text-gray-50">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#CC0E35] dark:text-[#F43F5E]" aria-hidden="true" />
                     Canal validado con vigencia de un solo uso.
                   </p>
                 )}
@@ -303,14 +303,14 @@ export const Kyc4StepsWizard: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setCurrentStep(1)}
-                className="min-h-[40px] rounded-[5px] border border-[#E5E7EB] bg-white px-4 font-heading text-xs font-semibold text-[#1E1E1E] hover:bg-[#F8F9FA]"
+                className="min-h-[40px] rounded-[5px] border border-[#E5E7EB] bg-white px-4 font-heading text-xs font-semibold text-[#1E1E1E] hover:bg-[#F8F9FA] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50 dark:hover:bg-gray-800"
               >
                 Volver
               </button>
               <button
                 type="button"
                 onClick={() => setCurrentStep(3)}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[5px] bg-[#CC0E35] px-4 font-heading text-xs font-semibold text-white hover:bg-[#A60B2B]"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[5px] bg-[#CC0E35] px-4 font-heading text-xs font-semibold text-white hover:bg-[#A60B2B] dark:bg-[#E11D48] dark:hover:bg-[#BE123C]"
               >
                 <span>Siguiente: Domicilio</span>
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -322,23 +322,23 @@ export const Kyc4StepsWizard: React.FC = () => {
         {currentStep === 3 && (
           <div className="mx-auto max-w-xl space-y-4">
             <div className="flex items-start gap-3">
-              <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#CC0E35]" aria-hidden="true" />
+              <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#CC0E35] dark:text-[#F43F5E]" aria-hidden="true" />
               <div>
-                <h4 className="font-heading text-sm font-bold text-[#1E1E1E]">
+                <h4 className="font-heading text-sm font-bold text-[#1E1E1E] dark:text-gray-50">
                   Paso 3: Residencia y normalización territorial
                 </h4>
-                <p className="mt-0.5 text-xs text-gray-600">
+                <p className="mt-0.5 text-xs text-gray-600 dark:text-gray-400">
                   Datos declarados por la ciudadanía para trámites y programas territoriales de la
                   Alcaldía de Bogotá.
                 </p>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-3 rounded-[6px] border border-[#E5E7EB] bg-[#F8F9FA] p-4 text-xs sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 rounded-[6px] border border-[#E5E7EB] bg-[#F8F9FA] p-4 text-xs sm:grid-cols-2 dark:border-gray-800 dark:bg-[#111827]">
               <div>
                 <label
                   htmlFor="localidad-select"
-                  className="mb-1 block font-heading font-semibold text-[#1E1E1E]"
+                  className="mb-1 block font-heading font-semibold text-[#1E1E1E] dark:text-gray-50"
                 >
                   Localidad
                 </label>
@@ -346,7 +346,7 @@ export const Kyc4StepsWizard: React.FC = () => {
                   id="localidad-select"
                   value={localidad}
                   onChange={(e) => setLocalidad(e.target.value)}
-                  className="min-h-[40px] w-full rounded-[5px] border border-[#E5E7EB] bg-white px-3 text-[#1E1E1E]"
+                  className="min-h-[40px] w-full rounded-[5px] border border-[#E5E7EB] bg-white px-3 text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
                 >
                   <option value="Kennedy">08 - Kennedy</option>
                   <option value="Suba">11 - Suba</option>
@@ -359,7 +359,7 @@ export const Kyc4StepsWizard: React.FC = () => {
               <div>
                 <label
                   htmlFor="direccion-input"
-                  className="mb-1 block font-heading font-semibold text-[#1E1E1E]"
+                  className="mb-1 block font-heading font-semibold text-[#1E1E1E] dark:text-gray-50"
                 >
                   Dirección declarada
                 </label>
@@ -368,7 +368,7 @@ export const Kyc4StepsWizard: React.FC = () => {
                   type="text"
                   value={direccion}
                   onChange={(e) => setDireccion(e.target.value)}
-                  className="min-h-[40px] w-full rounded-[5px] border border-[#E5E7EB] bg-white px-3 text-[#1E1E1E]"
+                  className="min-h-[40px] w-full rounded-[5px] border border-[#E5E7EB] bg-white px-3 text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
                 />
               </div>
             </div>
@@ -377,14 +377,14 @@ export const Kyc4StepsWizard: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setCurrentStep(2)}
-                className="min-h-[40px] rounded-[5px] border border-[#E5E7EB] bg-white px-4 font-heading text-xs font-semibold text-[#1E1E1E] hover:bg-[#F8F9FA]"
+                className="min-h-[40px] rounded-[5px] border border-[#E5E7EB] bg-white px-4 font-heading text-xs font-semibold text-[#1E1E1E] hover:bg-[#F8F9FA] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50 dark:hover:bg-gray-800"
               >
                 Volver
               </button>
               <button
                 type="button"
                 onClick={() => setCurrentStep(4)}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[5px] bg-[#CC0E35] px-4 font-heading text-xs font-semibold text-white hover:bg-[#A60B2B]"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[5px] bg-[#CC0E35] px-4 font-heading text-xs font-semibold text-white hover:bg-[#A60B2B] dark:bg-[#E11D48] dark:hover:bg-[#BE123C]"
               >
                 <span>Siguiente: Consentimiento</span>
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -396,40 +396,40 @@ export const Kyc4StepsWizard: React.FC = () => {
         {currentStep === 4 && (
           <div className="mx-auto max-w-xl space-y-4">
             <div className="flex items-start gap-3">
-              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#CC0E35]" aria-hidden="true" />
+              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#CC0E35] dark:text-[#F43F5E]" aria-hidden="true" />
               <div>
-                <h4 className="font-heading text-sm font-bold text-[#1E1E1E]">
+                <h4 className="font-heading text-sm font-bold text-[#1E1E1E] dark:text-gray-50">
                   Paso 4: Consentimiento informado y autorización de emisión
                 </h4>
-                <p className="mt-0.5 text-xs text-gray-600">
+                <p className="mt-0.5 text-xs text-gray-600 dark:text-gray-400">
                   Aprobación bajo la Ley 1581 de 2012 y regla de credencial base única activa.
                 </p>
               </div>
             </div>
 
-            <div className="space-y-3 rounded-[6px] border border-[#E5E7EB] bg-[#F8F9FA] p-4 text-xs">
-              <label className="flex cursor-pointer items-start gap-2.5 rounded-[6px] border border-[#E5E7EB] bg-white p-3">
+            <div className="space-y-3 rounded-[6px] border border-[#E5E7EB] bg-[#F8F9FA] p-4 text-xs dark:border-gray-800 dark:bg-[#111827]">
+              <label className="flex cursor-pointer items-start gap-2.5 rounded-[6px] border border-[#E5E7EB] bg-white p-3 dark:border-gray-800 dark:bg-[#111827]">
                 <input
                   type="checkbox"
                   checked={consentAceptado}
                   onChange={(e) => setConsentAceptado(e.target.checked)}
                   className="mt-0.5 h-4 w-4 accent-[#CC0E35]"
                 />
-                <span className="leading-relaxed text-[#1E1E1E]">
+                <span className="leading-relaxed text-[#1E1E1E] dark:text-gray-50">
                   Autorizo el tratamiento de mis datos personales conforme a la política de la
                   Alcaldía de Bogotá y la emisión de mi credencial en la Billetera Digital.
                 </span>
               </label>
 
-              <div className="rounded-[6px] border-l-2 border-[#CC0E35] bg-white p-3">
+              <div className="rounded-[6px] border-l-2 border-[#CC0E35] bg-white p-3 dark:border-[#F43F5E] dark:bg-[#111827]">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 font-heading font-bold text-[#1E1E1E]">
-                    <FileBadge className="h-4 w-4 text-[#CC0E35]" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1.5 font-heading font-bold text-[#1E1E1E] dark:text-gray-50">
+                    <FileBadge className="h-4 w-4 text-[#CC0E35] dark:text-[#F43F5E]" aria-hidden="true" />
                     IssuanceAuthorization emitida
                   </span>
-                  <code className="font-mono text-[11px] text-gray-600">auth_98f4e2...b71c</code>
+                  <code className="font-mono text-[11px] text-gray-600 dark:text-gray-400">auth_98f4e2...b71c</code>
                 </div>
-                <p className="mt-1 text-[11px] text-gray-600">
+                <p className="mt-1 text-[11px] text-gray-600 dark:text-gray-400">
                   Autorización de un solo uso con vigencia de 15 minutos lista para reclamo OID4VCI.
                 </p>
               </div>
@@ -439,12 +439,12 @@ export const Kyc4StepsWizard: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setCurrentStep(3)}
-                className="min-h-[40px] rounded-[5px] border border-[#E5E7EB] bg-white px-4 font-heading text-xs font-semibold text-[#1E1E1E] hover:bg-[#F8F9FA]"
+                className="min-h-[40px] rounded-[5px] border border-[#E5E7EB] bg-white px-4 font-heading text-xs font-semibold text-[#1E1E1E] hover:bg-[#F8F9FA] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50 dark:hover:bg-gray-800"
               >
                 Volver
               </button>
-              <span className="inline-flex items-center gap-1.5 font-heading text-xs font-semibold text-[#1E1E1E]">
-                <CheckCircle2 className="h-4 w-4 text-[#CC0E35]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 font-heading text-xs font-semibold text-[#1E1E1E] dark:text-gray-50">
+                <CheckCircle2 className="h-4 w-4 text-[#CC0E35] dark:text-[#F43F5E]" aria-hidden="true" />
                 Enrolamiento completado
               </span>
             </div>

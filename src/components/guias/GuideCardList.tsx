@@ -35,11 +35,11 @@ export const MASTER_GUIDES: GuideMasterItem[] = [
     title: "Integración Distrital al Portal Transaccional",
     fullName: "1.1 Integración Distrital al Portal Transaccional",
     description:
-      "Niveles de madurez distrital, Índice de Adopción e Integración (IAI) y momentos de experiencia para integrar trámites al Portal Transaccional.",
+      "Niveles de madurez distrital y momentos de experiencia para integrar trámites al Portal Transaccional.",
     roles: ["estrategico"],
     primaryRoleLabel: "Estratégico",
     route: "/guias-de-vinculacion/integracion-distrital",
-    tags: ["Portal Transaccional", "Madurez", "IAI", "Momentos"],
+    tags: ["Portal Transaccional", "Madurez", "Momentos"],
   },
   {
     id: "diseno-y-usabilidad",
@@ -214,16 +214,16 @@ export default function GuideCardList({
         id="guides-grid-region"
         role="region"
         aria-live="polite"
-        className="w-full p-10 sm:p-14 bg-surface-container-lowest border border-surface-container-high rounded-[15px] text-center flex flex-col items-center justify-center gap-4 shadow-sm"
+        className="w-full p-10 sm:p-14 bg-surface-container-lowest border border-surface-container-high rounded-[15px] text-center flex flex-col items-center justify-center gap-4 shadow-sm dark:bg-[#111827] dark:border-gray-800"
       >
-        <div className="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+        <div className="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant dark:text-gray-400 dark:bg-gray-800">
           <Search className="w-6 h-6" aria-hidden="true" />
         </div>
         <div className="max-w-md">
-          <h3 className="font-heading text-lg font-bold text-on-surface">
+          <h3 className="font-heading text-lg font-bold text-on-surface dark:text-gray-50">
             No se encontraron guías que coincidan
           </h3>
-          <p className="text-xs sm:text-sm text-on-surface-variant mt-1">
+          <p className="text-xs sm:text-sm text-on-surface-variant mt-1 dark:text-gray-400">
             No hay guías que correspondan al término &ldquo;{searchQuery}&rdquo; en la categoría
             seleccionada.
           </p>
@@ -231,7 +231,7 @@ export default function GuideCardList({
         <button
           type="button"
           onClick={onResetFilters}
-          className="mt-2 inline-flex items-center gap-2 px-4 py-2.5 rounded-[5px] bg-primary text-white text-xs font-heading font-semibold hover:bg-primary-hover transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-[#0049AE] focus:ring-offset-2 min-h-[44px]"
+          className="mt-2 inline-flex items-center gap-2 px-4 py-2.5 rounded-[5px] bg-primary text-white text-xs font-heading font-semibold hover:bg-primary-hover transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-[#0049AE] focus:ring-offset-2 min-h-[44px] dark:bg-[#E11D48]"
         >
           <span>Restablecer Filtros</span>
         </button>
@@ -258,7 +258,7 @@ export default function GuideCardList({
         return (
           <article
             key={guide.id}
-            className="flex flex-col justify-between bg-surface-container-lowest border border-surface-container-high rounded-[15px] p-6 shadow-sm hover:shadow-md transition-all hover:border-surface-container-highest group relative focus-within:ring-2 focus-within:ring-[#0049AE]"
+            className="flex flex-col justify-between bg-surface-container-lowest border border-surface-container-high rounded-[15px] p-6 shadow-sm hover:shadow-md transition-all hover:border-surface-container-highest group relative focus-within:ring-2 focus-within:ring-[#0049AE] dark:bg-[#111827] dark:border-gray-800"
           >
             <div className="flex flex-col gap-4">
               {/* Etiqueta superior (Badge de perfil) */}
@@ -275,7 +275,7 @@ export default function GuideCardList({
               </div>
 
               {/* Título H3 */}
-              <h3 className="font-heading text-lg sm:text-xl font-bold text-on-surface group-hover:text-primary transition-colors leading-snug">
+              <h3 className="font-heading text-lg sm:text-xl font-bold text-on-surface group-hover:text-primary transition-colors leading-snug dark:text-gray-50">
                 <Link
                   href={guide.route}
                   className="focus:outline-none focus:underline after:absolute after:inset-0"
@@ -285,7 +285,7 @@ export default function GuideCardList({
               </h3>
 
               {/* Párrafo descriptivo del propósito */}
-              <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed line-clamp-3">
+              <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed line-clamp-3 dark:text-gray-400">
                 {guide.description}
               </p>
 
@@ -294,7 +294,7 @@ export default function GuideCardList({
                 {guide.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-2 py-0.5 rounded-[4px] bg-surface-container-low text-[10px] font-medium text-on-surface-variant border border-surface-container-high/60"
+                    className="px-2 py-0.5 rounded-[4px] bg-surface-container-low text-[10px] font-medium text-on-surface-variant border border-surface-container-high/60 dark:bg-[#0F1623] dark:text-gray-400"
                   >
                     {tag}
                   </span>
@@ -303,8 +303,8 @@ export default function GuideCardList({
             </div>
 
             {/* Botón / Enlace Leer Guía */}
-            <div className="pt-5 mt-5 border-t border-surface-container-high flex items-center justify-between relative z-10">
-              <span className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-primary group-hover:text-primary-hover transition-colors min-h-[44px]">
+            <div className="pt-5 mt-5 border-t border-surface-container-high flex items-center justify-between relative z-10 dark:border-gray-800">
+              <span className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-primary group-hover:text-primary-hover transition-colors min-h-[44px] dark:text-[#F43F5E]">
                 <span>Leer Guía</span>
                 <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
               </span>

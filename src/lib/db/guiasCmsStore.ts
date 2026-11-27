@@ -16,14 +16,14 @@ const RAW_INITIAL_GUIDES: Record<string, unknown>[] = [
     titulo: "Guía de Integración Distrital al Portal Transaccional",
     slug: "integracion-distrital",
     summary:
-      "Niveles de madurez distrital, Índice de Adopción e Integración (IAI) y momentos de experiencia para integrar trámites al Portal Transaccional de la Alcaldía de Bogotá.",
+      "Niveles de madurez distrital y momentos de experiencia para integrar trámites al Portal Transaccional de la Alcaldía de Bogotá.",
     resumenEjecutivo:
-      "Niveles de madurez distrital, Índice de Adopción e Integración (IAI) y momentos de experiencia para integrar trámites al Portal Transaccional de la Alcaldía de Bogotá.",
+      "Niveles de madurez distrital y momentos de experiencia para integrar trámites al Portal Transaccional de la Alcaldía de Bogotá.",
     category: "Interoperabilidad",
     status: "Publicado",
     audiences: ["Directivo"],
     accessibilityLevel: "WCAG 2.2 AA",
-    badges: ["Portal Transaccional", "Madurez Distrital", "IAI"],
+    badges: ["Portal Transaccional", "Madurez Distrital", "Momentos"],
     repoUrl: "https://github.com/alcaldia-bogota/portal-transaccional",
     relatedGuides: ["guia-diseno-usabilidad", "guia-interoperabilidad"],
     author: "Alcaldía de Bogotá",
@@ -49,18 +49,6 @@ const RAW_INITIAL_GUIDES: Record<string, unknown>[] = [
             componentId: "maturity-matrix",
             componentName: "Niveles de Madurez Distrital",
             description: "Selector interactivo de los 4 niveles de madurez y sus 5 dimensiones.",
-          },
-        },
-      },
-      {
-        id: "b-3",
-        type: "componente",
-        order: 3,
-        content: {
-          component: {
-            componentId: "iai-formula",
-            componentName: "Índice de Adopción e Integración (IAI)",
-            description: "Criterios y pesos de evaluación del avance de cada entidad.",
           },
         },
       },
@@ -273,9 +261,9 @@ const RAW_INITIAL_GUIDES: Record<string, unknown>[] = [
     titulo: "Adopción de Soluciones Compartidas",
     slug: "bb-adopcion",
     summary:
-      "Estrategia de optimización de tiempos y costos mediante reutilización de capacidades transversales de la Alcaldía de Bogotá (Pagos, Firma, Notificaciones, Consentimiento).",
+      "Estrategia de optimización de tiempos y costos mediante reutilización de Soluciones Compartidas de la Alcaldía de Bogotá (SDK de Interoperabilidad, Building Blocks y Autenticación).",
     resumenEjecutivo:
-      "Estrategia de optimización de tiempos y costos mediante reutilización de capacidades transversales de la Alcaldía de Bogotá (Pagos, Firma, Notificaciones, Consentimiento).",
+      "Estrategia de optimización de tiempos y costos mediante reutilización de Soluciones Compartidas de la Alcaldía de Bogotá (SDK de Interoperabilidad, Building Blocks y Autenticación).",
     category: "Arquitectura",
     status: "Publicado",
     audiences: ["Directivo"],
@@ -293,7 +281,7 @@ const RAW_INITIAL_GUIDES: Record<string, unknown>[] = [
         order: 1,
         content: {
           text: {
-            html: "<h2>1. Eficiencia Operativa Distrital</h2><p>Adoptar las Soluciones Compartidas de la Alcaldía de Bogotá evita que cada entidad contrate pasarelas de pago independientes o sistemas aislados de notificaciones y firma digital.</p>",
+            html: "<h2>1. Eficiencia Operativa Distrital</h2><p>Adoptar las Soluciones Compartidas de la Alcaldía de Bogotá evita que cada entidad contrate pasarelas de pago independientes o sistemas aislados de notificaciones y autenticación.</p>",
           },
         },
       },

@@ -6,10 +6,10 @@ import {
 import CodeBlock from "@/components/guias/CodeBlock";
 import { GuideTocAside, type TocItem } from "@/components/guias/GuideTocAside";
 import { GuidesSidebarNav } from "@/components/guias/GuidesSidebarNav";
-import IaiFormulaBox from "@/components/guias/IaiFormulaBox";
 import { LanguageClaroChecklist } from "@/components/guias/LanguageClaroChecklist";
 import MaturityMatrixTable from "@/components/guias/MaturityMatrixTable";
 import { VerticalStepperPlayground } from "@/components/guias/VerticalStepperPlayground";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { getGuiaPublicadaBySlug, getGuias } from "@/lib/firebase/db";
 import { type ContentBlock, normalizeContentBlockType } from "@/types/guide";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -86,19 +86,10 @@ function renderContentBlock(block: ContentBlock, index: number) {
         id={anchorId}
         tabIndex={-1}
         key={block.id || `b-text-${index}`}
-        className="scroll-mt-28 border-t border-[#E5E7EB] pt-10 first:border-t-0 first:pt-0"
+        className="scroll-mt-28 border-t border-[#E5E7EB] pt-10 first:border-t-0 first:pt-0 dark:border-gray-800"
       >
         <div
-          className="prose prose-slate max-w-none text-sm leading-relaxed text-[#1E1E1E] sm:text-base
-            prose-headings:font-heading prose-headings:font-bold prose-headings:text-[#1E1E1E]
-            prose-h2:mb-3 prose-h2:mt-0 prose-h2:text-xl sm:prose-h2:text-2xl
-            prose-h3:mb-2.5 prose-h3:mt-8 prose-h3:text-base sm:prose-h3:text-lg
-            prose-p:mb-4 prose-p:leading-relaxed prose-p:text-gray-600
-            prose-strong:font-semibold prose-strong:text-[#1E1E1E]
-            prose-ul:mb-4 prose-ul:list-disc prose-ul:space-y-1.5 prose-ul:pl-5
-            prose-ol:mb-4 prose-ol:list-decimal prose-ol:space-y-1.5 prose-ol:pl-5
-            prose-li:leading-relaxed prose-li:text-gray-600
-            prose-code:rounded prose-code:bg-[#F8F9FA] prose-code:px-1.5 prose-code:py-0.5 prose-code:font-mono prose-code:text-xs prose-code:text-[#1E1E1E]"
+          className="prose prose-slate dark:prose-invert max-w-none text-sm leading-relaxed text-[#1E1E1E] sm:text-base dark:text-gray-100 prose-headings:font-heading prose-headings:font-bold prose-headings:text-[#1E1E1E] prose-h2:mb-3 prose-h2:mt-0 prose-h2:text-xl sm:prose-h2:text-2xl prose-h3:mb-2.5 prose-h3:mt-8 prose-h3:text-base sm:prose-h3:text-lg prose-p:mb-4 prose-p:leading-relaxed prose-p:text-gray-600 prose-strong:font-semibold prose-strong:text-[#1E1E1E] prose-ul:mb-4 prose-ul:list-disc prose-ul:space-y-1.5 prose-ul:pl-5 prose-ol:mb-4 prose-ol:list-decimal prose-ol:space-y-1.5 prose-ol:pl-5 prose-li:leading-relaxed prose-li:text-gray-600 prose-code:rounded prose-code:bg-[#F8F9FA] prose-code:px-1.5 prose-code:py-0.5 prose-code:font-mono prose-code:text-xs prose-code:text-[#1E1E1E] dark:text-gray-50 dark:prose-headings:text-gray-50 dark:prose-p:text-gray-300 dark:prose-strong:text-gray-50 dark:prose-li:text-gray-300 dark:prose-code:bg-[#111827] dark:prose-code:text-gray-100"
           // biome-ignore lint/security/noDangerouslySetInnerHtml: Contenido administrado desde el CMS institucional
           dangerouslySetInnerHTML={{ __html: block.content.text.html }}
         />
@@ -114,12 +105,12 @@ function renderContentBlock(block: ContentBlock, index: number) {
         tabIndex={-1}
         key={block.id || `b-alert-${index}`}
         role="note"
-        className="scroll-mt-28 border-l-2 border-[#CC0E35] bg-[#F8F9FA] py-4 pr-4 pl-5"
+        className="scroll-mt-28 border-l-2 border-[#CC0E35] bg-[#F8F9FA] py-4 pr-4 pl-5 dark:border-[#F43F5E] dark:bg-[#111827]"
       >
         {alert.title && (
-          <h3 className="font-heading text-sm font-bold text-[#1E1E1E]">{alert.title}</h3>
+          <h3 className="font-heading text-sm font-bold text-[#1E1E1E] dark:text-gray-50">{alert.title}</h3>
         )}
-        <p className="mt-1 text-sm leading-relaxed text-gray-600">{alert.message}</p>
+        <p className="mt-1 text-sm leading-relaxed text-gray-600 dark:text-gray-400">{alert.message}</p>
       </section>
     );
   }
@@ -151,7 +142,7 @@ function renderContentBlock(block: ContentBlock, index: number) {
           id={anchorId}
           tabIndex={-1}
           key={block.id || `b-comp-${index}`}
-          className="scroll-mt-28 border-t border-[#E5E7EB] pt-8"
+          className="scroll-mt-28 border-t border-[#E5E7EB] pt-8 dark:border-gray-800"
         >
           <LanguageClaroChecklist />
         </section>
@@ -164,7 +155,7 @@ function renderContentBlock(block: ContentBlock, index: number) {
           id={anchorId}
           tabIndex={-1}
           key={block.id || `b-comp-${index}`}
-          className="scroll-mt-28 border-t border-[#E5E7EB] pt-8"
+          className="scroll-mt-28 border-t border-[#E5E7EB] pt-8 dark:border-gray-800"
         >
           <VerticalStepperPlayground />
         </section>
@@ -177,22 +168,9 @@ function renderContentBlock(block: ContentBlock, index: number) {
           id={anchorId}
           tabIndex={-1}
           key={block.id || `b-comp-${index}`}
-          className="scroll-mt-28 border-t border-[#E5E7EB] pt-8"
+          className="scroll-mt-28 border-t border-[#E5E7EB] pt-8 dark:border-gray-800"
         >
           <MaturityMatrixTable />
-        </section>
-      );
-    }
-
-    if (cId === "iai-formula") {
-      return (
-        <section
-          id={anchorId}
-          tabIndex={-1}
-          key={block.id || `b-comp-${index}`}
-          className="scroll-mt-28 border-t border-[#E5E7EB] pt-8"
-        >
-          <IaiFormulaBox />
         </section>
       );
     }
@@ -203,7 +181,7 @@ function renderContentBlock(block: ContentBlock, index: number) {
           id={anchorId}
           tabIndex={-1}
           key={block.id || `b-comp-${index}`}
-          className="scroll-mt-28 border-t border-[#E5E7EB] pt-8"
+          className="scroll-mt-28 border-t border-[#E5E7EB] pt-8 dark:border-gray-800"
         >
           <BbConsentLifecyclePhases />
         </section>
@@ -216,7 +194,7 @@ function renderContentBlock(block: ContentBlock, index: number) {
           id={anchorId}
           tabIndex={-1}
           key={block.id || `b-comp-${index}`}
-          className="scroll-mt-28 border-t border-[#E5E7EB] pt-8"
+          className="scroll-mt-28 border-t border-[#E5E7EB] pt-8 dark:border-gray-800"
         >
           <BbConsentAdoptionRoutes />
         </section>
@@ -229,7 +207,7 @@ function renderContentBlock(block: ContentBlock, index: number) {
           id={anchorId}
           tabIndex={-1}
           key={block.id || `b-comp-${index}`}
-          className="scroll-mt-28 border-t border-[#E5E7EB] pt-8"
+          className="scroll-mt-28 border-t border-[#E5E7EB] pt-8 dark:border-gray-800"
         >
           <BbConsentTypedAuthorizations />
         </section>
@@ -241,11 +219,11 @@ function renderContentBlock(block: ContentBlock, index: number) {
         id={anchorId}
         tabIndex={-1}
         key={block.id || `b-comp-${index}`}
-        className="scroll-mt-28 border-t border-[#E5E7EB] pt-8"
+        className="scroll-mt-28 border-t border-[#E5E7EB] pt-8 dark:border-gray-800"
       >
-        <h3 className="font-heading text-lg font-bold text-[#1E1E1E]">{comp.componentName}</h3>
+        <h3 className="font-heading text-lg font-bold text-[#1E1E1E] dark:text-gray-50">{comp.componentName}</h3>
         {comp.description && (
-          <p className="mt-1 text-sm leading-relaxed text-gray-600">{comp.description}</p>
+          <p className="mt-1 text-sm leading-relaxed text-gray-600 dark:text-gray-400">{comp.description}</p>
         )}
       </section>
     );
@@ -258,15 +236,15 @@ function renderContentBlock(block: ContentBlock, index: number) {
         id={anchorId}
         tabIndex={-1}
         key={block.id || `b-diag-${index}`}
-        className="scroll-mt-28 space-y-3 border-t border-[#E5E7EB] pt-8"
+        className="scroll-mt-28 space-y-3 border-t border-[#E5E7EB] pt-8 dark:border-gray-800"
       >
-        <h3 className="font-heading text-lg font-bold text-[#1E1E1E]">
+        <h3 className="font-heading text-lg font-bold text-[#1E1E1E] dark:text-gray-50">
           {diag.title || "Diagrama de Arquitectura"}
         </h3>
         {diag.boundaryDescription && (
-          <p className="text-sm text-gray-600">{diag.boundaryDescription}</p>
+          <p className="text-sm text-gray-600 dark:text-gray-400">{diag.boundaryDescription}</p>
         )}
-        <div className="overflow-x-auto rounded-[6px] border border-[#E5E7EB] bg-[#F8F9FA] p-4 font-mono text-xs text-[#1E1E1E]">
+        <div className="overflow-x-auto rounded-[6px] border border-[#E5E7EB] bg-[#F8F9FA] p-4 font-mono text-xs text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50">
           <pre className="whitespace-pre-wrap">{diag.code}</pre>
         </div>
       </section>
@@ -280,23 +258,23 @@ function renderContentBlock(block: ContentBlock, index: number) {
         id={anchorId}
         tabIndex={-1}
         key={block.id || `b-matrix-${index}`}
-        className="scroll-mt-28 space-y-4 border-t border-[#E5E7EB] pt-8"
+        className="scroll-mt-28 space-y-4 border-t border-[#E5E7EB] pt-8 dark:border-gray-800"
       >
         <div>
-          <h3 className="font-heading text-lg font-bold text-[#1E1E1E]">
+          <h3 className="font-heading text-lg font-bold text-[#1E1E1E] dark:text-gray-50">
             {m.title || "Matriz Técnica"}
           </h3>
-          {m.description && <p className="mt-1 text-sm text-gray-600">{m.description}</p>}
+          {m.description && <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">{m.description}</p>}
         </div>
 
         <div
           tabIndex={0}
           role="region"
           aria-label={m.title || "Matriz técnica"}
-          className="overflow-x-auto rounded-[6px] border border-gray-200 bg-white"
+          className="overflow-x-auto rounded-[6px] border border-gray-200 bg-white dark:border-gray-800 dark:bg-[#111827]"
         >
           <table className="w-full min-w-[520px] border-collapse text-left text-sm">
-            <thead className="border-b border-gray-200 bg-[#F8F9FA] font-heading text-xs font-semibold text-[#1E1E1E]">
+            <thead className="border-b border-gray-200 bg-[#F8F9FA] font-heading text-xs font-semibold text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50">
               <tr>
                 {m.columns?.slice(0, 4).map((col) => (
                   <th key={col.key} scope="col" className="px-4 py-3.5">
@@ -305,11 +283,11 @@ function renderContentBlock(block: ContentBlock, index: number) {
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-200 bg-white">
+            <tbody className="divide-y divide-gray-200 bg-white dark:divide-gray-800 dark:bg-[#111827]">
               {m.rows?.map((row, rIdx) => (
-                <tr key={row.id || rIdx} className="align-top hover:bg-[#F8F9FA]/60">
+                <tr key={row.id || rIdx} className="align-top hover:bg-[#F8F9FA]/60 dark:hover:bg-gray-800">
                   {m.columns?.slice(0, 4).map((col) => (
-                    <td key={col.key} className="px-4 py-3.5 text-xs leading-relaxed text-gray-600">
+                    <td key={col.key} className="px-4 py-3.5 text-xs leading-relaxed text-gray-600 dark:text-gray-400">
                       {row.cells[col.key] || "—"}
                     </td>
                   ))}
@@ -360,18 +338,18 @@ export default async function GuiaDetallePage({ params }: PageProps) {
   const tocItems: TocItem[] = sortedBlocks.map((b, i) => getBlockAnchor(b, i));
 
   return (
-    <div className="min-h-screen w-full bg-white text-[#1E1E1E]">
-      <div className="border-b border-[#E5E7EB] bg-[#F8F9FA]">
-        <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-2.5 text-xs text-gray-600 sm:px-6 lg:px-8">
-          <Link href="/" className="hover:text-[#CC0E35]">
+    <div className="min-h-screen w-full bg-white text-[#1E1E1E] dark:bg-[#0B0F17] dark:text-gray-50">
+      <div className="border-b border-[#E5E7EB] bg-[#F8F9FA] dark:border-gray-800 dark:bg-[#111827]">
+        <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-2.5 text-xs text-gray-600 sm:px-6 lg:px-8 dark:text-gray-400">
+          <Link href="/" className="hover:text-[#CC0E35] dark:hover:text-[#F43F5E]">
             Inicio
           </Link>
           <span aria-hidden="true">/</span>
-          <Link href="/guias-de-vinculacion" className="hover:text-[#CC0E35]">
+          <Link href="/guias-de-vinculacion" className="hover:text-[#CC0E35] dark:hover:text-[#F43F5E]">
             Guías de Vinculación
           </Link>
           <span aria-hidden="true">/</span>
-          <span className="truncate font-medium text-[#1E1E1E]">
+          <span className="truncate font-medium text-[#1E1E1E] dark:text-gray-50">
             {guia.numeroIdentificador || guia.number} {guia.titulo || guia.title}
           </span>
         </div>
@@ -383,26 +361,26 @@ export default async function GuiaDetallePage({ params }: PageProps) {
           <GuidesSidebarNav activeGuideSlug={guia.slug} guides={allGuias} />
 
           <article className="min-w-0 flex-1 space-y-10">
-            <header className="border-b border-[#E5E7EB] pb-8">
-              <p className="font-mono text-xs font-semibold text-[#CC0E35] uppercase">
+            <header className="border-b border-[#E5E7EB] pb-8 dark:border-gray-800">
+              <p className="font-mono text-xs font-semibold text-[#CC0E35] uppercase dark:text-[#F43F5E]">
                 Guía {guia.numeroIdentificador || guia.number || "1.X"} · Alcaldía de Bogotá
               </p>
-              <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight text-[#1E1E1E] sm:text-4xl">
+              <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight text-[#1E1E1E] sm:text-4xl dark:text-gray-50">
                 {guia.titulo || guia.title}
               </h1>
-              <p className="mt-3 max-w-3xl text-base leading-relaxed text-gray-600">
+              <p className="mt-3 max-w-3xl text-base leading-relaxed text-gray-600 dark:text-gray-400">
                 {guia.resumenEjecutivo || guia.summary}
               </p>
-              <div className="mt-4 flex flex-wrap gap-6 text-xs text-gray-500">
+              <div className="mt-4 flex flex-wrap gap-6 text-xs text-gray-500 dark:text-gray-400">
                 <span>
                   Audiencia:{" "}
-                  <strong className="font-medium text-[#1E1E1E]">
+                  <strong className="font-medium text-[#1E1E1E] dark:text-gray-50">
                     {(guia.audiencias || guia.audiences || ["General"]).join(", ")}
                   </strong>
                 </span>
                 <span>
                   Accesibilidad:{" "}
-                  <strong className="font-medium text-[#1E1E1E]">
+                  <strong className="font-medium text-[#1E1E1E] dark:text-gray-50">
                     {guia.nivelAccesibilidad || guia.accessibilityLevel || "WCAG 2.2 AA"}
                   </strong>
                 </span>
@@ -411,9 +389,13 @@ export default async function GuiaDetallePage({ params }: PageProps) {
 
             <div className="space-y-10">
               {sortedBlocks.length > 0 ? (
-                sortedBlocks.map((block, idx) => renderContentBlock(block, idx))
+                sortedBlocks.map((block, idx) => (
+                  <ScrollReveal key={block.id || `sr-block-${idx}`} delayMs={idx === 0 ? 0 : 40}>
+                    {renderContentBlock(block, idx)}
+                  </ScrollReveal>
+                ))
               ) : (
-                <p className="text-sm text-gray-600">
+                <p className="text-sm text-gray-600 dark:text-gray-400">
                   Esta guía se encuentra en actualización editorial dentro del repositorio de la
                   Alcaldía de Bogotá.
                 </p>
@@ -422,7 +404,7 @@ export default async function GuiaDetallePage({ params }: PageProps) {
 
             <nav
               aria-label="Navegación secuencial entre guías"
-              className="grid grid-cols-1 gap-4 border-t border-[#E5E7EB] pt-8 sm:grid-cols-2"
+              className="grid grid-cols-1 gap-4 border-t border-[#E5E7EB] pt-8 sm:grid-cols-2 dark:border-gray-800"
             >
               {prevGuide ? (
                 <Link
@@ -430,12 +412,12 @@ export default async function GuiaDetallePage({ params }: PageProps) {
                   className="group flex items-center gap-3 py-2 transition-colors"
                 >
                   <ArrowLeft
-                    className="h-4 w-4 shrink-0 text-gray-500 group-hover:text-[#CC0E35]"
+                    className="h-4 w-4 shrink-0 text-gray-500 group-hover:text-[#CC0E35] dark:text-gray-400 dark:group-hover:text-[#F43F5E]"
                     aria-hidden="true"
                   />
                   <div className="min-w-0">
-                    <span className="block text-[11px] text-gray-500 uppercase">Anterior</span>
-                    <span className="block truncate font-heading text-sm font-semibold text-[#1E1E1E] group-hover:text-[#CC0E35]">
+                    <span className="block text-[11px] text-gray-500 uppercase dark:text-gray-400">Anterior</span>
+                    <span className="block truncate font-heading text-sm font-semibold text-[#1E1E1E] group-hover:text-[#CC0E35] dark:text-gray-50 dark:group-hover:text-[#F43F5E]">
                       {prevGuide.numeroIdentificador || prevGuide.number}{" "}
                       {prevGuide.titulo || prevGuide.title}
                     </span>
@@ -451,14 +433,14 @@ export default async function GuiaDetallePage({ params }: PageProps) {
                   className="group flex items-center justify-between gap-3 py-2 text-right transition-colors"
                 >
                   <div className="min-w-0 flex-1">
-                    <span className="block text-[11px] text-gray-500 uppercase">Siguiente</span>
-                    <span className="block truncate font-heading text-sm font-semibold text-[#1E1E1E] group-hover:text-[#CC0E35]">
+                    <span className="block text-[11px] text-gray-500 uppercase dark:text-gray-400">Siguiente</span>
+                    <span className="block truncate font-heading text-sm font-semibold text-[#1E1E1E] group-hover:text-[#CC0E35] dark:text-gray-50 dark:group-hover:text-[#F43F5E]">
                       {nextGuide.numeroIdentificador || nextGuide.number}{" "}
                       {nextGuide.titulo || nextGuide.title}
                     </span>
                   </div>
                   <ArrowRight
-                    className="h-4 w-4 shrink-0 text-gray-500 group-hover:text-[#CC0E35]"
+                    className="h-4 w-4 shrink-0 text-gray-500 group-hover:text-[#CC0E35] dark:text-gray-400 dark:group-hover:text-[#F43F5E]"
                     aria-hidden="true"
                   />
                 </Link>

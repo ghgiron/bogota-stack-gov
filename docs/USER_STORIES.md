@@ -1,6 +1,6 @@
 # Catálogo de Historias de Usuario y Criterios de Aceptación (`docs/USER_STORIES.md`)
 
-> **Proyecto:** Bogotá Stack — Plataforma B2G de Estandarización Digital y Servicios a la Ciudadanía  
+> **Proyecto:** Bogotá Stack — Biblioteca de recursos, documentación estratégica y técnica de la Alcaldía de Bogotá  
 > **Formato de Verificación:** Cada historia define su arquetipo, estado actual en el repositorio (`[HECHO]`, `[PARCIAL]`, `[PENDIENTE]`), archivos reales que la implementan y criterios verificables en formato **`Dado / Cuando / Entonces`**.
 
 ---
@@ -10,7 +10,7 @@
 1. **Ciudadanía (Persona Usuaria Final — ej. Valentina Gómez):** Habitante de Bogotá D.C. que realiza trámites o solicita servicios distritales y exige experiencias rápidas, accesibles en móvil, en lenguaje claro y sin tener que adjuntar documentos que el Estado ya posee (*Once-Only*).
 2. **Ingeniero / Equipo Técnico Distrital:** Desarrollador frontend, backend o full-stack de una de las 57 entidades distritales que necesita integrar autenticación **OIDC Distrital**, pasarela de pagos (`B-Pay`), interoperabilidad o componentes UI sin reinventar la rueda.
 3. **Diseñador UX/UI y Comunicador de Servicio a la Ciudadanía:** Profesional encargado de estructurar flujos transaccionales (`Steppers`), aplicar tokens de color/tipografía, verificar accesibilidad WCAG 2.2 AA y redactar contenidos en Lenguaje Claro.
-4. **Arquitecto de Soluciones / Directivo TIC Distrital:** Líder técnico que evalúa el nivel de madurez de un trámite mediante el **Índice de Adopción e Integración (IAI)**, consulta decretos obligatorios en el Repositorio Normativo y diseña planos de integración con el Agente Predictivo de IA.
+4. **Arquitecto de Soluciones / Directivo Distrital:** Líder técnico que evalúa los niveles de madurez de un trámite, consulta decretos obligatorios en el Repositorio Normativo y diseña la integración de servicios digitales.
 5. **Administrador Rector (Alcaldía de Bogotá):** Funcionario autorizado que crea, edita y publica Guías de Vinculación desde el Backoffice (`/admin/*`).
 
 ---
@@ -39,7 +39,7 @@
 
 #### `US-03` — Ruta Guiada de Inducción para Nuevas Entidades (`/empezar`)
 - **Como** líder de proyecto de una entidad distrital que inicia la digitalización de un servicio para la ciudadanía,
-- **Quiero** recorrer una ruta secuencial de 4 fases (Diagnóstico, Diseño con Kit UI, Integración de Building Blocks y Certificación IAI),
+- **Quiero** recorrer una ruta secuencial de 4 fases (Diagnóstico, Diseño con Kit UI, Integración de Soluciones Compartidas y Validación),
 - **Para** comprender el orden exacto de adopción del estándar Bogotá Stack.
 - **Estado:** **`[HECHO]`** ([`src/app/empezar/page.tsx`](../src/app/empezar/page.tsx)).
 - **Criterios de Aceptación:**
@@ -49,14 +49,14 @@
 
 ### Dominio B: Guías de Vinculación, Lenguaje Claro e Identidad Digital
 
-#### `US-04` — Consulta de Guías de Vinculación y Cálculo del Índice IAI
+#### `US-04` — Consulta de Guías de Vinculación y Niveles de Madurez Distrital
 - **Como** arquitecto o líder de producto distrital,
-- **Quiero** filtrar el catálogo de Guías de Vinculación por mi rol (`UX / UI`, `Ingeniería`, `Directivo`) y consultar la fórmula ponderada del Índice de Adopción e Integración (`IAI`),
-- **Para** conocer los criterios técnicos con los que la Alcaldía de Bogotá evalúa la madurez de nuestros trámites para la ciudadanía.
-- **Estado:** **`[HECHO]`** ([`src/app/guias-de-vinculacion/page.tsx`](../src/app/guias-de-vinculacion/page.tsx), [`src/components/guias/IaiFormulaBox.tsx`](../src/components/guias/IaiFormulaBox.tsx), [`src/components/guias/GuideCardList.tsx`](../src/components/guias/GuideCardList.tsx)).
+- **Quiero** filtrar el catálogo de Guías de Vinculación por mi rol (`UX / UI`, `Ingeniería`, `Directivo`) y consultar los niveles de madurez distrital (Niveles 1 a 4),
+- **Para** conocer los criterios técnicos con los que la Alcaldía de Bogotá estructura la integración de trámites para la ciudadanía.
+- **Estado:** **`[HECHO]`** ([`src/app/guias-de-vinculacion/page.tsx`](../src/app/guias-de-vinculacion/page.tsx), [`src/components/guias/MaturityMatrixTable.tsx`](../src/components/guias/MaturityMatrixTable.tsx), [`src/components/guias/GuideCardList.tsx`](../src/components/guias/GuideCardList.tsx)).
 - **Criterios de Aceptación:**
   - **Dado** el catálogo en `/guias-de-vinculacion`, **cuando** selecciono un filtro de audiencia o escribo en el buscador, **entonces** la lista de guías se actualiza en tiempo real y muestra un estado vacío con botón de limpieza si no hay coincidencias.
-  - **Dado** el componente `IaiFormulaBox`, **cuando** se visualiza la ecuación del Decreto Distrital 207 de 2026, **entonces** desglosa claramente los 5 factores y sus pesos (`25% Identidad Digital`, `20% Interoperabilidad`, `20% UX/UI y Accesibilidad`, `20% Pasarela B-Pay`, `15% Datos Abiertos y Carpeta Ciudadana`).
+  - **Dado** el componente `MaturityMatrixTable`, **cuando** selecciono una pestaña de nivel (`Nivel 1` a `Nivel 4`), **entonces** se muestran sus cinco dimensiones técnicas sin desbordamiento horizontal.
 
 #### `US-05` — Simulación de Identidad Digital Ciudadana (`B-Wallet OID4VCI` y `KYC 4 Pasos`)
 - **Como** ingeniero de integración o arquitecto de seguridad de una entidad distrital,
@@ -115,13 +115,13 @@
 - **Criterios de Aceptación:**
   - **Dado** el `RepositorioNormativo` en `/guias-de-vinculacion` (pestaña Normativa), **cuando** filtro por nivel de obligatoriedad o palabra clave, **entonces** la tabla muestra los instrumentos coincidentes con enlace externo seguro (`target="_blank" rel="noopener noreferrer"`) y paginación.
 
-#### `US-11` — Generación de Planos de Arquitectura y Consulta en Streaming con el Agente Predictivo IA
+#### `US-11` — Consulta del Marco de Gobernanza de IA Distrital
 - **Como** arquitecto de soluciones de una entidad distrital (ej. Hacienda, Catastro, Movilidad, Planeación),
-- **Quiero** describir en lenguaje natural un trámite para la ciudadanía y recibir tanto un plano arquitectónico completo (con puntaje `IAI`, *Building Blocks* requeridos, endpoints API y componentes UI) como asesoría conversacional en streaming con Google Gemini,
-- **Para** acelerar el diseño técnico del servicio cumpliendo todos los estándares del Distrito.
-- **Estado:** **`[HECHO]`** ([`src/app/ia-distrital/recomendador/page.tsx`](../src/app/ia-distrital/recomendador/page.tsx), [`src/components/ia/PredictiveAssistantChat.tsx`](../src/components/ia/PredictiveAssistantChat.tsx), [`src/lib/services/aiPredictorService.ts`](../src/lib/services/aiPredictorService.ts), [`src/lib/ai/gemini.ts`](../src/lib/ai/gemini.ts)).
+- **Quiero** consultar las fuentes oficiales RAG, los controles de privacidad bajo la Ley 1581 de 2012 y la ruta de adopción en 4 pasos,
+- **Para** diseñar asistentes institucionales con trazabilidad y cumplimiento normativo para la ciudadanía.
+- **Estado:** **`[HECHO]`** ([`src/app/ia-distrital/page.tsx`](../src/app/ia-distrital/page.tsx), [`src/lib/ai/gemini.ts`](../src/lib/ai/gemini.ts)).
 - **Criterios de Aceptación:**
-  - **Dado** el Recomendador de IA Distrital, **cuando** selecciono un caso preconfigurado (`Certificado Catastral`, `Permiso Espacio Público`, `Inscripción RIT`, `Subsidio de Vivienda`) o envío una consulta libre, **entonces** se actualiza el velocímetro `BlueprintMaturityGauge` con la fórmula `IAI = 0.30N + 0.25T + 0.20S + 0.15D + 0.10O` y el chat responde en streaming continuo vía `/api/chat` (usando Gemini `gemini-1.5-flash` o el motor de contingencia local si no hay API key).
+  - **Dado** el portal `/ia-distrital`, **cuando** consulto los controles de gobernanza y la ruta de adopción, **entonces** visualizo las 4 fuentes oficiales RAG, la tabla de cumplimiento Ley 1581 y el canal oficial `bogotastack@alcaldiabogota.gov.co`.
 
 #### `US-12` — Administración Editorial de Guías en el Backoffice Alcaldía de Bogotá (`/admin/*`)
 - **Como** administrador rector de la Alcaldía de Bogotá en el Backoffice,

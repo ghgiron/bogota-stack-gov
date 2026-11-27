@@ -1,12 +1,16 @@
 "use client";
 
+import { AccessibilityPanel } from "@/components/layout/AccessibilityPanel";
+import { useThemeAccessibility } from "@/components/providers/ThemeAccessibilityProvider";
 import {
   BookOpen,
   Code2,
   ExternalLink,
   LayoutDashboard,
   Menu,
+  Moon,
   Server,
+  Sun,
   X,
 } from "lucide-react";
 import Image from "next/image";
@@ -54,6 +58,8 @@ export const AdminSidebar: React.FC = () => {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const activeTabParam = searchParams.get("tab") || "resumen";
+  const { settings, mounted, toggleLightDark } = useThemeAccessibility();
+  const isDark = mounted && settings.theme === "dark";
 
   const isItemActive = (item: NavItem): boolean => {
     if (item.id === "guias") {
@@ -68,7 +74,7 @@ export const AdminSidebar: React.FC = () => {
   return (
     <>
       {/* Barra superior compacta para pantallas móviles */}
-      <div className="sticky top-0 z-40 flex items-center justify-between border-b border-[#E5E7EB] bg-white px-4 py-3 lg:hidden">
+      <div className="sticky top-0 z-40 flex items-center justify-between border-b border-[#E5E7EB] bg-white px-4 py-3 lg:hidden dark:border-gray-800 dark:bg-[#111827]">
         <div className="flex items-center gap-2.5">
           <Image
             src="/Logo-Bogota-Color.png"
@@ -77,7 +83,7 @@ export const AdminSidebar: React.FC = () => {
             height={28}
             className="h-7 w-auto object-contain"
           />
-          <span className="font-heading text-xs font-bold text-[#1E1E1E]">
+          <span className="font-heading text-xs font-bold text-[#1E1E1E] dark:text-gray-50">
             Alcaldía de Bogotá · Gestor de Contenidos
           </span>
         </div>
@@ -86,7 +92,7 @@ export const AdminSidebar: React.FC = () => {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? "Cerrar navegación administrativa" : "Abrir navegación administrativa"}
-          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[5px] border border-[#E5E7EB] bg-white text-[#1E1E1E] hover:bg-[#F8F9FA]"
+          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[5px] border border-[#E5E7EB] bg-white text-[#1E1E1E] hover:bg-[#F8F9FA] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50 dark:hover:bg-gray-800"
         >
           {mobileOpen ? (
             <X className="h-5 w-5" aria-hidden="true" />
@@ -99,13 +105,13 @@ export const AdminSidebar: React.FC = () => {
       {/* Navegación Lateral Unificada */}
       <aside
         aria-label="Navegación del Gestor de Contenidos"
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 shrink-0 flex-col justify-between border-r border-[#E5E7EB] bg-white transition-transform duration-200 ease-in-out lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 shrink-0 flex-col justify-between border-r border-[#E5E7EB] bg-white transition-transform duration-200 ease-in-out lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 dark:border-gray-800 dark:bg-[#111827] ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         <div>
           {/* Cabecera sobria institucional */}
-          <div className="border-b border-[#E5E7EB] px-5 py-5">
+          <div className="border-b border-[#E5E7EB] px-5 py-5 dark:border-gray-800">
             <Link
               href="/admin/dashboard?tab=resumen"
               onClick={() => setMobileOpen(false)}
@@ -119,10 +125,10 @@ export const AdminSidebar: React.FC = () => {
                 className="h-8 w-auto object-contain object-left"
               />
               <div>
-                <span className="block font-heading text-xs font-bold tracking-tight text-[#1E1E1E]">
+                <span className="block font-heading text-xs font-bold tracking-tight text-[#1E1E1E] dark:text-gray-50">
                   Alcaldía de Bogotá
                 </span>
-                <span className="block font-sans text-xs text-gray-600">
+                <span className="block font-sans text-xs text-gray-600 dark:text-gray-400">
                   Gestor de Contenidos
                 </span>
               </div>
@@ -144,12 +150,12 @@ export const AdminSidebar: React.FC = () => {
                       aria-current={active ? "page" : undefined}
                       className={`flex min-h-[44px] items-center gap-3 rounded-[5px] px-3 py-2.5 text-sm transition-colors ${
                         active
-                          ? "bg-[#CC0E35] font-heading font-semibold text-white"
-                          : "font-sans font-medium text-[#1E1E1E] hover:bg-[#F8F9FA] hover:text-[#CC0E35]"
+                          ? "bg-[#CC0E35] font-heading font-semibold text-white dark:bg-[#E11D48]"
+                          : "font-sans font-medium text-[#1E1E1E] hover:bg-[#F8F9FA] hover:text-[#CC0E35] dark:text-gray-50 dark:hover:bg-gray-800 dark:hover:text-[#F43F5E]"
                       }`}
                     >
                       <Icon
-                        className={`h-4 w-4 shrink-0 ${active ? "text-white" : "text-gray-500"}`}
+                        className={`h-4 w-4 shrink-0 ${active ? "text-white" : "text-gray-500 dark:text-gray-400"}`}
                         aria-hidden="true"
                       />
                       <span>{item.label}</span>
@@ -161,16 +167,38 @@ export const AdminSidebar: React.FC = () => {
           </nav>
         </div>
 
-        {/* Pie discreto con enlace al portal público */}
-        <div className="border-t border-[#E5E7EB] bg-[#F8F9FA] p-4">
+        {/* Pie discreto con controles de tema/accesibilidad y enlace al portal público */}
+        <div className="border-t border-[#E5E7EB] bg-[#F8F9FA] p-4 dark:border-gray-800 dark:bg-[#0F1623]">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={toggleLightDark}
+              aria-label={isDark ? "Cambiar a tema claro" : "Cambiar a tema oscuro"}
+              aria-pressed={isDark}
+              className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-2 rounded-[5px] border border-[#E5E7EB] bg-white px-2.5 text-xs font-medium text-[#1E1E1E] transition-colors hover:bg-[#F8F9FA] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-100 dark:hover:bg-gray-800"
+            >
+              {isDark ? (
+                <>
+                  <Sun className="h-3.5 w-3.5 text-[#FAB62D]" aria-hidden="true" />
+                  <span>Claro</span>
+                </>
+              ) : (
+                <>
+                  <Moon className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Oscuro</span>
+                </>
+              )}
+            </button>
+            <AccessibilityPanel placement="top-left" />
+          </div>
           <Link
             href="/"
-            className="flex min-h-[40px] items-center justify-between rounded-[5px] px-3 py-2 text-xs font-medium text-gray-600 transition-colors hover:bg-white hover:text-[#CC0E35]"
+            className="flex min-h-[40px] items-center justify-between rounded-[5px] px-3 py-2 text-xs font-medium text-gray-600 transition-colors hover:bg-white hover:text-[#CC0E35] dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-[#F43F5E]"
           >
             <span>Ver Portal Público ↗</span>
             <ExternalLink className="h-3.5 w-3.5 text-gray-400" aria-hidden="true" />
           </Link>
-          <p className="mt-2 px-3 text-[11px] text-gray-500">
+          <p className="mt-2 px-3 text-[11px] text-gray-500 dark:text-gray-400">
             Alcaldía de Bogotá · Bogotá Stack
           </p>
         </div>

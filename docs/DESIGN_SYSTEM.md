@@ -1,6 +1,6 @@
 # Sistema de Diseño Distrital, Tokens y Accesibilidad (`docs/DESIGN_SYSTEM.md`)
 
-> **Proyecto:** Bogotá Stack — Plataforma B2G de Estandarización Digital y Servicios a la Ciudadanía  
+> **Proyecto:** Bogotá Stack — Biblioteca de recursos, documentación estratégica y técnica de la Alcaldía de Bogotá  
 > **Fuente Única de Verdad de Máquina:** [`/tokens.json`](../tokens.json) (Especificación W3C DTCG en 3 capas)  
 > **Archivos de Implementación:** [`tailwind.config.ts`](../tailwind.config.ts), [`src/app/globals.css`](../src/app/globals.css) y [`src/app/layout.tsx`](../src/app/layout.tsx)  
 > **Estándar Legal de Accesibilidad:** **Resolución 1519 de 2020** (Adopción obligatoria de **WCAG 2.1 / 2.2 Nivel AA** para portales del Estado colombiano).
@@ -38,14 +38,22 @@ flowchart LR
 | `bg-main` / `surface` | `#FBF9F8` | Fondo general de aplicación. | `#1B1C1C` (`on-surface`) | **`16.58 : 1`** | **AAA Pass** |
 | `surface-container-lowest` | `#FFFFFF` | Fondo de tarjetas principales, tablas e inputs activos. | `#1B1C1C` (`text-main`) | **`17.14 : 1`** | **AAA Pass** |
 | `on-surface-variant` / `text-muted` | `#5C3F3F` | Subtítulos, descripciones secundarias y metadatos. | Sobre `#FFFFFF` / `#FBF9F8` | **`8.94 : 1`** | **AAA Pass** |
-| `admin-sidebar` | `#F8F9FA` | Fondo limpio de `AdminSidebar` (CMS Integral Kit UI 90/10) con borde `#E5E7EB`. | `#1E1E1E` | **`15.80 : 1`** | **AAA Pass** |
+| `admin-sidebar` | `#F8F9FA` | Fondo limpio de `AdminSidebar` (CMS Integral Kit UI) con borde `#E5E7EB`. | `#1E1E1E` | **`15.80 : 1`** | **AAA Pass** |
 | `code-surface-dark` | `#1A1C20` | Consolas de código técnico (`DarkIdeCodeConsole`, `BbPaymentCodeTabs`). | `#FFFFFF` | **`17.02 : 1`** | **AAA Pass** |
 
-### 2.2 Diagnóstico de Divergencia Actual (`DT-04`) y Regla de Unificación
-Durante la auditoría se detectó una divergencia menor entre [`src/app/globals.css`](../src/app/globals.css#L8-L16) y [`tailwind.config.ts`](../tailwind.config.ts#L50-L54):
-- En `globals.css`: `--color-text-main: #333333` y `--color-bg-main: #f8f9fa`.
-- En `tailwind.config.ts`: `"text-main": "#1B1C1C"` y `"bg-main": "#FBF9F8"`.
-- **Resolución en [`/tokens.json`](../tokens.json):** Se establece `#1B1C1C` (`text-main` / `on-surface`) y `#FBF9F8` (`bg-main` / `surface`) como valores canónicos del sistema por ofrecer mayor ratio de contraste (`16.58:1` vs `12.1:1`) y coherencia con la paleta *Stitch* del proyecto.
+### 2.2 Paleta de Modo Oscuro Institucional (`darkMode: "class"`) y Alto Contraste
+
+Configurada en [`tailwind.config.ts`](../tailwind.config.ts) (`darkMode: "class"`), [`src/app/globals.css`](../src/app/globals.css) y gestionada sin FOUC por [`ThemeAccessibilityProvider.tsx`](../src/components/providers/ThemeAccessibilityProvider.tsx) junto con `<meta name="color-scheme" content="light dark">`:
+
+| Modo / Token | Valor Hex | Uso en Interfaz |
+|---|---|---|
+| **Oscuro — Fondo principal** | `#0B0F17` (`dark:bg-[#0B0F17]`) | Lienzo base de páginas y navegación global. |
+| **Oscuro — Superficies / Tarjetas / Sidebar** | `#111827` (`dark:bg-[#111827]`) | Tarjetas, tablas, modales, inputs y menús laterales. |
+| **Oscuro — Bordes sutiles** | `#1F2937` (`dark:border-gray-800`) | Separadores y contornos de componentes. |
+| **Oscuro — Texto principal / secundario** | `#F9FAFB` / `#9CA3AF` | Contraste AA/AAA para lectura prolongada. |
+| **Oscuro — Acento interactivo** | `#F43F5E` (texto) / `#E11D48` (botón con `#FFFFFF`) | Rojo Bogotá ajustado para contraste AA sobre oscuro. |
+| **Alto Contraste (`html.high-contrast`)** | `#000000` fondo / `#FFFFFF` texto / `#FFD600` acentos y bordes | Modo monocromático extremo activable desde el Panel de Accesibilidad (`Alt + A`). |
+| **Selección de texto (`::selection`)** | Claro: `#1E1E1E` / `#FFFFFF` · Oscuro: `#F9FAFB` / `#0B0F17` · Alto Contraste: `#FFD600` / `#000000` | Contraste máximo al seleccionar contenido. |
 
 ---
 
@@ -70,17 +78,17 @@ Durante la auditoría se detectó una divergencia menor entre [`src/app/globals.
 
 ## 4. Directrices de Accesibilidad (WCAG 2.2 Nivel AA)
 
-1. **Anillo de Foco Universal (`:focus-visible` en [`src/app/globals.css`](../src/app/globals.css#L51-L54)):**
-   ```css
-   :focus-visible {
-     outline: 3px solid #3366cc;
-     outline-offset: 2px;
-   }
-   ```
-2. **Reducción de Movimiento (`prefers-reduced-motion: reduce` en [`src/app/globals.css`](../src/app/globals.css#L20-L29)):**
-   Desactiva transiciones, pulsos y desplazamientos suaves (`animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important`) para proteger a personas con trastornos vestibulares.
-3. **Enlace de Salto (`SkipToContent`):**
-   Posicionado fuera de pantalla (`left: -9999px`) y revelado en posición fija (`top: 1rem; left: 1rem; z-index: 9999`) con fondo `#CC0E35` y contorno `#FAB62D` al recibir foco por teclado.
+1. **Anillo de Foco Universal (`:focus-visible` en [`src/app/globals.css`](../src/app/globals.css)):**
+   - Modo claro: `2px solid #CC0E35` (`outline-offset: 2px`).
+   - Modo oscuro: `2px solid #F43F5E`.
+   - Con **Resaltado de foco y enlaces** activo (`html.a11y-focus-links`): `3px solid` y subrayado en todos los enlaces.
+   - En `forced-colors: active`: `3px solid Highlight`.
+2. **Reducción de Movimiento (`prefers-reduced-motion: reduce` y `html.a11y-reduce-motion`):**
+   Desactiva desplazamientos suaves, animaciones del Hero (`HeroAnimatedTitle`) y transiciones de entrada al hacer scroll (`ScrollReveal`), mostrando de inmediato el contenido completo y el primer término activo en su estado final.
+3. **Panel de Accesibilidad (`AccessibilityPanel` — atajo `Alt + A`):**
+   Ofrece 6 controles persistentes en `localStorage`: tema (`Claro` / `Oscuro` / `Alto Contraste`), escala tipográfica (`90%` / `100%` / `115%` / `130%`), resaltado de foco y enlaces, espaciado de lectura (`line-height: 1.8`, `letter-spacing: 0.04em`), reducción de movimiento y restablecimiento por defecto.
+4. **Enlace de Salto (`SkipToContent`):**
+   Oculto mediante `sr-only` y revelado con `focus:not-sr-only` en posición fija (`top-4 left-4 z-[9999]`) al enfocar por teclado.
 
 ---
 

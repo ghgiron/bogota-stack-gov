@@ -17,7 +17,7 @@ export default async function AdminDashboardPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex flex-1 items-center justify-center p-12 text-sm text-gray-600">
+        <div className="flex flex-1 items-center justify-center p-12 text-sm text-gray-600 dark:text-gray-400">
           Cargando Gestor de Contenidos — Alcaldía de Bogotá...
         </div>
       }

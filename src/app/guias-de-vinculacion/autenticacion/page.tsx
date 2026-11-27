@@ -3,6 +3,7 @@ import { GuidesSidebarNav } from "@/components/guias/GuidesSidebarNav";
 import { AuthJsonViewerTabs } from "@/components/guias/identity/AuthJsonViewerTabs";
 import Kyc4StepsWizard from "@/components/guias/identity/Kyc4StepsWizard";
 import { WalletFlowDiagram } from "@/components/guias/identity/WalletFlowDiagram";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { getGuiaBySlug, getGuias } from "@/lib/firebase/db";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
@@ -85,18 +86,18 @@ export default async function GuiaAutenticacionPage() {
   const nextGuide = allGuias.find((g) => g.slug === "bb-adopcion" || g.number === "1.6");
 
   return (
-    <div className="min-h-screen w-full bg-white text-[#1E1E1E]">
-      <div className="border-b border-[#E5E7EB] bg-[#F8F9FA]">
-        <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-2.5 text-xs text-gray-600 sm:px-6 lg:px-8">
-          <Link href="/" className="hover:text-[#CC0E35]">
+    <div className="min-h-screen w-full bg-white text-[#1E1E1E] dark:bg-[#0B0F17] dark:text-gray-50">
+      <div className="border-b border-[#E5E7EB] bg-[#F8F9FA] dark:border-gray-800 dark:bg-[#111827]">
+        <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-2.5 text-xs text-gray-600 sm:px-6 lg:px-8 dark:text-gray-400">
+          <Link href="/" className="hover:text-[#CC0E35] dark:hover:text-[#F43F5E]">
             Inicio
           </Link>
           <span aria-hidden="true">/</span>
-          <Link href="/guias-de-vinculacion" className="hover:text-[#CC0E35]">
+          <Link href="/guias-de-vinculacion" className="hover:text-[#CC0E35] dark:hover:text-[#F43F5E]">
             Guías de Vinculación
           </Link>
           <span aria-hidden="true">/</span>
-          <span className="font-medium text-[#1E1E1E]">1.5 Vinculación de Autenticación</span>
+          <span className="font-medium text-[#1E1E1E] dark:text-gray-50">1.5 Vinculación de Autenticación</span>
         </div>
       </div>
 
@@ -105,12 +106,12 @@ export default async function GuiaAutenticacionPage() {
           <GuidesSidebarNav activeGuideSlug="autenticacion" guides={allGuias} />
 
           <article className="min-w-0 flex-1 space-y-10">
-            <header className="border-b border-[#E5E7EB] pb-6">
-              <p className="font-mono text-xs font-semibold text-[#CC0E35] uppercase">Guía 1.5</p>
-              <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight text-[#1E1E1E] sm:text-4xl">
+            <header className="border-b border-[#E5E7EB] pb-6 dark:border-gray-800">
+              <p className="font-mono text-xs font-semibold text-[#CC0E35] uppercase dark:text-[#F43F5E]">Guía 1.5</p>
+              <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight text-[#1E1E1E] sm:text-4xl dark:text-gray-50">
                 Vinculación de Autenticación y Credenciales Verificables
               </h1>
-              <p className="mt-3 max-w-3xl text-base leading-relaxed text-gray-600">
+              <p className="mt-3 max-w-3xl text-base leading-relaxed text-gray-600 dark:text-gray-400">
                 Estándar técnico del bloque <code className="font-mono text-xs">bb-identity-access</code>{" "}
                 de la Alcaldía de Bogotá para articular el inicio de sesión único distrital (OIDC +
                 PKCE) y las credenciales verificables W3C custodiadas por la ciudadanía.
@@ -118,10 +119,10 @@ export default async function GuiaAutenticacionPage() {
             </header>
 
             <section id="paradigmas-identidad" tabIndex={-1} className="scroll-mt-28 space-y-4">
-              <h2 className="font-heading text-2xl font-bold text-[#1E1E1E]">
+              <h2 className="font-heading text-2xl font-bold text-[#1E1E1E] dark:text-gray-50">
                 1. Esquemas complementarios de identidad distrital
               </h2>
-              <p className="max-w-3xl text-sm leading-relaxed text-gray-600">
+              <p className="max-w-3xl text-sm leading-relaxed text-gray-600 dark:text-gray-400">
                 La Alcaldía de Bogotá combina la autenticación federada para portales web con
                 credenciales verificables descentralizadas para proteger la privacidad de la
                 ciudadanía.
@@ -131,11 +132,11 @@ export default async function GuiaAutenticacionPage() {
                 tabIndex={0}
                 role="region"
                 aria-label="Esquemas complementarios de identidad distrital"
-                className="overflow-x-auto rounded-[6px] border border-gray-200 bg-white"
+                className="overflow-x-auto rounded-[6px] border border-gray-200 bg-white dark:border-gray-800 dark:bg-[#111827]"
               >
                 <table className="w-full min-w-[540px] border-collapse text-left text-sm">
                   <thead>
-                    <tr className="border-b border-gray-200 bg-[#F8F9FA] font-heading text-xs font-semibold text-[#1E1E1E]">
+                    <tr className="border-b border-gray-200 bg-[#F8F9FA] font-heading text-xs font-semibold text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50">
                       <th scope="col" className="w-48 px-4 py-3">
                         Criterio
                       </th>
@@ -147,16 +148,16 @@ export default async function GuiaAutenticacionPage() {
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-200 bg-white">
+                  <tbody className="divide-y divide-gray-200 bg-white dark:divide-gray-800 dark:bg-[#111827]">
                     {PARADIGM_ROWS.map((row) => (
                       <tr key={row.criterion} className="align-top">
-                        <th scope="row" className="px-4 py-3 font-medium text-[#1E1E1E]">
+                        <th scope="row" className="px-4 py-3 font-medium text-[#1E1E1E] dark:text-gray-50">
                           {row.criterion}
                         </th>
-                        <td className="px-4 py-3 text-xs leading-relaxed text-gray-600">
+                        <td className="px-4 py-3 text-xs leading-relaxed text-gray-600 dark:text-gray-400">
                           {row.federated}
                         </td>
-                        <td className="px-4 py-3 text-xs leading-relaxed text-gray-600">
+                        <td className="px-4 py-3 text-xs leading-relaxed text-gray-600 dark:text-gray-400">
                           {row.decentralized}
                         </td>
                       </tr>
@@ -166,61 +167,68 @@ export default async function GuiaAutenticacionPage() {
               </div>
             </section>
 
+            <ScrollReveal>
             <section
               id="enrolamiento-kyc"
               tabIndex={-1}
-              className="scroll-mt-28 space-y-4 border-t border-[#E5E7EB] pt-8"
+              className="scroll-mt-28 space-y-4 border-t border-[#E5E7EB] pt-8 dark:border-gray-800"
             >
-              <h2 className="font-heading text-2xl font-bold text-[#1E1E1E]">
+              <h2 className="font-heading text-2xl font-bold text-[#1E1E1E] dark:text-gray-50">
                 2. Verificación de identidad en cuatro pasos
               </h2>
-              <p className="max-w-3xl text-sm leading-relaxed text-gray-600">
+              <p className="max-w-3xl text-sm leading-relaxed text-gray-600 dark:text-gray-400">
                 Flujo estandarizado de captura documental, prueba de vida facial y cotejo registral
                 con emisión de identificador seudonimizado.
               </p>
               <Kyc4StepsWizard />
             </section>
+            </ScrollReveal>
 
+            <ScrollReveal>
             <section
               id="billetera-digital"
               tabIndex={-1}
-              className="scroll-mt-28 space-y-4 border-t border-[#E5E7EB] pt-8"
+              className="scroll-mt-28 space-y-4 border-t border-[#E5E7EB] pt-8 dark:border-gray-800"
             >
-              <h2 className="font-heading text-2xl font-bold text-[#1E1E1E]">
+              <h2 className="font-heading text-2xl font-bold text-[#1E1E1E] dark:text-gray-50">
                 3. Emisión y presentación con Billetera Digital
               </h2>
-              <p className="max-w-3xl text-sm leading-relaxed text-gray-600">
+              <p className="max-w-3xl text-sm leading-relaxed text-gray-600 dark:text-gray-400">
                 Flujo de extremo a extremo para emitir credenciales firmadas (OID4VCI), custodiarlas
                 en la Billetera Digital de la ciudadanía y verificarlas instantáneamente en trámites
                 (OID4VP).
               </p>
               <WalletFlowDiagram />
             </section>
+            </ScrollReveal>
 
+            <ScrollReveal>
             <section
               id="integracion-codigo"
               tabIndex={-1}
-              className="scroll-mt-28 space-y-4 border-t border-[#E5E7EB] pt-8"
+              className="scroll-mt-28 space-y-4 border-t border-[#E5E7EB] pt-8 dark:border-gray-800"
             >
-              <h2 className="font-heading text-2xl font-bold text-[#1E1E1E]">
+              <h2 className="font-heading text-2xl font-bold text-[#1E1E1E] dark:text-gray-50">
                 4. Integración técnica para desarrolladores
               </h2>
-              <p className="max-w-3xl text-sm leading-relaxed text-gray-600">
+              <p className="max-w-3xl text-sm leading-relaxed text-gray-600 dark:text-gray-400">
                 Contratos JSON de referencia para iniciar la oferta de credenciales, solicitar
                 presentaciones con divulgación selectiva y procesar el callback de verificación.
               </p>
               <AuthJsonViewerTabs />
             </section>
+            </ScrollReveal>
 
+            <ScrollReveal>
             <section
               id="privacidad-datos"
               tabIndex={-1}
-              className="scroll-mt-28 space-y-4 border-t border-[#E5E7EB] pt-8"
+              className="scroll-mt-28 space-y-4 border-t border-[#E5E7EB] pt-8 dark:border-gray-800"
             >
-              <h2 className="font-heading text-2xl font-bold text-[#1E1E1E]">
+              <h2 className="font-heading text-2xl font-bold text-[#1E1E1E] dark:text-gray-50">
                 5. Privacidad por diseño y tratamiento de datos
               </h2>
-              <p className="max-w-3xl text-sm leading-relaxed text-gray-600">
+              <p className="max-w-3xl text-sm leading-relaxed text-gray-600 dark:text-gray-400">
                 Cumplimiento estricto de la Ley Estatutaria 1581 de 2012 mediante purga automática
                 de insumos biométricos y seudonimización irreversible.
               </p>
@@ -229,11 +237,11 @@ export default async function GuiaAutenticacionPage() {
                 tabIndex={0}
                 role="region"
                 aria-label="Política de retención y tratamiento de datos"
-                className="overflow-x-auto rounded-[6px] border border-gray-200 bg-white"
+                className="overflow-x-auto rounded-[6px] border border-gray-200 bg-white dark:border-gray-800 dark:bg-[#111827]"
               >
                 <table className="w-full min-w-[540px] border-collapse text-left text-sm">
                   <thead>
-                    <tr className="border-b border-gray-200 bg-[#F8F9FA] font-heading text-xs font-semibold text-[#1E1E1E]">
+                    <tr className="border-b border-gray-200 bg-[#F8F9FA] font-heading text-xs font-semibold text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50">
                       <th scope="col" className="w-56 px-4 py-3">
                         Activo Evaluado
                       </th>
@@ -245,16 +253,16 @@ export default async function GuiaAutenticacionPage() {
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-200 bg-white">
+                  <tbody className="divide-y divide-gray-200 bg-white dark:divide-gray-800 dark:bg-[#111827]">
                     {DATA_GOVERNANCE_ROWS.map((row) => (
                       <tr key={row.asset} className="align-top">
-                        <th scope="row" className="px-4 py-3 font-medium text-[#1E1E1E]">
+                        <th scope="row" className="px-4 py-3 font-medium text-[#1E1E1E] dark:text-gray-50">
                           {row.asset}
                         </th>
-                        <td className="px-4 py-3 font-mono text-xs text-gray-700">
+                        <td className="px-4 py-3 font-mono text-xs text-gray-700 dark:text-gray-300">
                           {row.retention}
                         </td>
-                        <td className="px-4 py-3 text-xs leading-relaxed text-gray-600">
+                        <td className="px-4 py-3 text-xs leading-relaxed text-gray-600 dark:text-gray-400">
                           {row.policy}
                         </td>
                       </tr>
@@ -263,20 +271,21 @@ export default async function GuiaAutenticacionPage() {
                 </table>
               </div>
             </section>
+            </ScrollReveal>
 
             <nav
               aria-label="Navegación secuencial entre guías"
-              className="grid grid-cols-1 gap-4 border-t border-[#E5E7EB] pt-8 sm:grid-cols-2"
+              className="grid grid-cols-1 gap-4 border-t border-[#E5E7EB] pt-8 sm:grid-cols-2 dark:border-gray-800"
             >
               {prevGuide ? (
                 <Link
                   href={`/guias-de-vinculacion/${prevGuide.slug}`}
-                  className="flex items-center gap-3 rounded-[6px] border border-[#E5E7EB] p-4 transition-colors hover:bg-[#F8F9FA]"
+                  className="flex items-center gap-3 rounded-[6px] border border-[#E5E7EB] p-4 transition-colors hover:bg-[#F8F9FA] dark:border-gray-800 dark:hover:bg-gray-800"
                 >
-                  <ArrowLeft className="h-4 w-4 shrink-0 text-gray-500" aria-hidden="true" />
+                  <ArrowLeft className="h-4 w-4 shrink-0 text-gray-500 dark:text-gray-400" aria-hidden="true" />
                   <div className="min-w-0">
-                    <span className="block text-[11px] text-gray-500 uppercase">Anterior</span>
-                    <span className="block truncate font-heading text-sm font-semibold text-[#1E1E1E]">
+                    <span className="block text-[11px] text-gray-500 uppercase dark:text-gray-400">Anterior</span>
+                    <span className="block truncate font-heading text-sm font-semibold text-[#1E1E1E] dark:text-gray-50">
                       {prevGuide.numeroIdentificador || prevGuide.number}{" "}
                       {prevGuide.titulo || prevGuide.title}
                     </span>
@@ -289,16 +298,16 @@ export default async function GuiaAutenticacionPage() {
               {nextGuide ? (
                 <Link
                   href={`/guias-de-vinculacion/${nextGuide.slug}`}
-                  className="flex items-center justify-between gap-3 rounded-[6px] border border-[#E5E7EB] p-4 text-right transition-colors hover:bg-[#F8F9FA]"
+                  className="flex items-center justify-between gap-3 rounded-[6px] border border-[#E5E7EB] p-4 text-right transition-colors hover:bg-[#F8F9FA] dark:border-gray-800 dark:hover:bg-gray-800"
                 >
                   <div className="min-w-0 flex-1">
-                    <span className="block text-[11px] text-gray-500 uppercase">Siguiente</span>
-                    <span className="block truncate font-heading text-sm font-semibold text-[#1E1E1E]">
+                    <span className="block text-[11px] text-gray-500 uppercase dark:text-gray-400">Siguiente</span>
+                    <span className="block truncate font-heading text-sm font-semibold text-[#1E1E1E] dark:text-gray-50">
                       {nextGuide.numeroIdentificador || nextGuide.number}{" "}
                       {nextGuide.titulo || nextGuide.title}
                     </span>
                   </div>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-gray-500" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4 shrink-0 text-gray-500 dark:text-gray-400" aria-hidden="true" />
                 </Link>
               ) : (
                 <div />

@@ -16,7 +16,7 @@ interface SearchItem {
 const SEARCH_INDEX: SearchItem[] = [
   {
     id: "empezar",
-    title: "Empezar integración",
+    title: "Empezar",
     section: "Inicio",
     description: "Ruta de adopción por perfil y principios técnicos del ecosistema distrital.",
     href: "/empezar",
@@ -25,14 +25,14 @@ const SEARCH_INDEX: SearchItem[] = [
     id: "guias-hub",
     title: "1.0 Guías de Vinculación al Portal Transaccional",
     section: "Guías",
-    description: "Índice oficial de guías técnicas y repositorio normativo vigente.",
+    description: "Índice oficial de guías técnicas y lineamientos vigentes.",
     href: "/guias-de-vinculacion",
   },
   {
     id: "guia-1-1",
     title: "1.1 Integración Distrital al Portal Transaccional",
     section: "Guías",
-    description: "Niveles de madurez, Índice de Adopción e Integración (IAI) y momentos de experiencia.",
+    description: "Niveles de madurez distrital y momentos de experiencia.",
     href: "/guias-de-vinculacion/integracion-distrital",
   },
   {
@@ -60,8 +60,15 @@ const SEARCH_INDEX: SearchItem[] = [
     id: "soluciones-hub",
     title: "Catálogo de Soluciones Compartidas",
     section: "Soluciones",
-    description: "Capacidades transversales de pagos, mensajería, firma digital e identidad.",
+    description: "SDK de Interoperabilidad, Building Blocks y Autenticación.",
     href: "/soluciones-compartidas",
+  },
+  {
+    id: "sdk-interop",
+    title: "SDK de Interoperabilidad",
+    section: "Soluciones",
+    description: "Cliente @bogota/interop-sdk y contratos OpenAPI 3.1 para intercambio seguro.",
+    href: "/soluciones-compartidas/sdk-interop",
   },
   {
     id: "bb-payment",
@@ -76,13 +83,6 @@ const SEARCH_INDEX: SearchItem[] = [
     section: "Soluciones",
     description: "Envío transaccional de SMS, mensajería instantánea y correo certificado.",
     href: "/soluciones-compartidas/bb-messaging",
-  },
-  {
-    id: "bb-pki",
-    title: "Firma Digital y Estampado Cronológico (bb-pki)",
-    section: "Soluciones",
-    description: "Firma electrónica remota y verificación criptográfica de documentos.",
-    href: "/soluciones-compartidas/bb-pki",
   },
   {
     id: "bb-consent",
@@ -219,14 +219,14 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
       ref={dialogRef}
       aria-labelledby={titleId}
       {...({ closedby: "any" } as React.DialogHTMLAttributes<HTMLDialogElement>)}
-      className="w-[calc(100%-2rem)] max-w-xl rounded-[8px] border border-[#E5E7EB] bg-white p-0 text-[#1E1E1E] shadow-xl open:flex open:flex-col m-auto mt-[12vh]"
+      className="m-auto mt-[12vh] w-[calc(100%-2rem)] max-w-xl rounded-[8px] border border-[#E5E7EB] bg-white p-0 text-[#1E1E1E] shadow-xl open:flex open:flex-col dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
     >
       <h1 id={titleId} className="sr-only">
         Buscar en Bogotá Stack
       </h1>
 
-      <div className="flex items-center gap-3 border-b border-[#E5E7EB] px-4 py-3">
-        <Search className="h-4 w-4 shrink-0 text-gray-500" aria-hidden="true" />
+      <div className="flex items-center gap-3 border-b border-[#E5E7EB] px-4 py-3 dark:border-gray-800">
+        <Search className="h-4 w-4 shrink-0 text-gray-500 dark:text-gray-400" aria-hidden="true" />
         <label htmlFor="global-search-input" className="sr-only">
           Buscar guías, soluciones compartidas o componentes
         </label>
@@ -240,15 +240,15 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
             setSelectedIndex(0);
           }}
           onKeyDown={handleKeyDown}
-          placeholder="Buscar guías, soluciones compartidas, componentes..."
-          className="w-full bg-transparent text-sm text-[#1E1E1E] placeholder:text-gray-400 focus:outline-none"
+          placeholder="Buscar documentación, APIs o guías..."
+          className="w-full bg-transparent text-sm text-[#1E1E1E] placeholder:text-gray-400 focus:outline-none dark:text-gray-50 dark:placeholder:text-gray-500"
         />
         <form method="dialog">
           <button
             type="submit"
             value="cancel"
             aria-label="Cerrar búsqueda"
-            className="inline-flex min-h-[32px] min-w-[32px] items-center justify-center rounded-[5px] border border-[#E5E7EB] px-2 text-xs text-gray-500 hover:bg-[#F8F9FA] hover:text-[#1E1E1E]"
+            className="inline-flex min-h-[32px] min-w-[32px] items-center justify-center rounded-[5px] border border-[#E5E7EB] px-2 text-xs text-gray-500 hover:bg-[#F8F9FA] hover:text-[#1E1E1E] dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-50"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
@@ -257,7 +257,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
 
       <div className="max-h-[360px] overflow-y-auto p-2">
         {results.length > 0 ? (
-          <ul className="divide-y divide-[#E5E7EB]/60">
+          <ul className="divide-y divide-[#E5E7EB]/60 dark:divide-gray-800">
             {results.map((item, idx) => {
               const isSelected = idx === selectedIndex;
               return (
@@ -267,27 +267,35 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
                     onClick={() => navigateTo(item.href)}
                     onMouseEnter={() => setSelectedIndex(idx)}
                     className={`flex w-full items-center justify-between gap-3 rounded-[5px] px-3 py-2.5 text-left transition-colors ${
-                      isSelected ? "bg-[#F8F9FA]" : "bg-white hover:bg-[#F8F9FA]"
+                      isSelected
+                        ? "bg-[#F8F9FA] dark:bg-gray-800"
+                        : "bg-white hover:bg-[#F8F9FA] dark:bg-[#111827] dark:hover:bg-gray-800"
                     }`}
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-[11px] font-medium uppercase tracking-wider text-gray-500">
+                        <span className="text-[11px] font-medium tracking-wider text-gray-500 uppercase dark:text-gray-400">
                           {item.section}
                         </span>
                       </div>
                       <p
                         className={`truncate font-heading text-sm font-semibold ${
-                          isSelected ? "text-[#CC0E35]" : "text-[#1E1E1E]"
+                          isSelected
+                            ? "text-[#CC0E35] dark:text-[#F43F5E]"
+                            : "text-[#1E1E1E] dark:text-gray-50"
                         }`}
                       >
                         {item.title}
                       </p>
-                      <p className="truncate text-xs text-gray-600">{item.description}</p>
+                      <p className="truncate text-xs text-gray-600 dark:text-gray-400">
+                        {item.description}
+                      </p>
                     </div>
                     <ArrowRight
                       className={`h-4 w-4 shrink-0 ${
-                        isSelected ? "text-[#CC0E35]" : "text-gray-400"
+                        isSelected
+                          ? "text-[#CC0E35] dark:text-[#F43F5E]"
+                          : "text-gray-400 dark:text-gray-500"
                       }`}
                       aria-hidden="true"
                     />
@@ -298,10 +306,10 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
           </ul>
         ) : (
           <div className="px-4 py-8 text-center">
-            <p className="text-sm font-medium text-[#1E1E1E]">
+            <p className="text-sm font-medium text-[#1E1E1E] dark:text-gray-100">
               Sin resultados para &ldquo;{query}&rdquo;
             </p>
-            <p className="mt-1 text-xs text-gray-500">
+            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
               Intenta buscar por &ldquo;autenticación&rdquo;, &ldquo;pagos&rdquo;, &ldquo;lenguaje
               claro&rdquo; o &ldquo;Kit UI&rdquo;.
             </p>
@@ -309,7 +317,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
         )}
       </div>
 
-      <div className="flex items-center justify-between border-t border-[#E5E7EB] bg-[#F8F9FA] px-4 py-2 text-[11px] text-gray-500">
+      <div className="flex items-center justify-between border-t border-[#E5E7EB] bg-[#F8F9FA] px-4 py-2 text-[11px] text-gray-500 dark:border-gray-800 dark:bg-[#0B0F17] dark:text-gray-400">
         <span>Navega con ↑ ↓ y presiona Enter para abrir</span>
         <span>Esc para cerrar</span>
       </div>

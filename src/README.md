@@ -9,7 +9,6 @@ Contiene la totalidad del código fuente de **Bogotá Stack** bajo la convenció
 - `[lib/firebase/db.ts:getGuias, getGuiaBySlug, createGuia, updateGuia, deleteGuia]`: Motor híbrido CRUD de Guías de Vinculación (Firestore Admin + fallback en memoria).
 - `[lib/firebase/normativa.ts:getNormativas]`: Consulta pública e hidratación híbrida del Repositorio Normativo.
 - `[lib/ai/gemini.ts:generateDistritalChatStream]`: Motor de streaming conversacional con Google Gemini (`gemini-1.5-flash`) y contingencia simulada.
-- `[lib/services/aiPredictorService.ts:calculateIaiScore, generatePredictiveBlueprint]`: Calculador oficial del Índice de Adopción e Integración (`IAI = 0.30N + 0.25T + 0.20S + 0.15D + 0.10O`) y generador de planos arquitectónicos.
 - `[types/guide.ts:GuiaVinculacion, ContentBlock, normalizeGuia]`: Modelo canónico del CMS de guías y normalizador bidireccional español/inglés.
 
 ## Invariantes

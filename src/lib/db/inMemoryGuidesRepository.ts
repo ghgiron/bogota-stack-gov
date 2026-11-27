@@ -77,7 +77,6 @@ Evitar la duplicidad de esfuerzos en el Distrito promoviendo el reuso de compone
 ## 2. Catálogo de Building Blocks
 - **Bloque de Pasarela de Pagos Distrital:** Pagos centralizados con PSE y entidades bancarias.
 - **Bloque de Notificaciones Electrónicas:** Envío multicanal de SMS y correos institucionales.
-- **Bloque de Firma Electrónica:** Mecanismo de validación y estampado cronológico.
 
 ## 3. Ciclo de Vida del Software
 Todo proyecto debe implementar pruebas de rendimiento y análisis de código estático previo al paso a producción.

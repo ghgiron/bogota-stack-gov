@@ -169,50 +169,50 @@ export const SplitScreenSandbox: React.FC<SplitScreenSandboxProps> = ({ block })
       {/* PANEL IZQUIERDO: DOCUMENTACIÓN TÉCNICA (50%) */}
       <section aria-label="Especificación técnica del endpoint" className="lg:col-span-6 space-y-6">
         {/* Encabezado del Endpoint */}
-        <div className="bg-surface rounded-card p-6 border border-gray-200 shadow-xs">
+        <div className="bg-surface rounded-card p-6 border border-gray-200 shadow-xs dark:border-gray-800 dark:bg-[#0B0F17]">
           <div className="flex items-center gap-2 mb-3">
-            <span className="px-2.5 py-1 rounded font-mono font-bold text-xs bg-emerald-100 text-emerald-800 border border-emerald-300">
+            <span className="px-2.5 py-1 rounded font-mono font-bold text-xs bg-emerald-100 text-emerald-800 border border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-300">
               {block.documentation.technicalSpec.method}
             </span>
-            <code className="font-mono text-sm font-bold text-text-main">{block.endpointUrl}</code>
+            <code className="font-mono text-sm font-bold text-text-main dark:text-gray-50">{block.endpointUrl}</code>
           </div>
-          <p className="text-xs sm:text-sm text-text-muted leading-relaxed">
+          <p className="text-xs sm:text-sm text-text-muted leading-relaxed dark:text-gray-400">
             Inicializa una sesión de recaudación fiscal o cobro de trámite en la pasarela distrital
-            B-Pay. Genera un identificador de pago único con estampado cronológico y enlace seguro
+            B-Pay. Genera un identificador de pago único con trazabilidad de pago y enlace seguro
             de liquidación para la ciudadanía.
           </p>
         </div>
 
         {/* Parámetros de la Petición */}
-        <div className="bg-surface rounded-card p-6 border border-gray-200 shadow-xs">
-          <h3 className="font-heading font-bold text-base text-text-main mb-3">
+        <div className="bg-surface rounded-card p-6 border border-gray-200 shadow-xs dark:border-gray-800 dark:bg-[#0B0F17]">
+          <h3 className="font-heading font-bold text-base text-text-main mb-3 dark:text-gray-50">
             Cuerpo de la Petición (Request Body)
           </h3>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-gray-200 text-text-muted">
+                <tr className="border-b border-gray-200 text-text-muted dark:border-gray-800 dark:text-gray-400">
                   <th className="py-2 pr-3 font-semibold">Campo</th>
                   <th className="py-2 pr-3 font-semibold">Tipo</th>
                   <th className="py-2 pr-3 font-semibold">Requerido</th>
                   <th className="py-2 font-semibold">Descripción</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
                 {block.documentation.technicalSpec.parameters.map((param) => (
-                  <tr key={param.name} className="hover:bg-gray-50/80 transition-colors">
-                    <td className="py-2.5 pr-3 font-mono font-medium text-text-main">
+                  <tr key={param.name} className="hover:bg-gray-50/80 transition-colors dark:hover:bg-gray-800">
+                    <td className="py-2.5 pr-3 font-mono font-medium text-text-main dark:text-gray-50">
                       {param.name}
                     </td>
-                    <td className="py-2.5 pr-3 font-mono text-gray-500">{param.type}</td>
+                    <td className="py-2.5 pr-3 font-mono text-gray-500 dark:text-gray-400">{param.type}</td>
                     <td className="py-2.5 pr-3">
                       {param.required ? (
-                        <span className="text-[11px] font-semibold text-primary"></span>
+                        <span className="text-[11px] font-semibold text-primary dark:text-[#F43F5E]"></span>
                       ) : (
                         <span className="text-[11px] text-gray-400">Opcional</span>
                       )}
                     </td>
-                    <td className="py-2.5 text-text-muted leading-tight">{param.desc}</td>
+                    <td className="py-2.5 text-text-muted leading-tight dark:text-gray-400">{param.desc}</td>
                   </tr>
                 ))}
               </tbody>
@@ -221,21 +221,21 @@ export const SplitScreenSandbox: React.FC<SplitScreenSandboxProps> = ({ block })
         </div>
 
         {/* Cabeceras HTTP Requeridas */}
-        <div className="bg-surface rounded-card p-6 border border-gray-200 shadow-xs">
-          <h3 className="font-heading font-bold text-base text-text-main mb-3">
+        <div className="bg-surface rounded-card p-6 border border-gray-200 shadow-xs dark:border-gray-800 dark:bg-[#0B0F17]">
+          <h3 className="font-heading font-bold text-base text-text-main mb-3 dark:text-gray-50">
             Cabeceras HTTP (Headers)
           </h3>
           <div className="space-y-2">
             {block.documentation.technicalSpec.headers.map((hdr) => (
               <div
                 key={hdr.key}
-                className="flex items-start justify-between p-2.5 rounded-btn bg-gray-50 border border-gray-200 text-xs"
+                className="flex items-start justify-between p-2.5 rounded-btn bg-gray-50 border border-gray-200 text-xs dark:bg-[#111827] dark:border-gray-800"
               >
                 <div>
-                  <code className="font-mono font-bold text-text-main">{hdr.key}</code>
-                  <p className="text-text-muted text-[11px] mt-0.5">{hdr.desc}</p>
+                  <code className="font-mono font-bold text-text-main dark:text-gray-50">{hdr.key}</code>
+                  <p className="text-text-muted text-[11px] mt-0.5 dark:text-gray-400">{hdr.desc}</p>
                 </div>
-                <span className="font-mono text-[11px] text-gray-500 bg-white px-2 py-0.5 rounded border border-gray-200">
+                <span className="font-mono text-[11px] text-gray-500 bg-white px-2 py-0.5 rounded border border-gray-200 dark:text-gray-400 dark:bg-[#111827] dark:border-gray-800">
                   {hdr.value}
                 </span>
               </div>
@@ -244,30 +244,30 @@ export const SplitScreenSandbox: React.FC<SplitScreenSandboxProps> = ({ block })
         </div>
 
         {/* Códigos de Respuesta */}
-        <div className="bg-surface rounded-card p-6 border border-gray-200 shadow-xs">
-          <h3 className="font-heading font-bold text-base text-text-main mb-3">
+        <div className="bg-surface rounded-card p-6 border border-gray-200 shadow-xs dark:border-gray-800 dark:bg-[#0B0F17]">
+          <h3 className="font-heading font-bold text-base text-text-main mb-3 dark:text-gray-50">
             Códigos de Respuesta HTTP
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {block.documentation.technicalSpec.responseCodes.map((resp) => (
               <div
                 key={resp.code}
-                className="p-3 rounded-btn border border-gray-200 bg-gray-50 flex items-start gap-2.5"
+                className="p-3 rounded-btn border border-gray-200 bg-gray-50 flex items-start gap-2.5 dark:border-gray-800 dark:bg-[#111827]"
               >
                 <span
                   className={`px-1.5 py-0.5 rounded font-mono font-bold text-xs ${
                     resp.code === 201
-                      ? "bg-emerald-100 text-emerald-800"
+                      ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
                       : resp.code === 400
-                        ? "bg-amber-100 text-amber-800"
-                        : "bg-red-100 text-red-800"
+                        ? "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300"
+                        : "bg-red-100 text-red-800 dark:bg-rose-950/60 dark:text-rose-300"
                   }`}
                 >
                   {resp.code}
                 </span>
                 <div>
-                  <span className="font-bold text-xs text-text-main block">{resp.label}</span>
-                  <span className="text-[11px] text-text-muted leading-tight block mt-0.5">
+                  <span className="font-bold text-xs text-text-main block dark:text-gray-50">{resp.label}</span>
+                  <span className="text-[11px] text-text-muted leading-tight block mt-0.5 dark:text-gray-400">
                     {resp.desc}
                   </span>
                 </div>
@@ -277,13 +277,13 @@ export const SplitScreenSandbox: React.FC<SplitScreenSandboxProps> = ({ block })
         </div>
 
         {/* Snippet cURL */}
-        <div className="bg-surface rounded-card p-6 border border-gray-200 shadow-xs">
+        <div className="bg-surface rounded-card p-6 border border-gray-200 shadow-xs dark:border-gray-800 dark:bg-[#0B0F17]">
           <div className="flex items-center justify-between mb-2">
-            <h3 className="font-heading font-bold text-sm text-text-main">Equivalente en cURL</h3>
+            <h3 className="font-heading font-bold text-sm text-text-main dark:text-gray-50">Equivalente en cURL</h3>
             <button
               type="button"
               onClick={handleCopyCurl}
-              className="inline-flex items-center gap-1 text-xs text-text-muted hover:text-text-main px-2 py-1 rounded hover:bg-gray-100 transition-colors focus-visible:ring-2 focus-visible:ring-tertiary"
+              className="inline-flex items-center gap-1 text-xs text-text-muted hover:text-text-main px-2 py-1 rounded hover:bg-gray-100 transition-colors focus-visible:ring-2 focus-visible:ring-tertiary dark:text-gray-400 dark:hover:bg-gray-800"
               aria-label="Copiar comando cURL al portapapeles"
             >
               {copiedCurl ? (
@@ -463,7 +463,7 @@ export const SplitScreenSandbox: React.FC<SplitScreenSandboxProps> = ({ block })
                   </span>
                 </div>
               ) : (
-                <span className="text-[11px] text-gray-500 italic">Esperando ejecución...</span>
+                <span className="text-[11px] text-gray-500 italic dark:text-gray-400">Esperando ejecución...</span>
               )}
             </div>
 
@@ -533,14 +533,14 @@ export const SplitScreenSandbox: React.FC<SplitScreenSandboxProps> = ({ block })
               <div className="p-3 rounded-btn bg-[#131417] border border-gray-800 text-gray-300 font-mono text-xs overflow-x-auto max-h-64 space-y-1">
                 {Object.entries(responseState.headers).map(([k, v]) => (
                   <div key={k} className="flex gap-2">
-                    <span className="text-gray-500 font-medium">{k}:</span>
+                    <span className="text-gray-500 font-medium dark:text-gray-400">{k}:</span>
                     <span className="text-gray-200">{v}</span>
                   </div>
                 ))}
               </div>
             )
           ) : (
-            <div className="py-6 text-center text-xs text-gray-500 italic">
+            <div className="py-6 text-center text-xs text-gray-500 italic dark:text-gray-400">
               Haz clic en &ldquo;Probar Endpoint&rdquo; para simular la petición en tiempo real.
             </div>
           )}

@@ -1,6 +1,6 @@
 # Auditoría Red Team de Seguridad, Reglas Firestore y Privacidad (`docs/SECURITY.md`)
 
-> **Proyecto:** Bogotá Stack — Plataforma B2G de Estandarización Digital y Servicios a la Ciudadanía  
+> **Proyecto:** Bogotá Stack — Biblioteca de recursos, documentación estratégica y técnica de la Alcaldía de Bogotá  
 > **Metodología:** Auditoría Red Team de 6 controles de seguridad para Cloud Firestore, cadena de custodia de secretos en Next.js 14 App Router y matriz legal de protección de datos personales de la ciudadanía (**Ley 1581 de 2012**).
 
 ---

@@ -15,10 +15,10 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen bg-[#F8F9FA] font-sans text-[#1E1E1E]">
+    <div className="flex min-h-screen bg-[#F8F9FA] font-sans text-[#1E1E1E] dark:bg-[#0B0F17] dark:text-gray-50">
       <Suspense
         fallback={
-          <aside className="hidden w-64 shrink-0 border-r border-[#E5E7EB] bg-white lg:block" />
+          <aside className="hidden w-64 shrink-0 border-r border-[#E5E7EB] bg-white lg:block dark:border-gray-800 dark:bg-[#111827]" />
         }
       >
         <AdminSidebar />

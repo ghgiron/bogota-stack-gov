@@ -50,7 +50,7 @@ const INITIAL_NORMATIVAS: NormativaDistrital[] = [
     id: "decreto-distrital-207-2026",
     titulo: "Decreto Distrital 207 de 2026",
     descripcion:
-      "Modelo de Entidad Integrada e Índice de Adopción e Integración (IAI) para la ciudadanía",
+      "Modelo de Entidad Integrada y estándares de vinculación para la ciudadanía",
     entidadEmisora: "Alcaldía de Bogotá",
     tematica: "Gobierno Digital & Ecosistema",
     nivelObligatoriedad: "Lineamiento Distrital",

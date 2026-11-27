@@ -22,7 +22,7 @@
 | Término / Sigla | Definición Técnica y Referencia en el Repositorio |
 |---|---|
 | **Soluciones Compartidas (*Building Blocks*)** | Componentes modulares y reutilizables de arquitectura digital que proveen capacidades transversales a todas las entidades sin desarrollos duplicados. Catálogo en [`src/lib/data/buildingBlocksData.ts`](./src/lib/data/buildingBlocksData.ts) y rutas `/soluciones-compartidas/*`. |
-| **B-Pay (`BB-PAY-04`)** | Bloque oficial de recaudo y pasarela de pagos distritales (PSE, tarjetas y billeteras con firma `HMAC-SHA256`). Sandbox interactivo en [`src/app/api/mock/payment/initiate/route.ts`](./src/app/api/mock/payment/initiate/route.ts). |
+| **B-Pay (`BB-PAY-04`)** | Bloque oficial de recaudo y pasarela de pagos (PSE). Sandbox interactivo en [`src/app/api/mock/payment/initiate/route.ts`](./src/app/api/mock/payment/initiate/route.ts). |
 | **Identidad Digital Distrital (`BB-ID-01`)** | Federación de autenticación basada en **OIDC / OAuth 2.0 Distrital** con validación frente a la Registraduría Nacional (**RNEC / ANI**). Documentada en `/guias-de-vinculacion/autenticacion`. |
 | **B-Wallet / OpenID4VCI y OpenID4VP** | Estándares abiertos para emisión (*Verifiable Credential Issuance*) y presentación (*Verifiable Presentation*) de credenciales digitales verificables en la billetera de la ciudadanía. Simulador en [`src/components/guias/identity/BWalletOid4vciSimulator.tsx`](./src/components/guias/identity/BWalletOid4vciSimulator.tsx). |
 | **`identityHash` Seudonimizado** | Identificador criptográfico no reversible derivado del cotejo con Registraduría que permite a las entidades operar trámites sin almacenar biometría cruda ni datos sensibles innecesarios de la ciudadanía (Ley 1581 de 2012). |

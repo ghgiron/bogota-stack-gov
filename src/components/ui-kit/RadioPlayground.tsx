@@ -21,13 +21,13 @@ export const RadioPlayground: React.FC = () => {
       case "default":
         return `// Variante 1: Predeterminada (Accesible con fieldset y legend)
 <fieldset className="flex flex-col gap-3">
-  <legend className="font-heading text-sm font-bold text-on-surface mb-2">
+  <legend className="font-heading text-sm font-bold text-on-surface mb-2 dark:text-gray-50">
     Modalidad de Atención para tu Trámite
   </legend>
 
   <label 
     htmlFor="radio-presencial" 
-    className="flex items-start gap-3 min-h-[44px] p-3 rounded-[8px] border border-surface-container-high hover:bg-surface-container-low cursor-pointer transition-colors"
+    className="flex items-start gap-3 min-h-[44px] p-3 rounded-[8px] border border-surface-container-high hover:bg-surface-container-low cursor-pointer transition-colors dark:border-gray-800 dark:hover:bg-gray-800"
   >
     <div className="relative flex items-center justify-center min-w-[24px] min-h-[24px] mt-0.5">
       <input
@@ -38,17 +38,17 @@ export const RadioPlayground: React.FC = () => {
         defaultChecked
         className="peer appearance-none w-5 h-5 rounded-full border-2 border-[#666666] checked:border-[#CC0E35] focus-visible:ring-2 focus-visible:ring-[#0049AE] focus-visible:ring-offset-2 transition-all cursor-pointer"
       />
-      <span className="w-2.5 h-2.5 rounded-full bg-[#CC0E35] absolute opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none" />
+      <span className="w-2.5 h-2.5 rounded-full bg-[#CC0E35] absolute opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none dark:bg-[#E11D48]" />
     </div>
     <div className="flex flex-col">
-      <span className="font-heading text-sm font-bold text-on-surface">Atención Presencial en SuperCADE</span>
-      <span className="font-body text-xs text-on-surface-variant">Acércate con tu documento original en la fecha seleccionada</span>
+      <span className="font-heading text-sm font-bold text-on-surface dark:text-gray-50">Atención Presencial en SuperCADE</span>
+      <span className="font-body text-xs text-on-surface-variant dark:text-gray-400">Acércate con tu documento original en la fecha seleccionada</span>
     </div>
   </label>
 
   <label 
     htmlFor="radio-virtual" 
-    className="flex items-start gap-3 min-h-[44px] p-3 rounded-[8px] border border-surface-container-high hover:bg-surface-container-low cursor-pointer transition-colors"
+    className="flex items-start gap-3 min-h-[44px] p-3 rounded-[8px] border border-surface-container-high hover:bg-surface-container-low cursor-pointer transition-colors dark:border-gray-800 dark:hover:bg-gray-800"
   >
     <div className="relative flex items-center justify-center min-w-[24px] min-h-[24px] mt-0.5">
       <input
@@ -58,11 +58,11 @@ export const RadioPlayground: React.FC = () => {
         value="virtual"
         className="peer appearance-none w-5 h-5 rounded-full border-2 border-[#666666] checked:border-[#CC0E35] focus-visible:ring-2 focus-visible:ring-[#0049AE] focus-visible:ring-offset-2 transition-all cursor-pointer"
       />
-      <span className="w-2.5 h-2.5 rounded-full bg-[#CC0E35] absolute opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none" />
+      <span className="w-2.5 h-2.5 rounded-full bg-[#CC0E35] absolute opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none dark:bg-[#E11D48]" />
     </div>
     <div className="flex flex-col">
-      <span className="font-heading text-sm font-bold text-on-surface">Atención Virtual por Videollamada</span>
-      <span className="font-body text-xs text-on-surface-variant">Recibe asesoría personalizada desde cualquier dispositivo</span>
+      <span className="font-heading text-sm font-bold text-on-surface dark:text-gray-50">Atención Virtual por Videollamada</span>
+      <span className="font-body text-xs text-on-surface-variant dark:text-gray-400">Recibe asesoría personalizada desde cualquier dispositivo</span>
     </div>
   </label>
 </fieldset>`;
@@ -70,11 +70,11 @@ export const RadioPlayground: React.FC = () => {
       case "disabled":
         return `// Variante 2: Deshabilitada (disabled + cursor-not-allowed + opacity-50)
 <fieldset className="flex flex-col gap-3" disabled>
-  <legend className="font-heading text-sm font-bold text-on-surface-variant mb-2">
+  <legend className="font-heading text-sm font-bold text-on-surface-variant mb-2 dark:text-gray-400">
     Horario de Atención (No disponible)
   </legend>
 
-  <label className="flex items-center gap-3 min-h-[44px] p-3 rounded-[8px] border border-surface-container-high opacity-50 cursor-not-allowed bg-surface-container-low">
+  <label className="flex items-center gap-3 min-h-[44px] p-3 rounded-[8px] border border-surface-container-high opacity-50 cursor-not-allowed bg-surface-container-low dark:bg-[#0F1623] dark:border-gray-800">
     <div className="relative flex items-center justify-center min-w-[24px] min-h-[24px]">
       <input
         type="radio"
@@ -83,21 +83,21 @@ export const RadioPlayground: React.FC = () => {
         className="w-5 h-5 rounded-full border-2 border-[#666666] cursor-not-allowed"
       />
     </div>
-    <span className="font-body text-sm text-on-surface-variant">Jornada Mañana (8:00 AM - 12:00 PM) - Agotado</span>
+    <span className="font-body text-sm text-on-surface-variant dark:text-gray-400">Jornada Mañana (8:00 AM - 12:00 PM) - Agotado</span>
   </label>
 
-  <label className="flex items-center gap-3 min-h-[44px] p-3 rounded-[8px] border border-surface-container-high opacity-60 cursor-not-allowed bg-surface-container-low">
+  <label className="flex items-center gap-3 min-h-[44px] p-3 rounded-[8px] border border-surface-container-high opacity-60 cursor-not-allowed bg-surface-container-low dark:bg-[#0F1623] dark:border-gray-800">
     <div className="relative flex items-center justify-center min-w-[24px] min-h-[24px]">
       <input
         type="radio"
         name="horario-disabled"
         disabled
         defaultChecked
-        className="peer appearance-none w-5 h-5 rounded-full border-2 border-[#CC0E35] cursor-not-allowed"
+        className="peer appearance-none w-5 h-5 rounded-full border-2 border-[#CC0E35] cursor-not-allowed dark:border-[#F43F5E]"
       />
-      <span className="w-2.5 h-2.5 rounded-full bg-[#CC0E35] absolute" />
+      <span className="w-2.5 h-2.5 rounded-full bg-[#CC0E35] absolute dark:bg-[#E11D48]" />
     </div>
-    <span className="font-body text-sm font-semibold text-on-surface">Jornada Tarde (Previamente asignada)</span>
+    <span className="font-body text-sm font-semibold text-on-surface dark:text-gray-50">Jornada Tarde (Previamente asignada)</span>
   </label>
 </fieldset>`;
 
@@ -115,7 +115,7 @@ export const RadioPlayground: React.FC = () => {
         aria-label="Seleccionar predio calle 72"
         className="peer appearance-none w-6 h-6 rounded-full border-2 border-[#666666] checked:border-[#CC0E35] focus-visible:ring-2 focus-visible:ring-[#0049AE] focus-visible:ring-offset-2 transition-all cursor-pointer"
       />
-      <span className="w-3 h-3 rounded-full bg-[#CC0E35] absolute opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none" />
+      <span className="w-3 h-3 rounded-full bg-[#CC0E35] absolute opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none dark:bg-[#E11D48]" />
     </div>
   </label>
 
@@ -130,7 +130,7 @@ export const RadioPlayground: React.FC = () => {
         aria-label="Seleccionar predio carrera 7"
         className="peer appearance-none w-6 h-6 rounded-full border-2 border-[#666666] checked:border-[#CC0E35] focus-visible:ring-2 focus-visible:ring-[#0049AE] focus-visible:ring-offset-2 transition-all cursor-pointer"
       />
-      <span className="w-3 h-3 rounded-full bg-[#CC0E35] absolute opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none" />
+      <span className="w-3 h-3 rounded-full bg-[#CC0E35] absolute opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none dark:bg-[#E11D48]" />
     </div>
   </label>
 </div>`;
@@ -138,13 +138,13 @@ export const RadioPlayground: React.FC = () => {
       case "right":
         return `// Variante 4: Posicionamiento a la derecha (flex-row-reverse justify-between)
 <fieldset className="flex flex-col gap-3">
-  <legend className="font-heading text-sm font-bold text-on-surface mb-2">
+  <legend className="font-heading text-sm font-bold text-on-surface mb-2 dark:text-gray-50">
     Tipo de Notificación Oficial
   </legend>
 
   <label 
     htmlFor="radio-right-1" 
-    className="flex flex-row-reverse items-center justify-between min-h-[44px] p-3.5 rounded-[8px] border border-surface-container-high hover:bg-surface-container-low cursor-pointer transition-colors"
+    className="flex flex-row-reverse items-center justify-between min-h-[44px] p-3.5 rounded-[8px] border border-surface-container-high hover:bg-surface-container-low cursor-pointer transition-colors dark:border-gray-800 dark:hover:bg-gray-800"
   >
     <div className="relative flex items-center justify-center min-w-[24px] min-h-[24px]">
       <input
@@ -155,17 +155,17 @@ export const RadioPlayground: React.FC = () => {
         defaultChecked
         className="peer appearance-none w-5 h-5 rounded-full border-2 border-[#666666] checked:border-[#CC0E35] focus-visible:ring-2 focus-visible:ring-[#0049AE] focus-visible:ring-offset-2 transition-all cursor-pointer"
       />
-      <span className="w-2.5 h-2.5 rounded-full bg-[#CC0E35] absolute opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none" />
+      <span className="w-2.5 h-2.5 rounded-full bg-[#CC0E35] absolute opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none dark:bg-[#E11D48]" />
     </div>
     <div className="flex flex-col">
-      <span className="font-heading text-sm font-bold text-on-surface">Notificación Electrónica a Correo</span>
-      <span className="font-body text-xs text-on-surface-variant">Envío inmediato con validez legal bajo Ley 527</span>
+      <span className="font-heading text-sm font-bold text-on-surface dark:text-gray-50">Notificación Electrónica a Correo</span>
+      <span className="font-body text-xs text-on-surface-variant dark:text-gray-400">Envío inmediato con validez legal bajo Ley 527</span>
     </div>
   </label>
 
   <label 
     htmlFor="radio-right-2" 
-    className="flex flex-row-reverse items-center justify-between min-h-[44px] p-3.5 rounded-[8px] border border-surface-container-high hover:bg-surface-container-low cursor-pointer transition-colors"
+    className="flex flex-row-reverse items-center justify-between min-h-[44px] p-3.5 rounded-[8px] border border-surface-container-high hover:bg-surface-container-low cursor-pointer transition-colors dark:border-gray-800 dark:hover:bg-gray-800"
   >
     <div className="relative flex items-center justify-center min-w-[24px] min-h-[24px]">
       <input
@@ -175,11 +175,11 @@ export const RadioPlayground: React.FC = () => {
         value="right-2"
         className="peer appearance-none w-5 h-5 rounded-full border-2 border-[#666666] checked:border-[#CC0E35] focus-visible:ring-2 focus-visible:ring-[#0049AE] focus-visible:ring-offset-2 transition-all cursor-pointer"
       />
-      <span className="w-2.5 h-2.5 rounded-full bg-[#CC0E35] absolute opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none" />
+      <span className="w-2.5 h-2.5 rounded-full bg-[#CC0E35] absolute opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none dark:bg-[#E11D48]" />
     </div>
     <div className="flex flex-col">
-      <span className="font-heading text-sm font-bold text-on-surface">Notificación Física por Correspondencia</span>
-      <span className="font-body text-xs text-on-surface-variant">Entrega certificada en la dirección de correspondencia</span>
+      <span className="font-heading text-sm font-bold text-on-surface dark:text-gray-50">Notificación Física por Correspondencia</span>
+      <span className="font-body text-xs text-on-surface-variant dark:text-gray-400">Entrega certificada en la dirección de correspondencia</span>
     </div>
   </label>
 </fieldset>`;
@@ -195,7 +195,7 @@ export const RadioPlayground: React.FC = () => {
   return (
     <div className="flex flex-col gap-6">
       {/* Selector de Variantes y Sub-tabs (Componente vs HTML/React) */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-surface-container-high pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-surface-container-high pb-4 dark:border-gray-800">
         {/* Selector de Variantes */}
         <div
           className="flex flex-wrap items-center gap-1.5"
@@ -207,8 +207,8 @@ export const RadioPlayground: React.FC = () => {
             onClick={() => setActiveVariant("default")}
             className={`px-3 py-1.5 rounded-[5px] text-xs font-semibold transition-colors min-h-[36px] ${
               activeVariant === "default"
-                ? "bg-primary text-white shadow-xs"
-                : "bg-surface-container hover:bg-surface-container-high text-on-surface"
+                ? "bg-primary text-white shadow-xs dark:bg-[#E11D48]"
+                : "bg-surface-container hover:bg-surface-container-high text-on-surface dark:bg-[#111827] dark:text-gray-50"
             }`}
           >
             1. Predeterminada
@@ -218,8 +218,8 @@ export const RadioPlayground: React.FC = () => {
             onClick={() => setActiveVariant("disabled")}
             className={`px-3 py-1.5 rounded-[5px] text-xs font-semibold transition-colors min-h-[36px] ${
               activeVariant === "disabled"
-                ? "bg-primary text-white shadow-xs"
-                : "bg-surface-container hover:bg-surface-container-high text-on-surface"
+                ? "bg-primary text-white shadow-xs dark:bg-[#E11D48]"
+                : "bg-surface-container hover:bg-surface-container-high text-on-surface dark:bg-[#111827] dark:text-gray-50"
             }`}
           >
             2. Deshabilitada
@@ -229,8 +229,8 @@ export const RadioPlayground: React.FC = () => {
             onClick={() => setActiveVariant("notext")}
             className={`px-3 py-1.5 rounded-[5px] text-xs font-semibold transition-colors min-h-[36px] ${
               activeVariant === "notext"
-                ? "bg-primary text-white shadow-xs"
-                : "bg-surface-container hover:bg-surface-container-high text-on-surface"
+                ? "bg-primary text-white shadow-xs dark:bg-[#E11D48]"
+                : "bg-surface-container hover:bg-surface-container-high text-on-surface dark:bg-[#111827] dark:text-gray-50"
             }`}
           >
             3. Sin texto
@@ -240,8 +240,8 @@ export const RadioPlayground: React.FC = () => {
             onClick={() => setActiveVariant("right")}
             className={`px-3 py-1.5 rounded-[5px] text-xs font-semibold transition-colors min-h-[36px] ${
               activeVariant === "right"
-                ? "bg-primary text-white shadow-xs"
-                : "bg-surface-container hover:bg-surface-container-high text-on-surface"
+                ? "bg-primary text-white shadow-xs dark:bg-[#E11D48]"
+                : "bg-surface-container hover:bg-surface-container-high text-on-surface dark:bg-[#111827] dark:text-gray-50"
             }`}
           >
             4. Posicionamiento (Derecha)
@@ -249,14 +249,14 @@ export const RadioPlayground: React.FC = () => {
         </div>
 
         {/* Sub-tabs Visual / Código */}
-        <div className="flex items-center bg-surface-container-low p-1 rounded-[5px] self-start">
+        <div className="flex items-center bg-surface-container-low p-1 rounded-[5px] self-start dark:bg-[#0F1623]">
           <button
             type="button"
             onClick={() => setActiveSubTab("visual")}
             className={`px-3.5 py-1.5 rounded-[5px] text-xs font-bold transition-all min-h-[34px] flex items-center gap-1.5 ${
               activeSubTab === "visual"
-                ? "bg-surface-container-lowest text-on-surface shadow-xs"
-                : "text-on-surface-variant hover:text-on-surface"
+                ? "bg-surface-container-lowest text-on-surface shadow-xs dark:bg-[#111827] dark:text-gray-50"
+                : "text-on-surface-variant hover:text-on-surface dark:text-gray-400 dark:hover:text-gray-50"
             }`}
           >
             <span className="material-symbols-outlined text-[16px]">visibility</span>
@@ -267,8 +267,8 @@ export const RadioPlayground: React.FC = () => {
             onClick={() => setActiveSubTab("code")}
             className={`px-3.5 py-1.5 rounded-[5px] text-xs font-bold transition-all min-h-[34px] flex items-center gap-1.5 ${
               activeSubTab === "code"
-                ? "bg-surface-container-lowest text-on-surface shadow-xs"
-                : "text-on-surface-variant hover:text-on-surface"
+                ? "bg-surface-container-lowest text-on-surface shadow-xs dark:bg-[#111827] dark:text-gray-50"
+                : "text-on-surface-variant hover:text-on-surface dark:text-gray-400 dark:hover:text-gray-50"
             }`}
           >
             <span className="material-symbols-outlined text-[16px]">code</span>
@@ -279,10 +279,10 @@ export const RadioPlayground: React.FC = () => {
 
       {/* Panel 1: Renderizado Visual Interactivo */}
       {activeSubTab === "visual" && (
-        <div className="p-6 sm:p-8 rounded-[12px] bg-surface-container-lowest border border-surface-container-high shadow-xs">
+        <div className="p-6 sm:p-8 rounded-[12px] bg-surface-container-lowest border border-surface-container-high shadow-xs dark:bg-[#111827] dark:border-gray-800">
           {activeVariant === "default" && (
             <fieldset className="flex flex-col gap-3 max-w-lg">
-              <legend className="font-heading text-sm font-bold text-on-surface mb-2">
+              <legend className="font-heading text-sm font-bold text-on-surface mb-2 dark:text-gray-50">
                 Modalidad de Atención para tu Trámite Distrital
               </legend>
 
@@ -292,7 +292,7 @@ export const RadioPlayground: React.FC = () => {
                 className={`flex items-start gap-3 min-h-[44px] p-3.5 rounded-[8px] border transition-all cursor-pointer ${
                   selectedDefault === "presencial"
                     ? "border-primary/50 bg-[#FAE7EB]/30 shadow-xs"
-                    : "border-surface-container-high hover:bg-surface-container-low"
+                    : "border-surface-container-high hover:bg-surface-container-low dark:border-gray-800 dark:hover:bg-gray-800"
                 }`}
               >
                 <div className="relative flex items-center justify-center min-w-[24px] min-h-[24px] mt-0.5">
@@ -305,13 +305,13 @@ export const RadioPlayground: React.FC = () => {
                     onChange={(e) => setSelectedDefault(e.target.value)}
                     className="peer appearance-none w-5 h-5 rounded-full border-2 border-[#666666] checked:border-[#CC0E35] focus-visible:ring-2 focus-visible:ring-[#0049AE] focus-visible:ring-offset-2 transition-all cursor-pointer"
                   />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#CC0E35] absolute opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#CC0E35] absolute opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none dark:bg-[#E11D48]" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="font-heading text-sm font-bold text-on-surface">
+                  <span className="font-heading text-sm font-bold text-on-surface dark:text-gray-50">
                     Atención Presencial en SuperCADE
                   </span>
-                  <span className="font-body text-xs text-on-surface-variant mt-0.5">
+                  <span className="font-body text-xs text-on-surface-variant mt-0.5 dark:text-gray-400">
                     Acércate con tu documento original en la fecha y hora seleccionada
                   </span>
                 </div>
@@ -323,7 +323,7 @@ export const RadioPlayground: React.FC = () => {
                 className={`flex items-start gap-3 min-h-[44px] p-3.5 rounded-[8px] border transition-all cursor-pointer ${
                   selectedDefault === "virtual"
                     ? "border-primary/50 bg-[#FAE7EB]/30 shadow-xs"
-                    : "border-surface-container-high hover:bg-surface-container-low"
+                    : "border-surface-container-high hover:bg-surface-container-low dark:border-gray-800 dark:hover:bg-gray-800"
                 }`}
               >
                 <div className="relative flex items-center justify-center min-w-[24px] min-h-[24px] mt-0.5">
@@ -336,13 +336,13 @@ export const RadioPlayground: React.FC = () => {
                     onChange={(e) => setSelectedDefault(e.target.value)}
                     className="peer appearance-none w-5 h-5 rounded-full border-2 border-[#666666] checked:border-[#CC0E35] focus-visible:ring-2 focus-visible:ring-[#0049AE] focus-visible:ring-offset-2 transition-all cursor-pointer"
                   />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#CC0E35] absolute opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#CC0E35] absolute opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none dark:bg-[#E11D48]" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="font-heading text-sm font-bold text-on-surface">
+                  <span className="font-heading text-sm font-bold text-on-surface dark:text-gray-50">
                     Atención Virtual por Videollamada
                   </span>
-                  <span className="font-body text-xs text-on-surface-variant mt-0.5">
+                  <span className="font-body text-xs text-on-surface-variant mt-0.5 dark:text-gray-400">
                     Recibe asesoría personalizada desde cualquier computador o celular
                   </span>
                 </div>
@@ -354,7 +354,7 @@ export const RadioPlayground: React.FC = () => {
                 className={`flex items-start gap-3 min-h-[44px] p-3.5 rounded-[8px] border transition-all cursor-pointer ${
                   selectedDefault === "telefonico"
                     ? "border-primary/50 bg-[#FAE7EB]/30 shadow-xs"
-                    : "border-surface-container-high hover:bg-surface-container-low"
+                    : "border-surface-container-high hover:bg-surface-container-low dark:border-gray-800 dark:hover:bg-gray-800"
                 }`}
               >
                 <div className="relative flex items-center justify-center min-w-[24px] min-h-[24px] mt-0.5">
@@ -367,13 +367,13 @@ export const RadioPlayground: React.FC = () => {
                     onChange={(e) => setSelectedDefault(e.target.value)}
                     className="peer appearance-none w-5 h-5 rounded-full border-2 border-[#666666] checked:border-[#CC0E35] focus-visible:ring-2 focus-visible:ring-[#0049AE] focus-visible:ring-offset-2 transition-all cursor-pointer"
                   />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#CC0E35] absolute opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#CC0E35] absolute opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none dark:bg-[#E11D48]" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="font-heading text-sm font-bold text-on-surface">
+                  <span className="font-heading text-sm font-bold text-on-surface dark:text-gray-50">
                     Orientación Telefónica Asistida
                   </span>
-                  <span className="font-body text-xs text-on-surface-variant mt-0.5">
+                  <span className="font-body text-xs text-on-surface-variant mt-0.5 dark:text-gray-400">
                     Un asesor de la Línea 195 te llamará al número registrado
                   </span>
                 </div>
@@ -383,11 +383,11 @@ export const RadioPlayground: React.FC = () => {
 
           {activeVariant === "disabled" && (
             <fieldset className="flex flex-col gap-3 max-w-lg" disabled>
-              <legend className="font-heading text-sm font-bold text-on-surface-variant mb-2">
+              <legend className="font-heading text-sm font-bold text-on-surface-variant mb-2 dark:text-gray-400">
                 Horario de Atención (No disponible para agendamiento)
               </legend>
 
-              <label className="flex items-center gap-3 min-h-[44px] p-3.5 rounded-[8px] border border-surface-container-high opacity-50 cursor-not-allowed bg-surface-container-low">
+              <label className="flex items-center gap-3 min-h-[44px] p-3.5 rounded-[8px] border border-surface-container-high opacity-50 cursor-not-allowed bg-surface-container-low dark:bg-[#0F1623] dark:border-gray-800">
                 <div className="relative flex items-center justify-center min-w-[24px] min-h-[24px]">
                   <input
                     type="radio"
@@ -396,23 +396,23 @@ export const RadioPlayground: React.FC = () => {
                     className="w-5 h-5 rounded-full border-2 border-[#666666] cursor-not-allowed"
                   />
                 </div>
-                <span className="font-body text-sm text-on-surface-variant">
+                <span className="font-body text-sm text-on-surface-variant dark:text-gray-400">
                   Jornada Mañana (8:00 AM - 12:00 PM) — Cupos agotados
                 </span>
               </label>
 
-              <label className="flex items-center gap-3 min-h-[44px] p-3.5 rounded-[8px] border border-surface-container-high opacity-60 cursor-not-allowed bg-surface-container-low">
+              <label className="flex items-center gap-3 min-h-[44px] p-3.5 rounded-[8px] border border-surface-container-high opacity-60 cursor-not-allowed bg-surface-container-low dark:bg-[#0F1623] dark:border-gray-800">
                 <div className="relative flex items-center justify-center min-w-[24px] min-h-[24px]">
                   <input
                     type="radio"
                     name="horario-disabled-demo"
                     disabled
                     defaultChecked
-                    className="peer appearance-none w-5 h-5 rounded-full border-2 border-[#CC0E35] cursor-not-allowed"
+                    className="peer appearance-none w-5 h-5 rounded-full border-2 border-[#CC0E35] cursor-not-allowed dark:border-[#F43F5E]"
                   />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#CC0E35] absolute" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#CC0E35] absolute dark:bg-[#E11D48]" />
                 </div>
-                <span className="font-body text-sm font-semibold text-on-surface">
+                <span className="font-body text-sm font-semibold text-on-surface dark:text-gray-50">
                   Jornada Tarde (2:00 PM - 5:00 PM) — Asignada previamente en tu solicitud
                 </span>
               </label>
@@ -421,17 +421,17 @@ export const RadioPlayground: React.FC = () => {
 
           {activeVariant === "notext" && (
             <div className="flex flex-col gap-4 max-w-md">
-              <span className="font-heading text-sm font-bold text-on-surface">
+              <span className="font-heading text-sm font-bold text-on-surface dark:text-gray-50">
                 Selección de Elemento en Matriz / Tabla (Solo control visual)
               </span>
-              <p className="font-body text-xs text-on-surface-variant leading-relaxed">
+              <p className="font-body text-xs text-on-surface-variant leading-relaxed dark:text-gray-400">
                 Cada control incluye un <code>aria-label</code> específico para garantizar que los
                 lectores de pantalla anuncien el contexto del elemento seleccionado.
               </p>
-              <div className="flex items-center gap-8 p-4 bg-surface-container-low rounded-[8px] border border-surface-container-high">
+              <div className="flex items-center gap-8 p-4 bg-surface-container-low rounded-[8px] border border-surface-container-high dark:bg-[#0F1623] dark:border-gray-800">
                 <label
                   htmlFor="radio-notext-1"
-                  className="flex items-center justify-center min-w-[44px] min-h-[44px] cursor-pointer rounded-[5px] hover:bg-surface-container p-2"
+                  className="flex items-center justify-center min-w-[44px] min-h-[44px] cursor-pointer rounded-[5px] hover:bg-surface-container p-2 dark:hover:bg-gray-800"
                 >
                   <span className="sr-only">Seleccionar predio Calle 72</span>
                   <div className="relative flex items-center justify-center">
@@ -445,13 +445,13 @@ export const RadioPlayground: React.FC = () => {
                       aria-label="Seleccionar predio Calle 72 # 11-86"
                       className="peer appearance-none w-6 h-6 rounded-full border-2 border-[#666666] checked:border-[#CC0E35] focus-visible:ring-2 focus-visible:ring-[#0049AE] focus-visible:ring-offset-2 transition-all cursor-pointer"
                     />
-                    <span className="w-3 h-3 rounded-full bg-[#CC0E35] absolute opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none" />
+                    <span className="w-3 h-3 rounded-full bg-[#CC0E35] absolute opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none dark:bg-[#E11D48]" />
                   </div>
                 </label>
 
                 <label
                   htmlFor="radio-notext-2"
-                  className="flex items-center justify-center min-w-[44px] min-h-[44px] cursor-pointer rounded-[5px] hover:bg-surface-container p-2"
+                  className="flex items-center justify-center min-w-[44px] min-h-[44px] cursor-pointer rounded-[5px] hover:bg-surface-container p-2 dark:hover:bg-gray-800"
                 >
                   <span className="sr-only">Seleccionar predio Carrera 7</span>
                   <div className="relative flex items-center justify-center">
@@ -465,7 +465,7 @@ export const RadioPlayground: React.FC = () => {
                       aria-label="Seleccionar predio Carrera 7 # 32-16"
                       className="peer appearance-none w-6 h-6 rounded-full border-2 border-[#666666] checked:border-[#CC0E35] focus-visible:ring-2 focus-visible:ring-[#0049AE] focus-visible:ring-offset-2 transition-all cursor-pointer"
                     />
-                    <span className="w-3 h-3 rounded-full bg-[#CC0E35] absolute opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none" />
+                    <span className="w-3 h-3 rounded-full bg-[#CC0E35] absolute opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none dark:bg-[#E11D48]" />
                   </div>
                 </label>
               </div>
@@ -474,7 +474,7 @@ export const RadioPlayground: React.FC = () => {
 
           {activeVariant === "right" && (
             <fieldset className="flex flex-col gap-3 max-w-lg">
-              <legend className="font-heading text-sm font-bold text-on-surface mb-2">
+              <legend className="font-heading text-sm font-bold text-on-surface mb-2 dark:text-gray-50">
                 Canal de Notificación Oficial del Trámite
               </legend>
 
@@ -483,7 +483,7 @@ export const RadioPlayground: React.FC = () => {
                 className={`flex flex-row-reverse items-center justify-between min-h-[44px] p-4 rounded-[8px] border transition-all cursor-pointer ${
                   selectedRight === "right-1"
                     ? "border-primary/50 bg-[#FAE7EB]/30 shadow-xs"
-                    : "border-surface-container-high hover:bg-surface-container-low"
+                    : "border-surface-container-high hover:bg-surface-container-low dark:border-gray-800 dark:hover:bg-gray-800"
                 }`}
               >
                 <div className="relative flex items-center justify-center min-w-[24px] min-h-[24px]">
@@ -496,13 +496,13 @@ export const RadioPlayground: React.FC = () => {
                     onChange={(e) => setSelectedRight(e.target.value)}
                     className="peer appearance-none w-5 h-5 rounded-full border-2 border-[#666666] checked:border-[#CC0E35] focus-visible:ring-2 focus-visible:ring-[#0049AE] focus-visible:ring-offset-2 transition-all cursor-pointer"
                   />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#CC0E35] absolute opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#CC0E35] absolute opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none dark:bg-[#E11D48]" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="font-heading text-sm font-bold text-on-surface">
+                  <span className="font-heading text-sm font-bold text-on-surface dark:text-gray-50">
                     Notificación Electrónica a Correo
                   </span>
-                  <span className="font-body text-xs text-on-surface-variant">
+                  <span className="font-body text-xs text-on-surface-variant dark:text-gray-400">
                     Envío inmediato con validez probatoria bajo la Ley 527 de 1999
                   </span>
                 </div>
@@ -513,7 +513,7 @@ export const RadioPlayground: React.FC = () => {
                 className={`flex flex-row-reverse items-center justify-between min-h-[44px] p-4 rounded-[8px] border transition-all cursor-pointer ${
                   selectedRight === "right-2"
                     ? "border-primary/50 bg-[#FAE7EB]/30 shadow-xs"
-                    : "border-surface-container-high hover:bg-surface-container-low"
+                    : "border-surface-container-high hover:bg-surface-container-low dark:border-gray-800 dark:hover:bg-gray-800"
                 }`}
               >
                 <div className="relative flex items-center justify-center min-w-[24px] min-h-[24px]">
@@ -526,13 +526,13 @@ export const RadioPlayground: React.FC = () => {
                     onChange={(e) => setSelectedRight(e.target.value)}
                     className="peer appearance-none w-5 h-5 rounded-full border-2 border-[#666666] checked:border-[#CC0E35] focus-visible:ring-2 focus-visible:ring-[#0049AE] focus-visible:ring-offset-2 transition-all cursor-pointer"
                   />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#CC0E35] absolute opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#CC0E35] absolute opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none dark:bg-[#E11D48]" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="font-heading text-sm font-bold text-on-surface">
+                  <span className="font-heading text-sm font-bold text-on-surface dark:text-gray-50">
                     Notificación Física por Mensajería Certificada
                   </span>
-                  <span className="font-body text-xs text-on-surface-variant">
+                  <span className="font-body text-xs text-on-surface-variant dark:text-gray-400">
                     Entrega postal en la dirección de residencia registrada
                   </span>
                 </div>

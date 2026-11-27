@@ -56,7 +56,7 @@ const INITIAL_COMPONENTES_UI: ComponenteUI[] = [
         nombre: "variant",
         tipo: '"primary" | "outline" | "ghost"',
         requerido: false,
-        descripcion: "Jerarquía visual del botón según la regla cromática 90/10.",
+        descripcion: "Jerarquía visual del botón según los lineamientos del Kit UI Bogotá.",
       },
       {
         nombre: "size",
@@ -410,7 +410,7 @@ const INITIAL_APIS_DISTRITALES: EspecificacionAPI[] = [
         valorCop: 38500,
         concepto: "Certificado Técnico Distrital",
         documentoSolicitante: "1020884219",
-        urlRetorno: "https://api.alcaldiabogota.co/v1/tramites/confirmacion",
+        urlRetorno: "https://api.alcaldiabogota.gov.co/v1/tramites/confirmacion",
       },
       null,
       2,
@@ -419,13 +419,13 @@ const INITIAL_APIS_DISTRITALES: EspecificacionAPI[] = [
       {
         transaccionId: "BPAY-2026-774120",
         estado: "PENDIENTE",
-        urlCheckout: "https://api.alcaldiabogota.co/v1/pagos/checkout/BPAY-2026-774120",
+        urlCheckout: "https://api.alcaldiabogota.gov.co/v1/pagos/checkout/BPAY-2026-774120",
         expiraEn: "2026-11-27T03:00:00.000Z",
       },
       null,
       2,
     ),
-    ejemploCurl: `curl -X POST "https://api.alcaldiabogota.co/api/v1/pagos/iniciar" \\
+    ejemploCurl: `curl -X POST "https://api.alcaldiabogota.gov.co/api/v1/pagos/iniciar" \\
   -H "Authorization: Bearer <TOKEN_MTLS_ALCALDIA>" \\
   -H "Idempotency-Key: 9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d" \\
   -H "Content-Type: application/json" \\
@@ -434,7 +434,7 @@ const INITIAL_APIS_DISTRITALES: EspecificacionAPI[] = [
     "valorCop": 38500,
     "concepto": "Certificado Técnico Distrital",
     "documentoSolicitante": "1020884219",
-    "urlRetorno": "https://api.alcaldiabogota.co/v1/tramites/confirmacion"
+    "urlRetorno": "https://api.alcaldiabogota.gov.co/v1/tramites/confirmacion"
   }'`,
     fechaActualizacion: "2026-11-25T15:20:00.000Z",
   },
@@ -479,12 +479,12 @@ const INITIAL_APIS_DISTRITALES: EspecificacionAPI[] = [
         valorCop: 38500,
         cusPse: "994810234",
         conciliadoEn: "2026-11-26T21:14:08.000Z",
-        comprobanteUrl: "https://api.alcaldiabogota.co/v1/pagos/comprobantes/BPAY-2026-774120",
+        comprobanteUrl: "https://api.alcaldiabogota.gov.co/v1/pagos/comprobantes/BPAY-2026-774120",
       },
       null,
       2,
     ),
-    ejemploCurl: `curl -X GET "https://api.alcaldiabogota.co/api/v1/pagos/BPAY-2026-774120" \\
+    ejemploCurl: `curl -X GET "https://api.alcaldiabogota.gov.co/api/v1/pagos/BPAY-2026-774120" \\
   -H "Authorization: Bearer <TOKEN_MTLS_ALCALDIA>" \\
   -H "Accept: application/json"`,
     fechaActualizacion: "2026-11-24T18:00:00.000Z",
@@ -535,7 +535,7 @@ const INITIAL_APIS_DISTRITALES: EspecificacionAPI[] = [
         client_id: "alcaldia-bogota-tramites-web",
         code: "auth_code_991823",
         code_verifier: "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
-        redirect_uri: "https://api.alcaldiabogota.co/v1/auth/callback",
+        redirect_uri: "https://api.alcaldiabogota.gov.co/v1/auth/callback",
       },
       null,
       2,
@@ -551,14 +551,14 @@ const INITIAL_APIS_DISTRITALES: EspecificacionAPI[] = [
       null,
       2,
     ),
-    ejemploCurl: `curl -X POST "https://api.alcaldiabogota.co/api/v1/auth/token" \\
+    ejemploCurl: `curl -X POST "https://api.alcaldiabogota.gov.co/api/v1/auth/token" \\
   -H "Content-Type: application/json" \\
   -d '{
     "grant_type": "authorization_code",
     "client_id": "alcaldia-bogota-tramites-web",
     "code": "auth_code_991823",
     "code_verifier": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
-    "redirect_uri": "https://api.alcaldiabogota.co/v1/auth/callback"
+    "redirect_uri": "https://api.alcaldiabogota.gov.co/v1/auth/callback"
   }'`,
     fechaActualizacion: "2026-11-23T11:10:00.000Z",
   },
@@ -609,7 +609,7 @@ const INITIAL_APIS_DISTRITALES: EspecificacionAPI[] = [
         plantillaId: "RADICADO_EXITOSO_V2",
         variables: {
           radicado: "BOG-2026-551920",
-          urlSeguimiento: "https://api.alcaldiabogota.co/v1/seguimiento/BOG-2026-551920",
+          urlSeguimiento: "https://api.alcaldiabogota.gov.co/v1/seguimiento/BOG-2026-551920",
         },
       },
       null,
@@ -624,7 +624,7 @@ const INITIAL_APIS_DISTRITALES: EspecificacionAPI[] = [
       null,
       2,
     ),
-    ejemploCurl: `curl -X POST "https://api.alcaldiabogota.co/api/v1/notificaciones/enviar" \\
+    ejemploCurl: `curl -X POST "https://api.alcaldiabogota.gov.co/api/v1/notificaciones/enviar" \\
   -H "Authorization: Bearer <TOKEN_MTLS_ALCALDIA>" \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -634,67 +634,6 @@ const INITIAL_APIS_DISTRITALES: EspecificacionAPI[] = [
     "variables": { "radicado": "BOG-2026-551920" }
   }'`,
     fechaActualizacion: "2026-11-22T17:40:00.000Z",
-  },
-  {
-    id: "api-firma-estampar",
-    slug: "firma-digital-estampado-pki",
-    nombreServicio: "Firma Electrónica y Estampado Cronológico",
-    metodo: "POST",
-    endpoint: "/api/v1/firma/estampar",
-    categoria: "Firma Digital",
-    descripcion:
-      "Aplica firma digital institucional X.509 PAdES y sello de tiempo RFC 3161 sobre certificados y respuestas oficiales entregadas a la ciudadanía.",
-    estado: "Publicado",
-    parametros: [
-      {
-        nombre: "Authorization",
-        ubicacion: "header",
-        tipo: "string",
-        requerido: true,
-        descripcion: "Credencial mTLS + Bearer Token autorizada para emisión documental.",
-      },
-      {
-        nombre: "documentoSha256",
-        ubicacion: "body",
-        tipo: "string",
-        requerido: true,
-        descripcion: "Resumen criptográfico SHA-256 en hexadecimal del documento PDF/A.",
-      },
-      {
-        nombre: "entidadEmisora",
-        ubicacion: "body",
-        tipo: "string",
-        requerido: true,
-        descripcion: "Código institucional verificable de la Alcaldía de Bogotá.",
-      },
-    ],
-    requestEjemploJson: JSON.stringify(
-      {
-        documentoSha256: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        entidadEmisora: "ALCALDIA-BOGOTA-01",
-        urlVerificacion: "https://api.alcaldiabogota.co/v1/firma/verificar",
-      },
-      null,
-      2,
-    ),
-    responseEjemploJson: JSON.stringify(
-      {
-        selloId: "TSA-2026-00419",
-        codigoVerificacionQr: "CSV-BOG-99281-X",
-        urlConsultaPublica: "https://api.alcaldiabogota.co/v1/firma/verificar/CSV-BOG-99281-X",
-        firmadoEn: "2026-11-26T22:05:00.000Z",
-      },
-      null,
-      2,
-    ),
-    ejemploCurl: `curl -X POST "https://api.alcaldiabogota.co/api/v1/firma/estampar" \\
-  -H "Authorization: Bearer <TOKEN_MTLS_ALCALDIA>" \\
-  -H "Content-Type: application/json" \\
-  -d '{
-    "documentoSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "entidadEmisora": "ALCALDIA-BOGOTA-01"
-  }'`,
-    fechaActualizacion: "2026-11-21T09:15:00.000Z",
   },
   {
     id: "api-predial-consulta-chip",
@@ -735,12 +674,12 @@ const INITIAL_APIS_DISTRITALES: EspecificacionAPI[] = [
         direccionOficial: "CL 26 # 57 - 41",
         localidad: "Teusaquillo",
         estadoPredio: "ACTIVO",
-        fuenteAutoritativa: "https://api.alcaldiabogota.co/api/v1/catastro",
+        fuenteAutoritativa: "https://api.alcaldiabogota.gov.co/api/v1/catastro",
       },
       null,
       2,
     ),
-    ejemploCurl: `curl -X GET "https://api.alcaldiabogota.co/api/v1/catastro/predios/AAA0123BDCF" \\
+    ejemploCurl: `curl -X GET "https://api.alcaldiabogota.gov.co/api/v1/catastro/predios/AAA0123BDCF" \\
   -H "Authorization: Bearer <TOKEN_MTLS_ALCALDIA>" \\
   -H "Accept: application/json"`,
     fechaActualizacion: "2026-11-26T12:00:00.000Z",
@@ -781,7 +720,7 @@ const INITIAL_APIS_DISTRITALES: EspecificacionAPI[] = [
       null,
       2,
     ),
-    ejemploCurl: `curl -X DELETE "https://api.alcaldiabogota.co/api/v1/consentimientos/CONS-2026-44109" \\
+    ejemploCurl: `curl -X DELETE "https://api.alcaldiabogota.gov.co/api/v1/consentimientos/CONS-2026-44109" \\
   -H "Authorization: Bearer <TOKEN_MTLS_ALCALDIA>"`,
     fechaActualizacion: "2026-11-26T14:00:00.000Z",
   },
@@ -1389,14 +1328,15 @@ export async function eliminarComponente(id: string): Promise<CmsActionResult<nu
 /* 3. COLECCIÓN `apis_distritales` (`EspecificacionAPI`)                      */
 /* ========================================================================== */
 
-const LEGACY_TLD_PATTERN = new RegExp("[a-z0-9.-]+\\." + "g" + "ov(?:\\.co)?\\b", "gi");
-
 function unificarDominioApi(texto: string): string {
   if (!texto) return texto;
   return texto
-    .replace(/https?:\/\/[a-z0-9.-]*bogotastack\.distrital/gi, "https://api.alcaldiabogota.co")
-    .replace(/https?:\/\/([a-z0-9-]+)\.alcaldiabogota\.co\b/gi, "https://api.alcaldiabogota.co")
-    .replace(LEGACY_TLD_PATTERN, "api.alcaldiabogota.co");
+    .replace(/https?:\/\/[a-z0-9.-]*bogotastack\.distrital/gi, "https://api.alcaldiabogota.gov.co")
+    .replace(
+      /https?:\/\/([a-z0-9-]+)\.alcaldiabogota\.co\b/gi,
+      "https://api.alcaldiabogota.gov.co",
+    )
+    .replace(/\balcaldiabogota\.co\b/gi, "alcaldiabogota.gov.co");
 }
 
 function normalizarEspecificacionAPI(
@@ -1439,7 +1379,7 @@ function normalizarEspecificacionAPI(
     ejemploCurl: unificarDominioApi(
       String(
         r.ejemploCurl ||
-          `curl -X ${metodo} "https://api.alcaldiabogota.co${endpoint}" -H "Authorization: Bearer <TOKEN_MTLS_ALCALDIA>"`,
+          `curl -X ${metodo} "https://api.alcaldiabogota.gov.co${endpoint}" -H "Authorization: Bearer <TOKEN_MTLS_ALCALDIA>"`,
       ),
     ),
     fechaActualizacion: String(r.fechaActualizacion || new Date().toISOString()),

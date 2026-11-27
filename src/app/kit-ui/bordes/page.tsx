@@ -118,13 +118,13 @@ export default function BordesPage() {
   };
 
   return (
-    <div className="flex flex-col w-full bg-surface min-h-screen text-on-surface">
+    <div className="flex flex-col w-full bg-surface min-h-screen text-on-surface dark:text-gray-50 dark:bg-[#0B0F17]">
       {/* 1. Sub-Header Institucional con Migas de Pan */}
-      <div className="w-full bg-surface-container-low py-3.5 border-b border-surface-container-high shadow-xs">
+      <div className="w-full bg-surface-container-low py-3.5 border-b border-surface-container-high shadow-xs dark:bg-[#0F1623] dark:border-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3">
           <nav
             aria-label="Ruta de navegación"
-            className="flex items-center gap-1.5 font-body text-xs sm:text-sm text-on-surface-variant flex-wrap"
+            className="flex items-center gap-1.5 font-body text-xs sm:text-sm text-on-surface-variant flex-wrap dark:text-gray-400"
           >
             <Link
               href="/"
@@ -147,18 +147,18 @@ export default function BordesPage() {
             <span className="text-on-surface-variant/40" aria-hidden="true">
               /
             </span>
-            <span className="text-on-surface-variant">Estilos y Fundamentos</span>
+            <span className="text-on-surface-variant dark:text-gray-400">Estilos y Fundamentos</span>
             <span className="text-on-surface-variant/40" aria-hidden="true">
               /
             </span>
-            <span className="text-primary font-semibold" aria-current="page">
+            <span className="text-primary font-semibold dark:text-[#F43F5E]" aria-current="page">
               Bordes y Sombras
             </span>
           </nav>
 
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[5px] bg-[#CC0E35]/10 text-primary text-xs font-semibold border border-primary/20">
-              <span className="w-2 h-2 rounded-full bg-primary" />
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[5px] bg-[#CC0E35]/10 text-primary text-xs font-semibold border border-primary/20 dark:text-[#F43F5E]">
+              <span className="w-2 h-2 rounded-full bg-primary dark:bg-[#E11D48]" />
               Kit UI Bogotá
             </span>
           </div>
@@ -174,46 +174,46 @@ export default function BordesPage() {
           {/* COLUMNA DERECHA: Documentación Viva */}
           <main className="flex-1 min-w-0 flex flex-col gap-8 w-full" id="main-content">
             {/* Encabezado del Módulo */}
-            <article className="bg-surface-container-lowest rounded-[15px] p-6 sm:p-8 shadow-sm border border-surface-container-high flex flex-col gap-4">
+            <article className="bg-surface-container-lowest rounded-[15px] p-6 sm:p-8 shadow-sm border border-surface-container-high flex flex-col gap-4 dark:bg-[#111827] dark:border-gray-800">
               <div className="flex items-center justify-between gap-2 flex-wrap">
-                <span className="text-xs uppercase tracking-wider font-heading font-bold text-primary flex items-center gap-1.5">
+                <span className="text-xs uppercase tracking-wider font-heading font-bold text-primary flex items-center gap-1.5 dark:text-[#F43F5E]">
                   <span className="material-symbols-outlined text-[18px]">border_style</span>
                   <span>Fundamento de Geometría y Superficies</span>
                 </span>
-                <span className="font-mono text-xs text-on-surface-variant font-medium">
+                <span className="font-mono text-xs text-on-surface-variant font-medium dark:text-gray-400">
                   Geometría Oficial • v1.0
                 </span>
               </div>
 
               <div className="flex flex-col gap-2">
-                <h1 className="font-heading text-2xl sm:text-3xl lg:text-4xl text-on-surface font-extrabold tracking-tight leading-tight">
+                <h1 className="font-heading text-2xl sm:text-3xl lg:text-4xl text-on-surface font-extrabold tracking-tight leading-tight dark:text-gray-50">
                   Bordes, Radios y Elevación
                 </h1>
-                <p className="font-body text-sm sm:text-base text-on-surface-variant leading-relaxed max-w-3xl">
+                <p className="font-body text-sm sm:text-base text-on-surface-variant leading-relaxed max-w-3xl dark:text-gray-400">
                   Directrices geométricas de curvatura y profundidad que definen la jerarquía de las
                   superficies y contenedores del ecosistema digital distrital de Bogotá.
                 </p>
               </div>
 
               {/* Franja de especificaciones rápidas */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-surface-container-high font-body text-xs mt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-surface-container-high font-body text-xs mt-2 dark:border-gray-800">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-primary" />
-                  <span className="text-on-surface-variant">Radios:</span>
-                  <strong className="text-on-surface font-semibold">
+                  <span className="w-2 h-2 rounded-full bg-primary dark:bg-[#E11D48]" />
+                  <span className="text-on-surface-variant dark:text-gray-400">Radios:</span>
+                  <strong className="text-on-surface font-semibold dark:text-gray-50">
                     5px · 15px · rounded-full
                   </strong>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-tertiary" />
-                  <span className="text-on-surface-variant">Trazos:</span>
-                  <strong className="text-on-surface font-semibold">
+                  <span className="text-on-surface-variant dark:text-gray-400">Trazos:</span>
+                  <strong className="text-on-surface font-semibold dark:text-gray-50">
                     1px · 2px (foco) · 3px (activo)
                   </strong>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-[#1B7A2E]" />
-                  <span className="text-on-surface-variant">Elevación:</span>
+                  <span className="text-on-surface-variant dark:text-gray-400">Elevación:</span>
                   <strong className="text-[#1B7A2E] font-semibold">shadow-xs a shadow-lg</strong>
                 </div>
               </div>
@@ -222,7 +222,7 @@ export default function BordesPage() {
             {/* Pestañas Internas */}
             <div className="flex flex-col gap-6 w-full">
               <div
-                className="border-b-2 border-surface-container-high flex items-center gap-2 sm:gap-6 overflow-x-auto no-scrollbar"
+                className="border-b-2 border-surface-container-high flex items-center gap-2 sm:gap-6 overflow-x-auto no-scrollbar dark:border-gray-800"
                 role="tablist"
                 aria-label="Pestañas de Bordes y Sombras"
               >
@@ -235,8 +235,8 @@ export default function BordesPage() {
                   onClick={() => setActiveTab("radios")}
                   className={`pb-3 px-2 sm:px-3 text-xs sm:text-sm font-heading font-bold transition-all whitespace-nowrap flex items-center gap-2 border-b-4 -mb-[2px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0049AE] ${
                     activeTab === "radios"
-                      ? "border-[#CC0E35] text-[#CC0E35]"
-                      : "border-transparent text-on-surface-variant hover:text-on-surface"
+                      ? "border-[#CC0E35] text-[#CC0E35] dark:border-[#F43F5E] dark:text-[#F43F5E]"
+                      : "border-transparent text-on-surface-variant hover:text-on-surface dark:text-gray-400 dark:hover:text-gray-50"
                   }`}
                 >
                   <span className="material-symbols-outlined text-[18px]">rounded_corner</span>
@@ -252,8 +252,8 @@ export default function BordesPage() {
                   onClick={() => setActiveTab("sombras")}
                   className={`pb-3 px-2 sm:px-3 text-xs sm:text-sm font-heading font-bold transition-all whitespace-nowrap flex items-center gap-2 border-b-4 -mb-[2px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0049AE] ${
                     activeTab === "sombras"
-                      ? "border-[#CC0E35] text-[#CC0E35]"
-                      : "border-transparent text-on-surface-variant hover:text-on-surface"
+                      ? "border-[#CC0E35] text-[#CC0E35] dark:border-[#F43F5E] dark:text-[#F43F5E]"
+                      : "border-transparent text-on-surface-variant hover:text-on-surface dark:text-gray-400 dark:hover:text-gray-50"
                   }`}
                 >
                   <span className="material-symbols-outlined text-[18px]">layers</span>
@@ -269,8 +269,8 @@ export default function BordesPage() {
                   onClick={() => setActiveTab("trazos")}
                   className={`pb-3 px-2 sm:px-3 text-xs sm:text-sm font-heading font-bold transition-all whitespace-nowrap flex items-center gap-2 border-b-4 -mb-[2px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0049AE] ${
                     activeTab === "trazos"
-                      ? "border-[#CC0E35] text-[#CC0E35]"
-                      : "border-transparent text-on-surface-variant hover:text-on-surface"
+                      ? "border-[#CC0E35] text-[#CC0E35] dark:border-[#F43F5E] dark:text-[#F43F5E]"
+                      : "border-transparent text-on-surface-variant hover:text-on-surface dark:text-gray-400 dark:hover:text-gray-50"
                   }`}
                 >
                   <span className="material-symbols-outlined text-[18px]">line_weight</span>
@@ -286,12 +286,12 @@ export default function BordesPage() {
                   aria-labelledby="tab-radios"
                   className="flex flex-col gap-6 animate-in fade-in duration-150"
                 >
-                  <div className="bg-surface-container-lowest rounded-[15px] p-6 sm:p-8 border border-surface-container-high shadow-xs flex flex-col gap-6">
+                  <div className="bg-surface-container-lowest rounded-[15px] p-6 sm:p-8 border border-surface-container-high shadow-xs flex flex-col gap-6 dark:bg-[#111827] dark:border-gray-800">
                     <div>
-                      <h2 className="font-heading text-xl sm:text-2xl font-bold text-on-surface">
+                      <h2 className="font-heading text-xl sm:text-2xl font-bold text-on-surface dark:text-gray-50">
                         Radios Oficiales de Curvatura
                       </h2>
-                      <p className="font-body text-xs sm:text-sm text-on-surface-variant mt-1.5 leading-relaxed">
+                      <p className="font-body text-xs sm:text-sm text-on-surface-variant mt-1.5 leading-relaxed dark:text-gray-400">
                         El Kit UI Bogotá estandariza tres familias de curvatura para mantener
                         consistencia en los puntos de contacto.
                       </p>
@@ -301,40 +301,40 @@ export default function BordesPage() {
                       {RADIOS_CONFIG.map((item) => (
                         <div
                           key={item.token}
-                          className="bg-white rounded-[15px] p-6 border border-surface-container-high shadow-xs flex flex-col justify-between gap-5"
+                          className="bg-white rounded-[15px] p-6 border border-surface-container-high shadow-xs flex flex-col justify-between gap-5 dark:bg-[#111827] dark:border-gray-800"
                         >
                           <div className="flex flex-col gap-3">
-                            <div className="flex items-center justify-between border-b border-surface-container-high pb-2">
-                              <span className="font-heading font-bold text-sm text-primary">
+                            <div className="flex items-center justify-between border-b border-surface-container-high pb-2 dark:border-gray-800">
+                              <span className="font-heading font-bold text-sm text-primary dark:text-[#F43F5E]">
                                 {item.name}
                               </span>
-                              <span className="font-mono text-xs text-on-surface-variant font-bold">
+                              <span className="font-mono text-xs text-on-surface-variant font-bold dark:text-gray-400">
                                 {item.token}
                               </span>
                             </div>
 
-                            <p className="font-body text-xs text-on-surface-variant leading-relaxed">
+                            <p className="font-body text-xs text-on-surface-variant leading-relaxed dark:text-gray-400">
                               {item.description}
                             </p>
 
                             {/* Muestra Visual */}
                             <div className="pt-2 flex justify-center">
                               <div
-                                className={`w-full h-20 bg-surface-container-low border-2 border-primary/40 flex items-center justify-center font-heading text-xs font-semibold text-primary transition-all hover:scale-[1.02] shadow-xs ${item.sampleClass}`}
+                                className={`w-full h-20 bg-surface-container-low border-2 border-primary/40 flex items-center justify-center font-heading text-xs font-semibold text-primary transition-all hover:scale-[1.02] shadow-xs dark:bg-[#0F1623] dark:text-[#F43F5E] ${item.sampleClass}`}
                               >
                                 {item.sample}
                               </div>
                             </div>
                           </div>
 
-                          <div className="flex items-center justify-between pt-3 border-t border-surface-container-high">
-                            <span className="font-mono text-[11px] text-on-surface-variant">
+                          <div className="flex items-center justify-between pt-3 border-t border-surface-container-high dark:border-gray-800">
+                            <span className="font-mono text-[11px] text-on-surface-variant dark:text-gray-400">
                               {item.css}
                             </span>
                             <button
                               type="button"
                               onClick={() => handleCopy(item.tailwind)}
-                              className="text-[11px] font-mono text-primary flex items-center gap-1 hover:underline"
+                              className="text-[11px] font-mono text-primary flex items-center gap-1 hover:underline dark:text-[#F43F5E]"
                             >
                               <Copy className="w-3 h-3" />
                               <span>{copiedToken === item.tailwind ? "Copiado" : "Copiar"}</span>
@@ -355,12 +355,12 @@ export default function BordesPage() {
                   aria-labelledby="tab-sombras"
                   className="flex flex-col gap-6 animate-in fade-in duration-150"
                 >
-                  <div className="bg-surface-container-lowest rounded-[15px] p-6 sm:p-8 border border-surface-container-high shadow-xs flex flex-col gap-6">
+                  <div className="bg-surface-container-lowest rounded-[15px] p-6 sm:p-8 border border-surface-container-high shadow-xs flex flex-col gap-6 dark:bg-[#111827] dark:border-gray-800">
                     <div>
-                      <h2 className="font-heading text-xl sm:text-2xl font-bold text-on-surface">
+                      <h2 className="font-heading text-xl sm:text-2xl font-bold text-on-surface dark:text-gray-50">
                         Escala de Elevación y Sombras
                       </h2>
-                      <p className="font-body text-xs sm:text-sm text-on-surface-variant mt-1.5 leading-relaxed">
+                      <p className="font-body text-xs sm:text-sm text-on-surface-variant mt-1.5 leading-relaxed dark:text-gray-400">
                         Proporciona pistas visuales de profundidad en el eje Z para diferenciar
                         contenedores base de elementos interactivos superpuestos.
                       </p>
@@ -370,13 +370,13 @@ export default function BordesPage() {
                       {SHADOWS_CONFIG.map((shadow) => (
                         <div
                           key={shadow.level}
-                          className="bg-white rounded-[15px] p-5 border border-surface-container-high flex flex-col justify-between gap-4"
+                          className="bg-white rounded-[15px] p-5 border border-surface-container-high flex flex-col justify-between gap-4 dark:bg-[#111827] dark:border-gray-800"
                         >
                           <div className="flex flex-col gap-2">
-                            <span className="font-heading font-bold text-sm text-on-surface">
+                            <span className="font-heading font-bold text-sm text-on-surface dark:text-gray-50">
                               {shadow.level}
                             </span>
-                            <p className="font-body text-xs text-on-surface-variant leading-relaxed">
+                            <p className="font-body text-xs text-on-surface-variant leading-relaxed dark:text-gray-400">
                               {shadow.role}
                             </p>
                           </div>
@@ -384,20 +384,20 @@ export default function BordesPage() {
                           {/* Visual Demo Card */}
                           <div className="pt-2 flex justify-center">
                             <div
-                              className={`w-full h-24 bg-white rounded-[10px] border border-surface-container-high flex items-center justify-center font-heading text-xs font-bold text-primary transition-all hover:scale-105 ${shadow.previewClass}`}
+                              className={`w-full h-24 bg-white rounded-[10px] border border-surface-container-high flex items-center justify-center font-heading text-xs font-bold text-primary transition-all hover:scale-105 dark:bg-[#111827] dark:text-[#F43F5E] dark:border-gray-800 ${shadow.previewClass}`}
                             >
                               {shadow.tailwind}
                             </div>
                           </div>
 
-                          <div className="pt-2 border-t border-surface-container-high flex items-center justify-between">
-                            <span className="font-mono text-[10px] text-on-surface-variant truncate">
+                          <div className="pt-2 border-t border-surface-container-high flex items-center justify-between dark:border-gray-800">
+                            <span className="font-mono text-[10px] text-on-surface-variant truncate dark:text-gray-400">
                               {shadow.tailwind}
                             </span>
                             <button
                               type="button"
                               onClick={() => handleCopy(shadow.tailwind)}
-                              className="text-[11px] font-mono text-primary flex items-center gap-1 hover:underline"
+                              className="text-[11px] font-mono text-primary flex items-center gap-1 hover:underline dark:text-[#F43F5E]"
                             >
                               <Copy className="w-3 h-3" />
                               <span>{copiedToken === shadow.tailwind ? "Copiado" : "Copiar"}</span>
@@ -418,12 +418,12 @@ export default function BordesPage() {
                   aria-labelledby="tab-trazos"
                   className="flex flex-col gap-6 animate-in fade-in duration-150"
                 >
-                  <div className="bg-surface-container-lowest rounded-[15px] p-6 sm:p-8 border border-surface-container-high shadow-xs flex flex-col gap-6">
+                  <div className="bg-surface-container-lowest rounded-[15px] p-6 sm:p-8 border border-surface-container-high shadow-xs flex flex-col gap-6 dark:bg-[#111827] dark:border-gray-800">
                     <div>
-                      <h2 className="font-heading text-xl sm:text-2xl font-bold text-on-surface">
+                      <h2 className="font-heading text-xl sm:text-2xl font-bold text-on-surface dark:text-gray-50">
                         Grosor y Función de Trazos
                       </h2>
-                      <p className="font-body text-xs sm:text-sm text-on-surface-variant mt-1.5 leading-relaxed">
+                      <p className="font-body text-xs sm:text-sm text-on-surface-variant mt-1.5 leading-relaxed dark:text-gray-400">
                         Los trazos estructuran los límites de componentes y comunican estados de
                         foco, selección y reposo.
                       </p>
@@ -433,16 +433,16 @@ export default function BordesPage() {
                       {STROKES_CONFIG.map((stroke) => (
                         <div
                           key={stroke.name}
-                          className="bg-white rounded-[15px] p-6 border border-surface-container-high shadow-xs flex flex-col justify-between gap-4"
+                          className="bg-white rounded-[15px] p-6 border border-surface-container-high shadow-xs flex flex-col justify-between gap-4 dark:bg-[#111827] dark:border-gray-800"
                         >
                           <div className="flex flex-col gap-2">
-                            <h3 className="font-heading font-bold text-sm text-on-surface">
+                            <h3 className="font-heading font-bold text-sm text-on-surface dark:text-gray-50">
                               {stroke.name}
                             </h3>
-                            <span className="font-mono text-xs text-primary font-bold">
+                            <span className="font-mono text-xs text-primary font-bold dark:text-[#F43F5E]">
                               {stroke.hex}
                             </span>
-                            <p className="font-body text-xs text-on-surface-variant leading-relaxed">
+                            <p className="font-body text-xs text-on-surface-variant leading-relaxed dark:text-gray-400">
                               {stroke.role}
                             </p>
                           </div>
@@ -450,23 +450,23 @@ export default function BordesPage() {
                           {/* Visual Demonstration */}
                           <div className="pt-2">
                             <div
-                              className={`w-full p-4 rounded-[8px] bg-surface-container-low font-body text-xs text-on-surface flex items-center justify-between ${stroke.borderClass}`}
+                              className={`w-full p-4 rounded-[8px] bg-surface-container-low font-body text-xs text-on-surface flex items-center justify-between dark:bg-[#0F1623] dark:text-gray-50 ${stroke.borderClass}`}
                             >
                               <span>Ejemplo de Control</span>
-                              <span className="font-mono text-[10px] text-on-surface-variant">
+                              <span className="font-mono text-[10px] text-on-surface-variant dark:text-gray-400">
                                 Activo
                               </span>
                             </div>
                           </div>
 
-                          <div className="pt-2 border-t border-surface-container-high flex items-center justify-between">
-                            <span className="font-mono text-[10px] text-on-surface-variant">
+                          <div className="pt-2 border-t border-surface-container-high flex items-center justify-between dark:border-gray-800">
+                            <span className="font-mono text-[10px] text-on-surface-variant dark:text-gray-400">
                               {stroke.tailwind}
                             </span>
                             <button
                               type="button"
                               onClick={() => handleCopy(stroke.tailwind)}
-                              className="text-[11px] font-mono text-primary flex items-center gap-1 hover:underline"
+                              className="text-[11px] font-mono text-primary flex items-center gap-1 hover:underline dark:text-[#F43F5E]"
                             >
                               <Copy className="w-3 h-3" />
                               <span>{copiedToken === stroke.tailwind ? "Copiado" : "Copiar"}</span>

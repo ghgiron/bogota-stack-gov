@@ -1,6 +1,7 @@
 import { GuideTocAside, type TocItem } from "@/components/guias/GuideTocAside";
 import { GuidesSidebarNav } from "@/components/guias/GuidesSidebarNav";
 import { LanguageClaroChecklist } from "@/components/guias/LanguageClaroChecklist";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { getGuiaBySlug, getGuias } from "@/lib/firebase/db";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
@@ -79,18 +80,18 @@ export default async function GuiaLenguajeClaroPage() {
   const nextGuide = allGuias.find((g) => g.slug === "interoperabilidad" || g.number === "1.4");
 
   return (
-    <div className="min-h-screen w-full bg-white text-[#1E1E1E]">
-      <div className="border-b border-[#E5E7EB] bg-[#F8F9FA]">
-        <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-2.5 text-xs text-gray-600 sm:px-6 lg:px-8">
-          <Link href="/" className="hover:text-[#CC0E35]">
+    <div className="min-h-screen w-full bg-white text-[#1E1E1E] dark:bg-[#0B0F17] dark:text-gray-50">
+      <div className="border-b border-[#E5E7EB] bg-[#F8F9FA] dark:border-gray-800 dark:bg-[#111827]">
+        <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-2.5 text-xs text-gray-600 sm:px-6 lg:px-8 dark:text-gray-400">
+          <Link href="/" className="hover:text-[#CC0E35] dark:hover:text-[#F43F5E]">
             Inicio
           </Link>
           <span aria-hidden="true">/</span>
-          <Link href="/guias-de-vinculacion" className="hover:text-[#CC0E35]">
+          <Link href="/guias-de-vinculacion" className="hover:text-[#CC0E35] dark:hover:text-[#F43F5E]">
             Guías de Vinculación
           </Link>
           <span aria-hidden="true">/</span>
-          <span className="font-medium text-[#1E1E1E]">1.3 Contenido y Lenguaje Claro</span>
+          <span className="font-medium text-[#1E1E1E] dark:text-gray-50">1.3 Contenido y Lenguaje Claro</span>
         </div>
       </div>
 
@@ -99,12 +100,12 @@ export default async function GuiaLenguajeClaroPage() {
           <GuidesSidebarNav activeGuideSlug="lenguaje-claro" guides={allGuias} />
 
           <article className="min-w-0 flex-1 space-y-12">
-            <header className="border-b border-[#E5E7EB] pb-8">
-              <p className="font-mono text-xs font-semibold text-[#CC0E35] uppercase">Guía 1.3</p>
-              <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight text-[#1E1E1E] sm:text-4xl">
+            <header className="border-b border-[#E5E7EB] pb-8 dark:border-gray-800">
+              <p className="font-mono text-xs font-semibold text-[#CC0E35] uppercase dark:text-[#F43F5E]">Guía 1.3</p>
+              <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight text-[#1E1E1E] sm:text-4xl dark:text-gray-50">
                 Contenido y Lenguaje Claro
               </h1>
-              <p className="mt-3 max-w-3xl text-base leading-relaxed text-gray-600">
+              <p className="mt-3 max-w-3xl text-base leading-relaxed text-gray-600 dark:text-gray-400">
                 Estándar editorial de la Alcaldía de Bogotá para transformar textos administrativos
                 complejos en instrucciones claras, empáticas y accesibles para la ciudadanía desde la
                 primera lectura.
@@ -112,25 +113,26 @@ export default async function GuiaLenguajeClaroPage() {
             </header>
 
             <section id="voz-tono" tabIndex={-1} className="scroll-mt-28 space-y-3">
-              <h2 className="font-heading text-2xl font-bold text-[#1E1E1E]">
+              <h2 className="font-heading text-2xl font-bold text-[#1E1E1E] dark:text-gray-50">
                 1. Voz y tono institucional
               </h2>
-              <p className="max-w-3xl text-sm leading-relaxed text-gray-600">
+              <p className="max-w-3xl text-sm leading-relaxed text-gray-600 dark:text-gray-400">
                 La voz del Distrito es transparente, cercana y respetuosa del tiempo de las
                 personas. En flujos transaccionales se redacta siempre en segunda persona («tú») con
                 verbos de acción concretos.
               </p>
             </section>
 
+            <ScrollReveal>
             <section
               id="pautas-pantalla"
               tabIndex={-1}
-              className="scroll-mt-28 space-y-4 border-t border-[#E5E7EB] pt-10"
+              className="scroll-mt-28 space-y-4 border-t border-[#E5E7EB] pt-10 dark:border-gray-800"
             >
-              <h2 className="font-heading text-2xl font-bold text-[#1E1E1E]">
+              <h2 className="font-heading text-2xl font-bold text-[#1E1E1E] dark:text-gray-50">
                 2. Pautas para escribir en pantalla
               </h2>
-              <p className="max-w-3xl text-sm leading-relaxed text-gray-600">
+              <p className="max-w-3xl text-sm leading-relaxed text-gray-600 dark:text-gray-400">
                 Las personas escanean las interfaces buscando señales claras de acción. Aplica estas
                 cuatro reglas en cada vista.
               </p>
@@ -139,11 +141,11 @@ export default async function GuiaLenguajeClaroPage() {
                 tabIndex={0}
                 role="region"
                 aria-label="Reglas de escritura en pantalla"
-                className="overflow-x-auto rounded-[6px] border border-[#E5E7EB]"
+                className="overflow-x-auto rounded-[6px] border border-[#E5E7EB] dark:border-gray-800"
               >
                 <table className="w-full min-w-[480px] border-collapse text-left text-sm">
                   <thead>
-                    <tr className="border-b border-[#E5E7EB] bg-[#F8F9FA] font-heading text-xs font-semibold text-[#1E1E1E]">
+                    <tr className="border-b border-[#E5E7EB] bg-[#F8F9FA] font-heading text-xs font-semibold text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50">
                       <th scope="col" className="w-56 px-4 py-3">
                         Criterio
                       </th>
@@ -152,45 +154,49 @@ export default async function GuiaLenguajeClaroPage() {
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E5E7EB] bg-white">
+                  <tbody className="divide-y divide-[#E5E7EB] bg-white dark:divide-gray-800 dark:bg-[#111827]">
                     {SCREEN_RULES.map((item) => (
                       <tr key={item.rule} className="align-top">
-                        <td className="px-4 py-3 font-medium text-[#1E1E1E]">{item.rule}</td>
-                        <td className="px-4 py-3 text-gray-600">{item.detail}</td>
+                        <td className="px-4 py-3 font-medium text-[#1E1E1E] dark:text-gray-50">{item.rule}</td>
+                        <td className="px-4 py-3 text-gray-600 dark:text-gray-400">{item.detail}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
             </section>
+            </ScrollReveal>
 
+            <ScrollReveal>
             <section
               id="regla-ciudadania"
               tabIndex={-1}
-              className="scroll-mt-28 space-y-4 border-t border-[#E5E7EB] pt-10"
+              className="scroll-mt-28 space-y-4 border-t border-[#E5E7EB] pt-10 dark:border-gray-800"
             >
-              <h2 className="font-heading text-2xl font-bold text-[#1E1E1E]">
+              <h2 className="font-heading text-2xl font-bold text-[#1E1E1E] dark:text-gray-50">
                 3. Lenguaje incluyente accesible y uso de «ciudadanía»
               </h2>
-              <p className="max-w-3xl text-sm leading-relaxed text-gray-600">
+              <p className="max-w-3xl text-sm leading-relaxed text-gray-600 dark:text-gray-400">
                 Sustituye sistemáticamente el masculino genérico individual por el sustantivo
                 colectivo <strong>la ciudadanía</strong> o por formas directas sin sujeto explícito.
               </p>
-              <div className="border-l-2 border-[#CC0E35] bg-[#F8F9FA] py-4 pr-4 pl-5 text-sm text-gray-700">
-                <strong className="font-semibold text-[#1E1E1E]">
+              <div className="border-l-2 border-[#CC0E35] bg-[#F8F9FA] py-4 pr-4 pl-5 text-sm text-gray-700 dark:border-[#F43F5E] dark:bg-[#111827] dark:text-gray-300">
+                <strong className="font-semibold text-[#1E1E1E] dark:text-gray-50">
                   Compatibilidad con lectores de pantalla:
                 </strong>{" "}
                 No utilices signos como «@» o «x» para marcar género, ya que interrumpen la lectura
                 fonética en tecnologías de asistencia como NVDA, JAWS y VoiceOver.
               </div>
             </section>
+            </ScrollReveal>
 
+            <ScrollReveal>
             <section
               id="comparativa-lenguaje"
               tabIndex={-1}
-              className="scroll-mt-28 space-y-4 border-t border-[#E5E7EB] pt-10"
+              className="scroll-mt-28 space-y-4 border-t border-[#E5E7EB] pt-10 dark:border-gray-800"
             >
-              <h2 className="font-heading text-2xl font-bold text-[#1E1E1E]">
+              <h2 className="font-heading text-2xl font-bold text-[#1E1E1E] dark:text-gray-50">
                 4. Qué evitar y qué hacer en textos transaccionales
               </h2>
 
@@ -198,11 +204,11 @@ export default async function GuiaLenguajeClaroPage() {
                 tabIndex={0}
                 role="region"
                 aria-label="Tabla comparativa de lenguaje claro"
-                className="overflow-x-auto rounded-[6px] border border-[#E5E7EB]"
+                className="overflow-x-auto rounded-[6px] border border-[#E5E7EB] dark:border-gray-800"
               >
                 <table className="w-full min-w-[560px] border-collapse text-left text-sm">
                   <thead>
-                    <tr className="border-b border-[#E5E7EB] bg-[#F8F9FA] font-heading text-xs font-semibold text-[#1E1E1E]">
+                    <tr className="border-b border-[#E5E7EB] bg-[#F8F9FA] font-heading text-xs font-semibold text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50">
                       <th scope="col" className="w-44 px-4 py-3">
                         Aspecto
                       </th>
@@ -214,47 +220,50 @@ export default async function GuiaLenguajeClaroPage() {
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E5E7EB] bg-white">
+                  <tbody className="divide-y divide-[#E5E7EB] bg-white dark:divide-gray-800 dark:bg-[#111827]">
                     {LANGUAGE_COMPARISONS.map((row) => (
                       <tr key={row.aspect} className="align-top">
-                        <td className="px-4 py-3 font-medium text-[#1E1E1E]">{row.aspect}</td>
-                        <td className="px-4 py-3 text-gray-600">{row.avoid}</td>
-                        <td className="px-4 py-3 text-[#1E1E1E]">{row.apply}</td>
+                        <td className="px-4 py-3 font-medium text-[#1E1E1E] dark:text-gray-50">{row.aspect}</td>
+                        <td className="px-4 py-3 text-gray-600 dark:text-gray-400">{row.avoid}</td>
+                        <td className="px-4 py-3 text-[#1E1E1E] dark:text-gray-50">{row.apply}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
             </section>
+            </ScrollReveal>
 
+            <ScrollReveal>
             <section
               id="verificacion"
               tabIndex={-1}
-              className="scroll-mt-28 space-y-4 border-t border-[#E5E7EB] pt-10"
+              className="scroll-mt-28 space-y-4 border-t border-[#E5E7EB] pt-10 dark:border-gray-800"
             >
-              <h2 className="font-heading text-2xl font-bold text-[#1E1E1E]">
+              <h2 className="font-heading text-2xl font-bold text-[#1E1E1E] dark:text-gray-50">
                 5. Lista de verificación editorial
               </h2>
-              <p className="max-w-3xl text-sm leading-relaxed text-gray-600">
+              <p className="max-w-3xl text-sm leading-relaxed text-gray-600 dark:text-gray-400">
                 Valida cada pantalla con esta lista de control antes de solicitar homologación en el
                 Portal Transaccional.
               </p>
               <LanguageClaroChecklist />
             </section>
+            </ScrollReveal>
 
             <nav
               aria-label="Navegación secuencial entre guías"
-              className="grid grid-cols-1 gap-4 border-t border-[#E5E7EB] pt-8 sm:grid-cols-2"
+              className="grid grid-cols-1 gap-4 border-t border-[#E5E7EB] pt-8 sm:grid-cols-2 dark:border-gray-800"
             >
               {prevGuide ? (
                 <Link
                   href={`/guias-de-vinculacion/${prevGuide.slug}`}
-                  className="flex items-center gap-3 rounded-[6px] border border-[#E5E7EB] p-4 transition-colors hover:bg-[#F8F9FA]"
+                  className="flex items-center gap-3 rounded-[6px] border border-[#E5E7EB] p-4 transition-colors hover:bg-[#F8F9FA] dark:border-gray-800 dark:hover:bg-gray-800"
                 >
-                  <ArrowLeft className="h-4 w-4 shrink-0 text-gray-500" aria-hidden="true" />
+                  <ArrowLeft className="h-4 w-4 shrink-0 text-gray-500 dark:text-gray-400" aria-hidden="true" />
                   <div className="min-w-0">
-                    <span className="block text-[11px] text-gray-500 uppercase">Anterior</span>
-                    <span className="block truncate font-heading text-sm font-semibold text-[#1E1E1E]">
+                    <span className="block text-[11px] text-gray-500 uppercase dark:text-gray-400">Anterior</span>
+                    <span className="block truncate font-heading text-sm font-semibold text-[#1E1E1E] dark:text-gray-50">
                       {prevGuide.numeroIdentificador || prevGuide.number}{" "}
                       {prevGuide.titulo || prevGuide.title}
                     </span>
@@ -267,16 +276,16 @@ export default async function GuiaLenguajeClaroPage() {
               {nextGuide ? (
                 <Link
                   href={`/guias-de-vinculacion/${nextGuide.slug}`}
-                  className="flex items-center justify-between gap-3 rounded-[6px] border border-[#E5E7EB] p-4 text-right transition-colors hover:bg-[#F8F9FA]"
+                  className="flex items-center justify-between gap-3 rounded-[6px] border border-[#E5E7EB] p-4 text-right transition-colors hover:bg-[#F8F9FA] dark:border-gray-800 dark:hover:bg-gray-800"
                 >
                   <div className="min-w-0 flex-1">
-                    <span className="block text-[11px] text-gray-500 uppercase">Siguiente</span>
-                    <span className="block truncate font-heading text-sm font-semibold text-[#1E1E1E]">
+                    <span className="block text-[11px] text-gray-500 uppercase dark:text-gray-400">Siguiente</span>
+                    <span className="block truncate font-heading text-sm font-semibold text-[#1E1E1E] dark:text-gray-50">
                       {nextGuide.numeroIdentificador || nextGuide.number}{" "}
                       {nextGuide.titulo || nextGuide.title}
                     </span>
                   </div>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-gray-500" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4 shrink-0 text-gray-500 dark:text-gray-400" aria-hidden="true" />
                 </Link>
               ) : (
                 <div />

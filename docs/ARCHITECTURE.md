@@ -1,6 +1,6 @@
 # Arquitectura de Software y Modelo de Datos (`docs/ARCHITECTURE.md`)
 
-> **Proyecto:** Bogotá Stack — Plataforma B2G de Estandarización Digital y Servicios a la Ciudadanía  
+> **Proyecto:** Bogotá Stack — Biblioteca de recursos, documentación estratégica y técnica de la Alcaldía de Bogotá  
 > **Entidad Rectora:** Alcaldía de Bogotá  
 > **Stack Principal:** Next.js 14.2 (App Router, React Server Components, Server Actions, Route Handlers) + TypeScript 5.6 + Tailwind CSS 3.4 + Cloud Firestore (`firebase-admin` / `firebase`) + Google Generative AI (`@google/generative-ai`).
 
@@ -20,7 +20,7 @@ flowchart TB
     subgraph PRESENTATION ["1. Capa de Presentación (src/app/* + src/components/*)"]
       PUB["Rutas Públicas SSR / SSG\n(/, /empezar, /guias-de-vinculacion,\n/soluciones-compartidas, /kit-ui, /ia-distrital)"]
       BO["CMS Integral Alcaldía de Bogotá (/admin/*)\n(Dashboard Resumen/Componentes/APIs, Editor Guías)"]
-      PLAY["Simuladores y Playgrounds Client ('use client')\n(B-Wallet OID4VCI, KYC 4 Pasos, SplitScreenSandbox,\nOnceOnlyForm, PredictiveAssistantChat)"]
+      PLAY["Simuladores y Playgrounds Client ('use client')\n(B-Wallet OID4VCI, KYC 4 Pasos, SplitScreenSandbox,\nOnceOnlyForm)"]
     end
 
     subgraph BFF ["2. Capa BFF / Controladores de Servidor (Server Actions & Route Handlers)"]
@@ -33,7 +33,6 @@ flowchart TB
     end
 
     subgraph DOMAIN_INFRA ["3. Capa de Dominio, Persistencia Híbrida e IA (src/lib/* + src/types/*)"]
-      IAI_SVC["Motor Predictivo e IAI\n(src/lib/services/aiPredictorService.ts)"]
       AI_GEMINI["Conector Gemini + Fallback Stream\n(src/lib/ai/gemini.ts + prompts.ts)"]
       DB_GUIAS["Motor Híbrido Firestore\n(src/lib/firebase/db.ts + src/lib/db/*)"]
       MEM_STORE["Stores Singleton de Contingencia en Memoria\n(globalThis.__bogotaStackCmsGuides,\n__bogotaStackCmsComponents, __bogotaStackCmsApis,\n__normativasMemoryStore)"]
@@ -57,7 +56,6 @@ flowchart TB
   BO --> SA_GUIAS
   PLAY --> API_CHAT
   PLAY --> API_BPAY
-  PLAY --> IAI_SVC
 
   SA_CMS --> DB_GUIAS
   SA_GUIAS --> DB_GUIAS
@@ -134,7 +132,7 @@ sequenceDiagram
 | `nombre` | `string` | Sí | Nombre oficial del componente en el Kit UI Bogotá (ej. `"Botón Primario Bogotá"`). |
 | `slug` | `string` | Sí | Identificador URL amigable. |
 | `categoria` | `"Acciones" \| "Formularios" \| "Navegación" \| "Retroalimentación" \| "Estructura"` | Sí | Clasificación dentro del Kit UI Bogotá. |
-| `descripcion` | `string` | Sí | Propósito y reglas de uso sobrio 90/10. |
+| `descripcion` | `string` | Sí | Propósito y reglas de uso en el Kit UI Bogotá. |
 | `codigoReact` | `string` | Sí | Snippet reutilizable React + Tailwind CSS listo para copiar. |
 | `reglasAccesibilidad` | `string[]` | Sí | Criterios verificables WCAG 2.2 AA (contraste, foco, roles ARIA). |
 | `estado` | `"Publicado" \| "Borrador"` | Sí | Control de visibilidad pública en `/kit-ui`. |
@@ -176,15 +174,6 @@ sequenceDiagram
 - **Runtime:** `nodejs`.
 - **Modelo Primario:** `gemini-1.5-flash` con instrucción de sistema `BOGOTA_STACK_SYSTEM_PROMPT` (`temperature: 0.3`, `maxOutputTokens: 2048`).
 - **Mecanismo de Contingencia:** Si `GEMINI_API_KEY` no está definida o el servicio externo falla, conmuta automáticamente a `createSimulatedStream(userQuery)`, emitiendo chunks codificados en UTF-8 cada `25ms` con arquitectura específica sobre *Once-Only*, *Steppers* o *B-Pay*.
-
-### 4.2 Motor de Cálculo del Índice de Adopción e Integración (IAI)
-El repositorio modela dos perspectivas complementarias del **IAI**:
-1. **Fórmula Normativa de Gobernanza (Decreto Distrital 207 de 2026 — [`src/components/guias/IaiFormulaBox.tsx`](../src/components/guias/IaiFormulaBox.tsx)):**
-   $$\text{IAI}_{\text{Gobernanza}} = 0.25(\text{ID}) + 0.20(\text{IO}) + 0.20(\text{UX}) + 0.20(\text{PA}) + 0.15(\text{DC})$$
-   Donde `ID` = Identidad Digital, `IO` = Interoperabilidad, `UX` = Usabilidad y Accesibilidad WCAG 2.2 AA, `PA` = Pasarela B-Pay, `DC` = Datos Abiertos y Carpeta Ciudadana.
-2. **Fórmula Predictiva de Complejidad Técnica (Matriz de Madurez Distrital 4.0 — [`src/lib/services/aiPredictorService.ts:calculateIaiScore`](../src/lib/services/aiPredictorService.ts#L358-L366)):**
-   $$\text{IAI}_{\text{Blueprint}} = 0.30(N) + 0.25(T) + 0.20(S) + 0.15(D) + 0.10(O)$$
-   Donde $N$ = Impacto de Negocio/Ciudadanía (`30%`), $T$ = Complejidad Técnica (`25%`), $S$ = Seguridad e Identidad (`20%`), $D$ = Dependencias Inter-entidad (`15%`) y $O$ = SLA y Operación (`10%`).
 
 ---
 

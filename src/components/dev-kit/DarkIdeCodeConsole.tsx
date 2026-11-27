@@ -26,7 +26,7 @@ export const TramiteDistritalPage = () => {
       isSSOAutofilled={true}
       wcagStrict="AA"
       onDraftSaved={() => console.log('Pausa programada registrada en EventStore')}
-      className="max-w-2xl bg-surface-container-lowest"
+      className="max-w-2xl bg-surface-container-lowest dark:bg-[#111827]"
     >
       <TextInput
         label="Documento de Identidad"
@@ -169,7 +169,7 @@ export const DarkIdeCodeConsole: React.FC = () => {
         <div className="flex items-center gap-4">
           {/* Indicador de archivo con círculos macOS */}
           <div className="flex items-center gap-2">
-            <span className="w-3 h-3 rounded-full bg-[#CC0E35]" aria-hidden="true" />
+            <span className="w-3 h-3 rounded-full bg-[#CC0E35] dark:bg-[#E11D48]" aria-hidden="true" />
             <span className="w-3 h-3 rounded-full bg-[#FAB62D]" aria-hidden="true" />
             <span className="w-3 h-3 rounded-full bg-[#1B7A2E]" aria-hidden="true" />
             <span className="font-mono text-xs sm:text-sm text-white/90 font-medium pl-2">
@@ -201,7 +201,7 @@ export const DarkIdeCodeConsole: React.FC = () => {
                   onClick={() => setActiveFramework(tab.id)}
                   className={`px-3 py-1 rounded-[5px] text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-tertiary focus-visible:outline-none ${
                     isActive
-                      ? "bg-[#CC0E35] text-white shadow-xs"
+                      ? "bg-[#CC0E35] text-white shadow-xs dark:bg-[#E11D48]"
                       : "text-white/70 hover:text-white hover:bg-white/5"
                   }`}
                 >
@@ -218,7 +218,7 @@ export const DarkIdeCodeConsole: React.FC = () => {
             type="button"
             onClick={handleCopyCode}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[5px] text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-tertiary focus-visible:outline-none ${
-              copiedCode ? "bg-[#1B7A2E] text-white" : "bg-white/10 hover:bg-white/20 text-white"
+              copiedCode ? "bg-[#1B7A2E] text-white" : "bg-white/10 hover:bg-white/20 text-white dark:bg-[#111827]/95"
             }`}
           >
             <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
@@ -256,7 +256,7 @@ export const DarkIdeCodeConsole: React.FC = () => {
             type="button"
             onClick={() => setActiveFramework(tab.id)}
             className={`px-3 py-1 rounded-[5px] text-xs font-semibold whitespace-nowrap ${
-              activeFramework === tab.id ? "bg-[#CC0E35] text-white" : "text-white/70"
+              activeFramework === tab.id ? "bg-[#CC0E35] text-white dark:bg-[#E11D48]" : "text-white/70"
             }`}
           >
             {tab.label}
@@ -272,7 +272,7 @@ export const DarkIdeCodeConsole: React.FC = () => {
       {/* Barra inferior con comando npm rápido */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-[#11111B] border-t border-gray-800">
         <div className="flex items-center gap-2 font-mono text-xs sm:text-sm text-white/80">
-          <span className="text-primary font-bold">$</span>
+          <span className="text-primary font-bold dark:text-[#F43F5E]">$</span>
           <span>npm install @bogota/ui-kit @bogota/bb-interop</span>
         </div>
         <button

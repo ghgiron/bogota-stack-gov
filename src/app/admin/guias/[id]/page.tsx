@@ -37,7 +37,7 @@ export default async function AdminGuiaEditPage({ params }: PageProps) {
   }
 
   return (
-    <div className="flex min-h-screen flex-1 flex-col bg-[#F8F9FA]">
+    <div className="flex min-h-screen flex-1 flex-col bg-[#F8F9FA] dark:bg-[#0B0F17]">
       <AdminHeader
         title={isNew ? "Nueva Guía Técnica" : `Editar Guía ${guia?.codigo}`}
         subtitle={
@@ -50,17 +50,17 @@ export default async function AdminGuiaEditPage({ params }: PageProps) {
       <main className="mx-auto w-full max-w-5xl space-y-5 px-6 py-8 sm:px-8">
         <nav
           aria-label="Ruta de navegación administrativa"
-          className="flex items-center gap-1.5 text-xs text-gray-600"
+          className="flex items-center gap-1.5 text-xs text-gray-600 dark:text-gray-400"
         >
-          <Link href="/admin/dashboard?tab=resumen" className="hover:text-[#CC0E35]">
+          <Link href="/admin/dashboard?tab=resumen" className="hover:text-[#CC0E35] dark:hover:text-[#F43F5E]">
             Gestor de Contenidos
           </Link>
           <span aria-hidden="true">/</span>
-          <Link href="/admin/guias" className="hover:text-[#CC0E35]">
+          <Link href="/admin/guias" className="hover:text-[#CC0E35] dark:hover:text-[#F43F5E]">
             Guías y Documentación
           </Link>
           <span aria-hidden="true">/</span>
-          <span className="font-semibold text-[#1E1E1E]">
+          <span className="font-semibold text-[#1E1E1E] dark:text-gray-50">
             {isNew ? "Nueva Guía" : `${guia?.codigo} ${guia?.titulo}`}
           </span>
         </nav>

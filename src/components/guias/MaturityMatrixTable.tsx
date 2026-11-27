@@ -29,7 +29,7 @@ const MATURITY_LEVELS: MaturityLevelSpec[] = [
       },
       {
         label: "Arquitectura",
-        value: "Publicación independiente sin consumo de capacidades compartidas.",
+        value: "Publicación independiente sin consumo de Soluciones Compartidas.",
       },
       {
         label: "Autenticación y Seguridad",
@@ -185,13 +185,13 @@ export default function MaturityMatrixTable() {
 
   return (
     <div className="w-full space-y-4">
-      <div className="rounded-[8px] border border-[#E5E7EB] bg-white">
+      <div className="rounded-[8px] border border-[#E5E7EB] bg-white dark:border-gray-800 dark:bg-[#111827]">
         {/* Lista de pestañas en una sola fila con desplazamiento suave si falta espacio */}
         <div
           role="tablist"
           aria-label="Niveles de Madurez Distrital"
           {...({ focusgroup: "tablist nomemory" } as React.HTMLAttributes<HTMLDivElement>)}
-          className="no-scrollbar flex overflow-x-auto border-b border-[#E5E7EB] bg-[#F8F9FA] px-2"
+          className="no-scrollbar flex overflow-x-auto border-b border-[#E5E7EB] bg-[#F8F9FA] px-2 dark:border-gray-800 dark:bg-[#111827]"
         >
           {MATURITY_LEVELS.map((item, idx) => {
             const isSelected = idx === selectedIndex;
@@ -213,7 +213,7 @@ export default function MaturityMatrixTable() {
                 onClick={() => selectTab(idx)}
                 onKeyDown={(e) => handleKeyDown(e, idx)}
                 className={`bogota-tab min-h-[44px] flex-none whitespace-nowrap px-4 py-3 font-heading text-xs sm:text-sm transition-colors ${
-                  isSelected ? "text-[#CC0E35]" : "text-gray-600 hover:text-[#1E1E1E]"
+                  isSelected ? "text-[#CC0E35] dark:text-[#F43F5E]" : "text-gray-600 hover:text-[#1E1E1E] dark:text-gray-400 dark:hover:text-gray-50"
                 }`}
               >
                 {item.tabLabel}
@@ -239,17 +239,17 @@ export default function MaturityMatrixTable() {
                 hidden={!isSelected ? ("until-found" as unknown as boolean) : undefined}
               >
                 <div className="p-5 sm:p-6">
-                  <div className="border-b border-[#E5E7EB] pb-4">
+                  <div className="border-b border-[#E5E7EB] pb-4 dark:border-gray-800">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-xs font-semibold text-[#CC0E35] uppercase">
+                      <span className="font-mono text-xs font-semibold text-[#CC0E35] uppercase dark:text-[#F43F5E]">
                         {item.level}
                       </span>
                       <span aria-hidden="true" className="text-gray-300">
                         ·
                       </span>
-                      <h3 className="font-heading text-lg font-bold text-[#1E1E1E]">{item.name}</h3>
+                      <h3 className="font-heading text-lg font-bold text-[#1E1E1E] dark:text-gray-50">{item.name}</h3>
                     </div>
-                    <p className="mt-1.5 text-sm leading-relaxed text-gray-600">{item.summary}</p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-gray-600 dark:text-gray-400">{item.summary}</p>
                   </div>
 
                   {/* Ficha limpia de 2 columnas con las 5 dimensiones */}
@@ -257,14 +257,14 @@ export default function MaturityMatrixTable() {
                     {item.dimensions.map((dim, dIdx) => (
                       <div
                         key={dim.label}
-                        className={`rounded-[6px] border border-[#E5E7EB] bg-[#F8F9FA] p-4 ${
+                        className={`rounded-[6px] border border-[#E5E7EB] bg-[#F8F9FA] p-4 dark:border-gray-800 dark:bg-[#111827] ${
                           dIdx === item.dimensions.length - 1 ? "sm:col-span-2" : ""
                         }`}
                       >
-                        <dt className="font-heading text-xs font-bold tracking-wide text-[#1E1E1E] uppercase">
+                        <dt className="font-heading text-xs font-bold tracking-wide text-[#1E1E1E] uppercase dark:text-gray-50">
                           {dim.label}
                         </dt>
-                        <dd className="mt-1.5 text-sm leading-relaxed text-gray-600">
+                        <dd className="mt-1.5 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
                           {dim.value}
                         </dd>
                       </div>
@@ -277,8 +277,8 @@ export default function MaturityMatrixTable() {
         </div>
       </div>
 
-      <p className="border-l-2 border-[#CC0E35] bg-[#F8F9FA] py-3 pr-4 pl-4 text-xs leading-relaxed text-gray-600">
-        <strong className="font-semibold text-[#1E1E1E]">Nivel mínimo distrital:</strong> Las
+      <p className="border-l-2 border-[#CC0E35] bg-[#F8F9FA] py-3 pr-4 pl-4 text-xs leading-relaxed text-gray-600 dark:border-[#F43F5E] dark:bg-[#111827] dark:text-gray-400">
+        <strong className="font-semibold text-[#1E1E1E] dark:text-gray-50">Nivel mínimo distrital:</strong> Las
         entidades de la Alcaldía de Bogotá deben alcanzar al menos <strong>Nivel 2</strong> para
         homologación, y <strong>Nivel 3 o 4</strong> para trámites de alto impacto dirigidos a la
         ciudadanía (Decreto Distrital 640 de 2025).

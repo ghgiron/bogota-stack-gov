@@ -1,6 +1,6 @@
 # Guía de Entrega (Handoff) y Plan de Continuidad para el Equipo (`docs/HANDOFF.md`)
 
-> **Proyecto:** Bogotá Stack — Plataforma B2G de Estandarización Digital y Servicios a la Ciudadanía  
+> **Proyecto:** Bogotá Stack — Biblioteca de recursos, documentación estratégica y técnica de la Alcaldía de Bogotá  
 > **Entidades y Equipos:** Alcaldía de Bogotá · Unión Temporal (UT) del Portal Transaccional de Bogotá  
 > **Entorno de Despliegue:** [https://bogota-stack-gov.vercel.app](https://bogota-stack-gov.vercel.app)  
 > **Neutralidad de Herramientas:** Todo el flujo descrito en esta guía se ejecuta con herramientas estándar (**Git**, **Node.js**, **npm**, **Firebase CLI** y cualquier editor/IDE). Las carpetas locales de IDEs y asistentes de IA están excluidas en [`.gitignore`](../.gitignore). [`docs/AGENTS.md`](./AGENTS.md) es un recurso estrictamente **opcional**.  
@@ -18,7 +18,7 @@ Para que el equipo de ingeniería, diseño UX/UI y arquitectura continúe el des
 | **URL Web GitHub** | **[https://github.com/ghgiron/bogota-stack-gov](https://github.com/ghgiron/bogota-stack-gov)** |
 | **URL SSH (para desarrolladores con llave SSH)** | `git@github.com:ghgiron/bogota-stack-gov.git` |
 | **Rama Principal de Integración** | `main` |
-| **Versión Entregada** | Refactorización editorial 90/10 Kit UI Bogotá + CMS Integral en Cloud Firestore (`/admin`) + Documentación de Transferencia |
+| **Versión Entregada** | Refactorización editorial Kit UI Bogotá + CMS Integral en Cloud Firestore (`/admin`) + Documentación de Transferencia |
 | **Rutas y Componentes Verificados** | **50 rutas App Router** (46 páginas + 4 API routes; 49 entradas de compilación en `next build`) · **104 componentes React** · `0` errores TypeScript |
 | **Plataforma de Despliegue Configurada** | Vercel (`vercel.json` con cabeceras HSTS/Seguridad) / Firebase App Hosting compatible |
 
@@ -73,9 +73,9 @@ La siguiente tabla indica al equipo cuáles son las **rutas canónicas activas**
 | **Ruta de Inducción** | `/empezar` ([`src/app/empezar/page.tsx`](../src/app/empezar/page.tsx)) | — |
 | **Guías de Vinculación y Normativa** | `/guias-de-vinculacion`, `/guias-de-vinculacion/[slug]`, `/integracion-distrital`, `/diseno-y-usabilidad`, `/lenguaje-claro` | — |
 | **Guía 2.3 Identidad Digital y B-Wallet** | `/guias-de-vinculacion/autenticacion` ([`src/app/guias-de-vinculacion/autenticacion/page.tsx`](../src/app/guias-de-vinculacion/autenticacion/page.tsx)) | `/guias-de-vinculacion/vinculacion-autenticacion` (ruta puente de compatibilidad) |
-| **Soluciones Compartidas (*Building Blocks*)** | `/soluciones-compartidas`, `/[slug]` (`bb-payment`), `/apis` (conectada en vivo al CMS), `/autenticacion`, `/bb-consent`, `/bb-messaging`, `/bb-pki`, `/sdk-interop` y `/developer/building-blocks/[slug]` | `/developer-kit/*` (`src/app/developer-kit/*`) |
+| **Soluciones Compartidas** | `/soluciones-compartidas` (SDK de Interoperabilidad, Building Blocks y Autenticación), `/[slug]` (`bb-payment`), `/apis` (conectada en vivo al CMS), `/autenticacion`, `/bb-consent`, `/bb-messaging`, `/sdk-interop` y `/developer/building-blocks/[slug]` | `/developer-kit/*` (`src/app/developer-kit/*`) |
 | **Kit UI Bogotá (Sistema de Diseño)** | `/kit-ui/*` (`colores`, `tipografia`, `espaciados`, `bordes`, `iconos`, `componentes/botones`, `colapsables`, `dropdowns`, `inputs`, `radio`) | `/libreria-ui/*` (`src/app/libreria-ui/*`) |
-| **IA Distrital y Recomendador** | `/ia-distrital` y `/ia-distrital/recomendador` | — |
+| **IA Distrital** | `/ia-distrital` | — |
 | **CMS Integral Alcaldía de Bogotá** | `/admin/dashboard` (`?tab=resumen\|componentes\|apis`), `/admin/guias`, `/admin/guias/nueva`, `/admin/guias/[id]` (`src/components/admin/cms/*` + `src/components/admin/guias/*` + `src/lib/actions/cms.ts`) | `src/components/admin/GuideEditor.tsx` y `src/components/admin/GuidesDataGrid.tsx` |
 
 ---
@@ -112,7 +112,7 @@ git branch backup/pre-sprint-p0
 ### 🟢 Sprint P2 — Blindaje Automatizado (Vitest + Playwright + Axe + GitHub Actions CI) (2 a 3 días)
 1. **Cerrar `DT-09` (Suite Unitaria Vitest):**
    - Instalar `vitest` y crear `vitest.config.ts` según [`/docs/TESTING.md`](./TESTING.md) (Sección 3.1).
-   - Implementar las pruebas de los invariantes `INV-01` (`calculateIaiScore`), `INV-02` (`normalizeGuia` / `normalizeGuiaDistrital`), `INV-03` (`cleanUndefined`), `INV-04` (fallback Firestore → Memoria en CMS y normativa), `INV-05` (fallback streaming Gemini), `INV-06` (aislamiento de secretos) e `INV-07` (validación B-Pay).
+   - Implementar las pruebas de los invariantes `INV-02` (`normalizeGuia` / `normalizeGuiaDistrital`), `INV-03` (`cleanUndefined`), `INV-04` (fallback Firestore → Memoria en CMS y normativa), `INV-05` (fallback streaming Gemini), `INV-06` (aislamiento de secretos) e `INV-07` (validación B-Pay).
 2. **Cerrar `DT-10` y `DT-11` (Playwright E2E + `@axe-core/playwright` + CI):**
    - Instalar `@playwright/test` y `@axe-core/playwright`, configurar `playwright.config.ts` en los 3 viewports (`375px`, `768px`, `1280px`) y validar los invariantes `INV-08` (`0` overflow horizontal) e `INV-09` (`0` violaciones `critical`/`serious` en WCAG 2.2 AA).
    - Activar `.github/workflows/ci.yml` en el repositorio `https://github.com/ghgiron/bogota-stack-gov.git`.

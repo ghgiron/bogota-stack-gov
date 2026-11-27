@@ -126,17 +126,17 @@ export const IdentityGlossary: React.FC = () => {
   }, [search, selectedCategory]);
 
   return (
-    <div className="rounded-[15px] p-6 sm:p-8 bg-surface-container-lowest border border-surface-container-high shadow-xs space-y-6">
+    <div className="rounded-[15px] p-6 sm:p-8 bg-surface-container-lowest border border-surface-container-high shadow-xs space-y-6 dark:bg-[#111827] dark:border-gray-800">
       {/* Encabezado */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-surface-container-high pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-surface-container-high pb-4 dark:border-gray-800">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="px-2.5 py-0.5 rounded-[5px] bg-[#FAB62D]/20 text-[#594000] font-heading font-bold text-[11px] uppercase tracking-wider">
               Glosario Técnico Bogotá Stack
             </span>
-            <span className="text-xs text-text-muted">• Terminología en Español Oficial</span>
+            <span className="text-xs text-text-muted dark:text-gray-400">• Terminología en Español Oficial</span>
           </div>
-          <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-text-main flex items-center gap-2">
+          <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-text-main flex items-center gap-2 dark:text-gray-50">
             <BookOpen className="w-5 h-5 text-[#FAB62D]" />
             Diccionario de Términos de Identidad y Acceso
           </h3>
@@ -153,7 +153,7 @@ export const IdentityGlossary: React.FC = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Buscar término, protocolo o concepto técnico..."
-            className="w-full h-10 pl-9 pr-4 text-xs sm:text-sm rounded-[8px] border border-gray-300 bg-white text-text-main focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35]"
+            className="w-full h-10 pl-9 pr-4 text-xs sm:text-sm rounded-[8px] border border-gray-300 bg-white text-text-main focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35] dark:border-gray-700 dark:bg-[#111827] dark:text-gray-50"
           />
         </div>
 
@@ -166,8 +166,8 @@ export const IdentityGlossary: React.FC = () => {
               onClick={() => setSelectedCategory(cat)}
               className={`px-3 py-1.5 rounded-[6px] text-xs font-heading font-bold transition-all ${
                 selectedCategory === cat
-                  ? "bg-[#CC0E35] text-white shadow-2xs"
-                  : "bg-surface-container-low text-text-muted hover:text-text-main hover:bg-gray-100"
+                  ? "bg-[#CC0E35] text-white shadow-2xs dark:bg-[#E11D48]"
+                  : "bg-surface-container-low text-text-muted hover:text-text-main hover:bg-gray-100 dark:bg-[#0F1623] dark:text-gray-400 dark:hover:bg-gray-800"
               }`}
             >
               {cat}
@@ -179,7 +179,7 @@ export const IdentityGlossary: React.FC = () => {
       {/* Acordeón de Términos */}
       <div className="space-y-2">
         {filteredTerms.length === 0 ? (
-          <div className="text-center py-8 text-xs text-text-muted">
+          <div className="text-center py-8 text-xs text-text-muted dark:text-gray-400">
             No se encontraron términos que coincidan con &ldquo;{search}&rdquo;.
           </div>
         ) : (
@@ -190,38 +190,38 @@ export const IdentityGlossary: React.FC = () => {
             return (
               <div
                 key={item.term}
-                className="rounded-[10px] border border-gray-200 bg-white overflow-hidden transition-all"
+                className="rounded-[10px] border border-gray-200 bg-white overflow-hidden transition-all dark:border-gray-800 dark:bg-[#111827]"
               >
                 <button
                   type="button"
                   onClick={() => setOpenTerm(isOpen ? null : item.term)}
-                  className="w-full p-4 flex items-center justify-between text-left hover:bg-gray-50/60 transition-colors"
+                  className="w-full p-4 flex items-center justify-between text-left hover:bg-gray-50/60 transition-colors dark:hover:bg-gray-800"
                 >
                   <div className="flex items-center gap-3 min-w-0 pr-2">
-                    <div className="w-8 h-8 rounded-[6px] bg-gray-100 text-[#0049AE] flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-[6px] bg-gray-100 text-[#0049AE] flex items-center justify-center shrink-0 dark:bg-gray-800">
                       <Icon className="w-4 h-4" />
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-heading font-bold text-xs sm:text-sm text-text-main">
+                        <span className="font-heading font-bold text-xs sm:text-sm text-text-main dark:text-gray-50">
                           {item.term}
                         </span>
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container-low text-text-muted font-mono">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container-low text-text-muted font-mono dark:bg-[#0F1623] dark:text-gray-400">
                           {item.category}
                         </span>
                       </div>
-                      <p className="text-xs text-text-muted mt-0.5 line-clamp-1">{item.shortDef}</p>
+                      <p className="text-xs text-text-muted mt-0.5 line-clamp-1 dark:text-gray-400">{item.shortDef}</p>
                     </div>
                   </div>
                   {isOpen ? (
-                    <ChevronUp className="w-4 h-4 text-gray-500 shrink-0" />
+                    <ChevronUp className="w-4 h-4 text-gray-500 shrink-0 dark:text-gray-400" />
                   ) : (
-                    <ChevronDown className="w-4 h-4 text-gray-500 shrink-0" />
+                    <ChevronDown className="w-4 h-4 text-gray-500 shrink-0 dark:text-gray-400" />
                   )}
                 </button>
 
                 {isOpen && (
-                  <div className="p-4 pt-1 border-t border-gray-100 bg-surface-container-low/40 text-xs text-text-main leading-relaxed font-body">
+                  <div className="p-4 pt-1 border-t border-gray-100 bg-surface-container-low/40 text-xs text-text-main leading-relaxed font-body dark:border-gray-800 dark:text-gray-50">
                     <p>{item.fullDef}</p>
                   </div>
                 )}

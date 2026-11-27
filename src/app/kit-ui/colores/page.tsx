@@ -135,13 +135,13 @@ export default function ColoresPage() {
   };
 
   return (
-    <div className="flex flex-col w-full bg-surface min-h-screen text-on-surface">
+    <div className="flex flex-col w-full bg-surface min-h-screen text-on-surface dark:text-gray-50 dark:bg-[#0B0F17]">
       {/* 1. Sub-Header Institucional con Migas de Pan y Badges Técnicos */}
-      <div className="w-full bg-surface-container-low py-3.5 border-b border-surface-container-high shadow-xs">
+      <div className="w-full bg-surface-container-low py-3.5 border-b border-surface-container-high shadow-xs dark:bg-[#0F1623] dark:border-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3">
           <nav
             aria-label="Ruta de navegación"
-            className="flex items-center gap-1.5 font-body text-xs sm:text-sm text-on-surface-variant flex-wrap"
+            className="flex items-center gap-1.5 font-body text-xs sm:text-sm text-on-surface-variant flex-wrap dark:text-gray-400"
           >
             <Link
               href="/"
@@ -164,18 +164,18 @@ export default function ColoresPage() {
             <span className="text-on-surface-variant/40" aria-hidden="true">
               /
             </span>
-            <span className="text-on-surface-variant">Estilos y Fundamentos</span>
+            <span className="text-on-surface-variant dark:text-gray-400">Estilos y Fundamentos</span>
             <span className="text-on-surface-variant/40" aria-hidden="true">
               /
             </span>
-            <span className="text-primary font-semibold" aria-current="page">
+            <span className="text-primary font-semibold dark:text-[#F43F5E]" aria-current="page">
               Colores y Paleta
             </span>
           </nav>
 
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[5px] bg-[#CC0E35]/10 text-primary text-xs font-semibold border border-primary/20">
-              <span className="w-2 h-2 rounded-full bg-primary" />
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[5px] bg-[#CC0E35]/10 text-primary text-xs font-semibold border border-primary/20 dark:text-[#F43F5E]">
+              <span className="w-2 h-2 rounded-full bg-primary dark:bg-[#E11D48]" />
               Kit UI Bogotá
             </span>
           </div>
@@ -191,22 +191,22 @@ export default function ColoresPage() {
           {/* COLUMNA DERECHA: Documentación Viva y Pestañas Interactivas */}
           <main className="flex-1 min-w-0 flex flex-col gap-8 w-full" id="main-content">
             {/* Encabezado del Módulo */}
-            <article className="bg-surface-container-lowest rounded-[15px] p-6 sm:p-8 shadow-sm border border-surface-container-high flex flex-col gap-4">
+            <article className="bg-surface-container-lowest rounded-[15px] p-6 sm:p-8 shadow-sm border border-surface-container-high flex flex-col gap-4 dark:bg-[#111827] dark:border-gray-800">
               <div className="flex items-center justify-between gap-2 flex-wrap">
-                <span className="text-xs uppercase tracking-wider font-heading font-bold text-primary flex items-center gap-1.5">
+                <span className="text-xs uppercase tracking-wider font-heading font-bold text-primary flex items-center gap-1.5 dark:text-[#F43F5E]">
                   <span className="material-symbols-outlined text-[18px]">palette</span>
                   <span>Fundamento de Identidad</span>
                 </span>
-                <span className="font-mono text-xs text-on-surface-variant font-medium">
+                <span className="font-mono text-xs text-on-surface-variant font-medium dark:text-gray-400">
                   Tokens Cromáticos • v1.0
                 </span>
               </div>
 
               <div className="flex flex-col gap-2">
-                <h1 className="font-heading text-2xl sm:text-3xl lg:text-4xl text-on-surface font-extrabold tracking-tight leading-tight">
+                <h1 className="font-heading text-2xl sm:text-3xl lg:text-4xl text-on-surface font-extrabold tracking-tight leading-tight dark:text-gray-50">
                   Colores y Paleta Oficial del Distrito
                 </h1>
-                <p className="font-body text-sm sm:text-base text-on-surface-variant leading-relaxed max-w-3xl">
+                <p className="font-body text-sm sm:text-base text-on-surface-variant leading-relaxed max-w-3xl dark:text-gray-400">
                   Aquí se define la paleta cromática del sistema y su uso dentro de la interfaz. Su
                   correcta aplicación garantiza consistencia visual, jerarquía de la información y
                   cumplimiento de estándares de accesibilidad en todos los servicios digitales de la
@@ -215,20 +215,20 @@ export default function ColoresPage() {
               </div>
 
               {/* Franja de especificaciones rápidas */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-surface-container-high font-body text-xs mt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-surface-container-high font-body text-xs mt-2 dark:border-gray-800">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-primary" />
-                  <span className="text-on-surface-variant">Formato:</span>
-                  <strong className="text-on-surface font-semibold">HEX / RGB</strong>
+                  <span className="w-2 h-2 rounded-full bg-primary dark:bg-[#E11D48]" />
+                  <span className="text-on-surface-variant dark:text-gray-400">Formato:</span>
+                  <strong className="text-on-surface font-semibold dark:text-gray-50">HEX / RGB</strong>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-tertiary" />
-                  <span className="text-on-surface-variant">Escalas:</span>
-                  <strong className="text-on-surface font-semibold">5 Familias (50 a 900)</strong>
+                  <span className="text-on-surface-variant dark:text-gray-400">Escalas:</span>
+                  <strong className="text-on-surface font-semibold dark:text-gray-50">5 Familias (50 a 900)</strong>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-[#1B7A2E]" />
-                  <span className="text-on-surface-variant">Accesibilidad:</span>
+                  <span className="text-on-surface-variant dark:text-gray-400">Accesibilidad:</span>
                   <strong className="text-[#1B7A2E] font-semibold">WCAG 2.2 AAA / AA</strong>
                 </div>
               </div>
@@ -237,7 +237,7 @@ export default function ColoresPage() {
             {/* Pestañas Internas */}
             <div className="flex flex-col gap-6 w-full">
               <div
-                className="border-b-2 border-surface-container-high flex items-center gap-2 sm:gap-6 overflow-x-auto no-scrollbar"
+                className="border-b-2 border-surface-container-high flex items-center gap-2 sm:gap-6 overflow-x-auto no-scrollbar dark:border-gray-800"
                 role="tablist"
                 aria-label="Pestañas de Colores y Paleta"
               >
@@ -249,8 +249,8 @@ export default function ColoresPage() {
                   aria-selected={activeTab === "paleta"}
                   onClick={() => setActiveTab("paleta")}
                   className={`pb-3 px-2 sm:px-3 text-xs sm:text-sm font-heading font-bold transition-all whitespace-nowrap flex items-center gap-2 border-b-4 -mb-[2px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0049AE] ${activeTab === "paleta"
-                      ? "border-[#CC0E35] text-[#CC0E35]"
-                      : "border-transparent text-on-surface-variant hover:text-on-surface"
+                      ? "border-[#CC0E35] text-[#CC0E35] dark:border-[#F43F5E] dark:text-[#F43F5E]"
+                      : "border-transparent text-on-surface-variant hover:text-on-surface dark:text-gray-400 dark:hover:text-gray-50"
                     }`}
                 >
                   <span className="material-symbols-outlined text-[18px]">palette</span>
@@ -265,8 +265,8 @@ export default function ColoresPage() {
                   aria-selected={activeTab === "uso"}
                   onClick={() => setActiveTab("uso")}
                   className={`pb-3 px-2 sm:px-3 text-xs sm:text-sm font-heading font-bold transition-all whitespace-nowrap flex items-center gap-2 border-b-4 -mb-[2px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0049AE] ${activeTab === "uso"
-                      ? "border-[#CC0E35] text-[#CC0E35]"
-                      : "border-transparent text-on-surface-variant hover:text-on-surface"
+                      ? "border-[#CC0E35] text-[#CC0E35] dark:border-[#F43F5E] dark:text-[#F43F5E]"
+                      : "border-transparent text-on-surface-variant hover:text-on-surface dark:text-gray-400 dark:hover:text-gray-50"
                     }`}
                 >
                   <span className="material-symbols-outlined text-[18px]">category</span>
@@ -281,8 +281,8 @@ export default function ColoresPage() {
                   aria-selected={activeTab === "accesibilidad"}
                   onClick={() => setActiveTab("accesibilidad")}
                   className={`pb-3 px-2 sm:px-3 text-xs sm:text-sm font-heading font-bold transition-all whitespace-nowrap flex items-center gap-2 border-b-4 -mb-[2px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0049AE] ${activeTab === "accesibilidad"
-                      ? "border-[#CC0E35] text-[#CC0E35]"
-                      : "border-transparent text-on-surface-variant hover:text-on-surface"
+                      ? "border-[#CC0E35] text-[#CC0E35] dark:border-[#F43F5E] dark:text-[#F43F5E]"
+                      : "border-transparent text-on-surface-variant hover:text-on-surface dark:text-gray-400 dark:hover:text-gray-50"
                     }`}
                 >
                   <span className="material-symbols-outlined text-[18px]">accessibility_new</span>
@@ -298,12 +298,12 @@ export default function ColoresPage() {
                   aria-labelledby="tab-paleta"
                   className="flex flex-col gap-6 animate-in fade-in duration-150"
                 >
-                  <div className="bg-surface-container-lowest rounded-[15px] p-6 sm:p-8 border border-surface-container-high shadow-xs flex flex-col gap-6">
+                  <div className="bg-surface-container-lowest rounded-[15px] p-6 sm:p-8 border border-surface-container-high shadow-xs flex flex-col gap-6 dark:bg-[#111827] dark:border-gray-800">
                     <div>
-                      <h2 className="font-heading text-xl sm:text-2xl font-bold text-on-surface">
+                      <h2 className="font-heading text-xl sm:text-2xl font-bold text-on-surface dark:text-gray-50">
                         Muestras de Color Oficiales (Color Swatches)
                       </h2>
-                      <p className="font-body text-xs sm:text-sm text-on-surface-variant mt-1.5 leading-relaxed">
+                      <p className="font-body text-xs sm:text-sm text-on-surface-variant mt-1.5 leading-relaxed dark:text-gray-400">
                         Haz clic en cualquier muestra para copiar su código HEX al portapapeles. Los
                         pasos marcados como <strong>Base</strong> representan los valores
                         predeterminados del sistema en componentes interactivos y marcas gráficas.
@@ -314,17 +314,17 @@ export default function ColoresPage() {
                       {COLOR_FAMILIES.map((family) => (
                         <div
                           key={family.name}
-                          className="bg-white rounded-[15px] p-5 sm:p-6 border border-surface-container-high shadow-xs flex flex-col gap-4"
+                          className="bg-white rounded-[15px] p-5 sm:p-6 border border-surface-container-high shadow-xs flex flex-col gap-4 dark:bg-[#111827] dark:border-gray-800"
                         >
-                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-surface-container-high pb-3">
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-surface-container-high pb-3 dark:border-gray-800">
                             <div>
-                              <h3 className="font-heading font-bold text-base text-on-surface flex items-center gap-2">
+                              <h3 className="font-heading font-bold text-base text-on-surface flex items-center gap-2 dark:text-gray-50">
                                 <span>{family.name}</span>
-                                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-body">
+                                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-body dark:bg-[#111827] dark:text-gray-400">
                                   {family.role}
                                 </span>
                               </h3>
-                              <p className="font-body text-xs text-on-surface-variant mt-0.5">
+                              <p className="font-body text-xs text-on-surface-variant mt-0.5 dark:text-gray-400">
                                 {family.description}
                               </p>
                             </div>
@@ -374,7 +374,7 @@ export default function ColoresPage() {
                                       className="text-[9px] opacity-75 font-body flex items-center gap-1 group-hover:opacity-100"
                                     >
                                       {isCopied ? (
-                                        <span className="font-bold flex items-center gap-0.5 text-emerald-500 bg-white/90 px-1 py-0.5 rounded shadow-xs">
+                                        <span className="font-bold flex items-center gap-0.5 text-emerald-500 bg-white/90 px-1 py-0.5 rounded shadow-xs dark:bg-[#111827]/95">
                                           <Check className="w-2.5 h-2.5" />
                                           ¡Copiado!
                                         </span>
@@ -405,12 +405,12 @@ export default function ColoresPage() {
                   aria-labelledby="tab-uso"
                   className="flex flex-col gap-6 animate-in fade-in duration-150"
                 >
-                  <div className="bg-surface-container-lowest rounded-[15px] p-6 sm:p-8 border border-surface-container-high shadow-xs flex flex-col gap-6">
+                  <div className="bg-surface-container-lowest rounded-[15px] p-6 sm:p-8 border border-surface-container-high shadow-xs flex flex-col gap-6 dark:bg-[#111827] dark:border-gray-800">
                     <div>
-                      <h2 className="font-heading text-xl sm:text-2xl font-bold text-on-surface">
+                      <h2 className="font-heading text-xl sm:text-2xl font-bold text-on-surface dark:text-gray-50">
                         Roles Semánticos y Pautas de Aplicación
                       </h2>
-                      <p className="font-body text-xs sm:text-sm text-on-surface-variant mt-1.5 leading-relaxed">
+                      <p className="font-body text-xs sm:text-sm text-on-surface-variant mt-1.5 leading-relaxed dark:text-gray-400">
                         Cada color en el Kit UI de Bogotá cumple una función psicológica y técnica
                         determinada. Está estrictamente prohibido alterar los roles funcionales para
                         evitar confusión en la ciudadanía.
@@ -419,14 +419,14 @@ export default function ColoresPage() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                       {/* Rojo Bogotá */}
-                      <div className="p-5 rounded-[12px] bg-white border border-surface-container-high shadow-xs flex flex-col gap-3">
+                      <div className="p-5 rounded-[12px] bg-white border border-surface-container-high shadow-xs flex flex-col gap-3 dark:bg-[#111827] dark:border-gray-800">
                         <div className="flex items-center gap-2.5">
-                          <div className="w-5 h-5 rounded-full bg-[#CC0E35]" />
-                          <h3 className="font-heading font-bold text-base text-on-surface">
+                          <div className="w-5 h-5 rounded-full bg-[#CC0E35] dark:bg-[#E11D48]" />
+                          <h3 className="font-heading font-bold text-base text-on-surface dark:text-gray-50">
                             Primario: Rojo Bogotá (#CC0E35)
                           </h3>
                         </div>
-                        <ul className="text-xs font-body text-on-surface-variant space-y-2">
+                        <ul className="text-xs font-body text-on-surface-variant space-y-2 dark:text-gray-400">
                           <li className="flex items-start gap-2">
                             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                             <span>
@@ -446,14 +446,14 @@ export default function ColoresPage() {
                       </div>
 
                       {/* Amarillo Bogotá */}
-                      <div className="p-5 rounded-[12px] bg-white border border-surface-container-high shadow-xs flex flex-col gap-3">
+                      <div className="p-5 rounded-[12px] bg-white border border-surface-container-high shadow-xs flex flex-col gap-3 dark:bg-[#111827] dark:border-gray-800">
                         <div className="flex items-center gap-2.5">
                           <div className="w-5 h-5 rounded-full bg-[#FAB62D]" />
-                          <h3 className="font-heading font-bold text-base text-on-surface">
+                          <h3 className="font-heading font-bold text-base text-on-surface dark:text-gray-50">
                             Acentos: Amarillo Bogotá (#FAB62D)
                           </h3>
                         </div>
-                        <ul className="text-xs font-body text-on-surface-variant space-y-2">
+                        <ul className="text-xs font-body text-on-surface-variant space-y-2 dark:text-gray-400">
                           <li className="flex items-start gap-2">
                             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                             <span>
@@ -472,14 +472,14 @@ export default function ColoresPage() {
                       </div>
 
                       {/* Azul Bogotá */}
-                      <div className="p-5 rounded-[12px] bg-white border border-surface-container-high shadow-xs flex flex-col gap-3">
+                      <div className="p-5 rounded-[12px] bg-white border border-surface-container-high shadow-xs flex flex-col gap-3 dark:bg-[#111827] dark:border-gray-800">
                         <div className="flex items-center gap-2.5">
                           <div className="w-5 h-5 rounded-full bg-[#3366CC]" />
-                          <h3 className="font-heading font-bold text-base text-on-surface">
+                          <h3 className="font-heading font-bold text-base text-on-surface dark:text-gray-50">
                             Enlaces / Secundario: Azul Bogotá (#3366CC)
                           </h3>
                         </div>
-                        <ul className="text-xs font-body text-on-surface-variant space-y-2">
+                        <ul className="text-xs font-body text-on-surface-variant space-y-2 dark:text-gray-400">
                           <li className="flex items-start gap-2">
                             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                             <span>
@@ -499,14 +499,14 @@ export default function ColoresPage() {
                       </div>
 
                       {/* Verde Bogotá */}
-                      <div className="p-5 rounded-[12px] bg-white border border-surface-container-high shadow-xs flex flex-col gap-3">
+                      <div className="p-5 rounded-[12px] bg-white border border-surface-container-high shadow-xs flex flex-col gap-3 dark:bg-[#111827] dark:border-gray-800">
                         <div className="flex items-center gap-2.5">
                           <div className="w-5 h-5 rounded-full bg-[#1B7A2E]" />
-                          <h3 className="font-heading font-bold text-base text-on-surface">
+                          <h3 className="font-heading font-bold text-base text-on-surface dark:text-gray-50">
                             Éxito / Aprobado: Verde Bogotá (#1B7A2E)
                           </h3>
                         </div>
-                        <ul className="text-xs font-body text-on-surface-variant space-y-2">
+                        <ul className="text-xs font-body text-on-surface-variant space-y-2 dark:text-gray-400">
                           <li className="flex items-start gap-2">
                             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                             <span>
@@ -537,20 +537,20 @@ export default function ColoresPage() {
                   aria-labelledby="tab-accesibilidad"
                   className="flex flex-col gap-6 animate-in fade-in duration-150"
                 >
-                  <div className="bg-surface-container-lowest rounded-[15px] p-6 sm:p-8 border border-surface-container-high shadow-xs flex flex-col gap-6">
+                  <div className="bg-surface-container-lowest rounded-[15px] p-6 sm:p-8 border border-surface-container-high shadow-xs flex flex-col gap-6 dark:bg-[#111827] dark:border-gray-800">
                     <div>
-                      <h2 className="font-heading text-xl sm:text-2xl font-bold text-on-surface">
+                      <h2 className="font-heading text-xl sm:text-2xl font-bold text-on-surface dark:text-gray-50">
                         Estándares de Contraste y Accesibilidad (WCAG 2.2 AA / AAA)
                       </h2>
-                      <p className="font-body text-xs sm:text-sm text-on-surface-variant mt-1.5 leading-relaxed">
+                      <p className="font-body text-xs sm:text-sm text-on-surface-variant mt-1.5 leading-relaxed dark:text-gray-400">
                         El cumplimiento de contraste no es una sugerencia estética sino una
                         necesidad en los servicios digitales.
                       </p>
                     </div>
 
                     {/* Alerta Destacada */}
-                    <div className="p-5 rounded-[12px] bg-red-50/70 border-l-4 border-l-[#CC0E35] border border-red-200 flex flex-col sm:flex-row items-start gap-4">
-                      <div className="w-10 h-10 rounded-full bg-[#CC0E35]/10 text-primary flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="p-5 rounded-[12px] bg-red-50/70 border-l-4 border-l-[#CC0E35] border border-red-200 flex flex-col sm:flex-row items-start gap-4 dark:bg-rose-950/40 dark:border-rose-900/60">
+                      <div className="w-10 h-10 rounded-full bg-[#CC0E35]/10 text-primary flex items-center justify-center shrink-0 mt-0.5 dark:text-[#F43F5E]">
                         <ShieldAlert className="w-5 h-5" />
                       </div>
                       <div className="flex flex-col gap-1.5">
@@ -572,15 +572,15 @@ export default function ColoresPage() {
                     </div>
 
                     {/* Matriz de Verificación de Ratios */}
-                    <div className="bg-white rounded-[15px] p-6 border border-surface-container-high shadow-xs flex flex-col gap-4">
-                      <h3 className="font-heading font-bold text-base text-on-surface">
+                    <div className="bg-white rounded-[15px] p-6 border border-surface-container-high shadow-xs flex flex-col gap-4 dark:bg-[#111827] dark:border-gray-800">
+                      <h3 className="font-heading font-bold text-base text-on-surface dark:text-gray-50">
                         Combinaciones Evaluadas en el Kit UI Bogotá
                       </h3>
 
                       <div className="overflow-x-auto">
                         <table className="w-full text-left font-body text-xs border-collapse">
                           <thead>
-                            <tr className="border-b border-surface-container-high bg-surface-container-low text-on-surface">
+                            <tr className="border-b border-surface-container-high bg-surface-container-low text-on-surface dark:bg-[#0F1623] dark:text-gray-50 dark:border-gray-800">
                               <th className="p-3 font-heading font-semibold">Combinación</th>
                               <th className="p-3 font-heading font-semibold">Uso</th>
                               <th className="p-3 font-heading font-semibold">Ratio de Contraste</th>
@@ -588,19 +588,19 @@ export default function ColoresPage() {
                               <th className="p-3 font-heading font-semibold">Resultado</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-surface-container-high">
+                          <tbody className="divide-y divide-surface-container-high dark:divide-gray-800">
                             <tr>
                               <td className="p-3 flex items-center gap-2">
-                                <span className="w-6 h-6 rounded bg-[#CC0E35] border border-black/10 inline-block" />
+                                <span className="w-6 h-6 rounded bg-[#CC0E35] border border-black/10 inline-block dark:bg-[#E11D48]" />
                                 <span className="font-mono text-xs">
                                   Blanco (#FFFFFF) sobre Rojo 500 (#CC0E35)
                                 </span>
                               </td>
-                              <td className="p-3 text-on-surface-variant">Botón Primario</td>
-                              <td className="p-3 font-mono font-bold text-on-surface">5.12:1</td>
+                              <td className="p-3 text-on-surface-variant dark:text-gray-400">Botón Primario</td>
+                              <td className="p-3 font-mono font-bold text-on-surface dark:text-gray-50">5.12:1</td>
                               <td className="p-3">WCAG AA (Texto Normal)</td>
                               <td className="p-3">
-                                <span className="inline-flex items-center gap-1 text-emerald-700 font-bold px-2 py-0.5 rounded bg-emerald-50">
+                                <span className="inline-flex items-center gap-1 text-emerald-700 font-bold px-2 py-0.5 rounded bg-emerald-50 dark:text-emerald-300 dark:bg-emerald-950/35">
                                   <Check className="w-3.5 h-3.5" /> Pasa
                                 </span>
                               </td>
@@ -612,11 +612,11 @@ export default function ColoresPage() {
                                   Texto Base (#333333) sobre Fondo (#FFFFFF)
                                 </span>
                               </td>
-                              <td className="p-3 text-on-surface-variant">Cuerpo de Texto</td>
-                              <td className="p-3 font-mono font-bold text-on-surface">12.63:1</td>
+                              <td className="p-3 text-on-surface-variant dark:text-gray-400">Cuerpo de Texto</td>
+                              <td className="p-3 font-mono font-bold text-on-surface dark:text-gray-50">12.63:1</td>
                               <td className="p-3">WCAG AAA</td>
                               <td className="p-3">
-                                <span className="inline-flex items-center gap-1 text-emerald-700 font-bold px-2 py-0.5 rounded bg-emerald-50">
+                                <span className="inline-flex items-center gap-1 text-emerald-700 font-bold px-2 py-0.5 rounded bg-emerald-50 dark:text-emerald-300 dark:bg-emerald-950/35">
                                   <Check className="w-3.5 h-3.5" /> Pasa AAA
                                 </span>
                               </td>
@@ -628,13 +628,13 @@ export default function ColoresPage() {
                                   Azul Foco (#0049AE) sobre Fondo (#FFFFFF)
                                 </span>
                               </td>
-                              <td className="p-3 text-on-surface-variant">
+                              <td className="p-3 text-on-surface-variant dark:text-gray-400">
                                 Anillo de Foco Accesible
                               </td>
-                              <td className="p-3 font-mono font-bold text-on-surface">7.84:1</td>
+                              <td className="p-3 font-mono font-bold text-on-surface dark:text-gray-50">7.84:1</td>
                               <td className="p-3">WCAG AAA</td>
                               <td className="p-3">
-                                <span className="inline-flex items-center gap-1 text-emerald-700 font-bold px-2 py-0.5 rounded bg-emerald-50">
+                                <span className="inline-flex items-center gap-1 text-emerald-700 font-bold px-2 py-0.5 rounded bg-emerald-50 dark:text-emerald-300 dark:bg-emerald-950/35">
                                   <Check className="w-3.5 h-3.5" /> Pasa AAA
                                 </span>
                               </td>
@@ -646,11 +646,11 @@ export default function ColoresPage() {
                                   Blanco (#FFFFFF) sobre Verde 500 (#1B7A2E)
                                 </span>
                               </td>
-                              <td className="p-3 text-on-surface-variant">Badge de Éxito</td>
-                              <td className="p-3 font-mono font-bold text-on-surface">4.89:1</td>
+                              <td className="p-3 text-on-surface-variant dark:text-gray-400">Badge de Éxito</td>
+                              <td className="p-3 font-mono font-bold text-on-surface dark:text-gray-50">4.89:1</td>
                               <td className="p-3">WCAG AA</td>
                               <td className="p-3">
-                                <span className="inline-flex items-center gap-1 text-emerald-700 font-bold px-2 py-0.5 rounded bg-emerald-50">
+                                <span className="inline-flex items-center gap-1 text-emerald-700 font-bold px-2 py-0.5 rounded bg-emerald-50 dark:text-emerald-300 dark:bg-emerald-950/35">
                                   <Check className="w-3.5 h-3.5" /> Pasa
                                 </span>
                               </td>
@@ -662,13 +662,13 @@ export default function ColoresPage() {
                                   Rojo Base (#CC0E35) sobre Fondo Rosado (#FAE7EB)
                                 </span>
                               </td>
-                              <td className="p-3 text-on-surface-variant">
+                              <td className="p-3 text-on-surface-variant dark:text-gray-400">
                                 Ítem Activo de Navegación Sidebar
                               </td>
-                              <td className="p-3 font-mono font-bold text-on-surface">4.52:1</td>
+                              <td className="p-3 font-mono font-bold text-on-surface dark:text-gray-50">4.52:1</td>
                               <td className="p-3">WCAG AA</td>
                               <td className="p-3">
-                                <span className="inline-flex items-center gap-1 text-emerald-700 font-bold px-2 py-0.5 rounded bg-emerald-50">
+                                <span className="inline-flex items-center gap-1 text-emerald-700 font-bold px-2 py-0.5 rounded bg-emerald-50 dark:text-emerald-300 dark:bg-emerald-950/35">
                                   <Check className="w-3.5 h-3.5" /> Pasa
                                 </span>
                               </td>

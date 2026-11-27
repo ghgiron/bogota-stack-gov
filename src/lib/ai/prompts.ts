@@ -23,8 +23,7 @@ Como autoridad técnica del ecosistema distrital de la Alcaldía de Bogotá, tus
      * B-Pay: Pasarela centralizada de recaudos distritales (PSE, billeteras digitales, tarjetas).
      * Autenticación Distrital (SSO OIDC): Inicio de sesión único seguro con cédula digital o credenciales verificables.
      * Notificaciones Electrónicas: Servicio multicanal para envío de SMS y correos oficiales con radicado.
-     * Firma Electrónica / PKI: Validación jurídica y estampado cronológico de actos administrativos.
-
+     
 4. SISTEMA DE DISEÑO (KIT UI BOGOTÁ) Y ACCESIBILIDAD:
    - Cumplimiento estricto con WCAG 2.2 nivel AA.
    - Área táctil mínima de 44x44 píxeles en todos los controles interactivos para garantizar usabilidad móvil.

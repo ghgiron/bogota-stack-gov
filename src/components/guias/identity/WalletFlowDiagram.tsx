@@ -31,7 +31,7 @@ export function WalletFlowDiagram() {
   return (
     <div
       aria-label="Flujo de emisión y verificación con Billetera Digital en tres pasos"
-      className="rounded-[8px] border border-[#E5E7EB] bg-[#F8F9FA] p-4 sm:p-6"
+      className="rounded-[8px] border border-[#E5E7EB] bg-[#F8F9FA] p-4 sm:p-6 dark:border-gray-800 dark:bg-[#111827]"
     >
       <ol className="grid grid-cols-1 gap-4 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:items-stretch md:gap-3">
         {FLOW_STEPS.map((item, idx) => {
@@ -40,21 +40,21 @@ export function WalletFlowDiagram() {
 
           return (
             <li key={item.step} className="contents">
-              <div className="flex flex-col justify-between rounded-[8px] border border-[#E5E7EB] bg-white p-4">
+              <div className="flex flex-col justify-between rounded-[8px] border border-[#E5E7EB] bg-white p-4 dark:border-gray-800 dark:bg-[#111827]">
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#CC0E35] font-mono text-xs font-bold text-white">
+                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#CC0E35] font-mono text-xs font-bold text-white dark:bg-[#E11D48]">
                       {item.step}
                     </span>
-                    <Icon className="h-4 w-4 text-[#1E1E1E]" aria-hidden="true" />
+                    <Icon className="h-4 w-4 text-[#1E1E1E] dark:text-gray-50" aria-hidden="true" />
                   </div>
-                  <h3 className="mt-3 font-heading text-sm font-bold leading-snug text-[#1E1E1E]">
+                  <h3 className="mt-3 font-heading text-sm font-bold leading-snug text-[#1E1E1E] dark:text-gray-50">
                     {item.step}. {item.title}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-gray-600">{item.description}</p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-gray-600 dark:text-gray-400">{item.description}</p>
                 </div>
 
-                <p className="mt-3 border-t border-[#E5E7EB] pt-2 font-mono text-[11px] text-gray-500">
+                <p className="mt-3 border-t border-[#E5E7EB] pt-2 font-mono text-[11px] text-gray-500 dark:border-gray-800 dark:text-gray-400">
                   {item.protocol}
                 </p>
               </div>

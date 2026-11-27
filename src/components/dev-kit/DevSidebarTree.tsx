@@ -44,18 +44,18 @@ export const DevSidebarTree: React.FC<DevSidebarTreeProps> = ({
   const filteredUiComponents = uiComponents.filter((c) => !q || c.label.toLowerCase().includes(q));
 
   return (
-    <aside className="lg:col-span-3 flex flex-col gap-4 bg-surface-container-lowest rounded-[15px] p-4 shadow-sm border border-surface-container-highest/60 lg:sticky lg:top-28">
+    <aside className="lg:col-span-3 flex flex-col gap-4 bg-surface-container-lowest rounded-[15px] p-4 shadow-sm border border-surface-container-highest/60 lg:sticky lg:top-28 dark:bg-[#111827]">
       {/* Buscador de componentes */}
       <div className="flex flex-col gap-1">
         <label
           htmlFor={searchInputId}
-          className="font-body text-xs font-semibold text-on-surface-variant uppercase tracking-wider"
+          className="font-body text-xs font-semibold text-on-surface-variant uppercase tracking-wider dark:text-gray-400"
         >
           Búsqueda rápida
         </label>
         <div className="relative">
           <span
-            className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px] pointer-events-none"
+            className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px] pointer-events-none dark:text-gray-400"
             aria-hidden="true"
           >
             search
@@ -66,7 +66,7 @@ export const DevSidebarTree: React.FC<DevSidebarTreeProps> = ({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Filtrar componentes, hooks..."
-            className="w-full h-10 pl-9 pr-3 rounded-[5px] bg-surface-container-low font-body text-xs sm:text-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-tertiary border border-transparent focus:border-tertiary transition-all"
+            className="w-full h-10 pl-9 pr-3 rounded-[5px] bg-surface-container-low font-body text-xs sm:text-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-tertiary border border-transparent focus:border-tertiary transition-all dark:bg-[#0F1623] dark:text-gray-50"
           />
         </div>
       </div>
@@ -78,7 +78,7 @@ export const DevSidebarTree: React.FC<DevSidebarTreeProps> = ({
           <button
             type="button"
             onClick={() => setOpenCore(!openCore)}
-            className="w-full flex items-center justify-between py-1.5 px-2 rounded-[5px] text-left text-xs sm:text-sm font-semibold text-on-surface hover:bg-surface-container-low transition-colors"
+            className="w-full flex items-center justify-between py-1.5 px-2 rounded-[5px] text-left text-xs sm:text-sm font-semibold text-on-surface hover:bg-surface-container-low transition-colors dark:text-gray-50 dark:hover:bg-gray-800"
           >
             <span className="flex items-center gap-2">
               <span
@@ -90,29 +90,29 @@ export const DevSidebarTree: React.FC<DevSidebarTreeProps> = ({
               <span>APIs Core &amp; Gateway</span>
             </span>
             <span
-              className="material-symbols-outlined text-[16px] text-on-surface-variant transition-transform"
+              className="material-symbols-outlined text-[16px] text-on-surface-variant transition-transform dark:text-gray-400"
               aria-hidden="true"
             >
               {openCore ? "expand_less" : "expand_more"}
             </span>
           </button>
           {openCore && (
-            <div className="pl-7 flex flex-col gap-0.5 text-xs text-on-surface-variant">
+            <div className="pl-7 flex flex-col gap-0.5 text-xs text-on-surface-variant dark:text-gray-400">
               <a
                 href="#sso-oidc"
-                className="py-1 px-2 rounded-[5px] hover:text-on-surface hover:bg-surface-container-low transition-colors"
+                className="py-1 px-2 rounded-[5px] hover:text-on-surface hover:bg-surface-container-low transition-colors dark:hover:text-gray-50 dark:hover:bg-gray-800"
               >
                 Autenticación OIDC Distrital
               </a>
               <a
                 href="#interop"
-                className="py-1 px-2 rounded-[5px] hover:text-on-surface hover:bg-surface-container-low transition-colors"
+                className="py-1 px-2 rounded-[5px] hover:text-on-surface hover:bg-surface-container-low transition-colors dark:hover:text-gray-50 dark:hover:bg-gray-800"
               >
                 SDK Interoperabilidad
               </a>
               <a
                 href="#dwh"
-                className="py-1 px-2 rounded-[5px] hover:text-on-surface hover:bg-surface-container-low transition-colors"
+                className="py-1 px-2 rounded-[5px] hover:text-on-surface hover:bg-surface-container-low transition-colors dark:hover:text-gray-50 dark:hover:bg-gray-800"
               >
                 DWH Datos Maestros
               </a>
@@ -125,7 +125,7 @@ export const DevSidebarTree: React.FC<DevSidebarTreeProps> = ({
           <button
             type="button"
             onClick={() => setOpenInterop(!openInterop)}
-            className="w-full flex items-center justify-between py-1.5 px-2 rounded-[5px] text-left text-xs sm:text-sm font-semibold text-on-surface hover:bg-surface-container-low transition-colors"
+            className="w-full flex items-center justify-between py-1.5 px-2 rounded-[5px] text-left text-xs sm:text-sm font-semibold text-on-surface hover:bg-surface-container-low transition-colors dark:text-gray-50 dark:hover:bg-gray-800"
           >
             <span className="flex items-center gap-2">
               <span
@@ -137,29 +137,29 @@ export const DevSidebarTree: React.FC<DevSidebarTreeProps> = ({
               <span>@bogota/bb-interop</span>
             </span>
             <span
-              className="material-symbols-outlined text-[16px] text-on-surface-variant transition-transform"
+              className="material-symbols-outlined text-[16px] text-on-surface-variant transition-transform dark:text-gray-400"
               aria-hidden="true"
             >
               {openInterop ? "expand_less" : "expand_more"}
             </span>
           </button>
           {openInterop && (
-            <div className="pl-7 flex flex-col gap-0.5 text-xs text-on-surface-variant">
+            <div className="pl-7 flex flex-col gap-0.5 text-xs text-on-surface-variant dark:text-gray-400">
               <a
                 href="#api-rest"
-                className="py-1 px-2 rounded-[5px] hover:text-on-surface hover:bg-surface-container-low transition-colors"
+                className="py-1 px-2 rounded-[5px] hover:text-on-surface hover:bg-surface-container-low transition-colors dark:hover:text-gray-50 dark:hover:bg-gray-800"
               >
                 Cliente API Rest
               </a>
               <a
                 href="#kafka"
-                className="py-1 px-2 rounded-[5px] hover:text-on-surface hover:bg-surface-container-low transition-colors"
+                className="py-1 px-2 rounded-[5px] hover:text-on-surface hover:bg-surface-container-low transition-colors dark:hover:text-gray-50 dark:hover:bg-gray-800"
               >
                 Kafka EventStore Client
               </a>
               <a
                 href="/developer/building-blocks/pagos-distritales"
-                className="py-1 px-2 rounded-[5px] hover:text-on-surface hover:bg-surface-container-low transition-colors flex items-center justify-between"
+                className="py-1 px-2 rounded-[5px] hover:text-on-surface hover:bg-surface-container-low transition-colors flex items-center justify-between dark:hover:text-gray-50 dark:hover:bg-gray-800"
               >
                 <span>Building Blocks</span>
                 <span className="text-[10px] bg-secondary/15 text-secondary px-1.5 py-0.5 rounded font-bold">
@@ -175,11 +175,11 @@ export const DevSidebarTree: React.FC<DevSidebarTreeProps> = ({
           <button
             type="button"
             onClick={() => setOpenUiKit(!openUiKit)}
-            className="w-full flex items-center justify-between py-1.5 px-2 rounded-[5px] text-xs sm:text-sm font-semibold text-primary bg-primary/5 transition-colors"
+            className="w-full flex items-center justify-between py-1.5 px-2 rounded-[5px] text-xs sm:text-sm font-semibold text-primary bg-primary/5 transition-colors dark:text-[#F43F5E]"
           >
             <span className="flex items-center gap-2">
               <span
-                className="material-symbols-outlined text-[18px] text-primary"
+                className="material-symbols-outlined text-[18px] text-primary dark:text-[#F43F5E]"
                 aria-hidden="true"
               >
                 widgets
@@ -204,8 +204,8 @@ export const DevSidebarTree: React.FC<DevSidebarTreeProps> = ({
                     onClick={() => onSelectComponent(item.id)}
                     className={`w-full flex items-center justify-between py-2 px-3 rounded-[5px] text-left transition-colors font-body ${
                       isSelected
-                        ? "bg-primary text-on-primary font-semibold shadow-xs"
-                        : "text-on-surface hover:bg-surface-container-low"
+                        ? "bg-primary text-on-primary font-semibold shadow-xs dark:bg-[#E11D48]"
+                        : "text-on-surface hover:bg-surface-container-low dark:text-gray-50 dark:hover:bg-gray-800"
                     }`}
                   >
                     <span>{item.label}</span>
@@ -224,9 +224,9 @@ export const DevSidebarTree: React.FC<DevSidebarTreeProps> = ({
       </div>
 
       {/* Widget Sandbox API Token */}
-      <div className="mt-2 p-3.5 rounded-[10px] bg-surface-container-low flex flex-col gap-2 border border-surface-container-highest/60 font-body">
+      <div className="mt-2 p-3.5 rounded-[10px] bg-surface-container-low flex flex-col gap-2 border border-surface-container-highest/60 font-body dark:bg-[#0F1623]">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold text-on-surface">Token Sandbox</span>
+          <span className="text-xs font-semibold text-on-surface dark:text-gray-50">Token Sandbox</span>
           <span className="inline-flex items-center gap-1 text-xs text-[#1B7A2E] font-medium">
             <span
               className="w-1.5 h-1.5 rounded-full bg-[#1B7A2E] animate-pulse"
@@ -236,7 +236,7 @@ export const DevSidebarTree: React.FC<DevSidebarTreeProps> = ({
           </span>
         </div>
         <div
-          className={`font-mono text-[11px] p-2 rounded-[5px] bg-surface-container-lowest text-on-surface-variant truncate border border-surface-container-highest transition-opacity ${
+          className={`font-mono text-[11px] p-2 rounded-[5px] bg-surface-container-lowest text-on-surface-variant truncate border border-surface-container-highest transition-opacity dark:bg-[#111827] dark:text-gray-400 dark:border-gray-700 ${
             regenerating ? "opacity-40" : "opacity-100"
           }`}
           title={jwtToken}

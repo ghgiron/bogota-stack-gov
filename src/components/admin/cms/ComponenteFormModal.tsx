@@ -80,7 +80,7 @@ export const ComponenteFormModal: React.FC<ComponenteFormModalProps> = ({
         },
       ]);
       setCodigoTsx(
-        `import React from "react";\n\nexport function NuevoComponente() {\n  return (\n    <div className="rounded-[6px] border border-[#E5E7EB] bg-white p-4 text-sm text-[#1E1E1E]">\n      Componente para servicios de atención a la ciudadanía\n    </div>\n  );\n}`,
+        `import React from "react";\n\nexport function NuevoComponente() {\n  return (\n    <div className="rounded-[6px] border border-[#E5E7EB] bg-white p-4 text-sm text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50">\n      Componente para servicios de atención a la ciudadanía\n    </div>\n  );\n}`,
       );
       setCodigoCssOpcional("");
     }
@@ -198,15 +198,15 @@ export const ComponenteFormModal: React.FC<ComponenteFormModalProps> = ({
       ref={dialogRef}
       aria-labelledby={titleId}
       onClose={onClose}
-      className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-4xl overflow-y-auto rounded-[8px] border border-[#E5E7EB] bg-white p-0 text-[#1E1E1E] shadow-xl backdrop:bg-black/45"
+      className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-4xl overflow-y-auto rounded-[8px] border border-[#E5E7EB] bg-white p-0 text-[#1E1E1E] shadow-xl backdrop:bg-black/45 dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
     >
       <form onSubmit={handleSubmit} noValidate aria-labelledby={titleId}>
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#E5E7EB] bg-white px-6 py-4">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#E5E7EB] bg-white px-6 py-4 dark:border-gray-800 dark:bg-[#111827]">
           <div>
-            <p className="font-heading text-[11px] font-semibold tracking-wider text-gray-500 uppercase">
+            <p className="font-heading text-[11px] font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-400">
               Kit UI Bogotá · Colección componentes_ui
             </p>
-            <h1 id={titleId} className="font-heading text-lg font-bold text-[#1E1E1E]">
+            <h1 id={titleId} className="font-heading text-lg font-bold text-[#1E1E1E] dark:text-gray-50">
               {initialComponente ? `Editar ${initialComponente.nombre}` : "Nuevo Componente UI"}
             </h1>
           </div>
@@ -214,7 +214,7 @@ export const ComponenteFormModal: React.FC<ComponenteFormModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Cerrar formulario de componente"
-            className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-[5px] text-gray-500 hover:bg-[#F8F9FA] hover:text-[#1E1E1E]"
+            className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-[5px] text-gray-500 hover:bg-[#F8F9FA] hover:text-[#1E1E1E] dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-50"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -222,7 +222,7 @@ export const ComponenteFormModal: React.FC<ComponenteFormModalProps> = ({
 
         <div className="space-y-6 p-6">
           {errors.form && (
-            <div role="status" className="border-l-2 border-[#CC0E35] bg-[#F8F9FA] px-4 py-3 text-xs font-medium text-[#CC0E35]">
+            <div role="status" className="border-l-2 border-[#CC0E35] bg-[#F8F9FA] px-4 py-3 text-xs font-medium text-[#CC0E35] dark:border-[#F43F5E] dark:bg-[#111827] dark:text-[#F43F5E]">
               Error: {errors.form}
             </div>
           )}
@@ -230,8 +230,8 @@ export const ComponenteFormModal: React.FC<ComponenteFormModalProps> = ({
           {/* Metadatos principales */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-1">
-              <label htmlFor={`${baseId}-nombre`} className="text-xs font-semibold text-[#1E1E1E]">
-                Nombre del Componente <span className="text-[#CC0E35]" aria-hidden="true">*</span>
+              <label htmlFor={`${baseId}-nombre`} className="text-xs font-semibold text-[#1E1E1E] dark:text-gray-50">
+                Nombre del Componente <span className="text-[#CC0E35] dark:text-[#F43F5E]" aria-hidden="true">*</span>
               </label>
               <input
                 ref={nombreInputRef}
@@ -252,17 +252,17 @@ export const ComponenteFormModal: React.FC<ComponenteFormModalProps> = ({
                 aria-invalid={Boolean(errors.nombre)}
                 aria-describedby={errors.nombre ? `${baseId}-nombre-err` : undefined}
                 placeholder="Ej. CardTramiteBogota"
-                className="min-h-[44px] rounded-[5px] border border-[#E5E7EB] bg-white px-3.5 py-2 text-sm text-[#1E1E1E]"
+                className="min-h-[44px] rounded-[5px] border border-[#E5E7EB] bg-white px-3.5 py-2 text-sm text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
               />
               {errors.nombre && (
-                <p id={`${baseId}-nombre-err`} className="text-xs font-medium text-[#CC0E35]">
+                <p id={`${baseId}-nombre-err`} className="text-xs font-medium text-[#CC0E35] dark:text-[#F43F5E]">
                   Error: {errors.nombre}
                 </p>
               )}
             </div>
 
             <div className="flex flex-col gap-1">
-              <label htmlFor={`${baseId}-slug`} className="text-xs font-semibold text-[#1E1E1E]">
+              <label htmlFor={`${baseId}-slug`} className="text-xs font-semibold text-[#1E1E1E] dark:text-gray-50">
                 Identificador URL (slug)
               </label>
               <input
@@ -275,12 +275,12 @@ export const ComponenteFormModal: React.FC<ComponenteFormModalProps> = ({
                 autoCapitalize="none"
                 spellCheck={false}
                 placeholder="card-tramite-bogota"
-                className="min-h-[44px] rounded-[5px] border border-[#E5E7EB] bg-[#F8F9FA] px-3.5 py-2 font-mono text-xs text-[#1E1E1E]"
+                className="min-h-[44px] rounded-[5px] border border-[#E5E7EB] bg-[#F8F9FA] px-3.5 py-2 font-mono text-xs text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
               />
             </div>
 
             <div className="flex flex-col gap-1">
-              <label htmlFor={`${baseId}-cat`} className="text-xs font-semibold text-[#1E1E1E]">
+              <label htmlFor={`${baseId}-cat`} className="text-xs font-semibold text-[#1E1E1E] dark:text-gray-50">
                 Categoría del Kit UI
               </label>
               <select
@@ -288,7 +288,7 @@ export const ComponenteFormModal: React.FC<ComponenteFormModalProps> = ({
                 name="categoria"
                 value={categoria}
                 onChange={(e) => setCategoria(e.target.value as CategoriaComponenteUI)}
-                className="min-h-[44px] rounded-[5px] border border-[#E5E7EB] bg-white px-3 py-2 text-sm text-[#1E1E1E]"
+                className="min-h-[44px] rounded-[5px] border border-[#E5E7EB] bg-white px-3 py-2 text-sm text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
               >
                 {CATEGORIAS_COMPONENTE_UI.map((cat) => (
                   <option key={cat} value={cat}>
@@ -299,7 +299,7 @@ export const ComponenteFormModal: React.FC<ComponenteFormModalProps> = ({
             </div>
 
             <fieldset className="flex flex-col gap-1.5">
-              <legend className="text-xs font-semibold text-[#1E1E1E]">Estado de Publicación</legend>
+              <legend className="text-xs font-semibold text-[#1E1E1E] dark:text-gray-50">Estado de Publicación</legend>
               <div className="flex items-center gap-4 pt-1">
                 {(["Publicado", "Borrador"] as const).map((op) => (
                   <div key={op} className="flex items-center gap-2">
@@ -312,7 +312,7 @@ export const ComponenteFormModal: React.FC<ComponenteFormModalProps> = ({
                       onChange={() => setEstado(op)}
                       className="h-4 w-4 accent-[#CC0E35]"
                     />
-                    <label htmlFor={`${baseId}-estado-${op}`} className="text-sm text-[#1E1E1E]">
+                    <label htmlFor={`${baseId}-estado-${op}`} className="text-sm text-[#1E1E1E] dark:text-gray-50">
                       {op}
                     </label>
                   </div>
@@ -322,7 +322,7 @@ export const ComponenteFormModal: React.FC<ComponenteFormModalProps> = ({
           </div>
 
           <div className="flex flex-col gap-1">
-            <label htmlFor={`${baseId}-desc`} className="text-xs font-semibold text-[#1E1E1E]">
+            <label htmlFor={`${baseId}-desc`} className="text-xs font-semibold text-[#1E1E1E] dark:text-gray-50">
               Descripción funcional y de accesibilidad
             </label>
             <textarea
@@ -332,20 +332,20 @@ export const ComponenteFormModal: React.FC<ComponenteFormModalProps> = ({
               value={descripcion}
               onChange={(e) => setDescripcion(e.target.value)}
               placeholder="Describe el propósito del componente en trámites orientados a la ciudadanía..."
-              className="rounded-[5px] border border-[#E5E7EB] bg-white p-3 text-sm text-[#1E1E1E]"
+              className="rounded-[5px] border border-[#E5E7EB] bg-white p-3 text-sm text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
             />
           </div>
 
           {/* Editor dinámico de Props */}
-          <fieldset className="space-y-3 rounded-[6px] border border-[#E5E7EB] bg-[#F8F9FA] p-4">
+          <fieldset className="space-y-3 rounded-[6px] border border-[#E5E7EB] bg-[#F8F9FA] p-4 dark:border-gray-800 dark:bg-[#111827]">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <legend className="font-heading text-xs font-bold text-[#1E1E1E]">
+              <legend className="font-heading text-xs font-bold text-[#1E1E1E] dark:text-gray-50">
                 Tabla de Propiedades (Props)
               </legend>
               <button
                 type="button"
                 onClick={handleAddPropRow}
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[5px] border border-[#E5E7EB] bg-white px-3 py-1.5 font-heading text-xs font-semibold text-[#1E1E1E] hover:border-[#CC0E35] hover:text-[#CC0E35]"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[5px] border border-[#E5E7EB] bg-white px-3 py-1.5 font-heading text-xs font-semibold text-[#1E1E1E] hover:border-[#CC0E35] hover:text-[#CC0E35] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50 dark:hover:border-[#F43F5E] dark:hover:text-[#F43F5E]"
               >
                 <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Agregar propiedad</span>
@@ -353,7 +353,7 @@ export const ComponenteFormModal: React.FC<ComponenteFormModalProps> = ({
             </div>
 
             {propsRows.length === 0 ? (
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-gray-500 dark:text-gray-400">
                 Sin propiedades declaradas. Usa &ldquo;Agregar propiedad&rdquo; para documentar su interfaz.
               </p>
             ) : (
@@ -361,7 +361,7 @@ export const ComponenteFormModal: React.FC<ComponenteFormModalProps> = ({
                 {propsRows.map((row, index) => (
                   <div
                     key={row.rowKey}
-                    className="grid grid-cols-1 gap-2 rounded-[5px] border border-[#E5E7EB] bg-white p-3 sm:grid-cols-12 sm:items-center"
+                    className="grid grid-cols-1 gap-2 rounded-[5px] border border-[#E5E7EB] bg-white p-3 sm:grid-cols-12 sm:items-center dark:border-gray-800 dark:bg-[#111827]"
                   >
                     <div className="sm:col-span-3">
                       <label htmlFor={`${row.rowKey}-name`} className="sr-only">
@@ -376,7 +376,7 @@ export const ComponenteFormModal: React.FC<ComponenteFormModalProps> = ({
                         autoCapitalize="none"
                         spellCheck={false}
                         placeholder="nombreProp"
-                        className="min-h-[38px] w-full rounded-[4px] border border-[#E5E7EB] px-2.5 py-1.5 font-mono text-xs text-[#1E1E1E]"
+                        className="min-h-[38px] w-full rounded-[4px] border border-[#E5E7EB] px-2.5 py-1.5 font-mono text-xs text-[#1E1E1E] dark:border-gray-800 dark:text-gray-50"
                       />
                     </div>
                     <div className="sm:col-span-3">
@@ -392,7 +392,7 @@ export const ComponenteFormModal: React.FC<ComponenteFormModalProps> = ({
                         autoCapitalize="none"
                         spellCheck={false}
                         placeholder="string | boolean"
-                        className="min-h-[38px] w-full rounded-[4px] border border-[#E5E7EB] px-2.5 py-1.5 font-mono text-xs text-gray-700"
+                        className="min-h-[38px] w-full rounded-[4px] border border-[#E5E7EB] px-2.5 py-1.5 font-mono text-xs text-gray-700 dark:border-gray-800 dark:text-gray-300"
                       />
                     </div>
                     <div className="flex items-center gap-1.5 sm:col-span-2">
@@ -405,7 +405,7 @@ export const ComponenteFormModal: React.FC<ComponenteFormModalProps> = ({
                         }
                         className="h-4 w-4 accent-[#CC0E35]"
                       />
-                      <label htmlFor={`${row.rowKey}-req`} className="text-xs text-gray-700">
+                      <label htmlFor={`${row.rowKey}-req`} className="text-xs text-gray-700 dark:text-gray-300">
                         Requerido
                       </label>
                     </div>
@@ -421,7 +421,7 @@ export const ComponenteFormModal: React.FC<ComponenteFormModalProps> = ({
                           handleUpdatePropRow(row.rowKey, "descripcion", e.target.value)
                         }
                         placeholder="Descripción breve..."
-                        className="min-h-[38px] w-full rounded-[4px] border border-[#E5E7EB] px-2.5 py-1.5 text-xs text-[#1E1E1E]"
+                        className="min-h-[38px] w-full rounded-[4px] border border-[#E5E7EB] px-2.5 py-1.5 text-xs text-[#1E1E1E] dark:border-gray-800 dark:text-gray-50"
                       />
                     </div>
                     <div className="flex justify-end sm:col-span-1">
@@ -429,7 +429,7 @@ export const ComponenteFormModal: React.FC<ComponenteFormModalProps> = ({
                         type="button"
                         onClick={() => handleRemovePropRow(row.rowKey)}
                         aria-label={`Eliminar propiedad ${row.nombre || index + 1}`}
-                        className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-[4px] text-gray-400 hover:bg-[#F8F9FA] hover:text-[#CC0E35]"
+                        className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-[4px] text-gray-400 hover:bg-[#F8F9FA] hover:text-[#CC0E35] dark:hover:bg-gray-800 dark:hover:text-[#F43F5E]"
                       >
                         <Trash2 className="h-4 w-4" aria-hidden="true" />
                       </button>
@@ -442,8 +442,8 @@ export const ComponenteFormModal: React.FC<ComponenteFormModalProps> = ({
 
           {/* Área de código TSX */}
           <div className="flex flex-col gap-1">
-            <label htmlFor={`${baseId}-tsx`} className="text-xs font-semibold text-[#1E1E1E]">
-              Código Fuente TSX <span className="text-[#CC0E35]" aria-hidden="true">*</span>
+            <label htmlFor={`${baseId}-tsx`} className="text-xs font-semibold text-[#1E1E1E] dark:text-gray-50">
+              Código Fuente TSX <span className="text-[#CC0E35] dark:text-[#F43F5E]" aria-hidden="true">*</span>
             </label>
             <textarea
               ref={codigoInputRef}
@@ -461,10 +461,10 @@ export const ComponenteFormModal: React.FC<ComponenteFormModalProps> = ({
               spellCheck={false}
               aria-invalid={Boolean(errors.codigoTsx)}
               aria-describedby={errors.codigoTsx ? `${baseId}-tsx-err` : undefined}
-              className="rounded-[5px] border border-[#E5E7EB] bg-[#F8F9FA] p-3.5 font-mono text-xs leading-relaxed text-[#1E1E1E]"
+              className="rounded-[5px] border border-[#E5E7EB] bg-[#F8F9FA] p-3.5 font-mono text-xs leading-relaxed text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
             />
             {errors.codigoTsx && (
-              <p id={`${baseId}-tsx-err`} className="text-xs font-medium text-[#CC0E35]">
+              <p id={`${baseId}-tsx-err`} className="text-xs font-medium text-[#CC0E35] dark:text-[#F43F5E]">
                 Error: {errors.codigoTsx}
               </p>
             )}
@@ -472,7 +472,7 @@ export const ComponenteFormModal: React.FC<ComponenteFormModalProps> = ({
 
           {/* CSS opcional */}
           <div className="flex flex-col gap-1">
-            <label htmlFor={`${baseId}-css`} className="text-xs font-semibold text-[#1E1E1E]">
+            <label htmlFor={`${baseId}-css`} className="text-xs font-semibold text-[#1E1E1E] dark:text-gray-50">
               Reglas CSS Adicionales (Opcional)
             </label>
             <textarea
@@ -483,24 +483,24 @@ export const ComponenteFormModal: React.FC<ComponenteFormModalProps> = ({
               onChange={(e) => setCodigoCssOpcional(e.target.value)}
               spellCheck={false}
               placeholder="/* Tokens o estados :focus-visible opcionales */"
-              className="rounded-[5px] border border-[#E5E7EB] bg-[#F8F9FA] p-3 font-mono text-xs leading-relaxed text-[#1E1E1E]"
+              className="rounded-[5px] border border-[#E5E7EB] bg-[#F8F9FA] p-3 font-mono text-xs leading-relaxed text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
             />
           </div>
         </div>
 
-        <div className="sticky bottom-0 flex items-center justify-end gap-3 border-t border-[#E5E7EB] bg-white px-6 py-4">
+        <div className="sticky bottom-0 flex items-center justify-end gap-3 border-t border-[#E5E7EB] bg-white px-6 py-4 dark:border-gray-800 dark:bg-[#111827]">
           <button
             type="button"
             disabled={saving}
             onClick={onClose}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-[5px] border border-[#E5E7EB] bg-white px-4 py-2 font-heading text-xs font-semibold text-[#1E1E1E] hover:bg-[#F8F9FA]"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-[5px] border border-[#E5E7EB] bg-white px-4 py-2 font-heading text-xs font-semibold text-[#1E1E1E] hover:bg-[#F8F9FA] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50 dark:hover:bg-gray-800"
           >
             Cancelar
           </button>
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[5px] bg-[#CC0E35] px-5 py-2.5 font-heading text-xs font-semibold text-white hover:bg-[#a80b2b] disabled:opacity-60"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[5px] bg-[#CC0E35] px-5 py-2.5 font-heading text-xs font-semibold text-white hover:bg-[#a80b2b] disabled:opacity-60 dark:bg-[#E11D48] dark:hover:bg-[#BE123C]"
           >
             {saving && <RefreshCw className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />}
             <span>{initialComponente ? "Guardar cambios" : "Guardar componente"}</span>

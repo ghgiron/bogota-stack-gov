@@ -21,7 +21,7 @@ const ACCORDION_DATA: AccordionItemData[] = [
     badgeType: "green",
     content: (
       <div className="flex flex-col gap-3">
-        <p className="text-sm leading-relaxed text-on-surface">
+        <p className="text-sm leading-relaxed text-on-surface dark:text-gray-50">
           En concordancia con el <strong>Decreto Distrital 083</strong> y la política{" "}
           <em>Once-Only</em> de Bogotá Stack, su cédula de ciudadanía, el certificado catastral CHIP
           y el Registro de Información Tributaria (RIT){" "}
@@ -43,10 +43,10 @@ const ACCORDION_DATA: AccordionItemData[] = [
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between text-xs text-on-surface-variant pt-2 border-t border-surface-container-high gap-2">
+        <div className="flex flex-wrap items-center justify-between text-xs text-on-surface-variant pt-2 border-t border-surface-container-high gap-2 dark:text-gray-400 dark:border-gray-800">
           <span>
             Identificador de Servicio:{" "}
-            <code className="font-mono bg-surface-container px-1 py-0.5 rounded text-on-surface">
+            <code className="font-mono bg-surface-container px-1 py-0.5 rounded text-on-surface dark:bg-[#111827] dark:text-gray-50">
               SVC-CAT-2025-A
             </code>
           </span>
@@ -54,7 +54,7 @@ const ACCORDION_DATA: AccordionItemData[] = [
             href="https://bogotastack.co"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-primary hover:underline font-semibold flex items-center gap-1"
+            className="text-primary hover:underline font-semibold flex items-center gap-1 dark:text-[#F43F5E]"
           >
             Ver ficha de interoperabilidad GEL →
           </a>
@@ -68,7 +68,7 @@ const ACCORDION_DATA: AccordionItemData[] = [
     badge: "3 días hábiles",
     badgeType: "gray",
     content: (
-      <p className="text-sm leading-relaxed text-on-surface-variant">
+      <p className="text-sm leading-relaxed text-on-surface-variant dark:text-gray-400">
         Las radicaciones electrónicas realizadas antes de las 16:30 horas se contabilizan el mismo
         día hábil. Recibirá notificación con código seguro de verificación (CSV) al correo distrital
         registrado y depósito automático en la Carpeta de la Ciudadanía.
@@ -81,7 +81,7 @@ const ACCORDION_DATA: AccordionItemData[] = [
     badge: "B-Pay Distrital",
     badgeType: "blue",
     content: (
-      <p className="text-sm leading-relaxed text-on-surface-variant">
+      <p className="text-sm leading-relaxed text-on-surface-variant dark:text-gray-400">
         Puede emitir un recibo con código de barras dimensional para ventanilla en Banco de Bogotá,
         Davivienda o Bancolombia, o habilitar el pago alterno mediante tarjeta de crédito
         institucional autorizada a través de la pasarela distrital B-Pay.
@@ -157,29 +157,29 @@ export const InteractiveAccordionPlayground: React.FC = () => {
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
           <h3
-            className="font-heading text-xl sm:text-2xl font-bold text-on-surface flex items-center gap-2"
+            className="font-heading text-xl sm:text-2xl font-bold text-on-surface flex items-center gap-2 dark:text-gray-50"
             id="playground-heading"
           >
-            <span className="material-symbols-outlined text-primary text-[24px]" aria-hidden="true">
+            <span className="material-symbols-outlined text-primary text-[24px] dark:text-[#F43F5E]" aria-hidden="true">
               preview
             </span>
             Vista Previa Interactiva
           </h3>
-          <p className="text-xs sm:text-sm text-on-surface-variant">
+          <p className="text-xs sm:text-sm text-on-surface-variant dark:text-gray-400">
             Pruebe el comportamiento, el orden de tabulación y el contraste del componente en tiempo
             real.
           </p>
         </div>
 
         {/* Visual State Selector */}
-        <div className="flex items-center gap-1.5 p-1 bg-surface-container rounded-[5px] border border-surface-container-high">
+        <div className="flex items-center gap-1.5 p-1 bg-surface-container rounded-[5px] border border-surface-container-high dark:bg-[#111827] dark:border-gray-800">
           <button
             type="button"
             onClick={() => setVisualMode("standard")}
             className={`px-3 py-1 rounded text-xs font-semibold transition-all min-h-[36px] ${
               visualMode === "standard"
-                ? "bg-surface-container-lowest text-primary shadow-xs"
-                : "text-on-surface-variant hover:text-on-surface"
+                ? "bg-surface-container-lowest text-primary shadow-xs dark:bg-[#111827] dark:text-[#F43F5E]"
+                : "text-on-surface-variant hover:text-on-surface dark:text-gray-400 dark:hover:text-gray-50"
             }`}
           >
             Estándar
@@ -189,8 +189,8 @@ export const InteractiveAccordionPlayground: React.FC = () => {
             onClick={() => setVisualMode("compact")}
             className={`px-3 py-1 rounded text-xs font-semibold transition-all min-h-[36px] ${
               visualMode === "compact"
-                ? "bg-surface-container-lowest text-primary shadow-xs"
-                : "text-on-surface-variant hover:text-on-surface"
+                ? "bg-surface-container-lowest text-primary shadow-xs dark:bg-[#111827] dark:text-[#F43F5E]"
+                : "text-on-surface-variant hover:text-on-surface dark:text-gray-400 dark:hover:text-gray-50"
             }`}
           >
             Compacto
@@ -200,8 +200,8 @@ export const InteractiveAccordionPlayground: React.FC = () => {
             onClick={() => setVisualMode("high-contrast")}
             className={`px-3 py-1 rounded text-xs font-semibold transition-all min-h-[36px] ${
               visualMode === "high-contrast"
-                ? "bg-surface-container-lowest text-primary shadow-xs"
-                : "text-on-surface-variant hover:text-on-surface"
+                ? "bg-surface-container-lowest text-primary shadow-xs dark:bg-[#111827] dark:text-[#F43F5E]"
+                : "text-on-surface-variant hover:text-on-surface dark:text-gray-400 dark:hover:text-gray-50"
             }`}
           >
             Contraste Alto
@@ -215,7 +215,7 @@ export const InteractiveAccordionPlayground: React.FC = () => {
         className={`rounded-[15px] border p-4 sm:p-6 shadow-xs transition-colors ${
           visualMode === "high-contrast"
             ? "bg-black text-white border-white"
-            : "bg-[#F8F9FA] border-surface-container-high"
+            : "bg-[#F8F9FA] border-surface-container-high dark:bg-[#111827] dark:border-gray-800"
         }`}
       >
         {/* Contextual Notification Bar inside preview */}
@@ -258,11 +258,11 @@ export const InteractiveAccordionPlayground: React.FC = () => {
                 className={`accordion-item rounded-[8px] overflow-hidden transition-all duration-200 ${
                   isOpen
                     ? "border-2 border-primary shadow-xs"
-                    : "border border-surface-container-high hover:border-surface-variant"
+                    : "border border-surface-container-high hover:border-surface-variant dark:border-gray-800"
                 } ${
                   visualMode === "high-contrast"
                     ? "bg-zinc-900 border-zinc-700"
-                    : "bg-surface-container-lowest"
+                    : "bg-surface-container-lowest dark:bg-[#111827]"
                 }`}
               >
                 <h3>
@@ -278,10 +278,10 @@ export const InteractiveAccordionPlayground: React.FC = () => {
                       isOpen
                         ? visualMode === "high-contrast"
                           ? "bg-zinc-800 text-yellow-300"
-                          : "bg-[#FAE7EB] text-primary"
+                          : "bg-[#FAE7EB] text-primary dark:text-[#F43F5E]"
                         : visualMode === "high-contrast"
                           ? "bg-zinc-900 text-white hover:bg-zinc-800"
-                          : "bg-surface-container-lowest text-on-surface hover:bg-surface-container-low"
+                          : "bg-surface-container-lowest text-on-surface hover:bg-surface-container-low dark:bg-[#111827] dark:text-gray-50 dark:hover:bg-gray-800"
                     }`}
                   >
                     <span
@@ -291,7 +291,7 @@ export const InteractiveAccordionPlayground: React.FC = () => {
                     >
                       <span
                         className={`w-2 h-2 rounded-full shrink-0 ${
-                          isOpen ? "bg-primary" : "bg-surface-container-high"
+                          isOpen ? "bg-primary dark:bg-[#E11D48]" : "bg-surface-container-high dark:bg-gray-800"
                         }`}
                         aria-hidden="true"
                       />
@@ -306,7 +306,7 @@ export const InteractiveAccordionPlayground: React.FC = () => {
                       </span>
                       <span
                         className={`material-symbols-outlined text-[22px] transition-transform duration-300 ${
-                          isOpen ? "rotate-180 text-primary" : "text-on-surface-variant"
+                          isOpen ? "rotate-180 text-primary dark:text-[#F43F5E]" : "text-on-surface-variant dark:text-gray-400"
                         }`}
                         aria-hidden="true"
                       >
@@ -325,8 +325,8 @@ export const InteractiveAccordionPlayground: React.FC = () => {
                     isOpen ? "block" : "hidden"
                   } ${
                     isOpen && !visualMode.includes("contrast")
-                      ? "border-primary/20 bg-surface-container-lowest"
-                      : "border-surface-container-high"
+                      ? "border-primary/20 bg-surface-container-lowest dark:bg-[#111827]"
+                      : "border-surface-container-high dark:border-gray-800"
                   }`}
                 >
                   {item.content}
@@ -337,12 +337,12 @@ export const InteractiveAccordionPlayground: React.FC = () => {
         </div>
 
         {/* Playground Lower Toolbar & Controls */}
-        <div className="mt-4 pt-3 border-t border-surface-container-high flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+        <div className="mt-4 pt-3 border-t border-surface-container-high flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm dark:border-gray-800">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={handleToggleAll}
-              className="inline-flex items-center gap-1.5 text-primary hover:text-primary-container font-semibold focus:outline-none focus:ring-1 focus:ring-primary rounded p-1"
+              className="inline-flex items-center gap-1.5 text-primary hover:text-primary-container font-semibold focus:outline-none focus:ring-1 focus:ring-primary rounded p-1 dark:text-[#F43F5E]"
             >
               <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                 unfold_more
@@ -352,7 +352,7 @@ export const InteractiveAccordionPlayground: React.FC = () => {
             <span className="text-surface-container-highest" aria-hidden="true">
               |
             </span>
-            <span className="text-on-surface-variant flex items-center gap-1">
+            <span className="text-on-surface-variant flex items-center gap-1 dark:text-gray-400">
               <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
                 keyboard
               </span>
@@ -360,8 +360,8 @@ export const InteractiveAccordionPlayground: React.FC = () => {
             </span>
           </div>
 
-          <div className="flex items-center gap-2 text-on-surface-variant text-xs">
-            <span className="w-2.5 h-2.5 rounded-full bg-primary" aria-hidden="true" />
+          <div className="flex items-center gap-2 text-on-surface-variant text-xs dark:text-gray-400">
+            <span className="w-2.5 h-2.5 rounded-full bg-primary dark:bg-[#E11D48]" aria-hidden="true" />
             <span>
               Focus ring: <strong>2px solid #CC0E35</strong>
             </span>

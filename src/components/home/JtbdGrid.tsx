@@ -256,7 +256,7 @@ export const JtbdGrid: React.FC<JtbdGridProps> = ({ searchQuery = "", activeFace
   };
 
   return (
-    <section aria-labelledby="jtbd-heading" className="w-full bg-surface-container-low py-6">
+    <section aria-labelledby="jtbd-heading" className="w-full bg-surface-container-low py-6 dark:bg-[#0F1623]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-4 sm:gap-5">
         {/* Header de la sección con badge de acento amarillo */}
         <div>
@@ -266,11 +266,11 @@ export const JtbdGrid: React.FC<JtbdGridProps> = ({ searchQuery = "", activeFace
           </div>
           <h2
             id="jtbd-heading"
-            className="font-heading text-xl sm:text-2xl text-on-surface font-bold tracking-tight"
+            className="font-heading text-xl sm:text-2xl text-on-surface font-bold tracking-tight dark:text-gray-50"
           >
             Preguntas frecuentes y tareas clave
           </h2>
-          <p className="font-body text-xs sm:text-sm text-on-surface-variant mt-0.5 max-w-3xl">
+          <p className="font-body text-xs sm:text-sm text-on-surface-variant mt-0.5 max-w-3xl dark:text-gray-400">
             Guías, normatividad y componentes técnicos para agilizar la digitalización de
             servicios.
           </p>
@@ -286,7 +286,7 @@ export const JtbdGrid: React.FC<JtbdGridProps> = ({ searchQuery = "", activeFace
               <Link
                 key={item.id}
                 href={item.href}
-                className={`group flex flex-col justify-between p-3 bg-surface-container-lowest hover:bg-surface rounded-card border border-surface-container-highest ${item.hoverBorderClass} shadow-xs hover:shadow-md transition-all focus-visible:ring-2 focus-visible:ring-tertiary focus-visible:outline-none min-h-[95px] sm:min-h-[100px]`}
+                className={`group flex flex-col justify-between p-3 bg-surface-container-lowest hover:bg-surface rounded-card border border-surface-container-highest dark:bg-[#111827] dark:border-gray-700 ${item.hoverBorderClass} shadow-xs hover:shadow-md transition-all focus-visible:ring-2 focus-visible:ring-tertiary focus-visible:outline-none min-h-[95px] sm:min-h-[100px]`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
@@ -296,17 +296,17 @@ export const JtbdGrid: React.FC<JtbdGridProps> = ({ searchQuery = "", activeFace
                       {item.badge}
                     </span>
                     <ExternalLink
-                      className="w-3.5 h-3.5 text-on-surface-variant group-hover:text-primary transition-colors"
+                      className="w-3.5 h-3.5 text-on-surface-variant group-hover:text-primary transition-colors dark:text-gray-400"
                       aria-hidden="true"
                     />
                   </div>
 
-                  <h3 className="font-heading text-xs sm:text-[13px] leading-snug font-semibold text-on-surface group-hover:text-primary transition-colors line-clamp-2">
+                  <h3 className="font-heading text-xs sm:text-[13px] leading-snug font-semibold text-on-surface group-hover:text-primary transition-colors line-clamp-2 dark:text-gray-50">
                     {item.question}
                   </h3>
                 </div>
 
-                <p className="font-body text-[11px] text-on-surface-variant mt-2 flex items-center gap-1.5 pt-1.5 border-t border-gray-100">
+                <p className="font-body text-[11px] text-on-surface-variant mt-2 flex items-center gap-1.5 pt-1.5 border-t border-gray-100 dark:text-gray-400 dark:border-gray-800">
                   {renderIcon(item.iconName)}
                   <span className="truncate">{item.metadata}</span>
                 </p>
@@ -314,12 +314,12 @@ export const JtbdGrid: React.FC<JtbdGridProps> = ({ searchQuery = "", activeFace
             ))}
           </div>
         ) : (
-          <div className="p-8 text-center bg-surface-container-lowest rounded-card border border-surface-container-highest">
+          <div className="p-8 text-center bg-surface-container-lowest rounded-card border border-surface-container-highest dark:bg-[#111827] dark:border-gray-700">
             <FileX className="w-10 h-10 text-gray-400 mx-auto mb-2" aria-hidden="true" />
-            <p className="font-heading font-bold text-base text-text-main">
+            <p className="font-heading font-bold text-base text-text-main dark:text-gray-50">
               No se encontraron tareas para &ldquo;{searchQuery}&rdquo;
             </p>
-            <p className="text-xs text-text-muted mt-1">
+            <p className="text-xs text-text-muted mt-1 dark:text-gray-400">
               Prueba con términos como &ldquo;pagos&rdquo;, &ldquo;accesibilidad&rdquo;,
               &ldquo;cédula&rdquo; o &ldquo;trámites&rdquo;.
             </p>

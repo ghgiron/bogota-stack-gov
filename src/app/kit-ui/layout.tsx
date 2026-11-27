@@ -15,5 +15,5 @@ export default function KitUiLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <div className="flex min-h-screen w-full flex-col bg-white">{children}</div>;
+  return <div className="flex min-h-screen w-full flex-col bg-white dark:bg-[#0B0F17]">{children}</div>;
 }

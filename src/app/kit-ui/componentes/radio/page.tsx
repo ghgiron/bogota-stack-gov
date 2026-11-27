@@ -12,13 +12,13 @@ export const metadata: Metadata = {
 
 export default function RadioButtonComponentPage() {
   return (
-    <div className="flex flex-col w-full bg-surface min-h-screen text-on-surface">
+    <div className="flex flex-col w-full bg-surface min-h-screen text-on-surface dark:text-gray-50 dark:bg-[#0B0F17]">
       {/* 1. Sub-Header Institucional con Migas de Pan */}
-      <div className="w-full bg-surface-container-low py-3.5 border-b border-surface-container-high shadow-xs">
+      <div className="w-full bg-surface-container-low py-3.5 border-b border-surface-container-high shadow-xs dark:bg-[#0F1623] dark:border-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3">
           <nav
             aria-label="Ruta de navegación"
-            className="flex items-center gap-1.5 font-body text-xs sm:text-sm text-on-surface-variant flex-wrap"
+            className="flex items-center gap-1.5 font-body text-xs sm:text-sm text-on-surface-variant flex-wrap dark:text-gray-400"
           >
             <Link
               href="/"
@@ -41,18 +41,18 @@ export default function RadioButtonComponentPage() {
             <span className="text-on-surface-variant/40" aria-hidden="true">
               /
             </span>
-            <span className="text-on-surface-variant">Componentes</span>
+            <span className="text-on-surface-variant dark:text-gray-400">Componentes</span>
             <span className="text-on-surface-variant/40" aria-hidden="true">
               /
             </span>
-            <span className="text-primary font-semibold" aria-current="page">
+            <span className="text-primary font-semibold dark:text-[#F43F5E]" aria-current="page">
               Botón de radio
             </span>
           </nav>
 
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[5px] bg-[#CC0E35]/10 text-primary text-xs font-semibold border border-primary/20">
-              <span className="w-2 h-2 rounded-full bg-primary" />
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[5px] bg-[#CC0E35]/10 text-primary text-xs font-semibold border border-primary/20 dark:text-[#F43F5E]">
+              <span className="w-2 h-2 rounded-full bg-primary dark:bg-[#E11D48]" />
               Kit UI Bogotá
             </span>
           </div>
@@ -68,24 +68,24 @@ export default function RadioButtonComponentPage() {
           {/* COLUMNA DERECHA: Documentación Viva y Pestañas Interactivas */}
           <main className="flex-1 min-w-0 flex flex-col gap-8 w-full" id="main-content">
             {/* Encabezado del Componente */}
-            <article className="bg-surface-container-lowest rounded-[15px] p-6 sm:p-8 shadow-sm border border-surface-container-high flex flex-col gap-4">
+            <article className="bg-surface-container-lowest rounded-[15px] p-6 sm:p-8 shadow-sm border border-surface-container-high flex flex-col gap-4 dark:bg-[#111827] dark:border-gray-800">
               <div className="flex items-center justify-between gap-2 flex-wrap">
-                <span className="text-xs uppercase tracking-wider font-heading font-bold text-primary flex items-center gap-1.5">
+                <span className="text-xs uppercase tracking-wider font-heading font-bold text-primary flex items-center gap-1.5 dark:text-[#F43F5E]">
                   <span className="material-symbols-outlined text-[18px]">
                     radio_button_checked
                   </span>
                   <span>Componente de Selección Excluyente</span>
                 </span>
-                <span className="font-mono text-xs text-on-surface-variant font-medium">
+                <span className="font-mono text-xs text-on-surface-variant font-medium dark:text-gray-400">
                   @bogota/ui-radio • v2.4.0
                 </span>
               </div>
 
               <div className="flex flex-col gap-2">
-                <h1 className="font-heading text-2xl sm:text-3xl lg:text-4xl text-on-surface font-extrabold tracking-tight leading-tight">
+                <h1 className="font-heading text-2xl sm:text-3xl lg:text-4xl text-on-surface font-extrabold tracking-tight leading-tight dark:text-gray-50">
                   Botón de radio (radio button)
                 </h1>
-                <p className="font-body text-sm sm:text-base text-on-surface-variant leading-relaxed max-w-3xl">
+                <p className="font-body text-sm sm:text-base text-on-surface-variant leading-relaxed max-w-3xl dark:text-gray-400">
                   Son elementos de formulario que permiten al usuario seleccionar una única opción
                   dentro de una lista de alternativas mutuamente excluyentes. Diseñados para
                   decisiones críticas donde todas las opciones deben estar visibles simultáneamente.
@@ -93,21 +93,21 @@ export default function RadioButtonComponentPage() {
               </div>
 
               {/* Ficha Rápida de Propiedades */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-surface-container-high font-body text-xs mt-2">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-surface-container-high font-body text-xs mt-2 dark:border-gray-800">
                 <div>
-                  <span className="text-on-surface-variant block font-medium">Área Táctil:</span>
-                  <strong className="text-on-surface font-semibold">≥ 44×44 px (WCAG 2.5.8)</strong>
+                  <span className="text-on-surface-variant block font-medium dark:text-gray-400">Área Táctil:</span>
+                  <strong className="text-on-surface font-semibold dark:text-gray-50">≥ 44×44 px (WCAG 2.5.8)</strong>
                 </div>
                 <div>
-                  <span className="text-on-surface-variant block font-medium">Rol ARIA:</span>
-                  <strong className="text-on-surface font-semibold">radiogroup / radio</strong>
+                  <span className="text-on-surface-variant block font-medium dark:text-gray-400">Rol ARIA:</span>
+                  <strong className="text-on-surface font-semibold dark:text-gray-50">radiogroup / radio</strong>
                 </div>
                 <div>
-                  <span className="text-on-surface-variant block font-medium">Navegación:</span>
-                  <strong className="text-primary font-semibold">Flechas Arriba/Abajo/Lados</strong>
+                  <span className="text-on-surface-variant block font-medium dark:text-gray-400">Navegación:</span>
+                  <strong className="text-primary font-semibold dark:text-[#F43F5E]">Flechas Arriba/Abajo/Lados</strong>
                 </div>
                 <div>
-                  <span className="text-on-surface-variant block font-medium">Foco Visible:</span>
+                  <span className="text-on-surface-variant block font-medium dark:text-gray-400">Foco Visible:</span>
                   <strong className="text-tertiary font-semibold">#0049AE (2px ring)</strong>
                 </div>
               </div>

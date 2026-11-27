@@ -221,7 +221,7 @@ export const OnceOnlyForm: React.FC<OnceOnlyFormProps> = ({
 
   return (
     <div
-      className={`bg-surface rounded-card border border-gray-200 p-6 sm:p-8 shadow-sm ${className}`}
+      className={`bg-surface rounded-card border border-gray-200 p-6 sm:p-8 shadow-sm dark:border-gray-800 dark:bg-[#0B0F17] ${className}`}
     >
       {/* Banner Explicativo del Principio Once-Only */}
       <div className="mb-6 rounded-card border border-tertiary/20 bg-tertiary/5 p-4 sm:p-5">
@@ -234,12 +234,12 @@ export const OnceOnlyForm: React.FC<OnceOnlyFormProps> = ({
               <h2 className="font-heading font-bold text-sm sm:text-base text-tertiary">
                 Principio Once-Only (Una Sola Vez) Activo
               </h2>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
                 <ShieldCheck className="w-3 h-3 text-emerald-600" aria-hidden="true" />
                 Interoperabilidad Alcaldía de Bogotá
               </span>
             </div>
-            <p className="text-xs sm:text-sm text-text-muted mt-1 leading-relaxed">
+            <p className="text-xs sm:text-sm text-text-muted mt-1 leading-relaxed dark:text-gray-400">
               Tus datos de identidad fueron precargados automáticamente desde la{" "}
               <strong>Base de Datos Maestra del Distrito</strong> ({userData.entidadOrigen}). No
               necesitas adjuntar fotocopias de tu documento ni digitar información que la Alcaldía
@@ -256,8 +256,8 @@ export const OnceOnlyForm: React.FC<OnceOnlyFormProps> = ({
       >
         {/* SECCIÓN 1: DATOS MAESTROS PRECARGADOS (READONLY CON CANDADO) */}
         <fieldset className="mb-8">
-          <legend className="flex items-center gap-2 font-heading font-bold text-base text-text-main pb-2 border-b border-gray-200 w-full mb-4">
-            <Lock className="w-4 h-4 text-gray-500" aria-hidden="true" />
+          <legend className="flex items-center gap-2 font-heading font-bold text-base text-text-main pb-2 border-b border-gray-200 w-full mb-4 dark:text-gray-50 dark:border-gray-800">
+            <Lock className="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" />
             1. Datos de Identidad Validados (Solo Lectura)
           </legend>
 
@@ -266,10 +266,10 @@ export const OnceOnlyForm: React.FC<OnceOnlyFormProps> = ({
             <div>
               <label
                 htmlFor="field-nombres"
-                className="flex items-center justify-between text-xs font-semibold text-text-main mb-1.5"
+                className="flex items-center justify-between text-xs font-semibold text-text-main mb-1.5 dark:text-gray-50"
               >
                 <span>Nombres y Apellidos</span>
-                <span className="inline-flex items-center gap-1 text-[11px] text-gray-500 font-normal">
+                <span className="inline-flex items-center gap-1 text-[11px] text-gray-500 font-normal dark:text-gray-400">
                   <Lock className="w-3 h-3 text-gray-400" aria-hidden="true" />
                   Bloqueado por seguridad
                 </span>
@@ -282,13 +282,13 @@ export const OnceOnlyForm: React.FC<OnceOnlyFormProps> = ({
                   tabIndex={-1}
                   value={`${userData.nombres} ${userData.apellidos}`}
                   aria-describedby="nombres-help"
-                  className="w-full px-3.5 py-2.5 bg-gray-100 border border-gray-300 rounded-btn text-sm font-medium text-gray-700 cursor-not-allowed select-none focus:outline-none"
+                  className="w-full px-3.5 py-2.5 bg-gray-100 border border-gray-300 rounded-btn text-sm font-medium text-gray-700 cursor-not-allowed select-none focus:outline-none dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300"
                 />
                 <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
                   <Lock className="w-4 h-4 text-gray-400" aria-hidden="true" />
                 </div>
               </div>
-              <p id="nombres-help" className="text-[11px] text-gray-500 mt-1">
+              <p id="nombres-help" className="text-[11px] text-gray-500 mt-1 dark:text-gray-400">
                 Verificado mediante Registraduría Nacional / Carpeta de la Ciudadanía.
               </p>
             </div>
@@ -297,10 +297,10 @@ export const OnceOnlyForm: React.FC<OnceOnlyFormProps> = ({
             <div>
               <label
                 htmlFor="field-cedula"
-                className="flex items-center justify-between text-xs font-semibold text-text-main mb-1.5"
+                className="flex items-center justify-between text-xs font-semibold text-text-main mb-1.5 dark:text-gray-50"
               >
                 <span>Documento de Identidad</span>
-                <span className="inline-flex items-center gap-1 text-[11px] text-gray-500 font-normal">
+                <span className="inline-flex items-center gap-1 text-[11px] text-gray-500 font-normal dark:text-gray-400">
                   <Lock className="w-3 h-3 text-gray-400" aria-hidden="true" />
                   Bloqueado por seguridad
                 </span>
@@ -313,13 +313,13 @@ export const OnceOnlyForm: React.FC<OnceOnlyFormProps> = ({
                   tabIndex={-1}
                   value={`${userData.tipoDocumento} - ${userData.numeroDocumento}`}
                   aria-describedby="cedula-help"
-                  className="w-full px-3.5 py-2.5 bg-gray-100 border border-gray-300 rounded-btn text-sm font-medium text-gray-700 cursor-not-allowed select-none focus:outline-none"
+                  className="w-full px-3.5 py-2.5 bg-gray-100 border border-gray-300 rounded-btn text-sm font-medium text-gray-700 cursor-not-allowed select-none focus:outline-none dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300"
                 />
                 <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
                   <Lock className="w-4 h-4 text-gray-400" aria-hidden="true" />
                 </div>
               </div>
-              <p id="cedula-help" className="text-[11px] text-gray-500 mt-1">
+              <p id="cedula-help" className="text-[11px] text-gray-500 mt-1 dark:text-gray-400">
                 Estado de cédula: <strong>Vigente y habilitada</strong> para trámites en el
                 Distrito.
               </p>
@@ -329,7 +329,7 @@ export const OnceOnlyForm: React.FC<OnceOnlyFormProps> = ({
 
         {/* SECCIÓN 2: DATOS DEL TRÁMITE (EDITABLES CON VALIDACIÓN EN #CC0E35) */}
         <fieldset className="mb-8">
-          <legend className="flex items-center gap-2 font-heading font-bold text-base text-text-main pb-2 border-b border-gray-200 w-full mb-4">
+          <legend className="flex items-center gap-2 font-heading font-bold text-base text-text-main pb-2 border-b border-gray-200 w-full mb-4 dark:text-gray-50 dark:border-gray-800">
             <Info className="w-4 h-4 text-tertiary" aria-hidden="true" />
             2. Información de Contacto y Predio para el Trámite
           </legend>
@@ -339,9 +339,9 @@ export const OnceOnlyForm: React.FC<OnceOnlyFormProps> = ({
             <div>
               <label
                 htmlFor="field-tipoSolicitud"
-                className="block text-xs font-semibold text-text-main mb-1.5"
+                className="block text-xs font-semibold text-text-main mb-1.5 dark:text-gray-50"
               >
-                Tipo de Trámite a Realizar <span className="text-primary">*</span>
+                Tipo de Trámite a Realizar <span className="text-primary dark:text-[#F43F5E]">*</span>
               </label>
               <select
                 id="field-tipoSolicitud"
@@ -351,9 +351,9 @@ export const OnceOnlyForm: React.FC<OnceOnlyFormProps> = ({
                 onBlur={handleBlur}
                 aria-invalid={!!errors.tipoSolicitud}
                 aria-describedby={errors.tipoSolicitud ? "error-tipoSolicitud" : undefined}
-                className={`w-full px-3.5 py-2.5 bg-white border rounded-btn text-sm text-text-main transition-colors focus:outline-none focus:ring-2 ${errors.tipoSolicitud
+                className={`w-full px-3.5 py-2.5 bg-white border rounded-btn text-sm text-text-main transition-colors focus:outline-none focus:ring-2 dark:bg-[#111827] dark:text-gray-50 ${errors.tipoSolicitud
                     ? "border-primary focus:ring-primary/20"
-                    : "border-gray-300 focus:border-tertiary focus:ring-tertiary/20"
+                    : "border-gray-300 focus:border-tertiary focus:ring-tertiary/20 dark:border-gray-700"
                   }`}
               >
                 <option value="Certificado de Residencia Distrital">
@@ -373,7 +373,7 @@ export const OnceOnlyForm: React.FC<OnceOnlyFormProps> = ({
                 <p
                   id="error-tipoSolicitud"
                   role="alert"
-                  className="flex items-center gap-1.5 text-xs text-primary font-medium mt-1.5"
+                  className="flex items-center gap-1.5 text-xs text-primary font-medium mt-1.5 dark:text-[#F43F5E]"
                 >
                   <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   {errors.tipoSolicitud}
@@ -387,9 +387,9 @@ export const OnceOnlyForm: React.FC<OnceOnlyFormProps> = ({
               <div>
                 <label
                   htmlFor="field-email"
-                  className="block text-xs font-semibold text-text-main mb-1.5"
+                  className="block text-xs font-semibold text-text-main mb-1.5 dark:text-gray-50"
                 >
-                  Correo Electrónico de Notificación <span className="text-primary">*</span>
+                  Correo Electrónico de Notificación <span className="text-primary dark:text-[#F43F5E]">*</span>
                 </label>
                 <input
                   id="field-email"
@@ -401,22 +401,22 @@ export const OnceOnlyForm: React.FC<OnceOnlyFormProps> = ({
                   onBlur={handleBlur}
                   aria-invalid={!!errors.email}
                   aria-describedby={errors.email ? "error-email" : "email-desc"}
-                  className={`w-full px-3.5 py-2.5 bg-white border rounded-btn text-sm text-text-main transition-colors focus:outline-none focus:ring-2 ${errors.email
+                  className={`w-full px-3.5 py-2.5 bg-white border rounded-btn text-sm text-text-main transition-colors focus:outline-none focus:ring-2 dark:bg-[#111827] dark:text-gray-50 ${errors.email
                       ? "border-primary focus:ring-primary/20"
-                      : "border-gray-300 focus:border-tertiary focus:ring-tertiary/20"
+                      : "border-gray-300 focus:border-tertiary focus:ring-tertiary/20 dark:border-gray-700"
                     }`}
                 />
                 {errors.email ? (
                   <p
                     id="error-email"
                     role="alert"
-                    className="flex items-center gap-1.5 text-xs text-primary font-medium mt-1.5"
+                    className="flex items-center gap-1.5 text-xs text-primary font-medium mt-1.5 dark:text-[#F43F5E]"
                   >
                     <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     {errors.email}
                   </p>
                 ) : (
-                  <p id="email-desc" className="text-[11px] text-gray-500 mt-1">
+                  <p id="email-desc" className="text-[11px] text-gray-500 mt-1 dark:text-gray-400">
                     Aquí recibirás la constancia oficial y copia del radicado.
                   </p>
                 )}
@@ -426,9 +426,9 @@ export const OnceOnlyForm: React.FC<OnceOnlyFormProps> = ({
               <div>
                 <label
                   htmlFor="field-telefono"
-                  className="block text-xs font-semibold text-text-main mb-1.5"
+                  className="block text-xs font-semibold text-text-main mb-1.5 dark:text-gray-50"
                 >
-                  Teléfono Celular de Contacto <span className="text-primary">*</span>
+                  Teléfono Celular de Contacto <span className="text-primary dark:text-[#F43F5E]">*</span>
                 </label>
                 <input
                   id="field-telefono"
@@ -441,22 +441,22 @@ export const OnceOnlyForm: React.FC<OnceOnlyFormProps> = ({
                   onBlur={handleBlur}
                   aria-invalid={!!errors.telefono}
                   aria-describedby={errors.telefono ? "error-telefono" : "telefono-desc"}
-                  className={`w-full px-3.5 py-2.5 bg-white border rounded-btn text-sm text-text-main transition-colors focus:outline-none focus:ring-2 ${errors.telefono
+                  className={`w-full px-3.5 py-2.5 bg-white border rounded-btn text-sm text-text-main transition-colors focus:outline-none focus:ring-2 dark:bg-[#111827] dark:text-gray-50 ${errors.telefono
                       ? "border-primary focus:ring-primary/20"
-                      : "border-gray-300 focus:border-tertiary focus:ring-tertiary/20"
+                      : "border-gray-300 focus:border-tertiary focus:ring-tertiary/20 dark:border-gray-700"
                     }`}
                 />
                 {errors.telefono ? (
                   <p
                     id="error-telefono"
                     role="alert"
-                    className="flex items-center gap-1.5 text-xs text-primary font-medium mt-1.5"
+                    className="flex items-center gap-1.5 text-xs text-primary font-medium mt-1.5 dark:text-[#F43F5E]"
                   >
                     <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     {errors.telefono}
                   </p>
                 ) : (
-                  <p id="telefono-desc" className="text-[11px] text-gray-500 mt-1">
+                  <p id="telefono-desc" className="text-[11px] text-gray-500 mt-1 dark:text-gray-400">
                     10 dígitos para notificaciones SMS de estado.
                   </p>
                 )}
@@ -469,9 +469,9 @@ export const OnceOnlyForm: React.FC<OnceOnlyFormProps> = ({
               <div>
                 <label
                   htmlFor="field-localidad"
-                  className="block text-xs font-semibold text-text-main mb-1.5"
+                  className="block text-xs font-semibold text-text-main mb-1.5 dark:text-gray-50"
                 >
-                  Localidad de Bogotá D.C. <span className="text-primary">*</span>
+                  Localidad de Bogotá D.C. <span className="text-primary dark:text-[#F43F5E]">*</span>
                 </label>
                 <select
                   id="field-localidad"
@@ -481,9 +481,9 @@ export const OnceOnlyForm: React.FC<OnceOnlyFormProps> = ({
                   onBlur={handleBlur}
                   aria-invalid={!!errors.localidad}
                   aria-describedby={errors.localidad ? "error-localidad" : undefined}
-                  className={`w-full px-3.5 py-2.5 bg-white border rounded-btn text-sm text-text-main transition-colors focus:outline-none focus:ring-2 ${errors.localidad
+                  className={`w-full px-3.5 py-2.5 bg-white border rounded-btn text-sm text-text-main transition-colors focus:outline-none focus:ring-2 dark:bg-[#111827] dark:text-gray-50 ${errors.localidad
                       ? "border-primary focus:ring-primary/20"
-                      : "border-gray-300 focus:border-tertiary focus:ring-tertiary/20"
+                      : "border-gray-300 focus:border-tertiary focus:ring-tertiary/20 dark:border-gray-700"
                     }`}
                 >
                   <option value="">-- Selecciona una localidad --</option>
@@ -497,7 +497,7 @@ export const OnceOnlyForm: React.FC<OnceOnlyFormProps> = ({
                   <p
                     id="error-localidad"
                     role="alert"
-                    className="flex items-center gap-1.5 text-xs text-primary font-medium mt-1.5"
+                    className="flex items-center gap-1.5 text-xs text-primary font-medium mt-1.5 dark:text-[#F43F5E]"
                   >
                     <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     {errors.localidad}
@@ -509,9 +509,9 @@ export const OnceOnlyForm: React.FC<OnceOnlyFormProps> = ({
               <div>
                 <label
                   htmlFor="field-direccionPredio"
-                  className="block text-xs font-semibold text-text-main mb-1.5"
+                  className="block text-xs font-semibold text-text-main mb-1.5 dark:text-gray-50"
                 >
-                  Dirección de Residencia o Predio <span className="text-primary">*</span>
+                  Dirección de Residencia o Predio <span className="text-primary dark:text-[#F43F5E]">*</span>
                 </label>
                 <input
                   id="field-direccionPredio"
@@ -523,16 +523,16 @@ export const OnceOnlyForm: React.FC<OnceOnlyFormProps> = ({
                   onBlur={handleBlur}
                   aria-invalid={!!errors.direccionPredio}
                   aria-describedby={errors.direccionPredio ? "error-direccionPredio" : undefined}
-                  className={`w-full px-3.5 py-2.5 bg-white border rounded-btn text-sm text-text-main transition-colors focus:outline-none focus:ring-2 ${errors.direccionPredio
+                  className={`w-full px-3.5 py-2.5 bg-white border rounded-btn text-sm text-text-main transition-colors focus:outline-none focus:ring-2 dark:bg-[#111827] dark:text-gray-50 ${errors.direccionPredio
                       ? "border-primary focus:ring-primary/20"
-                      : "border-gray-300 focus:border-tertiary focus:ring-tertiary/20"
+                      : "border-gray-300 focus:border-tertiary focus:ring-tertiary/20 dark:border-gray-700"
                     }`}
                 />
                 {errors.direccionPredio && (
                   <p
                     id="error-direccionPredio"
                     role="alert"
-                    className="flex items-center gap-1.5 text-xs text-primary font-medium mt-1.5"
+                    className="flex items-center gap-1.5 text-xs text-primary font-medium mt-1.5 dark:text-[#F43F5E]"
                   >
                     <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     {errors.direccionPredio}
@@ -553,9 +553,9 @@ export const OnceOnlyForm: React.FC<OnceOnlyFormProps> = ({
                   onBlur={handleBlur}
                   aria-invalid={!!errors.aceptaTerminos}
                   aria-describedby={errors.aceptaTerminos ? "error-aceptaTerminos" : undefined}
-                  className="mt-1 w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary/20 focus:ring-2"
+                  className="mt-1 w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary/20 focus:ring-2 dark:border-gray-700 dark:text-[#F43F5E]"
                 />
-                <span className="text-xs sm:text-sm text-text-main leading-relaxed">
+                <span className="text-xs sm:text-sm text-text-main leading-relaxed dark:text-gray-50">
                   Declaro bajo la gravedad de juramento que la información suministrada es verídica
                   y autorizo el tratamiento de mis datos personales a la{" "}
                   <strong>Alcaldía de Bogotá</strong> conforme a la
@@ -566,7 +566,7 @@ export const OnceOnlyForm: React.FC<OnceOnlyFormProps> = ({
                 <p
                   id="error-aceptaTerminos"
                   role="alert"
-                  className="flex items-center gap-1.5 text-xs text-primary font-medium mt-1.5 pl-7"
+                  className="flex items-center gap-1.5 text-xs text-primary font-medium mt-1.5 pl-7 dark:text-[#F43F5E]"
                 >
                   <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   {errors.aceptaTerminos}
@@ -578,11 +578,11 @@ export const OnceOnlyForm: React.FC<OnceOnlyFormProps> = ({
 
         {/* Mensaje de Confirmación sin alert() si fue enviado */}
         {isSubmittedSuccess && (
-          <output className="block mb-6 p-4 rounded-btn bg-emerald-50 border border-emerald-300 text-emerald-900 flex items-start gap-3">
+          <output className="block mb-6 p-4 rounded-btn bg-emerald-50 border border-emerald-300 text-emerald-900 flex items-start gap-3 dark:bg-emerald-950/35">
             <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
             <div>
               <p className="font-heading font-bold text-sm">¡Información validada con éxito!</p>
-              <p className="text-xs text-emerald-800 mt-0.5">
+              <p className="text-xs text-emerald-800 mt-0.5 dark:text-emerald-300">
                 Los datos fueron consolidados con interoperabilidad Once-Only. Procediendo al
                 siguiente paso.
               </p>
@@ -591,7 +591,7 @@ export const OnceOnlyForm: React.FC<OnceOnlyFormProps> = ({
         )}
 
         {/* Botones de Acción Accesibles (Mínimo 44x44px) */}
-        <div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-3 pt-4 border-t border-gray-200">
+        <div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-3 pt-4 border-t border-gray-200 dark:border-gray-800">
           {onBack ? (
             <ButtonBogota
               type="button"

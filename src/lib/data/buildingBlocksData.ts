@@ -203,13 +203,13 @@ export const BUILDING_BLOCKS_CATALOG: Record<string, BuildingBlockDetail> = {
           description: "Pago Impuesto Predial Unificado - Predio CH-84920-A",
           referenceId: "PREDIAL-2026-BOG-89102",
           departmentOrEntity: "Alcaldía de Bogotá",
-          redirectUrl: "https://api.alcaldiabogota.co/v1/tramites/confirmacion",
+          redirectUrl: "https://api.alcaldiabogota.gov.co/v1/tramites/confirmacion",
         },
       },
       {
         id: "tramite-distrital",
         label: "Tasa de Trámite Distrital (Alcaldía de Bogotá)",
-        description: "Tarifa administrativa para expedición de certificado con firma electrónica.",
+        description: "Tarifa administrativa para expedición de certificado oficial en línea.",
         payload: {
           amount: 28500,
           taxpayerDocument: "1018456789",
@@ -217,7 +217,7 @@ export const BUILDING_BLOCKS_CATALOG: Record<string, BuildingBlockDetail> = {
           description: "Expedición Certificado Especial de Uso y Residencia",
           referenceId: "BOG-CERT-2026-48201",
           departmentOrEntity: "Alcaldía de Bogotá",
-          redirectUrl: "https://api.alcaldiabogota.co/v1/tramites/confirmacion",
+          redirectUrl: "https://api.alcaldiabogota.gov.co/v1/tramites/confirmacion",
         },
       },
       {

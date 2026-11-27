@@ -39,7 +39,7 @@ export const ButtonPlayground: React.FC = () => {
 // Botón Primario: Default Amarillo (#FAB62D), Hover Rojo (#CC0E35), Anillo de Foco (#CC0E35)
 <button
   type="button"
-  className="bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white rounded-full font-semibold px-8 py-3 text-[16px] min-h-[44px] inline-flex items-center justify-center font-body transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 active:scale-[0.98]"
+  className="bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white rounded-full font-semibold px-8 py-3 text-[16px] min-h-[44px] inline-flex items-center justify-center font-body transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 active:scale-[0.98] dark:text-gray-50"
 >
   Botón Primario
 </button>
@@ -47,7 +47,7 @@ export const ButtonPlayground: React.FC = () => {
 // Botón Secundario: Fondo Transparente, Texto Rojo (#CC0E35), Sin Borde, Hover Rosado (#FAE7EB)
 <button
   type="button"
-  className="bg-transparent text-[#CC0E35] hover:bg-[#FAE7EB] hover:text-[#A80B2B] rounded-full font-semibold px-8 py-3 text-[16px] min-h-[44px] inline-flex items-center justify-center font-body transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 active:scale-[0.98]"
+  className="bg-transparent text-[#CC0E35] hover:bg-[#FAE7EB] hover:text-[#A80B2B] rounded-full font-semibold px-8 py-3 text-[16px] min-h-[44px] inline-flex items-center justify-center font-body transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 active:scale-[0.98] dark:text-[#F43F5E]"
 >
   Botón Secundario
 </button>
@@ -55,7 +55,7 @@ export const ButtonPlayground: React.FC = () => {
 // Botón Terciario (Ghost / Retorno)
 <button
   type="button"
-  className="bg-transparent text-on-surface-variant hover:bg-surface-container hover:text-on-surface rounded-full font-semibold px-6 py-3 min-h-[44px] inline-flex items-center justify-center font-body text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 active:scale-[0.98]"
+  className="bg-transparent text-on-surface-variant hover:bg-surface-container hover:text-on-surface rounded-full font-semibold px-6 py-3 min-h-[44px] inline-flex items-center justify-center font-body text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 active:scale-[0.98] dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-50"
 >
   Cancelar / Volver
 </button>
@@ -82,7 +82,7 @@ export const ButtonPlayground: React.FC = () => {
 // Tamaño Chico (py-1.5 px-4 text-sm)
 <button
   type="button"
-  className="bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white rounded-full font-semibold py-1.5 px-4 text-sm min-h-[36px] inline-flex items-center justify-center font-body transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2"
+  className="bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white rounded-full font-semibold py-1.5 px-4 text-sm min-h-[36px] inline-flex items-center justify-center font-body transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 dark:text-gray-50"
 >
   Chico
 </button>
@@ -90,7 +90,7 @@ export const ButtonPlayground: React.FC = () => {
 // Tamaño Mediano - Estándar (py-2.5 px-6 text-base)
 <button
   type="button"
-  className="bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white rounded-full font-semibold py-2.5 px-6 text-base min-h-[44px] inline-flex items-center justify-center font-body transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2"
+  className="bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white rounded-full font-semibold py-2.5 px-6 text-base min-h-[44px] inline-flex items-center justify-center font-body transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 dark:text-gray-50"
 >
   Mediano (Base)
 </button>
@@ -98,7 +98,7 @@ export const ButtonPlayground: React.FC = () => {
 // Tamaño Grande (py-3.5 px-8 text-lg)
 <button
   type="button"
-  className="bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white rounded-full font-semibold py-3.5 px-8 text-lg min-h-[52px] inline-flex items-center justify-center font-body transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2"
+  className="bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white rounded-full font-semibold py-3.5 px-8 text-lg min-h-[52px] inline-flex items-center justify-center font-body transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 dark:text-gray-50"
 >
   Grande
 </button>`;
@@ -108,7 +108,7 @@ export const ButtonPlayground: React.FC = () => {
 <div className="w-full max-w-md">
   <button
     type="button"
-    className="w-full bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white rounded-full font-semibold px-8 py-3.5 text-[16px] min-h-[48px] inline-flex items-center justify-center font-body transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 active:scale-[0.99]"
+    className="w-full bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white rounded-full font-semibold px-8 py-3.5 text-[16px] min-h-[48px] inline-flex items-center justify-center font-body transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 active:scale-[0.99] dark:text-gray-50"
   >
     <span>Continuar al Pago del Trámite</span>
   </button>
@@ -120,7 +120,7 @@ export const ButtonPlayground: React.FC = () => {
 // Con Ícono a la Izquierda
 <button
   type="button"
-  className="bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white rounded-full font-semibold px-8 py-3 min-h-[44px] inline-flex items-center justify-center gap-2 font-body text-[16px] transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2"
+  className="bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white rounded-full font-semibold px-8 py-3 min-h-[44px] inline-flex items-center justify-center gap-2 font-body text-[16px] transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 dark:text-gray-50"
 >
   <span className="material-symbols-outlined text-[20px]">download</span>
   <span>Descargar Certificado</span>
@@ -129,7 +129,7 @@ export const ButtonPlayground: React.FC = () => {
 // Con Ícono a la Derecha
 <button
   type="button"
-  className="bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white rounded-full font-semibold px-8 py-3 min-h-[44px] inline-flex items-center justify-center gap-2 font-body text-[16px] transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2"
+  className="bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white rounded-full font-semibold px-8 py-3 min-h-[44px] inline-flex items-center justify-center gap-2 font-body text-[16px] transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 dark:text-gray-50"
 >
   <span>Continuar al Paso 2</span>
   <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
@@ -139,7 +139,7 @@ export const ButtonPlayground: React.FC = () => {
 <button
   type="button"
   aria-label="Editar registro catastral"
-  className="w-12 h-12 rounded-full p-0 flex items-center justify-center bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2"
+  className="w-12 h-12 rounded-full p-0 flex items-center justify-center bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 dark:text-gray-50"
 >
   <span className="material-symbols-outlined text-[22px]" aria-hidden="true">edit</span>
 </button>`;
@@ -150,7 +150,7 @@ export const ButtonPlayground: React.FC = () => {
   type="button"
   disabled={isLoading}
   aria-busy={isLoading}
-  className="bg-[#FAB62D] text-[#1B1C1C] rounded-full font-semibold px-8 py-3 min-h-[44px] inline-flex items-center justify-center gap-2.5 font-body text-[16px] shadow-xs cursor-wait opacity-90 focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2"
+  className="bg-[#FAB62D] text-[#1B1C1C] rounded-full font-semibold px-8 py-3 min-h-[44px] inline-flex items-center justify-center gap-2.5 font-body text-[16px] shadow-xs cursor-wait opacity-90 focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 dark:text-gray-50"
 >
   <span className="material-symbols-outlined animate-spin text-[20px]" aria-hidden="true">
     progress_activity
@@ -169,7 +169,7 @@ export const ButtonPlayground: React.FC = () => {
   return (
     <div className="flex flex-col gap-6">
       {/* Selector de 5 Variantes y Sub-tabs (Componente vs HTML/React) */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-surface-container-high pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-surface-container-high pb-4 dark:border-gray-800">
         {/* Selector de Sección */}
         <div
           className="flex flex-wrap items-center gap-1.5"
@@ -181,8 +181,8 @@ export const ButtonPlayground: React.FC = () => {
             onClick={() => setActiveSection("types")}
             className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all min-h-[34px] ${
               activeSection === "types"
-                ? "bg-primary text-white shadow-xs font-bold"
-                : "bg-surface-container hover:bg-surface-container-high text-on-surface"
+                ? "bg-primary text-white shadow-xs font-bold dark:bg-[#E11D48]"
+                : "bg-surface-container hover:bg-surface-container-high text-on-surface dark:bg-[#111827] dark:text-gray-50"
             }`}
           >
             1. Tipos
@@ -192,8 +192,8 @@ export const ButtonPlayground: React.FC = () => {
             onClick={() => setActiveSection("sizes")}
             className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all min-h-[34px] ${
               activeSection === "sizes"
-                ? "bg-primary text-white shadow-xs font-bold"
-                : "bg-surface-container hover:bg-surface-container-high text-on-surface"
+                ? "bg-primary text-white shadow-xs font-bold dark:bg-[#E11D48]"
+                : "bg-surface-container hover:bg-surface-container-high text-on-surface dark:bg-[#111827] dark:text-gray-50"
             }`}
           >
             2. Tamaños
@@ -203,8 +203,8 @@ export const ButtonPlayground: React.FC = () => {
             onClick={() => setActiveSection("expandable")}
             className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all min-h-[34px] ${
               activeSection === "expandable"
-                ? "bg-primary text-white shadow-xs font-bold"
-                : "bg-surface-container hover:bg-surface-container-high text-on-surface"
+                ? "bg-primary text-white shadow-xs font-bold dark:bg-[#E11D48]"
+                : "bg-surface-container hover:bg-surface-container-high text-on-surface dark:bg-[#111827] dark:text-gray-50"
             }`}
           >
             3. Expandible
@@ -214,8 +214,8 @@ export const ButtonPlayground: React.FC = () => {
             onClick={() => setActiveSection("icons")}
             className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all min-h-[34px] ${
               activeSection === "icons"
-                ? "bg-primary text-white shadow-xs font-bold"
-                : "bg-surface-container hover:bg-surface-container-high text-on-surface"
+                ? "bg-primary text-white shadow-xs font-bold dark:bg-[#E11D48]"
+                : "bg-surface-container hover:bg-surface-container-high text-on-surface dark:bg-[#111827] dark:text-gray-50"
             }`}
           >
             4. Con Ícono
@@ -225,8 +225,8 @@ export const ButtonPlayground: React.FC = () => {
             onClick={() => setActiveSection("loading")}
             className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all min-h-[34px] ${
               activeSection === "loading"
-                ? "bg-primary text-white shadow-xs font-bold"
-                : "bg-surface-container hover:bg-surface-container-high text-on-surface"
+                ? "bg-primary text-white shadow-xs font-bold dark:bg-[#E11D48]"
+                : "bg-surface-container hover:bg-surface-container-high text-on-surface dark:bg-[#111827] dark:text-gray-50"
             }`}
           >
             5. Con Spinner (Cargando)
@@ -234,14 +234,14 @@ export const ButtonPlayground: React.FC = () => {
         </div>
 
         {/* Sub-tabs Visual / Código */}
-        <div className="flex items-center bg-surface-container-low p-1 rounded-full self-start">
+        <div className="flex items-center bg-surface-container-low p-1 rounded-full self-start dark:bg-[#0F1623]">
           <button
             type="button"
             onClick={() => setActiveSubTab("visual")}
             className={`px-3.5 py-1 rounded-full text-xs font-bold transition-all min-h-[32px] flex items-center gap-1.5 ${
               activeSubTab === "visual"
-                ? "bg-surface-container-lowest text-on-surface shadow-xs"
-                : "text-on-surface-variant hover:text-on-surface"
+                ? "bg-surface-container-lowest text-on-surface shadow-xs dark:bg-[#111827] dark:text-gray-50"
+                : "text-on-surface-variant hover:text-on-surface dark:text-gray-400 dark:hover:text-gray-50"
             }`}
           >
             <span className="material-symbols-outlined text-[16px]">visibility</span>
@@ -252,8 +252,8 @@ export const ButtonPlayground: React.FC = () => {
             onClick={() => setActiveSubTab("code")}
             className={`px-3.5 py-1 rounded-full text-xs font-bold transition-all min-h-[32px] flex items-center gap-1.5 ${
               activeSubTab === "code"
-                ? "bg-surface-container-lowest text-on-surface shadow-xs"
-                : "text-on-surface-variant hover:text-on-surface"
+                ? "bg-surface-container-lowest text-on-surface shadow-xs dark:bg-[#111827] dark:text-gray-50"
+                : "text-on-surface-variant hover:text-on-surface dark:text-gray-400 dark:hover:text-gray-50"
             }`}
           >
             <span className="material-symbols-outlined text-[16px]">code</span>
@@ -264,7 +264,7 @@ export const ButtonPlayground: React.FC = () => {
 
       {/* Panel 1: Renderizado Visual Interactivo */}
       {activeSubTab === "visual" && (
-        <div className="p-8 sm:p-12 rounded-[15px] bg-surface-container-lowest border border-surface-container-high shadow-xs flex flex-col items-center justify-center gap-6">
+        <div className="p-8 sm:p-12 rounded-[15px] bg-surface-container-lowest border border-surface-container-high shadow-xs flex flex-col items-center justify-center gap-6 dark:bg-[#111827] dark:border-gray-800">
           {/* SECCIÓN 1: TIPOS */}
           <div
             hidden={activeSection !== "types"}
@@ -276,7 +276,7 @@ export const ButtonPlayground: React.FC = () => {
               {/* Primario: Default Amarillo (#FAB62D), Hover Rojo (#CC0E35) */}
               <button
                 type="button"
-                className="bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white rounded-full font-semibold px-8 py-3 text-[16px] min-h-[44px] inline-flex items-center justify-center font-body transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 active:scale-[0.98]"
+                className="bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white rounded-full font-semibold px-8 py-3 text-[16px] min-h-[44px] inline-flex items-center justify-center font-body transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 active:scale-[0.98] dark:text-gray-50"
               >
                 Botón Primario
               </button>
@@ -284,7 +284,7 @@ export const ButtonPlayground: React.FC = () => {
               {/* Secundario: Transparente, Texto Rojo, Sin Borde, Hover Rosado */}
               <button
                 type="button"
-                className="bg-transparent text-[#CC0E35] hover:bg-[#FAE7EB] hover:text-[#A80B2B] rounded-full font-semibold px-8 py-3 text-[16px] min-h-[44px] inline-flex items-center justify-center font-body transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 active:scale-[0.98]"
+                className="bg-transparent text-[#CC0E35] hover:bg-[#FAE7EB] hover:text-[#A80B2B] rounded-full font-semibold px-8 py-3 text-[16px] min-h-[44px] inline-flex items-center justify-center font-body transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 active:scale-[0.98] dark:text-[#F43F5E]"
               >
                 Botón Secundario
               </button>
@@ -292,7 +292,7 @@ export const ButtonPlayground: React.FC = () => {
               {/* Terciario / Ghost */}
               <button
                 type="button"
-                className="bg-transparent text-on-surface-variant hover:bg-surface-container hover:text-on-surface rounded-full font-semibold px-6 py-3 min-h-[44px] inline-flex items-center justify-center font-body text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 active:scale-[0.98]"
+                className="bg-transparent text-on-surface-variant hover:bg-surface-container hover:text-on-surface rounded-full font-semibold px-6 py-3 min-h-[44px] inline-flex items-center justify-center font-body text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 active:scale-[0.98] dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-50"
               >
                 Cancelar / Volver
               </button>
@@ -316,7 +316,7 @@ export const ButtonPlayground: React.FC = () => {
               </button>
             </div>
 
-            <span className="text-xs text-on-surface-variant font-body text-center max-w-lg">
+            <span className="text-xs text-on-surface-variant font-body text-center max-w-lg dark:text-gray-400">
               Los botones del Kit UI Bogotá emplean forma estricta de píldora (
               <code>rounded-full</code>). El botón primario transiciona elegantemente de{" "}
               <strong>Amarillo (#FAB62D)</strong> en estado base a <strong>Rojo (#CC0E35)</strong>{" "}
@@ -335,7 +335,7 @@ export const ButtonPlayground: React.FC = () => {
               {/* Chico */}
               <button
                 type="button"
-                className="bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white rounded-full font-semibold py-1.5 px-4 text-sm min-h-[36px] inline-flex items-center justify-center font-body transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2"
+                className="bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white rounded-full font-semibold py-1.5 px-4 text-sm min-h-[36px] inline-flex items-center justify-center font-body transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 dark:text-gray-50"
               >
                 Chico (py-1.5 px-4)
               </button>
@@ -343,7 +343,7 @@ export const ButtonPlayground: React.FC = () => {
               {/* Mediano */}
               <button
                 type="button"
-                className="bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white rounded-full font-semibold py-2.5 px-6 text-base min-h-[44px] inline-flex items-center justify-center font-body transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2"
+                className="bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white rounded-full font-semibold py-2.5 px-6 text-base min-h-[44px] inline-flex items-center justify-center font-body transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 dark:text-gray-50"
               >
                 Mediano (py-2.5 px-6)
               </button>
@@ -351,31 +351,31 @@ export const ButtonPlayground: React.FC = () => {
               {/* Grande */}
               <button
                 type="button"
-                className="bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white rounded-full font-semibold py-3.5 px-8 text-lg min-h-[52px] inline-flex items-center justify-center font-body transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2"
+                className="bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white rounded-full font-semibold py-3.5 px-8 text-lg min-h-[52px] inline-flex items-center justify-center font-body transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 dark:text-gray-50"
               >
                 Grande (py-3.5 px-8)
               </button>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-4 pt-4 border-t border-surface-container-high w-full max-w-lg">
+            <div className="flex flex-wrap items-center justify-center gap-4 pt-4 border-t border-surface-container-high w-full max-w-lg dark:border-gray-800">
               {/* Secundario Chico */}
               <button
                 type="button"
-                className="bg-transparent text-[#CC0E35] hover:bg-[#FAE7EB] rounded-full font-semibold py-1.5 px-4 text-sm min-h-[36px] inline-flex items-center justify-center font-body transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2"
+                className="bg-transparent text-[#CC0E35] hover:bg-[#FAE7EB] rounded-full font-semibold py-1.5 px-4 text-sm min-h-[36px] inline-flex items-center justify-center font-body transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 dark:text-[#F43F5E]"
               >
                 Secundario Chico
               </button>
               {/* Secundario Mediano */}
               <button
                 type="button"
-                className="bg-transparent text-[#CC0E35] hover:bg-[#FAE7EB] rounded-full font-semibold py-2.5 px-6 text-base min-h-[44px] inline-flex items-center justify-center font-body transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2"
+                className="bg-transparent text-[#CC0E35] hover:bg-[#FAE7EB] rounded-full font-semibold py-2.5 px-6 text-base min-h-[44px] inline-flex items-center justify-center font-body transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 dark:text-[#F43F5E]"
               >
                 Secundario Mediano
               </button>
               {/* Secundario Grande */}
               <button
                 type="button"
-                className="bg-transparent text-[#CC0E35] hover:bg-[#FAE7EB] rounded-full font-semibold py-3.5 px-8 text-lg min-h-[52px] inline-flex items-center justify-center font-body transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2"
+                className="bg-transparent text-[#CC0E35] hover:bg-[#FAE7EB] rounded-full font-semibold py-3.5 px-8 text-lg min-h-[52px] inline-flex items-center justify-center font-body transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 dark:text-[#F43F5E]"
               >
                 Secundario Grande
               </button>
@@ -394,7 +394,7 @@ export const ButtonPlayground: React.FC = () => {
             <div className="w-full flex flex-col gap-3">
               <button
                 type="button"
-                className="w-full bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white rounded-full font-semibold px-8 py-3.5 text-[16px] min-h-[48px] inline-flex items-center justify-center gap-2 font-body transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 active:scale-[0.99]"
+                className="w-full bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white rounded-full font-semibold px-8 py-3.5 text-[16px] min-h-[48px] inline-flex items-center justify-center gap-2 font-body transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 active:scale-[0.99] dark:text-gray-50"
               >
                 <span>Continuar al Pago del Trámite (100% Ancho)</span>
                 <ArrowRight className="w-4 h-4" />
@@ -402,13 +402,13 @@ export const ButtonPlayground: React.FC = () => {
 
               <button
                 type="button"
-                className="w-full bg-transparent text-[#CC0E35] hover:bg-[#FAE7EB] hover:text-[#A80B2B] rounded-full font-semibold px-8 py-3 text-[16px] min-h-[44px] inline-flex items-center justify-center font-body transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2"
+                className="w-full bg-transparent text-[#CC0E35] hover:bg-[#FAE7EB] hover:text-[#A80B2B] rounded-full font-semibold px-8 py-3 text-[16px] min-h-[44px] inline-flex items-center justify-center font-body transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 dark:text-[#F43F5E]"
               >
                 <span>Guardar Borrador y Salir</span>
               </button>
             </div>
 
-            <span className="text-xs text-on-surface-variant font-body text-center">
+            <span className="text-xs text-on-surface-variant font-body text-center dark:text-gray-400">
               La variante expandible ocupa el 100% del contenedor padre (<code>w-full</code>). Ideal
               para formularios móviles y diálogos modales.
             </span>
@@ -425,7 +425,7 @@ export const ButtonPlayground: React.FC = () => {
               {/* Ícono Izquierda */}
               <button
                 type="button"
-                className="bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white rounded-full font-semibold px-8 py-3 min-h-[44px] inline-flex items-center justify-center gap-2 font-body text-[16px] transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2"
+                className="bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white rounded-full font-semibold px-8 py-3 min-h-[44px] inline-flex items-center justify-center gap-2 font-body text-[16px] transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 dark:text-gray-50"
               >
                 <Download className="w-4 h-4" />
                 <span>Descargar Certificado</span>
@@ -434,7 +434,7 @@ export const ButtonPlayground: React.FC = () => {
               {/* Ícono Derecha */}
               <button
                 type="button"
-                className="bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white rounded-full font-semibold px-8 py-3 min-h-[44px] inline-flex items-center justify-center gap-2 font-body text-[16px] transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2"
+                className="bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white rounded-full font-semibold px-8 py-3 min-h-[44px] inline-flex items-center justify-center gap-2 font-body text-[16px] transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 dark:text-gray-50"
               >
                 <span>Continuar al Paso 2</span>
                 <ArrowRight className="w-4 h-4" />
@@ -444,7 +444,7 @@ export const ButtonPlayground: React.FC = () => {
               <button
                 type="button"
                 aria-label="Editar registro catastral de predio"
-                className="w-12 h-12 rounded-full p-0 flex items-center justify-center bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2"
+                className="w-12 h-12 rounded-full p-0 flex items-center justify-center bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 dark:text-gray-50"
                 title="Editar registro catastral"
               >
                 <Edit2 className="w-5 h-5" aria-hidden="true" />
@@ -454,14 +454,14 @@ export const ButtonPlayground: React.FC = () => {
               <button
                 type="button"
                 aria-label="Eliminar documento adjunto"
-                className="w-12 h-12 rounded-full p-0 flex items-center justify-center bg-transparent text-[#CC0E35] hover:bg-[#FAE7EB] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2"
+                className="w-12 h-12 rounded-full p-0 flex items-center justify-center bg-transparent text-[#CC0E35] hover:bg-[#FAE7EB] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 dark:text-[#F43F5E]"
                 title="Eliminar documento adjunto"
               >
                 <Trash2 className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="p-3 bg-surface-container-low rounded-[8px] border border-surface-container-high text-xs text-on-surface-variant font-body max-w-lg text-center">
+            <div className="p-3 bg-surface-container-low rounded-[8px] border border-surface-container-high text-xs text-on-surface-variant font-body max-w-lg text-center dark:bg-[#0F1623] dark:text-gray-400 dark:border-gray-800">
               <strong>Regla de Accesibilidad:</strong> Si el botón es circular o de solo ícono (
               <code>w-12 h-12 rounded-full</code>), el atributo <code>aria-label</code> es{" "}
               <strong>estrictamente </strong>.
@@ -484,13 +484,13 @@ export const ButtonPlayground: React.FC = () => {
                 onClick={toggleLoading}
                 className={`font-semibold rounded-full px-8 py-3 min-h-[44px] inline-flex items-center justify-center gap-2.5 font-body text-[16px] transition-all duration-200 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:ring-offset-2 ${
                   isLoadingDemo
-                    ? "bg-[#FAB62D] text-[#1B1C1C] cursor-wait select-none opacity-90"
-                    : "bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white active:scale-[0.98]"
+                    ? "bg-[#FAB62D] text-[#1B1C1C] cursor-wait select-none opacity-90 dark:text-gray-50"
+                    : "bg-[#FAB62D] text-[#1B1C1C] hover:bg-[#CC0E35] hover:text-white active:scale-[0.98] dark:text-gray-50"
                 }`}
               >
                 {isLoadingDemo ? (
                   <>
-                    <Loader2 className="w-5 h-5 animate-spin text-[#1B1C1C]" aria-hidden="true" />
+                    <Loader2 className="w-5 h-5 animate-spin text-[#1B1C1C] dark:text-gray-50" aria-hidden="true" />
                     <span>Cargando...</span>
                   </>
                 ) : (
@@ -508,12 +508,12 @@ export const ButtonPlayground: React.FC = () => {
                 aria-busy="true"
                 className="bg-[#FAB62D]/60 text-[#1B1C1C]/70 rounded-full font-semibold px-8 py-3 min-h-[44px] inline-flex items-center justify-center gap-2 font-body text-[16px] cursor-wait select-none shadow-xs"
               >
-                <Loader2 className="w-5 h-5 animate-spin text-[#1B1C1C]" aria-hidden="true" />
+                <Loader2 className="w-5 h-5 animate-spin text-[#1B1C1C] dark:text-gray-50" aria-hidden="true" />
                 <span>Cargando...</span>
               </button>
             </div>
 
-            <span className="text-xs text-on-surface-variant font-body text-center max-w-md">
+            <span className="text-xs text-on-surface-variant font-body text-center max-w-md dark:text-gray-400">
               Pulsa el botón de arriba para probar el estado reactivo con el spinner animado (
               <code>animate-spin</code>) y el texto oficial{" "}
               <strong>&ldquo;Cargando...&rdquo;</strong> durante 2.5 segundos.

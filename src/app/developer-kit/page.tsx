@@ -28,14 +28,14 @@ export default function DeveloperKitPage() {
   };
 
   return (
-    <div className="flex flex-col w-full bg-background min-h-screen">
+    <div className="flex flex-col w-full bg-background min-h-screen dark:bg-[#0B0F17]">
       {/* 1. BREADCRUMB & HERO DE CABECERA */}
-      <section className="w-full bg-surface-container-lowest shadow-xs border-b border-surface-container-highest/60">
+      <section className="w-full bg-surface-container-lowest shadow-xs border-b border-surface-container-highest/60 dark:bg-[#111827]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex flex-col gap-4">
           {/* Breadcrumb institucional */}
           <nav
             aria-label="Ruta de navegación"
-            className="flex items-center gap-2 text-xs sm:text-sm font-body text-on-surface-variant flex-wrap"
+            className="flex items-center gap-2 text-xs sm:text-sm font-body text-on-surface-variant flex-wrap dark:text-gray-400"
           >
             <Link
               href="/"
@@ -47,11 +47,11 @@ export default function DeveloperKitPage() {
               <span>Inicio</span>
             </Link>
             <span className="text-outline-variant">/</span>
-            <span className="text-on-surface-variant">Módulos</span>
+            <span className="text-on-surface-variant dark:text-gray-400">Módulos</span>
             <span className="text-outline-variant">/</span>
-            <span className="text-on-surface-variant font-medium">Developer KIT</span>
+            <span className="text-on-surface-variant font-medium dark:text-gray-400">Developer KIT</span>
             <span className="text-outline-variant">/</span>
-            <span aria-current="page" className="text-primary font-semibold">
+            <span aria-current="page" className="text-primary font-semibold dark:text-[#F43F5E]">
               Sandbox &amp; Librerías
             </span>
           </nav>
@@ -73,7 +73,7 @@ export default function DeveloperKitPage() {
               <span>WCAG 2.2 AA Nativo</span>
             </span>
 
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[5px] bg-surface-container-high text-on-surface-variant font-medium">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[5px] bg-surface-container-high text-on-surface-variant font-medium dark:text-gray-400 dark:bg-gray-800">
               <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
                 code_blocks
               </span>
@@ -94,13 +94,13 @@ export default function DeveloperKitPage() {
           {/* Título y Lead */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pt-1">
             <div className="max-w-3xl flex flex-col gap-2">
-              <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl text-on-surface tracking-tight font-bold">
-                Developer KIT: <span className="text-primary">Sandbox &amp; Catálogo</span>
+              <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl text-on-surface tracking-tight font-bold dark:text-gray-50">
+                Developer KIT: <span className="text-primary dark:text-[#F43F5E]">Sandbox &amp; Catálogo</span>
               </h1>
-              <p className="font-body text-sm sm:text-base lg:text-lg text-on-surface-variant leading-relaxed">
+              <p className="font-body text-sm sm:text-base lg:text-lg text-on-surface-variant leading-relaxed dark:text-gray-400">
                 Librerías oficiales, web components y sandbox interactivo para acelerar el
                 desarrollo y garantizar la interoperabilidad y el principio{" "}
-                <strong className="text-on-surface font-semibold">Once-Only</strong> en todos los
+                <strong className="text-on-surface font-semibold dark:text-gray-50">Once-Only</strong> en todos los
                 trámites digitales del Distrito.
               </p>
             </div>
@@ -110,7 +110,7 @@ export default function DeveloperKitPage() {
               <button
                 type="button"
                 onClick={handleCopyInstall}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[5px] bg-primary text-on-primary font-heading text-xs sm:text-sm font-semibold hover:bg-primary-container focus-visible:ring-2 focus-visible:ring-tertiary transition-all shadow-sm"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[5px] bg-primary text-on-primary font-heading text-xs sm:text-sm font-semibold hover:bg-primary-container focus-visible:ring-2 focus-visible:ring-tertiary transition-all shadow-sm dark:bg-[#E11D48]"
               >
                 <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                   terminal
@@ -122,7 +122,7 @@ export default function DeveloperKitPage() {
                 href="https://storybook.js.org"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[5px] bg-surface-container-lowest text-primary font-heading text-xs sm:text-sm font-semibold hover:bg-surface-container transition-colors shadow-xs border border-surface-container-highest focus-visible:ring-2 focus-visible:ring-tertiary"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[5px] bg-surface-container-lowest text-primary font-heading text-xs sm:text-sm font-semibold hover:bg-surface-container transition-colors shadow-xs border border-surface-container-highest focus-visible:ring-2 focus-visible:ring-tertiary dark:bg-[#111827] dark:text-[#F43F5E] dark:hover:bg-gray-800 dark:border-gray-700"
               >
                 <span
                   className="material-symbols-outlined text-[18px] text-tertiary"
@@ -135,7 +135,7 @@ export default function DeveloperKitPage() {
 
               <a
                 href="/developer/building-blocks/pagos-distritales"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[5px] bg-surface-container-lowest text-on-surface font-heading text-xs sm:text-sm font-semibold hover:bg-surface-container transition-colors shadow-xs border border-surface-container-highest focus-visible:ring-2 focus-visible:ring-tertiary"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[5px] bg-surface-container-lowest text-on-surface font-heading text-xs sm:text-sm font-semibold hover:bg-surface-container transition-colors shadow-xs border border-surface-container-highest focus-visible:ring-2 focus-visible:ring-tertiary dark:bg-[#111827] dark:text-gray-50 dark:hover:bg-gray-800 dark:border-gray-700"
               >
                 <span
                   className="material-symbols-outlined text-[18px] text-secondary"

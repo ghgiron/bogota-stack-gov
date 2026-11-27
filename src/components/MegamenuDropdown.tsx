@@ -66,7 +66,7 @@ export const MegamenuDropdown: React.FC<MegamenuDropdownProps> = ({
       id={id}
       role="region"
       aria-labelledby={labelledBy}
-      className={`absolute top-full mt-2 z-50 ${alignClass} ${widthClass} rounded-[15px] shadow-xl bg-surface-container-lowest border border-surface-container-high ${paddingClass} text-on-surface animate-in fade-in slide-in-from-top-2 duration-200 ${className}`}
+      className={`absolute top-full mt-2 z-50 ${alignClass} ${widthClass} rounded-[15px] shadow-xl bg-surface-container-lowest border border-surface-container-high dark:bg-[#111827] dark:border-gray-800 ${paddingClass} text-on-surface animate-in fade-in slide-in-from-top-2 duration-200 dark:text-gray-50 ${className}`}
     >
       {children}
     </div>

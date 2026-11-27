@@ -34,21 +34,21 @@ export const SidebarKitUi: React.FC = () => {
   return (
     <aside
       aria-label="Navegación del Kit UI Bogotá"
-      className={`shrink-0 rounded-[8px] border border-[#E5E7EB] bg-white transition-all duration-200 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto ${
+      className={`shrink-0 rounded-[8px] border border-[#E5E7EB] bg-white transition-all duration-200 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto dark:border-gray-800 dark:bg-[#111827] ${
         isCollapsed ? "w-full p-2 lg:w-16 lg:p-2.5" : "w-full p-4 lg:w-64"
       }`}
     >
       <div
-        className={`mb-4 flex items-center border-b border-[#E5E7EB] pb-2 ${
+        className={`mb-4 flex items-center border-b border-[#E5E7EB] pb-2 dark:border-gray-800 ${
           isCollapsed ? "justify-center" : "justify-between"
         }`}
       >
         {!isCollapsed && (
           <div className="flex items-center gap-2 overflow-hidden">
-            <span className="truncate font-heading text-base font-bold text-[#1E1E1E]">
+            <span className="truncate font-heading text-base font-bold text-[#1E1E1E] dark:text-gray-50">
               Kit UI Bogotá
             </span>
-            <span className="shrink-0 rounded border border-[#E5E7EB] bg-[#F8F9FA] px-2 py-0.5 font-mono text-[11px] font-semibold text-gray-600">
+            <span className="shrink-0 rounded border border-[#E5E7EB] bg-[#F8F9FA] px-2 py-0.5 font-mono text-[11px] font-semibold text-gray-600 dark:border-gray-800 dark:bg-[#111827] dark:text-gray-400">
               v1.0
             </span>
           </div>
@@ -60,7 +60,7 @@ export const SidebarKitUi: React.FC = () => {
           aria-label={isCollapsed ? "Expandir menú lateral" : "Colapsar menú lateral"}
           aria-expanded={!isCollapsed}
           title={isCollapsed ? "Expandir menú lateral" : "Colapsar menú lateral"}
-          className="flex h-11 min-h-[44px] w-11 min-w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-[5px] text-gray-600 transition-colors hover:bg-[#F8F9FA] hover:text-[#CC0E35]"
+          className="flex h-11 min-h-[44px] w-11 min-w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-[5px] text-gray-600 transition-colors hover:bg-[#F8F9FA] hover:text-[#CC0E35] dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-[#F43F5E]"
         >
           <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
             {isCollapsed ? "last_page" : "first_page"}
@@ -72,7 +72,7 @@ export const SidebarKitUi: React.FC = () => {
         {/* Catálogo Principal Conectado al CMS */}
         <div>
           {!isCollapsed && (
-            <span className="mb-2 block truncate px-2 font-heading text-[11px] font-bold tracking-wider text-[#1E1E1E] uppercase">
+            <span className="mb-2 block truncate px-2 font-heading text-[11px] font-bold tracking-wider text-[#1E1E1E] uppercase dark:text-gray-50">
               Catálogo Oficial
             </span>
           )}
@@ -89,8 +89,8 @@ export const SidebarKitUi: React.FC = () => {
                     isCollapsed ? "justify-center p-2.5" : "gap-2.5 px-3 py-2"
                   } ${
                     isActive
-                      ? "border-l-2 border-[#CC0E35] bg-[#F8F9FA] font-semibold text-[#CC0E35]"
-                      : "font-medium text-gray-600 hover:bg-[#F8F9FA] hover:text-[#1E1E1E]"
+                      ? "border-l-2 border-[#CC0E35] bg-[#F8F9FA] font-semibold text-[#CC0E35] dark:border-[#F43F5E] dark:bg-[#111827] dark:text-[#F43F5E]"
+                      : "font-medium text-gray-600 hover:bg-[#F8F9FA] hover:text-[#1E1E1E] dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-50"
                   }`}
                 >
                   <span
@@ -109,7 +109,7 @@ export const SidebarKitUi: React.FC = () => {
         {/* Sección Estilos y Fundamentos */}
         <div>
           {!isCollapsed && (
-            <span className="mb-2 block truncate px-2 font-heading text-[11px] font-bold tracking-wider text-[#1E1E1E] uppercase">
+            <span className="mb-2 block truncate px-2 font-heading text-[11px] font-bold tracking-wider text-[#1E1E1E] uppercase dark:text-gray-50">
               Estilos y Fundamentos
             </span>
           )}
@@ -129,8 +129,8 @@ export const SidebarKitUi: React.FC = () => {
                     isCollapsed ? "justify-center p-2.5" : "gap-2.5 px-3 py-2"
                   } ${
                     isActive
-                      ? "border-l-2 border-[#CC0E35] bg-[#F8F9FA] font-semibold text-[#CC0E35]"
-                      : "font-medium text-gray-600 hover:bg-[#F8F9FA] hover:text-[#1E1E1E]"
+                      ? "border-l-2 border-[#CC0E35] bg-[#F8F9FA] font-semibold text-[#CC0E35] dark:border-[#F43F5E] dark:bg-[#111827] dark:text-[#F43F5E]"
+                      : "font-medium text-gray-600 hover:bg-[#F8F9FA] hover:text-[#1E1E1E] dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-50"
                   }`}
                 >
                   <span
@@ -149,7 +149,7 @@ export const SidebarKitUi: React.FC = () => {
         {/* Sección Componentes UI */}
         <div>
           {!isCollapsed && (
-            <span className="mb-2 block truncate px-2 font-heading text-[11px] font-bold tracking-wider text-[#1E1E1E] uppercase">
+            <span className="mb-2 block truncate px-2 font-heading text-[11px] font-bold tracking-wider text-[#1E1E1E] uppercase dark:text-gray-50">
               Playgrounds Interactivos
             </span>
           )}
@@ -169,8 +169,8 @@ export const SidebarKitUi: React.FC = () => {
                     isCollapsed ? "justify-center p-2.5" : "gap-2.5 px-3 py-2"
                   } ${
                     isActive
-                      ? "border-l-2 border-[#CC0E35] bg-[#F8F9FA] font-semibold text-[#CC0E35]"
-                      : "font-medium text-gray-600 hover:bg-[#F8F9FA] hover:text-[#1E1E1E]"
+                      ? "border-l-2 border-[#CC0E35] bg-[#F8F9FA] font-semibold text-[#CC0E35] dark:border-[#F43F5E] dark:bg-[#111827] dark:text-[#F43F5E]"
+                      : "font-medium text-gray-600 hover:bg-[#F8F9FA] hover:text-[#1E1E1E] dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-50"
                   }`}
                 >
                   <span

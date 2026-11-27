@@ -241,7 +241,7 @@ export function ConsentCaptureField({
 }) {
   return (
     <sgab-consent-capture
-      api-base-url="https://api.alcaldiabogota.co/api/portal-transaccional/bbconsent/consent-capture"
+      api-base-url="https://api.alcaldiabogota.gov.co/api/portal-transaccional/bbconsent/consent-capture"
       agreement-id={agreementId}
       organization-id={organizationId}
       auth-token={accessToken}
@@ -258,7 +258,7 @@ const DATA_MODELS_EXAMPLE_JSON = `{
     "id": "pol-programas-sociales-v1",
     "name": "Política de Tratamiento de Datos — Programas Sociales Distritales",
     "version": "1.0.0",
-    "url": "https://api.alcaldiabogota.co/politicas/tratamiento-datos/v1",
+    "url": "https://api.alcaldiabogota.gov.co/politicas/tratamiento-datos/v1",
     "jurisdiction": "CO-DC",
     "industrySector": "Public Administration",
     "dataRetentionPeriodDays": 1825,
@@ -276,7 +276,7 @@ const DATA_MODELS_EXAMPLE_JSON = `{
     "lawfulBasis": "consent",
     "dpia": {
       "date": "2026-10-15",
-      "summaryUrl": "https://api.alcaldiabogota.co/dpia/agr-subsidio-hogar-2026"
+      "summaryUrl": "https://api.alcaldiabogota.gov.co/dpia/agr-subsidio-hogar-2026"
     },
     "policyId": "pol-programas-sociales-v1",
     "policyRevisionHash": "a94a8fe5ccb19ba61c4c0873d391e987982fbbd3",
@@ -327,13 +327,13 @@ const DATA_MODELS_EXAMPLE_JSON = `{
 }`;
 
 const REST_API_EXAMPLES_SH = `# 1. Consultar acuerdo activo y obtener expectedRevisionHash
-curl -X GET "https://api.alcaldiabogota.co/api/portal-transaccional/bbconsent/consent-capture/agreement/agr-subsidio-hogar-2026" \\
+curl -X GET "https://api.alcaldiabogota.gov.co/api/portal-transaccional/bbconsent/consent-capture/agreement/agr-subsidio-hogar-2026" \\
   -H "Authorization: Bearer <JWT_RS256_TITULAR>" \\
   -H "organization-id: org-alcaldia-bogota" \\
   -H "Accept: application/json"
 
 # 2. Registrar o actualizar consentimiento con control optimista
-curl -X POST "https://api.alcaldiabogota.co/api/portal-transaccional/bbconsent/consent-capture/consent-record" \\
+curl -X POST "https://api.alcaldiabogota.gov.co/api/portal-transaccional/bbconsent/consent-capture/consent-record" \\
   -H "Authorization: Bearer <JWT_RS256_TITULAR>" \\
   -H "organization-id: org-alcaldia-bogota" \\
   -H "Content-Type: application/json" \\
@@ -348,7 +348,7 @@ curl -X POST "https://api.alcaldiabogota.co/api/portal-transaccional/bbconsent/c
   }'
 
 # 3. Retirar consentimiento (idempotente, exclusivo de la persona titular)
-curl -X POST "https://api.alcaldiabogota.co/api/portal-transaccional/bbconsent/consent-capture/consent-record/6ba7b810-9dad-51d1-80b4-00c04fd430c8/withdraw" \\
+curl -X POST "https://api.alcaldiabogota.gov.co/api/portal-transaccional/bbconsent/consent-capture/consent-record/6ba7b810-9dad-51d1-80b4-00c04fd430c8/withdraw" \\
   -H "Authorization: Bearer <JWT_RS256_TITULAR>" \\
   -H "organization-id: org-alcaldia-bogota" \\
   -H "Content-Type: application/json" \\
@@ -1124,7 +1124,7 @@ export const BB_CONSENT_CMS_APIS: EspecificacionAPI[] = [
       null,
       2,
     ),
-    ejemploCurl: `curl -X GET "https://api.alcaldiabogota.co/api/portal-transaccional/bbconsent/consent-capture/agreement/agr-subsidio-hogar-2026" \\
+    ejemploCurl: `curl -X GET "https://api.alcaldiabogota.gov.co/api/portal-transaccional/bbconsent/consent-capture/agreement/agr-subsidio-hogar-2026" \\
   -H "Authorization: Bearer <JWT_RS256_TITULAR>" \\
   -H "organization-id: org-alcaldia-bogota" \\
   -H "Accept: application/json"`,
@@ -1203,7 +1203,7 @@ export const BB_CONSENT_CMS_APIS: EspecificacionAPI[] = [
       null,
       2,
     ),
-    ejemploCurl: `curl -X POST "https://api.alcaldiabogota.co/api/portal-transaccional/bbconsent/consent-capture/consent-record" \\
+    ejemploCurl: `curl -X POST "https://api.alcaldiabogota.gov.co/api/portal-transaccional/bbconsent/consent-capture/consent-record" \\
   -H "Authorization: Bearer <JWT_RS256_TITULAR>" \\
   -H "organization-id: org-alcaldia-bogota" \\
   -H "Content-Type: application/json" \\
@@ -1267,7 +1267,7 @@ export const BB_CONSENT_CMS_APIS: EspecificacionAPI[] = [
       null,
       2,
     ),
-    ejemploCurl: `curl -X POST "https://api.alcaldiabogota.co/api/portal-transaccional/bbconsent/consent-capture/consent-record/6ba7b810-9dad-51d1-80b4-00c04fd430c8/withdraw" \\
+    ejemploCurl: `curl -X POST "https://api.alcaldiabogota.gov.co/api/portal-transaccional/bbconsent/consent-capture/consent-record/6ba7b810-9dad-51d1-80b4-00c04fd430c8/withdraw" \\
   -H "Authorization: Bearer <JWT_RS256_TITULAR>" \\
   -H "organization-id: org-alcaldia-bogota" \\
   -H "Content-Type: application/json" \\

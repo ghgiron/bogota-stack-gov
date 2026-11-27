@@ -25,8 +25,8 @@ Cuando un integrante del equipo utiliza un asistente de programación con IA sob
 ### Fase 2: Estándares Innegociables DURANTE LA EDICIÓN
 1. **Lenguaje Institucional Centrado en la Ciudadanía:**
    - Utiliza siempre el término **"ciudadanía"** y la denominación **Alcaldía de Bogotá** en textos, descripciones, alertas y microcopy de servicios distritales.
-2. **Disciplina Visual 90/10 (Kit UI Bogotá):**
-   - Usa superficies neutras limpias (`#FFFFFF`, `#F8F9FA`, `#E5E7EB`, `#1E1E1E`) en el 90 % de la interfaz y reserva **Rojo Bogotá (`#CC0E35`)** para botones primarios, enlaces activos y foco de teclado. Evita tarjetas anidadas y badges multicolores decorativos.
+2. **Disciplina Visual (Kit UI Bogotá):**
+   - Usa superficies neutras limpias (`#FFFFFF`, `#F8F9FA`, `#E5E7EB`, `#1E1E1E`) y reserva **Rojo Bogotá (`#CC0E35`)** para botones primarios, enlaces activos y foco de teclado. Evita tarjetas anidadas y badges multicolores decorativos.
 3. **Protección del Bootstrap de Next.js 14 App Router:**
    - En [`src/app/layout.tsx`](../src/app/layout.tsx), **jamás** agregues una etiqueta `<head>` manual; utiliza la API `metadata`/`viewport` de Next.js.
    - En [`src/app/globals.css`](../src/app/globals.css), mantén siempre `@tailwind base;`, `@tailwind components;` y `@tailwind utilities;` en las líneas 1 a 3 sin `@import` externos previos.
@@ -61,7 +61,7 @@ Cuando un integrante del equipo utiliza un asistente de programación con IA sob
 | `src/components/**` (Componentes UI, CMS, simuladores) | [`src/components/README.md`](../src/components/README.md) + el `README.md` del subpaquete (`layout`, `guias`, `ui-kit`) | [`/docs/COMPONENTS.md`](./COMPONENTS.md) y [`/docs/UX_FLOWS.md`](./UX_FLOWS.md) |
 | `tailwind.config.ts` o `src/app/globals.css` (Colores, fuentes, radios) | [`src/README.md`](../src/README.md) | **[`/tokens.json`](../tokens.json)** y [`/docs/DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) |
 | `src/lib/actions/**`, `src/lib/firebase/**` o `src/lib/db/**` | [`src/lib/README.md`](../src/lib/README.md), [`src/lib/firebase/README.md`](../src/lib/firebase/README.md) y [`src/lib/db/README.md`](../src/lib/db/README.md) | [`/docs/ARCHITECTURE.md`](./ARCHITECTURE.md) y [`/docs/SECURITY.md`](./SECURITY.md) |
-| `src/lib/ai/**` o `src/lib/services/**` (Prompts, Gemini, fórmula IAI) | [`src/lib/ai/README.md`](../src/lib/ai/README.md) y [`src/lib/README.md`](../src/lib/README.md) | [`/docs/ARCHITECTURE.md`](./ARCHITECTURE.md) y [`/docs/PRD.md`](./PRD.md) |
+| `src/lib/ai/**` o `src/lib/services/**` (Prompts y Gemini) | [`src/lib/ai/README.md`](../src/lib/ai/README.md) y [`src/lib/README.md`](../src/lib/README.md) | [`/docs/ARCHITECTURE.md`](./ARCHITECTURE.md) y [`/docs/PRD.md`](./PRD.md) |
 | `src/types/**` (`cms.ts`, `guide.ts`, `tramites.ts`) | [`src/types/README.md`](../src/types/README.md) | [`/docs/ARCHITECTURE.md`](./ARCHITECTURE.md) |
 | `firestore.rules`, `middleware.ts`, `.env.example` o `vercel.json` | [`README.md`](../README.md) (Raíz) | [`/docs/SECURITY.md`](./SECURITY.md) y cierre de `DT-01`/`DT-02` en [`/docs/PRD.md`](./PRD.md) |
 | `vitest.config.ts`, `playwright.config.ts` o `src/**/*.test.ts` | `README.md` del módulo probado (sección `## Verificación`) | [`/docs/TESTING.md`](./TESTING.md) y cierre de `DT-09`/`DT-10` en [`/docs/PRD.md`](./PRD.md) |

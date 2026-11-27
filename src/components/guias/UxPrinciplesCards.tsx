@@ -51,17 +51,17 @@ const PRINCIPLES: UxPrinciple[] = [
 
 export const UxPrinciplesCards: React.FC = () => {
   return (
-    <section className="bg-surface-container-lowest rounded-[15px] p-6 sm:p-8 shadow-sm flex flex-col gap-6 border border-surface-container-highest/60">
+    <section className="bg-surface-container-lowest rounded-[15px] p-6 sm:p-8 shadow-sm flex flex-col gap-6 border border-surface-container-highest/60 dark:bg-[#111827]">
       <div>
-        <span className="font-heading text-xs text-primary font-bold uppercase tracking-wider">
+        <span className="font-heading text-xs text-primary font-bold uppercase tracking-wider dark:text-[#F43F5E]">
           Reglas de Oro del Distrito
         </span>
-        <h3 className="font-heading text-xl sm:text-2xl text-on-surface font-bold mt-1">
+        <h3 className="font-heading text-xl sm:text-2xl text-on-surface font-bold mt-1 dark:text-gray-50">
           3. Principios s de UX Gubernamental
         </h3>
-        <p className="font-body text-sm sm:text-base text-on-surface-variant mt-1.5 leading-relaxed">
+        <p className="font-body text-sm sm:text-base text-on-surface-variant mt-1.5 leading-relaxed dark:text-gray-400">
           Todo trámite certificado para entrar a{" "}
-          <code className="text-primary font-mono text-sm bg-primary/5 px-1.5 py-0.5 rounded font-semibold">
+          <code className="text-primary font-mono text-sm bg-primary/5 px-1.5 py-0.5 rounded font-semibold dark:text-[#F43F5E]">
             bogotastack.co
           </code>{" "}
           debe evidenciar cumplimiento auditable de estos 3 pilares:
@@ -72,7 +72,7 @@ export const UxPrinciplesCards: React.FC = () => {
         {PRINCIPLES.map((principle) => (
           <div
             key={principle.id}
-            className="bg-surface-container-low rounded-[15px] p-5 sm:p-6 flex flex-col justify-between shadow-xs border border-surface-container-highest/60 hover:border-outline-variant transition-colors"
+            className="bg-surface-container-low rounded-[15px] p-5 sm:p-6 flex flex-col justify-between shadow-xs border border-surface-container-highest/60 hover:border-outline-variant transition-colors dark:bg-[#0F1623]"
           >
             <div>
               <div
@@ -82,10 +82,10 @@ export const UxPrinciplesCards: React.FC = () => {
                   {principle.icon}
                 </span>
               </div>
-              <h4 className="font-heading text-base font-bold text-on-surface">
+              <h4 className="font-heading text-base font-bold text-on-surface dark:text-gray-50">
                 {principle.title}
               </h4>
-              <p className="font-body text-xs sm:text-sm text-on-surface-variant mt-2.5 leading-relaxed">
+              <p className="font-body text-xs sm:text-sm text-on-surface-variant mt-2.5 leading-relaxed dark:text-gray-400">
                 {principle.description}
               </p>
             </div>

@@ -88,7 +88,7 @@ export const GuideTocAside: React.FC<GuideTocAsideProps> = ({
       aria-label="Índice de secciones de la página"
       className="hidden xl:block xl:w-52 xl:shrink-0 xl:sticky xl:top-28 xl:self-start"
     >
-      <p className="mb-3 font-heading text-xs font-bold tracking-wider text-[#1E1E1E] uppercase">
+      <p className="mb-3 font-heading text-xs font-bold tracking-wider text-[#1E1E1E] uppercase dark:text-gray-50">
         {title}
       </p>
       <nav ref={navRef} aria-label={title} className="toc-scrollspy flex flex-col">
@@ -96,7 +96,7 @@ export const GuideTocAside: React.FC<GuideTocAsideProps> = ({
           <a
             key={item.id}
             href={`#${item.id}`}
-            className="border-l-2 border-[#E5E7EB] py-1.5 pl-3 text-xs leading-snug text-gray-600 transition-colors hover:text-[#1E1E1E]"
+            className="border-l-2 border-[#E5E7EB] py-1.5 pl-3 text-xs leading-snug text-gray-600 transition-colors hover:text-[#1E1E1E] dark:border-gray-800 dark:text-gray-400 dark:hover:text-gray-50"
           >
             {item.label}
           </a>

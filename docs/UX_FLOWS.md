@@ -1,6 +1,6 @@
 # Flujos de Experiencia de Usuario y Matriz de 12 Estados (`docs/UX_FLOWS.md`)
 
-> **Proyecto:** Bogotá Stack — Plataforma B2G de Estandarización Digital y Servicios a la Ciudadanía  
+> **Proyecto:** Bogotá Stack — Biblioteca de recursos, documentación estratégica y técnica de la Alcaldía de Bogotá  
 > **Propósito:** Documentar mediante diagramas verificables los 6 recorridos críticos del sistema y auditar la cobertura real de los **12 Estados Obligatorios de Diseño UI/UX** por cada módulo para erradicar el "síndrome de pantalla feliz".
 
 ---
@@ -53,15 +53,12 @@ flowchart TD
   S5 -->|"Parámetro faltante o monto <= 0 (HTTP 400)"| S7["Consola resalta error estructurado\npara depuración del desarrollador"]
 ```
 
-### 1.4 Recorrido 4: Recomendador Predictivo y Asistente Conversacional de IA Distrital
+### 1.4 Recorrido 4: Consulta de IA Distrital y Gobernanza RAG
 
 ```mermaid
 flowchart LR
-  I1["Arquitecto ingresa a\n/ia-distrital/recomendador"] --> I2["Selecciona entidad y caso preset\no escribe requerimiento de trámite"]
-  I2 --> I3["generatePredictiveBlueprint()\nCalcula IAI = 0.30N + 0.25T + 0.20S + 0.15D + 0.10O"]
-  I3 --> I4["Actualiza BlueprintMaturityGauge,\nRequiredBuildingBlocksGrid, ApiEndpointsList\ny RecommendedUiComponents"]
-  I2 --> I5["PredictiveAssistantChat envía\nPOST /api/chat"]
-  I5 --> I6["Stream en vivo desde Gemini 1.5 Flash\n(o createSimulatedStream de contingencia)"]
+  I1["Equipo técnico ingresa a\n/ia-distrital"] --> I2["Revisa las 4 fuentes oficiales RAG\ny controles de Ley 1581 de 2012"]
+  I2 --> I3["Sigue la ruta de adopción en 4 pasos\ny solicita mesa técnica vía bogotastack@alcaldiabogota.gov.co"]
 ```
 
 ### 1.5 Recorrido 5: Ciclo Editorial en Backoffice Alcaldía de Bogotá (`/admin/guias`)
@@ -97,7 +94,6 @@ Convención de auditoría sobre el código real:
 | **Sandbox B-Pay (`SplitScreenSandbox`)** | ✅ | ✅ (Spinner en consola) | ✅ (`isExecuting`) | ✅ | N/A | ✅ (Badge `200 OK` + firma HMAC) | N/A | ✅ (Mock Route Handler local) | ⚠️ | ✅ (Manejo `400`/`500`) | N/A | ✅ |
 | **Formulario *Once-Only* (`OnceOnlyForm`)** | ✅ | N/A | ✅ (`isSubmitting`) | ✅ | N/A | ✅ (Radicado generado) | ✅ (`StepperVertical` 4 pasos) | ✅ | ✅ (`FormErrors` inline) | ⚠️ | N/A | ✅ (Campos `readOnly` con candado) |
 | **Playgrounds Kit UI (`InputPlayground`, `ButtonPlayground`, etc.)** | ✅ | ✅ | ✅ | ✅ | N/A | ✅ (Feedback `"¡Copiado!"`) | ✅ (Tabs Diseño/Código/A11y) | ✅ | ✅ (`InputStateMatrix`) | N/A | N/A | ✅ (Estado `disabled` demostrable) |
-| **Recomendador y Chat IA (`PredictiveAssistantChat`)** | ✅ | ✅ (Indicador de generación) | ✅ (`isLoading` deshabilita envío) | ✅ (`PromptSuggestions`) | N/A | ✅ (Renderizado streaming) | ✅ (Streaming progresivo por chunks) | ✅ (`createSimulatedStream` automático) | ⚠️ | ✅ (Mensaje de contingencia en chat) | N/A | ✅ |
 | **Backoffice Alcaldía de Bogotá Guías (`/admin/guias` + `BlockEditor`)** | ✅ | ✅ | ✅ (`isSaving`, `isPending`) | ✅ (Estado sin bloques) | ✅ (Filtro sin coincidencias) | ✅ (Banner verde de guardado) | ✅ (`Borrador` / `Revisión` / `Publicado`) | ✅ (Persistencia dual memoria) | ✅ (Validación título obligatorio) | ✅ (Banner rojo de error) | ❌ (**`DT-01`**: Falta Auth guard) | ✅ |
 
 ---

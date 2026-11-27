@@ -117,7 +117,7 @@ export const ApiFormModal: React.FC<ApiFormModalProps> = ({
         ),
       );
       setEjemploCurl(
-        `curl -X POST "https://api.alcaldiabogota.co/api/v1/tramites/radicar" \\\n  -H "Authorization: Bearer <TOKEN_MTLS_ALCALDIA>" \\\n  -H "Content-Type: application/json" \\\n  -d '{"codigoTramite":"TRAM-2026-001"}'`,
+        `curl -X POST "https://api.alcaldiabogota.gov.co/api/v1/tramites/radicar" \\\n  -H "Authorization: Bearer <TOKEN_MTLS_ALCALDIA>" \\\n  -H "Content-Type: application/json" \\\n  -d '{"codigoTramite":"TRAM-2026-001"}'`,
       );
     }
     setErrors({});
@@ -164,7 +164,7 @@ export const ApiFormModal: React.FC<ApiFormModalProps> = ({
         ? ""
         : ` \\\n  -H "Content-Type: application/json" \\\n  -d '${requestEjemploJson.replace(/\s+/g, " ").trim()}'`;
     setEjemploCurl(
-      `curl -X ${metodo} "https://api.alcaldiabogota.co${cleanEp}" \\\n  -H "Authorization: Bearer <TOKEN_MTLS_ALCALDIA>"${bodyPart}`,
+      `curl -X ${metodo} "https://api.alcaldiabogota.gov.co${cleanEp}" \\\n  -H "Authorization: Bearer <TOKEN_MTLS_ALCALDIA>"${bodyPart}`,
     );
   };
 
@@ -268,15 +268,15 @@ export const ApiFormModal: React.FC<ApiFormModalProps> = ({
       ref={dialogRef}
       aria-labelledby={titleId}
       onClose={onClose}
-      className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-4xl overflow-y-auto rounded-[8px] border border-[#E5E7EB] bg-white p-0 text-[#1E1E1E] shadow-xl backdrop:bg-black/45"
+      className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-4xl overflow-y-auto rounded-[8px] border border-[#E5E7EB] bg-white p-0 text-[#1E1E1E] shadow-xl backdrop:bg-black/45 dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
     >
       <form onSubmit={handleSubmit} noValidate aria-labelledby={titleId}>
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#E5E7EB] bg-white px-6 py-4">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#E5E7EB] bg-white px-6 py-4 dark:border-gray-800 dark:bg-[#111827]">
           <div>
-            <p className="font-heading text-[11px] font-semibold tracking-wider text-gray-500 uppercase">
+            <p className="font-heading text-[11px] font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-400">
               Soluciones Compartidas · Colección apis_distritales
             </p>
-            <h1 id={titleId} className="font-heading text-lg font-bold text-[#1E1E1E]">
+            <h1 id={titleId} className="font-heading text-lg font-bold text-[#1E1E1E] dark:text-gray-50">
               {initialApi ? `Editar ${initialApi.nombreServicio}` : "Nueva Especificación de API"}
             </h1>
           </div>
@@ -284,7 +284,7 @@ export const ApiFormModal: React.FC<ApiFormModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Cerrar formulario de API"
-            className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-[5px] text-gray-500 hover:bg-[#F8F9FA] hover:text-[#1E1E1E]"
+            className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-[5px] text-gray-500 hover:bg-[#F8F9FA] hover:text-[#1E1E1E] dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-50"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -292,15 +292,15 @@ export const ApiFormModal: React.FC<ApiFormModalProps> = ({
 
         <div className="space-y-6 p-6">
           {errors.form && (
-            <div role="status" className="border-l-2 border-[#CC0E35] bg-[#F8F9FA] px-4 py-3 text-xs font-medium text-[#CC0E35]">
+            <div role="status" className="border-l-2 border-[#CC0E35] bg-[#F8F9FA] px-4 py-3 text-xs font-medium text-[#CC0E35] dark:border-[#F43F5E] dark:bg-[#111827] dark:text-[#F43F5E]">
               Error: {errors.form}
             </div>
           )}
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-1">
-              <label htmlFor={`${baseId}-srv`} className="text-xs font-semibold text-[#1E1E1E]">
-                Nombre del Servicio <span className="text-[#CC0E35]" aria-hidden="true">*</span>
+              <label htmlFor={`${baseId}-srv`} className="text-xs font-semibold text-[#1E1E1E] dark:text-gray-50">
+                Nombre del Servicio <span className="text-[#CC0E35] dark:text-[#F43F5E]" aria-hidden="true">*</span>
               </label>
               <input
                 ref={nombreInputRef}
@@ -321,17 +321,17 @@ export const ApiFormModal: React.FC<ApiFormModalProps> = ({
                 aria-invalid={Boolean(errors.nombreServicio)}
                 aria-describedby={errors.nombreServicio ? `${baseId}-srv-err` : undefined}
                 placeholder="Ej. Consulta de Estado de Trámite"
-                className="min-h-[44px] rounded-[5px] border border-[#E5E7EB] bg-white px-3.5 py-2 text-sm text-[#1E1E1E]"
+                className="min-h-[44px] rounded-[5px] border border-[#E5E7EB] bg-white px-3.5 py-2 text-sm text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
               />
               {errors.nombreServicio && (
-                <p id={`${baseId}-srv-err`} className="text-xs font-medium text-[#CC0E35]">
+                <p id={`${baseId}-srv-err`} className="text-xs font-medium text-[#CC0E35] dark:text-[#F43F5E]">
                   Error: {errors.nombreServicio}
                 </p>
               )}
             </div>
 
             <div className="flex flex-col gap-1">
-              <label htmlFor={`${baseId}-slug`} className="text-xs font-semibold text-[#1E1E1E]">
+              <label htmlFor={`${baseId}-slug`} className="text-xs font-semibold text-[#1E1E1E] dark:text-gray-50">
                 Identificador URL (slug)
               </label>
               <input
@@ -343,12 +343,12 @@ export const ApiFormModal: React.FC<ApiFormModalProps> = ({
                 autoCorrect="off"
                 autoCapitalize="none"
                 spellCheck={false}
-                className="min-h-[44px] rounded-[5px] border border-[#E5E7EB] bg-[#F8F9FA] px-3.5 py-2 font-mono text-xs text-[#1E1E1E]"
+                className="min-h-[44px] rounded-[5px] border border-[#E5E7EB] bg-[#F8F9FA] px-3.5 py-2 font-mono text-xs text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
               />
             </div>
 
             <fieldset className="flex flex-col gap-1.5">
-              <legend className="text-xs font-semibold text-[#1E1E1E]">Método HTTP</legend>
+              <legend className="text-xs font-semibold text-[#1E1E1E] dark:text-gray-50">Método HTTP</legend>
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 {METODOS_HTTP_API.map((m) => (
                   <div key={m} className="flex items-center gap-1.5">
@@ -363,7 +363,7 @@ export const ApiFormModal: React.FC<ApiFormModalProps> = ({
                     />
                     <label
                       htmlFor={`${baseId}-met-${m}`}
-                      className="font-mono text-xs font-semibold text-[#1E1E1E]"
+                      className="font-mono text-xs font-semibold text-[#1E1E1E] dark:text-gray-50"
                     >
                       {m}
                     </label>
@@ -373,8 +373,8 @@ export const ApiFormModal: React.FC<ApiFormModalProps> = ({
             </fieldset>
 
             <div className="flex flex-col gap-1">
-              <label htmlFor={`${baseId}-ep`} className="text-xs font-semibold text-[#1E1E1E]">
-                Ruta del Endpoint <span className="text-[#CC0E35]" aria-hidden="true">*</span>
+              <label htmlFor={`${baseId}-ep`} className="text-xs font-semibold text-[#1E1E1E] dark:text-gray-50">
+                Ruta del Endpoint <span className="text-[#CC0E35] dark:text-[#F43F5E]" aria-hidden="true">*</span>
               </label>
               <input
                 ref={endpointInputRef}
@@ -395,17 +395,17 @@ export const ApiFormModal: React.FC<ApiFormModalProps> = ({
                 aria-invalid={Boolean(errors.endpoint)}
                 aria-describedby={errors.endpoint ? `${baseId}-ep-err` : undefined}
                 placeholder="/api/v1/pagos/iniciar"
-                className="min-h-[44px] rounded-[5px] border border-[#E5E7EB] bg-white px-3.5 py-2 font-mono text-xs text-[#1E1E1E]"
+                className="min-h-[44px] rounded-[5px] border border-[#E5E7EB] bg-white px-3.5 py-2 font-mono text-xs text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
               />
               {errors.endpoint && (
-                <p id={`${baseId}-ep-err`} className="text-xs font-medium text-[#CC0E35]">
+                <p id={`${baseId}-ep-err`} className="text-xs font-medium text-[#CC0E35] dark:text-[#F43F5E]">
                   Error: {errors.endpoint}
                 </p>
               )}
             </div>
 
             <div className="flex flex-col gap-1">
-              <label htmlFor={`${baseId}-cat`} className="text-xs font-semibold text-[#1E1E1E]">
+              <label htmlFor={`${baseId}-cat`} className="text-xs font-semibold text-[#1E1E1E] dark:text-gray-50">
                 Categoría de Servicio
               </label>
               <select
@@ -413,7 +413,7 @@ export const ApiFormModal: React.FC<ApiFormModalProps> = ({
                 name="categoria"
                 value={categoria}
                 onChange={(e) => setCategoria(e.target.value as CategoriaAPI)}
-                className="min-h-[44px] rounded-[5px] border border-[#E5E7EB] bg-white px-3 py-2 text-sm text-[#1E1E1E]"
+                className="min-h-[44px] rounded-[5px] border border-[#E5E7EB] bg-white px-3 py-2 text-sm text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
               >
                 {CATEGORIAS_API.map((cat) => (
                   <option key={cat} value={cat}>
@@ -424,7 +424,7 @@ export const ApiFormModal: React.FC<ApiFormModalProps> = ({
             </div>
 
             <fieldset className="flex flex-col gap-1.5">
-              <legend className="text-xs font-semibold text-[#1E1E1E]">Estado de Publicación</legend>
+              <legend className="text-xs font-semibold text-[#1E1E1E] dark:text-gray-50">Estado de Publicación</legend>
               <div className="flex items-center gap-4 pt-1">
                 {(["Publicado", "Borrador"] as const).map((op) => (
                   <div key={op} className="flex items-center gap-2">
@@ -437,7 +437,7 @@ export const ApiFormModal: React.FC<ApiFormModalProps> = ({
                       onChange={() => setEstado(op)}
                       className="h-4 w-4 accent-[#CC0E35]"
                     />
-                    <label htmlFor={`${baseId}-est-${op}`} className="text-sm text-[#1E1E1E]">
+                    <label htmlFor={`${baseId}-est-${op}`} className="text-sm text-[#1E1E1E] dark:text-gray-50">
                       {op}
                     </label>
                   </div>
@@ -447,7 +447,7 @@ export const ApiFormModal: React.FC<ApiFormModalProps> = ({
           </div>
 
           <div className="flex flex-col gap-1">
-            <label htmlFor={`${baseId}-desc`} className="text-xs font-semibold text-[#1E1E1E]">
+            <label htmlFor={`${baseId}-desc`} className="text-xs font-semibold text-[#1E1E1E] dark:text-gray-50">
               Descripción técnica
             </label>
             <textarea
@@ -457,20 +457,20 @@ export const ApiFormModal: React.FC<ApiFormModalProps> = ({
               value={descripcion}
               onChange={(e) => setDescripcion(e.target.value)}
               placeholder="Alcance operativo, nivel de seguridad mTLS e impacto en trámites para la ciudadanía..."
-              className="rounded-[5px] border border-[#E5E7EB] bg-white p-3 text-sm text-[#1E1E1E]"
+              className="rounded-[5px] border border-[#E5E7EB] bg-white p-3 text-sm text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
             />
           </div>
 
           {/* Parámetros dinámicos */}
-          <fieldset className="space-y-3 rounded-[6px] border border-[#E5E7EB] bg-[#F8F9FA] p-4">
+          <fieldset className="space-y-3 rounded-[6px] border border-[#E5E7EB] bg-[#F8F9FA] p-4 dark:border-gray-800 dark:bg-[#111827]">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <legend className="font-heading text-xs font-bold text-[#1E1E1E]">
+              <legend className="font-heading text-xs font-bold text-[#1E1E1E] dark:text-gray-50">
                 Parámetros del Endpoint ({parametrosRows.length})
               </legend>
               <button
                 type="button"
                 onClick={handleAddParam}
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[5px] border border-[#E5E7EB] bg-white px-3 py-1.5 font-heading text-xs font-semibold text-[#1E1E1E] hover:border-[#CC0E35] hover:text-[#CC0E35]"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[5px] border border-[#E5E7EB] bg-white px-3 py-1.5 font-heading text-xs font-semibold text-[#1E1E1E] hover:border-[#CC0E35] hover:text-[#CC0E35] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50 dark:hover:border-[#F43F5E] dark:hover:text-[#F43F5E]"
               >
                 <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Agregar parámetro</span>
@@ -478,13 +478,13 @@ export const ApiFormModal: React.FC<ApiFormModalProps> = ({
             </div>
 
             {parametrosRows.length === 0 ? (
-              <p className="text-xs text-gray-500">No hay parámetros registrados.</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">No hay parámetros registrados.</p>
             ) : (
               <div className="space-y-2.5">
                 {parametrosRows.map((row, idx) => (
                   <div
                     key={row.rowKey}
-                    className="grid grid-cols-1 gap-2 rounded-[5px] border border-[#E5E7EB] bg-white p-3 sm:grid-cols-12 sm:items-center"
+                    className="grid grid-cols-1 gap-2 rounded-[5px] border border-[#E5E7EB] bg-white p-3 sm:grid-cols-12 sm:items-center dark:border-gray-800 dark:bg-[#111827]"
                   >
                     <div className="sm:col-span-3">
                       <label htmlFor={`${row.rowKey}-nom`} className="sr-only">
@@ -499,7 +499,7 @@ export const ApiFormModal: React.FC<ApiFormModalProps> = ({
                         autoCapitalize="none"
                         spellCheck={false}
                         placeholder="nombreParametro"
-                        className="min-h-[38px] w-full rounded-[4px] border border-[#E5E7EB] px-2.5 py-1.5 font-mono text-xs text-[#1E1E1E]"
+                        className="min-h-[38px] w-full rounded-[4px] border border-[#E5E7EB] px-2.5 py-1.5 font-mono text-xs text-[#1E1E1E] dark:border-gray-800 dark:text-gray-50"
                       />
                     </div>
                     <div className="sm:col-span-2">
@@ -510,7 +510,7 @@ export const ApiFormModal: React.FC<ApiFormModalProps> = ({
                         id={`${row.rowKey}-ubi`}
                         value={row.ubicacion}
                         onChange={(e) => handleUpdateParam(row.rowKey, "ubicacion", e.target.value)}
-                        className="min-h-[38px] w-full rounded-[4px] border border-[#E5E7EB] bg-white px-2 py-1.5 text-xs text-[#1E1E1E]"
+                        className="min-h-[38px] w-full rounded-[4px] border border-[#E5E7EB] bg-white px-2 py-1.5 text-xs text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
                       >
                         <option value="body">body</option>
                         <option value="header">header</option>
@@ -531,7 +531,7 @@ export const ApiFormModal: React.FC<ApiFormModalProps> = ({
                         autoCapitalize="none"
                         spellCheck={false}
                         placeholder="string"
-                        className="min-h-[38px] w-full rounded-[4px] border border-[#E5E7EB] px-2.5 py-1.5 font-mono text-xs text-gray-700"
+                        className="min-h-[38px] w-full rounded-[4px] border border-[#E5E7EB] px-2.5 py-1.5 font-mono text-xs text-gray-700 dark:border-gray-800 dark:text-gray-300"
                       />
                     </div>
                     <div className="flex items-center gap-1.5 sm:col-span-2">
@@ -544,7 +544,7 @@ export const ApiFormModal: React.FC<ApiFormModalProps> = ({
                         }
                         className="h-4 w-4 accent-[#CC0E35]"
                       />
-                      <label htmlFor={`${row.rowKey}-req`} className="text-xs text-gray-700">
+                      <label htmlFor={`${row.rowKey}-req`} className="text-xs text-gray-700 dark:text-gray-300">
                         Requerido
                       </label>
                     </div>
@@ -560,7 +560,7 @@ export const ApiFormModal: React.FC<ApiFormModalProps> = ({
                           handleUpdateParam(row.rowKey, "descripcion", e.target.value)
                         }
                         placeholder="Descripción..."
-                        className="min-h-[38px] w-full rounded-[4px] border border-[#E5E7EB] px-2 py-1.5 text-xs text-[#1E1E1E]"
+                        className="min-h-[38px] w-full rounded-[4px] border border-[#E5E7EB] px-2 py-1.5 text-xs text-[#1E1E1E] dark:border-gray-800 dark:text-gray-50"
                       />
                     </div>
                     <div className="flex justify-end sm:col-span-1">
@@ -568,7 +568,7 @@ export const ApiFormModal: React.FC<ApiFormModalProps> = ({
                         type="button"
                         onClick={() => handleRemoveParam(row.rowKey)}
                         aria-label={`Eliminar parámetro ${row.nombre || idx + 1}`}
-                        className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-[4px] text-gray-400 hover:bg-[#F8F9FA] hover:text-[#CC0E35]"
+                        className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-[4px] text-gray-400 hover:bg-[#F8F9FA] hover:text-[#CC0E35] dark:hover:bg-gray-800 dark:hover:text-[#F43F5E]"
                       >
                         <Trash2 className="h-4 w-4" aria-hidden="true" />
                       </button>
@@ -582,7 +582,7 @@ export const ApiFormModal: React.FC<ApiFormModalProps> = ({
           {/* Payloads JSON */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="flex flex-col gap-1">
-              <label htmlFor={`${baseId}-reqjson`} className="text-xs font-semibold text-[#1E1E1E]">
+              <label htmlFor={`${baseId}-reqjson`} className="text-xs font-semibold text-[#1E1E1E] dark:text-gray-50">
                 JSON de Petición (Request)
               </label>
               <textarea
@@ -605,15 +605,15 @@ export const ApiFormModal: React.FC<ApiFormModalProps> = ({
                 }}
                 spellCheck={false}
                 aria-invalid={Boolean(errors.requestJson)}
-                className="rounded-[5px] border border-[#E5E7EB] bg-[#F8F9FA] p-3 font-mono text-xs leading-relaxed text-[#1E1E1E]"
+                className="rounded-[5px] border border-[#E5E7EB] bg-[#F8F9FA] p-3 font-mono text-xs leading-relaxed text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
               />
               {errors.requestJson && (
-                <p className="text-xs font-medium text-[#CC0E35]">Error: {errors.requestJson}</p>
+                <p className="text-xs font-medium text-[#CC0E35] dark:text-[#F43F5E]">Error: {errors.requestJson}</p>
               )}
             </div>
 
             <div className="flex flex-col gap-1">
-              <label htmlFor={`${baseId}-resjson`} className="text-xs font-semibold text-[#1E1E1E]">
+              <label htmlFor={`${baseId}-resjson`} className="text-xs font-semibold text-[#1E1E1E] dark:text-gray-50">
                 JSON de Respuesta (Response)
               </label>
               <textarea
@@ -636,10 +636,10 @@ export const ApiFormModal: React.FC<ApiFormModalProps> = ({
                 }}
                 spellCheck={false}
                 aria-invalid={Boolean(errors.responseJson)}
-                className="rounded-[5px] border border-[#E5E7EB] bg-[#F8F9FA] p-3 font-mono text-xs leading-relaxed text-[#1E1E1E]"
+                className="rounded-[5px] border border-[#E5E7EB] bg-[#F8F9FA] p-3 font-mono text-xs leading-relaxed text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
               />
               {errors.responseJson && (
-                <p className="text-xs font-medium text-[#CC0E35]">Error: {errors.responseJson}</p>
+                <p className="text-xs font-medium text-[#CC0E35] dark:text-[#F43F5E]">Error: {errors.responseJson}</p>
               )}
             </div>
           </div>
@@ -647,13 +647,13 @@ export const ApiFormModal: React.FC<ApiFormModalProps> = ({
           {/* Ejemplo cURL */}
           <div className="flex flex-col gap-1">
             <div className="flex items-center justify-between">
-              <label htmlFor={`${baseId}-curl`} className="text-xs font-semibold text-[#1E1E1E]">
+              <label htmlFor={`${baseId}-curl`} className="text-xs font-semibold text-[#1E1E1E] dark:text-gray-50">
                 Ejemplo de invocación cURL
               </label>
               <button
                 type="button"
                 onClick={handleGenerateCurl}
-                className="font-heading text-xs font-semibold text-[#CC0E35] hover:underline"
+                className="font-heading text-xs font-semibold text-[#CC0E35] hover:underline dark:text-[#F43F5E]"
               >
                 Autogenerar desde endpoint
               </button>
@@ -664,24 +664,24 @@ export const ApiFormModal: React.FC<ApiFormModalProps> = ({
               value={ejemploCurl}
               onChange={(e) => setEjemploCurl(e.target.value)}
               spellCheck={false}
-              className="rounded-[5px] border border-[#E5E7EB] bg-[#F8F9FA] p-3 font-mono text-xs leading-relaxed text-[#1E1E1E]"
+              className="rounded-[5px] border border-[#E5E7EB] bg-[#F8F9FA] p-3 font-mono text-xs leading-relaxed text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50"
             />
           </div>
         </div>
 
-        <div className="sticky bottom-0 flex items-center justify-end gap-3 border-t border-[#E5E7EB] bg-white px-6 py-4">
+        <div className="sticky bottom-0 flex items-center justify-end gap-3 border-t border-[#E5E7EB] bg-white px-6 py-4 dark:border-gray-800 dark:bg-[#111827]">
           <button
             type="button"
             disabled={saving}
             onClick={onClose}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-[5px] border border-[#E5E7EB] bg-white px-4 py-2 font-heading text-xs font-semibold text-[#1E1E1E] hover:bg-[#F8F9FA]"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-[5px] border border-[#E5E7EB] bg-white px-4 py-2 font-heading text-xs font-semibold text-[#1E1E1E] hover:bg-[#F8F9FA] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50 dark:hover:bg-gray-800"
           >
             Cancelar
           </button>
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[5px] bg-[#CC0E35] px-5 py-2.5 font-heading text-xs font-semibold text-white hover:bg-[#a80b2b] disabled:opacity-60"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[5px] bg-[#CC0E35] px-5 py-2.5 font-heading text-xs font-semibold text-white hover:bg-[#a80b2b] disabled:opacity-60 dark:bg-[#E11D48] dark:hover:bg-[#BE123C]"
           >
             {saving && <RefreshCw className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />}
             <span>{initialApi ? "Guardar cambios" : "Guardar especificación API"}</span>
