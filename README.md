@@ -20,11 +20,11 @@
 
 | Principio | Implementación en el Código |
 |---|---|
-| **Sobriedad Editorial y Modo Oscuro** | Superficies neutras en modo claro (`#FFFFFF`, `#F8F9FA`, `#E5E7EB`, `#1E1E1E`) y paleta institucional oscura (`#0B0F17`, `#111827`, `#1F2937`, `#F9FAFB`) con **Rojo Bogotá (`#CC0E35` / `#F43F5E`)** reservado para acciones primarias, enlaces activos y foco de teclado. |
-| **Principio *Once-Only* (Una Sola Vez)** | Interoperabilidad entre entidades para evitar solicitar a la ciudadanía documentos que la Alcaldía de Bogotá ya custodia. |
+| **Principios de diseño UI ** | Superficies neutras en modo claro (`#FFFFFF`, `#F8F9FA`, `#E5E7EB`, `#1E1E1E`) y paleta institucional oscura (`#0B0F17`, `#111827`, `#1F2937`, `#F9FAFB`) con **Rojo Bogotá (`#CC0E35` / `#F43F5E`)** reservado para acciones primarias, enlaces activos y foco de teclado. |
+| **Principio Una Sola Vez** | Interoperabilidad entre entidades para evitar solicitar a la ciudadanía la misma información que la Alcaldía de Bogotá ya custodia. |
 | **Soluciones Compartidas en 3 Pilares** | **1. SDK de Interoperabilidad** (`/soluciones-compartidas#sdk`), **2. Building Blocks** (`/soluciones-compartidas#building-blocks`) y **3. Autenticación** descentralizada con credenciales verificables y federada (`/soluciones-compartidas#autenticacion`). |
 | **Accesibilidad WCAG 2.2 Nivel AA** | Panel de accesibilidad persistente (`Alt + A`) con selector de tema (`Claro`, `Oscuro`, `Alto Contraste`), escala tipográfica (`90%–130%`), resaltado de foco y enlaces, espaciado de lectura, reducción de movimiento, áreas táctiles `44×44px` y enlace `SkipToContent`. |
-| **Persistencia Híbrida Resiliente** | **Cloud Firestore Admin SDK** con fallback automático en memoria (`globalThis`) para operar sin credenciales locales. |
+| **Persistencia Híbrida Resiliente** | **Cloud Firestore ** con fallback automático en memoria (`globalThis`) para operar sin credenciales locales. |
 
 ---
 
@@ -98,8 +98,3 @@ flowchart LR
 
 ---
 
-## 6. Contacto Institucional
-
-- **Entidad:** Alcaldía de Bogotá
-- **Soporte e integración técnica:** [bogotastack@alcaldiabogota.gov.co](mailto:bogotastack@alcaldiabogota.gov.co)
-- **Dominio de APIs:** `https://api.alcaldiabogota.gov.co`
