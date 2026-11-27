@@ -7,7 +7,7 @@ import type React from "react";
 export const metadata: Metadata = {
   title: "Botones | Kit UI Bogotá Stack",
   description:
-    "Especificación técnica oficial, jerarquía visual, playground interactivo y matriz de accesibilidad WCAG 2.2 AA para el componente Botones de la Alcaldía Mayor de Bogotá D.C.",
+    "Especificación técnica oficial, jerarquía visual, playground interactivo y matriz de accesibilidad WCAG 2.2 AA para el componente Botones de la Alcaldía de Bogotá.",
 };
 
 export default function BotonesComponentPage() {
@@ -84,7 +84,7 @@ export default function BotonesComponentPage() {
                   Botones
                 </h1>
                 <p className="font-body text-sm sm:text-base text-on-surface-variant leading-relaxed max-w-3xl">
-                  Son elementos interactivos que permiten al usuario ejecutar acciones dentro del
+                  Son elementos interactivos que permiten a la ciudadanía ejecutar acciones dentro del
                   sistema. Incluyen diferentes tipos como primarios, secundarios y terciarios, así
                   como sus distintos estados (hover, activo, deshabilitado). Están diseñados para
                   comunicar jerarquía de acciones, guiar la toma de decisiones y garantizar una

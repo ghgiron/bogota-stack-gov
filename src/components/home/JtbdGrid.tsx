@@ -90,7 +90,7 @@ const JTBD_ITEMS: JtbdItem[] = [
     badgeClass: "bg-surface-container-high text-on-surface",
     hoverBorderClass: "hover:border-primary",
     question: "¿Cuándo usar un Wizard o paso a paso?",
-    metadata: "Momento de la experiencia ciudadana",
+    metadata: "Momento de la experiencia de la ciudadanía",
     href: "/guias-de-vinculacion/diseno-y-usabilidad",
     facetCategory: "Kit UI",
     iconName: "split",

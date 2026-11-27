@@ -181,7 +181,7 @@ export const BWalletOid4vciSimulator: React.FC = () => {
                     <div className="flex items-center gap-2">
                       <span className="w-2.5 h-2.5 rounded-full bg-primary" />
                       <span className="font-heading font-bold text-xs text-on-surface">
-                        Portal Transaccional de Bogotá · Alcaldía Mayor
+                        Portal Transaccional de Bogotá · Alcaldía de Bogotá
                       </span>
                     </div>
                     <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-primary/10 text-primary font-bold">
@@ -438,7 +438,7 @@ export const BWalletOid4vciSimulator: React.FC = () => {
                         Comenzar configuración &gt;
                       </button>
                       <span className="text-[10px] text-gray-400 block">
-                        Acuerdo 001 de 2026 · Alcaldía Mayor
+                        Acuerdo 001 de 2026 · Alcaldía de Bogotá
                       </span>
                     </div>
                   </div>
@@ -566,7 +566,7 @@ export const BWalletOid4vciSimulator: React.FC = () => {
                             <input
                               type="text"
                               readOnly
-                              value="openid-credential-offer://bogota.gov.co?credential_offer_uri=..."
+                              value="openid-credential-offer://bogotastack.co?credential_offer_uri=..."
                               className="w-full font-mono text-[9px] px-1.5 py-1 bg-white border border-gray-300 rounded"
                             />
                             <button
@@ -603,7 +603,7 @@ export const BWalletOid4vciSimulator: React.FC = () => {
                       <div className="rounded-[14px] bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white p-3.5 shadow-md border border-gray-700/60 relative overflow-hidden">
                         <div className="flex items-center justify-between mb-2">
                           <span className="text-[9px] font-heading font-extrabold tracking-wider text-red-400 uppercase">
-                            ALCALDÍA MAYOR DE BOGOTÁ
+                            ALCALDÍA DE BOGOTÁ
                           </span>
                           <span className="px-1.5 py-0.2 rounded bg-green-900/60 text-green-300 text-[9px] font-bold border border-green-700/50">
                             Vigente

@@ -38,7 +38,7 @@ export const AuthParadigmComparator: React.FC<AuthParadigmComparatorProps> = ({
         <div>
           <div className="flex items-center gap-2 mb-1.5">
             <span className="px-2.5 py-0.5 rounded-[5px] bg-primary/10 text-primary text-xs font-heading font-bold uppercase tracking-wider">
-              Identidad Distrital · GovStack
+              Identidad Distrital · Bogotá Stack
             </span>
             <span className="text-xs text-on-surface-variant font-medium">• Guía 1.7</span>
           </div>
@@ -46,7 +46,7 @@ export const AuthParadigmComparator: React.FC<AuthParadigmComparatorProps> = ({
             Comparador Arquitectónico: Autenticación Federada vs. Descentralizada
           </h3>
           <p className="text-xs sm:text-sm text-on-surface-variant mt-1 leading-relaxed max-w-3xl">
-            Comprende la complementariedad entre el inicio de sesión centralizado (SSO Keycloak) y
+            Comprende la complementariedad entre el inicio de sesión centralizado (SSO OIDC) y
             la soberanía digital basada en Credenciales Verificables W3C en BWallet para las personas.
           </p>
         </div>
@@ -81,7 +81,7 @@ export const AuthParadigmComparator: React.FC<AuthParadigmComparatorProps> = ({
                 : "text-on-surface-variant hover:text-on-surface"
             }`}
           >
-            Fronteras GovStack (Tabla 1 y 4)
+            Fronteras de Arquitectura (Tabla 1 y 4)
           </button>
         </div>
       </div>
@@ -111,7 +111,7 @@ export const AuthParadigmComparator: React.FC<AuthParadigmComparatorProps> = ({
                   </span>
                 </div>
                 <h4 className="font-heading font-bold text-base text-on-surface mb-1">
-                  1. Autenticación Federada (Keycloak IdP)
+                  1. Autenticación Federada (IdP OIDC Distrital)
                 </h4>
                 <p className="text-xs text-on-surface-variant leading-relaxed">
                   Inicio de sesión único corporativo (SSO). El IdP distrital autentica a la persona y
@@ -168,7 +168,7 @@ export const AuthParadigmComparator: React.FC<AuthParadigmComparatorProps> = ({
                       Arquitectura Centralizada Distrital
                     </span>
                     <h5 className="font-heading font-bold text-lg text-on-surface">
-                      Single Sign-On Distrital con Keycloak y OpenID Connect
+                      Single Sign-On Distrital con OpenID Connect (OIDC + PKCE)
                     </h5>
                   </div>
                   <span className="px-2.5 py-1 rounded-[5px] bg-[#EEF4FD] text-tertiary text-xs font-bold border border-tertiary/20">
@@ -182,7 +182,7 @@ export const AuthParadigmComparator: React.FC<AuthParadigmComparatorProps> = ({
                       ¿Cómo inicia sesión la ciudadanía?
                     </span>
                     <p className="text-on-surface-variant leading-relaxed">
-                      El trámite redirige al navegador a la URL de autorización de Keycloak mediante
+                      El trámite redirige al navegador a la URL de autorización del proveedor OIDC mediante
                       Authorization Code con extensión PKCE (S256). La persona ingresa sus credenciales
                       o valida sesión activa.
                     </p>
@@ -194,7 +194,7 @@ export const AuthParadigmComparator: React.FC<AuthParadigmComparatorProps> = ({
                     <p className="text-on-surface-variant leading-relaxed">
                       Un `id_token` (JWT firmado) y un `access_token` con claims estándar (`sub`,
                       `document_number`, `given_name`, `email_verified`) emitidos y sellados por la
-                      Alcaldía Mayor.
+                      Alcaldía de Bogotá.
                     </p>
                   </div>
                   <div className="p-4 rounded-[8px] bg-white border border-gray-200 space-y-1.5">
@@ -213,8 +213,8 @@ export const AuthParadigmComparator: React.FC<AuthParadigmComparatorProps> = ({
                   <Info className="w-4 h-4 text-tertiary shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-tertiary font-bold">Puente con BWallet: </strong>
-                    Keycloak soporta el proveedor de identidad federado <code>vp-oidc-bridge</code>.
-                    Cuando la persona selecciona "Ingresar con BWallet", Keycloak actúa como Verifier
+                    El IdP OIDC soporta el proveedor de identidad federado <code>vp-oidc-bridge</code>.
+                    Cuando la persona selecciona "Ingresar con BWallet", el proveedor actúa como Verifier
                     intermedio y emite la sesión corporativa normal al trámite.
                   </div>
                 </div>
@@ -282,18 +282,18 @@ export const AuthParadigmComparator: React.FC<AuthParadigmComparatorProps> = ({
         </div>
       )}
 
-      {/* PESTAÑA 2: MATRIZ DE FRONTERAS GOVSTACK (TABLAS 1 Y 4) */}
+      {/* PESTAÑA 2: MATRIZ DE FRONTERAS DISTRITALES (TABLAS 1 Y 4) */}
       {activeTab === "fronteras" && (
         <div className="p-5 sm:p-8 space-y-6">
           {/* Explicación de Frontera */}
           <div className="p-4 rounded-[10px] bg-surface-container-low border border-surface-container-high text-xs text-on-surface leading-relaxed">
             <h4 className="font-heading font-bold text-sm text-primary mb-1">
-              Principio Arquitectónico de Frontera GovStack Identity (§6.2):
+              Principio Arquitectónico de Frontera de Identidad Distrital:
             </h4>
             <p className="text-on-surface-variant">
               El componente <strong>`bb-identity-access`</strong> actúa como la{" "}
               <strong>autoridad de identidad y del ciclo de vida de credenciales</strong> de la
-              Alcaldía Mayor de Bogotá D.C. No ejecuta directamente las firmas criptográficas de
+              Alcaldía de Bogotá No ejecuta directamente las firmas criptográficas de
               emisión ni gestiona las sesiones de usuario finales; delega estas tareas a componentes
               especializados garantizando desacoplamiento y alta cohesión.
             </p>
@@ -389,7 +389,7 @@ export const AuthParadigmComparator: React.FC<AuthParadigmComparatorProps> = ({
                   <td className="px-4 py-3.5 text-tertiary font-semibold">
                     <span className="inline-flex items-center gap-1.5">
                       <KeyRound className="w-4 h-4 text-tertiary" />
-                      <strong>Keycloak IdP:</strong> Gestiona ciclo de vida de sesiones SSO y tokens
+                      <strong>IdP OIDC Distrital:</strong> Gestiona ciclo de vida de sesiones SSO y tokens
                       OIDC
                     </span>
                   </td>

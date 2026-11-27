@@ -13,11 +13,11 @@ const INITIAL_JSON = `{
     "tipo_documento": "CC",
     "numero_documento": "1020884219",
     "nombre": "Sofia María Restrepo",
-    "correo": "sofia.restrepo@correo.gov.co"
+    "correo": "sofia.restrepo@correo.co"
   },
   "monto_total": 450000.00,
   "concepto": "Impuesto Predial Unificado Vigencia 2025",
-  "url_retorno": "https://haciendabogota.gov.co/tramites/resultado",
+  "url_retorno": "https://haciendabogota.co/tramites/resultado",
   "medio_pago_preferido": "PSE"
 }`;
 
@@ -32,15 +32,15 @@ export const BbDarkSandboxConsole: React.FC = () => {
   const [simulatedData, setSimulatedData] = useState({
     status: "SUCCESS",
     payment_id: "PAY-2025-BOG-992381",
-    redirect_url: "https://pasarela.bogota.gov.co/checkout/sess_89a1c900e4",
+    redirect_url: "https://pasarela.bogota.co/checkout/sess_89a1c900e4",
     expiration_utc: 1747589920,
     xroad_receipt_hash: "sha256:d8a9f24b8109ca82fe...",
   });
 
   const endpointUrl =
     environment === "sandbox"
-      ? "https://sandbox.api.bogota.gov.co/v2/payments/initiate"
-      : "https://xroad.bogota.gov.co/r1/DIST/SDH/v2/payments/initiate";
+      ? "https://sandbox.api.bogota.co/v2/payments/initiate"
+      : "https://xroad.bogota.co/r1/DIST/SDH/v2/payments/initiate";
 
   const handleReset = () => {
     setPayload(INITIAL_JSON);
@@ -69,7 +69,7 @@ export const BbDarkSandboxConsole: React.FC = () => {
       setSimulatedData({
         status: "SUCCESS",
         payment_id: randomId,
-        redirect_url: `https://pasarela.bogota.gov.co/checkout/sess_${randomSess}`,
+        redirect_url: `https://pasarela.bogota.co/checkout/sess_${randomSess}`,
         expiration_utc: expTime,
         xroad_receipt_hash: randomHash,
       });

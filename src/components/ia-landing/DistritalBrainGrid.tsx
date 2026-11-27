@@ -22,7 +22,7 @@ export const DistritalBrainGrid: React.FC = () => {
           <p className="font-sans text-sm sm:text-base text-on-surface-variant leading-relaxed">
             El modelo opera bajo un esquema de Generación Aumentada por Recuperación (RAG Distrital),
             consultando de forma estricta y transparente únicamente repositorios oficiales autorizados por la
-            Alcaldía Mayor de Bogotá D.C. Esto garantiza respuestas consistentes, auditables y con citas
+            Alcaldía de Bogotá Esto garantiza respuestas consistentes, auditables y con citas
             directas al marco normativo vigente, evitando cualquier conjetura no fundamentada.
           </p>
         </div>
@@ -68,7 +68,7 @@ export const DistritalBrainGrid: React.FC = () => {
               </h3>
               <p className="font-sans text-xs sm:text-sm text-on-surface-variant leading-relaxed">
                 Directrices de redacción comprensible, empática y accesible para la ciudadanía. Aplicación de
-                criterios de lectura fácil de la Secretaría General y pautas universales de accesibilidad WCAG 2.2 AA.
+                criterios de lectura fácil de la Alcaldía de Bogotá y pautas universales de accesibilidad WCAG 2.2 AA.
               </p>
             </div>
             <div className="mt-5 pt-3 bg-surface-container-low rounded-lg p-2.5 border border-outline-variant/20">
@@ -81,7 +81,7 @@ export const DistritalBrainGrid: React.FC = () => {
             </div>
           </div>
 
-          {/* Card 3: Atención Ciudadana (PQRS y Línea 195) */}
+          {/* Card 3: Atención a la Ciudadanía (PQRS y Línea 195) */}
           <div className="rounded-[15px] bg-surface-container-lowest p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow border border-outline-variant/20">
             <div>
               <div className="w-12 h-12 rounded-[10px] bg-primary/10 flex items-center justify-center text-primary mb-4">
@@ -90,11 +90,11 @@ export const DistritalBrainGrid: React.FC = () => {
                 </span>
               </div>
               <h3 className="font-heading text-lg font-bold text-[#1E1E1E] mb-2">
-                Atención Ciudadana (PQRS y Línea 195)
+                Atención a la Ciudadanía (PQRS y Línea 195)
               </h3>
               <p className="font-sans text-xs sm:text-sm text-on-surface-variant leading-relaxed">
                 Asistencia a los servidores públicos en la proyección de respuestas fundamentadas a
-                solicitudes ciudadanas, identificando precedentes de servicio y canales pertinentes.
+                solicitudes de la ciudadanía, identificando precedentes de servicio y canales pertinentes.
               </p>
             </div>
             <div className="mt-5 pt-3 bg-surface-container-low rounded-lg p-2.5 border border-outline-variant/20">
@@ -120,7 +120,7 @@ export const DistritalBrainGrid: React.FC = () => {
               </h3>
               <p className="font-sans text-xs sm:text-sm text-on-surface-variant leading-relaxed">
                 Decretos distritales, acuerdos del Concejo, resoluciones de secretarías y actos administrativos
-                vigentes en sincronía directa con el régimen legal de la Alcaldía Mayor.
+                vigentes en sincronía directa con el régimen legal de la Alcaldía de Bogotá.
               </p>
             </div>
             <div className="mt-5 pt-3 bg-surface-container-low rounded-lg p-2.5 border border-outline-variant/20">

@@ -349,7 +349,7 @@ export const ButtonComponentTabs: React.FC = () => {
               Jerarquía Visual de Acciones en la Interfaz
             </h2>
             <p className="font-body text-xs sm:text-sm text-on-surface-variant mt-1.5 leading-relaxed">
-              El botón <strong>Primario</strong> llama fuertemente la atención del ciudadano gracias
+              El botón <strong>Primario</strong> llama fuertemente la atención de la ciudadanía gracias
               a su color amarillo institucional (<code>#FAB62D</code>) con transición a rojo (
               <code>#CC0E35</code>) en hover. Por regla estricta de usabilidad cívica, debe existir{" "}
               <strong>solo un botón primario por vista o pantalla principal</strong>. El botón{" "}
@@ -533,7 +533,7 @@ export const ButtonComponentTabs: React.FC = () => {
               <p className="text-red-950 leading-relaxed text-xs">
                 Prohibido usar palabras como <em>&ldquo;Aceptar&rdquo;</em>,{" "}
                 <em>&ldquo;Hacer clic aquí&rdquo;</em>, <em>&ldquo;OK&rdquo;</em> o{" "}
-                <em>&ldquo;Procesar&rdquo;</em> que no le explican al ciudadano el resultado de su
+                <em>&ldquo;Procesar&rdquo;</em> que no le explican a la ciudadanía el resultado de su
                 acción.
               </p>
             </div>

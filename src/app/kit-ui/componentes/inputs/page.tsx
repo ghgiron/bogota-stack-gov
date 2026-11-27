@@ -7,7 +7,7 @@ import type React from "react";
 export const metadata: Metadata = {
   title: "Inputs (Campos de Texto) | Kit UI Bogotá",
   description:
-    "Especificación técnica oficial, matriz de 6 estados, playground interactivo y accesibilidad WCAG 2.2 AA para el componente Inputs de la Alcaldía Mayor de Bogotá D.C.",
+    "Especificación técnica oficial, matriz de 6 estados, playground interactivo y accesibilidad WCAG 2.2 AA para el componente Inputs de la Alcaldía de Bogotá",
 };
 
 export default function InputsComponentPage() {
@@ -84,8 +84,8 @@ export default function InputsComponentPage() {
                   Inputs (Campos de Texto)
                 </h1>
                 <p className="font-body text-sm sm:text-base text-on-surface-variant leading-relaxed max-w-3xl">
-                  Elemento fundamental para la captura estructurada de datos ciudadanos en trámites
-                  distritales. Diseñado con una altura de interacción accesible de 44px, radio de
+                  Elemento fundamental para la captura estructurada de datos de la ciudadanía en
+                  trámites distritales. Diseñado con una altura de interacción accesible de 44px, radio de
                   5px y soporte para 6 estados de interfaz conforme a las pautas de accesibilidad
                   WCAG 2.2 AA.
                 </p>

@@ -47,9 +47,9 @@ const PREDEFINED_BADGES = [
   "Nuevo",
   "Revisión 2026",
   "Portal Transaccional",
-  "Building Block",
+  "Solución Compartida",
   "Once-Only",
-  "GovStack",
+  "Estándar Distrital",
   "Homologación",
   "Red CADE",
 ];
@@ -89,7 +89,7 @@ export const GuiaEditorTabs: React.FC<GuiaEditorTabsProps> = ({
     (initialGuia?.audiencias as AudienceType[]) || initialGuia?.audiences || ["UX / UI"],
   );
   const [author, setAuthor] = useState(
-    initialGuia?.author || "Secretaría General - Dirección Distrital de TIC",
+    initialGuia?.author || "Alcaldía de Bogotá",
   );
 
   // Tab 2: Badges y Atributos Técnicos
@@ -268,7 +268,7 @@ export const GuiaEditorTabs: React.FC<GuiaEditorTabsProps> = ({
               </h1>
             </div>
             <p className="text-xs text-text-muted mt-0.5">
-              Backoffice SGAB • Módulo de Gestión de Contenidos Técnicos
+              Backoffice Alcaldía de Bogotá • Módulo de Gestión de Contenidos Técnicos
             </p>
           </div>
         </div>
@@ -523,7 +523,7 @@ export const GuiaEditorTabs: React.FC<GuiaEditorTabsProps> = ({
                   className="w-full h-10 px-3 text-xs sm:text-sm font-semibold rounded-md border border-gray-300 bg-white text-text-main focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35]"
                 >
                   <option value="Borrador">Borrador (Interno)</option>
-                  <option value="Revisión">En Revisión (Comité SGAB)</option>
+                  <option value="Revisión">En Revisión (Comité Alcaldía de Bogotá)</option>
                   <option value="Publicado">Publicado (Visible en Portal)</option>
                 </select>
               </div>
@@ -587,7 +587,7 @@ export const GuiaEditorTabs: React.FC<GuiaEditorTabsProps> = ({
                 type="text"
                 value={author}
                 onChange={(e) => setAuthor(e.target.value)}
-                placeholder="ej. Secretaría General - Alta Consejería TIC"
+                placeholder="ej. Alcaldía de Bogotá"
                 className="w-full h-10 px-3 text-xs sm:text-sm rounded-md border border-gray-300 bg-white text-text-main focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35]"
               />
             </div>

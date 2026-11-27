@@ -10,6 +10,7 @@ const montserrat = Montserrat({
   weight: ["500", "600", "700", "800"],
   variable: "--font-montserrat",
   display: "swap",
+  fallback: ["system-ui", "-apple-system", "sans-serif"],
 });
 
 const workSans = Work_Sans({
@@ -17,22 +18,22 @@ const workSans = Work_Sans({
   weight: ["400", "500", "600"],
   variable: "--font-work-sans",
   display: "swap",
+  fallback: ["system-ui", "-apple-system", "sans-serif"],
 });
 
 export const metadata: Metadata = {
-  title: "Bogotá Stack | Plataforma B2G de Estandarización Digital",
+  title: "Bogotá Stack | Estándar Digital de la Alcaldía de Bogotá",
   description:
-    "Hub central de la Secretaría General de la Alcaldía Mayor de Bogotá para Guías de Vinculación, Developer KIT, Repositorio Normativo y herramientas de IA Distrital.",
+    "Plataforma de la Alcaldía de Bogotá para Guías de Vinculación, Soluciones Compartidas, Kit UI y arquitectura de servicios digitales para la ciudadanía.",
   keywords: [
     "Bogotá Stack",
-    "Alcaldía Mayor de Bogotá",
-    "Secretaría General",
+    "Alcaldía de Bogotá",
     "B2G",
-    "Kit UI Bogotá",
+    "Kit UI",
     "Gobierno Digital",
-    "Developer KIT",
+    "Soluciones Compartidas",
   ],
-  authors: [{ name: "Secretaría General - Alcaldía Mayor de Bogotá" }],
+  authors: [{ name: "Alcaldía de Bogotá" }],
 };
 
 export const viewport: Viewport = {
@@ -48,7 +49,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={`${workSans.variable} ${montserrat.variable}`}>
-      <body className={`${workSans.variable} ${montserrat.variable} font-sans bg-[#F8F9FA] text-[#1E1E1E] antialiased min-h-screen flex flex-col selection:bg-primary selection:text-white`}>
+      <body className={`${workSans.variable} ${montserrat.variable} font-sans bg-[#F8F9FA] text-[#1E1E1E] antialiased min-h-screen flex flex-col selection:bg-[#1E1E1E] selection:text-white`}>
+        {/* Material Symbols Outlined font stylesheet (hoisted by React to document head) */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+          precedence="default"
+        />
+
         {/* Enlace accesible para saltar directo al contenido */}
         <SkipToContent />
 

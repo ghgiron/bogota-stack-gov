@@ -9,7 +9,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Colapsables (Acordeón Accesible) | Catálogo Kit UI Bogotá Stack",
   description:
-    "Especificación técnica oficial, patrones WAI-ARIA 1.2, WCAG 2.2 AA y playground interactivo para el componente Colapsables de la Alcaldía Mayor de Bogotá D.C.",
+    "Especificación técnica oficial, patrones WAI-ARIA 1.2, WCAG 2.2 AA y playground interactivo para el componente Colapsables de la Alcaldía de Bogotá",
 };
 
 export default function AccordionComponentPage() {

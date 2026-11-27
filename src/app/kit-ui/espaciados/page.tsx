@@ -166,7 +166,7 @@ export default function EspaciadosPage() {
                 <p className="font-body text-sm sm:text-base text-on-surface-variant leading-relaxed max-w-3xl">
                   Establece el sistema de separación entre elementos mediante una escala definida
                   que garantiza alineación, consistencia en márgenes y equilibrio visual en todo el
-                  ecosistema digital de la Alcaldía Mayor de Bogotá D.C.
+                  ecosistema digital de la Alcaldía de Bogotá
                 </p>
               </div>
 

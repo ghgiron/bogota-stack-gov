@@ -1,7 +1,7 @@
 /**
  * Servicio del Agente Predictivo de Integración Distrital
  * Formulación del Índice de Alcance de Integración (IAI) distrital y plano de arquitectura técnica
- * Alineado con Decreto Distrital 640 de 2025 y metodología BID Gov-Level 4.0
+ * Alineado con Decreto Distrital 640 de 2025 y Matriz de Madurez Distrital 4.0
  */
 
 export interface MaturityBreakdown {
@@ -82,7 +82,7 @@ export const DEFAULT_BLUEPRINT: ArchitectureBlueprint = {
     level: "Nivel 3: Automatizado",
     sublevel: "Ruta clara a Nivel 4 (Proactivo)",
     formula: "IAI = 0.30N + 0.25T + 0.20S + 0.15D + 0.10O",
-    methodology: "Metodología BID Gov-Level 4.0",
+    methodology: "Matriz de Madurez Distrital 4.0",
     breakdown: {
       businessImpact: 85,
       technicalComplexity: 75,
@@ -99,7 +99,7 @@ export const DEFAULT_BLUEPRINT: ArchitectureBlueprint = {
       code: "BB-ID-01",
       title: "Identidad Digital Distrital",
       description:
-        "Keycloak OIDC federado con interoperabilidad con Registraduría RNEC (Cédula Digital) y autenticación nivel sustancial.",
+        "Proveedor OIDC federado con interoperabilidad con Registraduría RNEC (Cédula Digital) y autenticación nivel sustancial.",
       savings: "65% tiempo dev",
       icon: "badge",
       specDetails: {
@@ -134,7 +134,7 @@ export const DEFAULT_BLUEPRINT: ArchitectureBlueprint = {
       icon: "forward_to_inbox",
       specDetails: {
         protocol: "Event-driven / Kafka Broker",
-        auth: "API Key Distrital SGAB",
+        auth: "API Key Distrital Alcaldía de Bogotá",
         version: "v1.8.2",
         sla: "Entrega < 3 segundos",
       },
@@ -160,9 +160,9 @@ export const DEFAULT_BLUEPRINT: ArchitectureBlueprint = {
       id: "api-1",
       method: "POST",
       path: "/api/v1/auth/token",
-      owner: "Keycloak OIDC Distrital (Autenticación federada Nivel Alto)",
+      owner: "Proveedor OIDC Distrital (Autenticación federada Nivel Alto)",
       description:
-        "Generación e intercambio de token OIDC para ciudadano o servidor público autenticado.",
+        "Generación e intercambio de token OIDC para la ciudadanía o personal público autenticado.",
       icon: "lock",
     },
     {
@@ -196,7 +196,7 @@ export const DEFAULT_BLUEPRINT: ArchitectureBlueprint = {
       path: "/api/v1/carpeta-ciudadana/documentos/deposito",
       owner: "Carpeta Ciudadana Distrital (Depósito automático)",
       description:
-        "Almacenamiento seguro del acto administrativo o certificado emitido en la nube ciudadana.",
+        "Almacenamiento seguro del acto administrativo o certificado emitido en la nube de la ciudadanía.",
       icon: "folder_shared",
     },
   ],
@@ -237,7 +237,7 @@ export const DEFAULT_BLUEPRINT: ArchitectureBlueprint = {
       badge: "Resilient State",
       title: "Modal de Pausa Programada",
       description:
-        "Permite al ciudadano pausar el trámite de liquidación y recibir un token temporal de recuperación segura por SMS o correo.",
+        "Permite a la ciudadanía pausar el trámite de liquidación y recibir un token temporal de recuperación segura por SMS o correo.",
       type: "pause",
       codeSnippet: `import { PauseModal } from '@bogota/ui-kit';\n\n<PauseModal\n  expiresInHours={48}\n  onTokenGenerated={(otp) => notifyViaSms(otp)}\n/>`,
     },
@@ -259,7 +259,7 @@ export const PRESET_BLUEPRINTS: Record<string, ArchitectureBlueprint> = {
       level: "Nivel 3: Automatizado",
       sublevel: "Ruta clara a Nivel 4 (Proactivo)",
       formula: "IAI = 0.30N + 0.25T + 0.20S + 0.15D + 0.10O",
-      methodology: "Metodología BID Gov-Level 4.0",
+      methodology: "Matriz de Madurez Distrital 4.0",
       breakdown: {
         businessImpact: 90,
         technicalComplexity: 70,
@@ -285,7 +285,7 @@ export const PRESET_BLUEPRINTS: Record<string, ArchitectureBlueprint> = {
       level: "Nivel 3: Automatizado",
       sublevel: "Evolución a Nivel 4 (Proactivo)",
       formula: "IAI = 0.30N + 0.25T + 0.20S + 0.15D + 0.10O",
-      methodology: "Metodología BID Gov-Level 4.0",
+      methodology: "Matriz de Madurez Distrital 4.0",
       breakdown: {
         businessImpact: 80,
         technicalComplexity: 82,
@@ -309,9 +309,9 @@ export const PRESET_BLUEPRINTS: Record<string, ArchitectureBlueprint> = {
     maturity: {
       score: 88.5,
       level: "Nivel 4: Proactivo",
-      sublevel: "Máxima Madurez GovStack",
+      sublevel: "Máxima Madurez Distrital",
       formula: "IAI = 0.30N + 0.25T + 0.20S + 0.15D + 0.10O",
-      methodology: "Metodología BID Gov-Level 4.0",
+      methodology: "Matriz de Madurez Distrital 4.0",
       breakdown: {
         businessImpact: 95,
         technicalComplexity: 80,
@@ -337,7 +337,7 @@ export const PRESET_BLUEPRINTS: Record<string, ArchitectureBlueprint> = {
       level: "Nivel 3: Automatizado",
       sublevel: "Ruta clara a Nivel 4 (Proactivo)",
       formula: "IAI = 0.30N + 0.25T + 0.20S + 0.15D + 0.10O",
-      methodology: "Metodología BID Gov-Level 4.0",
+      methodology: "Matriz de Madurez Distrital 4.0",
       breakdown: {
         businessImpact: 92,
         technicalComplexity: 78,
@@ -412,9 +412,9 @@ export async function generatePredictiveBlueprint(
       score: calculatedScore,
       level: calculatedScore >= 85 ? "Nivel 4: Proactivo" : "Nivel 3: Automatizado",
       sublevel:
-        calculatedScore >= 85 ? "Máxima Madurez GovStack" : "Ruta clara a Nivel 4 (Proactivo)",
+        calculatedScore >= 85 ? "Máxima Madurez Distrital" : "Ruta clara a Nivel 4 (Proactivo)",
       formula: "IAI = 0.30N + 0.25T + 0.20S + 0.15D + 0.10O",
-      methodology: "Metodología BID Gov-Level 4.0",
+      methodology: "Matriz de Madurez Distrital 4.0",
       breakdown,
       verdict:
         "El diseño cumple con el Principio Once-Only distrital. Elimina el aporte presencial de documentos delegando la validación en el bus de interoperabilidad  y bases de datos maestras.",

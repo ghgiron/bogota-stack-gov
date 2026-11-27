@@ -13,7 +13,7 @@ export const BbTripleAudienceTabs: React.FC = () => {
 
   return (
     <>
-      {/* Triple Audience GovStack Tabs Bar */}
+      {/* Triple Audience Bogotá Stack Tabs Bar */}
       <section
         className="w-full bg-surface-container-lowest sticky top-20 z-40 border-b border-surface-container-high shadow-xs"
         aria-label="Pestañas de perfiles de adopción e integración"

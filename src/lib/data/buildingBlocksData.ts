@@ -6,7 +6,7 @@ export interface BuildingBlockDetail {
   category: string;
   version: string;
   status: "Producción" | "Piloto" | "Borrador";
-  govstackStandard: string;
+  architectureStandard: string;
   endpointUrl: string;
   documentation: {
     strategicAdoption: {
@@ -45,7 +45,7 @@ export const BUILDING_BLOCKS_CATALOG: Record<string, BuildingBlockDetail> = {
     category: "Transaccional & Recaudo",
     version: "v2.1.0",
     status: "Producción",
-    govstackStandard: "GovStack Payments Building Block v1.2 Compliant",
+    architectureStandard: "Estándar Distrital de Pagos v1.2",
     endpointUrl: "/api/mock/payment/initiate",
     documentation: {
       strategicAdoption: {
@@ -78,7 +78,7 @@ export const BUILDING_BLOCKS_CATALOG: Record<string, BuildingBlockDetail> = {
       },
       designUX: {
         summary:
-          "Las directrices de diseño de B-Pay garantizan que el ciudadano nunca pierda el contexto de su trámite ni experimente redirecciones confusas a entidades no oficiales.",
+          "Las directrices de diseño de B-Pay garantizan que la ciudadanía nunca pierda el contexto de su trámite ni experimente redirecciones confusas a entidades no oficiales.",
         rules: [
           {
             title: "Ubicación en el Stepper (Paso 3)",
@@ -86,11 +86,11 @@ export const BUILDING_BLOCKS_CATALOG: Record<string, BuildingBlockDetail> = {
           },
           {
             title: "Claridad en las Tarifas ($0 o Costo Fijo)",
-            desc: "Si el trámite es gratuito (tarifa distrital $0), la interfaz debe destacarlo explícitamente en color verde esmeralda y omitir la pasarela bancaria.",
+            desc: "Si el trámite es gratuito (tarifa distrital $0), la interfaz debe destacarlo explícitamente y omitir la pasarela bancaria.",
           },
           {
             title: "Retorno Transparente y Seguro",
-            desc: "Tras completar la transacción en el banco, el ciudadano debe ser redirigido inmediatamente a la pantalla de confirmación con su número de radicado distrital y QR.",
+            desc: "Tras completar la transacción en el banco, la persona usuaria debe ser redirigida inmediatamente a la pantalla de confirmación con su número de radicado distrital y QR.",
           },
           {
             title: "Áreas Táctiles y Accesibilidad",
@@ -114,11 +114,11 @@ export const BUILDING_BLOCKS_CATALOG: Record<string, BuildingBlockDetail> = {
             key: "X-Bogota-ApiKey",
             value: "bog_live_sec_...",
             required: true,
-            desc: "Clave de API institucional otorgada por la Secretaría General.",
+            desc: "Clave de API institucional otorgada por la Alcaldía de Bogotá.",
           },
           {
             key: "X-Entity-ID",
-            value: "SGAB-DIR-TIC-01",
+            value: "BOG-DIST-01",
             required: true,
             desc: "Identificador de la secretaría o dependencia solicitante.",
           },
@@ -152,7 +152,7 @@ export const BUILDING_BLOCKS_CATALOG: Record<string, BuildingBlockDetail> = {
             name: "referenceId",
             type: "string",
             required: false,
-            desc: "Código de radicado o referencia interna de la entidad (ej. SGAB-2026-TR-849201).",
+            desc: "Código de radicado o referencia interna de la entidad (ej. BOG-2026-TR-849201).",
           },
           {
             name: "redirectUrl",
@@ -202,22 +202,22 @@ export const BUILDING_BLOCKS_CATALOG: Record<string, BuildingBlockDetail> = {
           taxpayerName: "Carlos Alberto Gómez Restrepo",
           description: "Pago Impuesto Predial Unificado - Predio CH-84920-A",
           referenceId: "PREDIAL-2026-BOG-89102",
-          departmentOrEntity: "Secretaría Distrital de Hacienda",
-          redirectUrl: "https://bogotastack.gov.co/developer/confirmacion",
+          departmentOrEntity: "Alcaldía de Bogotá",
+          redirectUrl: "https://api.alcaldiabogota.co/v1/tramites/confirmacion",
         },
       },
       {
-        id: "tramite-sgab",
-        label: "Tasa de Trámite Distrital (SGAB)",
+        id: "tramite-distrital",
+        label: "Tasa de Trámite Distrital (Alcaldía de Bogotá)",
         description: "Tarifa administrativa para expedición de certificado con firma electrónica.",
         payload: {
           amount: 28500,
           taxpayerDocument: "1018456789",
           taxpayerName: "Carlos Alberto Gómez Restrepo",
-          description: "Expedición Certificado Especial de Uso y Residencia SGAB",
-          referenceId: "SGAB-CERT-2026-48201",
-          departmentOrEntity: "Secretaría General de la Alcaldía Mayor de Bogotá",
-          redirectUrl: "https://bogotastack.gov.co/developer/confirmacion",
+          description: "Expedición Certificado Especial de Uso y Residencia",
+          referenceId: "BOG-CERT-2026-48201",
+          departmentOrEntity: "Alcaldía de Bogotá",
+          redirectUrl: "https://api.alcaldiabogota.co/v1/tramites/confirmacion",
         },
       },
       {

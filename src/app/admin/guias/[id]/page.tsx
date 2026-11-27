@@ -1,10 +1,11 @@
-import { getGuiaByIdAction, getGuiasAction } from "@/app/admin/guias/actions";
 import { AdminHeader } from "@/components/admin/AdminHeader";
-import { GuiaEditorTabs } from "@/components/admin/guias/GuiaEditorTabs";
+import { GuiaCmsEditor } from "@/components/admin/guias/GuiaCmsEditor";
+import { obtenerGuiaPorId } from "@/lib/actions/cms";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import React from "react";
+
+export const dynamic = "force-dynamic";
 
 interface PageProps {
   params: {
@@ -15,75 +16,56 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   if (params.id === "nueva") {
     return {
-      title: "Nueva Guía de Vinculación | SGAB Backoffice",
-      description: "Creación de una nueva especificación técnica para Bogotá Stack.",
+      title: "Nueva Guía Técnica | Alcaldía de Bogotá",
     };
   }
 
-  const result = await getGuiaByIdAction(params.id);
-  const guia = result.data;
-
+  const guia = await obtenerGuiaPorId(params.id);
   return {
-    title: guia ? `Editar ${guia.number}: ${guia.title} | SGAB Backoffice` : "Guía no encontrada",
-    description: guia?.summary || "Editor avanzado de guías distritales.",
+    title: guia
+      ? `Editar ${guia.codigo}: ${guia.titulo} | Alcaldía de Bogotá`
+      : "Guía no encontrada | Alcaldía de Bogotá",
   };
 }
 
 export default async function AdminGuiaEditPage({ params }: PageProps) {
   const isNew = params.id === "nueva";
+  const guia = isNew ? null : await obtenerGuiaPorId(params.id);
 
-  // Cargar lista de todas las guías para el selector de guías relacionadas
-  const allGuiasRes = await getGuiasAction();
-  const allGuidesSummary = (allGuiasRes.data || []).map((g) => ({
-    id: g.id || g.slug,
-    number: g.numeroIdentificador || g.number || "1.X",
-    title: g.titulo || g.title || "Guía Distrital",
-  }));
-
-  let guia = null;
-  if (!isNew) {
-    const res = await getGuiaByIdAction(params.id);
-    if (!res.success || !res.data) {
-      notFound();
-    }
-    guia = res.data;
+  if (!isNew && !guia) {
+    notFound();
   }
 
   return (
-    <div className="flex-1 flex flex-col min-h-screen bg-bg-main">
+    <div className="flex min-h-screen flex-1 flex-col bg-[#F8F9FA]">
       <AdminHeader
-        title={isNew ? "Nueva Guía de Vinculación" : `Editando Guía ${guia?.number}`}
+        title={isNew ? "Nueva Guía Técnica" : `Editar Guía ${guia?.codigo}`}
         subtitle={
           isNew
-            ? "Formulario estructurado en 4 pestañas para la especificación técnica distrital"
-            : `Gestión y modificación de bloques de contenido para ${guia?.title}`
+            ? "Define los metadatos y organiza dinámicamente las secciones de texto y código."
+            : guia?.titulo
         }
       />
 
-      <main className="p-6 sm:p-8 space-y-6 max-w-7xl w-full mx-auto">
-        {/* Migas de pan */}
+      <main className="mx-auto w-full max-w-5xl space-y-5 px-6 py-8 sm:px-8">
         <nav
           aria-label="Ruta de navegación administrativa"
-          className="flex items-center gap-1.5 text-xs text-text-muted font-body"
+          className="flex items-center gap-1.5 text-xs text-gray-600"
         >
-          <Link
-            href="/admin/dashboard"
-            className="hover:text-primary transition-colors font-medium"
-          >
-            Backoffice
+          <Link href="/admin/dashboard?tab=resumen" className="hover:text-[#CC0E35]">
+            Gestor de Contenidos
           </Link>
-          <span>/</span>
-          <Link href="/admin/guias" className="hover:text-primary transition-colors font-medium">
-            Guías de Vinculación
+          <span aria-hidden="true">/</span>
+          <Link href="/admin/guias" className="hover:text-[#CC0E35]">
+            Guías y Documentación
           </Link>
-          <span>/</span>
-          <span className="text-text-main font-bold">
-            {isNew ? "Nueva Guía" : `${guia?.number} - ${guia?.title}`}
+          <span aria-hidden="true">/</span>
+          <span className="font-semibold text-[#1E1E1E]">
+            {isNew ? "Nueva Guía" : `${guia?.codigo} ${guia?.titulo}`}
           </span>
         </nav>
 
-        {/* Componente de Formulario Complejo en Pestañas */}
-        <GuiaEditorTabs initialGuia={guia} allGuidesSummary={allGuidesSummary} />
+        <GuiaCmsEditor initialGuia={guia} />
       </main>
     </div>
   );

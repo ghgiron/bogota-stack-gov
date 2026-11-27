@@ -103,7 +103,7 @@ export const SplitScreenSandbox: React.FC<SplitScreenSandboxProps> = ({ block })
         headers: {
           "Content-Type": "application/json",
           "X-Bogota-ApiKey": "bog_live_sec_demo_key_99812",
-          "X-Entity-ID": "SGAB-DIR-TIC-01",
+          "X-Entity-ID": "BOG-DIST-01",
         },
         body: JSON.stringify(parsedBody),
       });
@@ -153,7 +153,7 @@ export const SplitScreenSandbox: React.FC<SplitScreenSandboxProps> = ({ block })
     }
   };
 
-  const curlCommand = `curl -X POST "https://api.bogota.gov.co${block.endpointUrl}" \\
+  const curlCommand = `curl -X POST "https://api.bogota.co${block.endpointUrl}" \\
   -H "Content-Type: application/json" \\
   -H "X-Bogota-ApiKey: bog_sec_token_99182" \\
   -d '${requestJson.replace(/'/g, "'\\''")}'`;
@@ -179,7 +179,7 @@ export const SplitScreenSandbox: React.FC<SplitScreenSandboxProps> = ({ block })
           <p className="text-xs sm:text-sm text-text-muted leading-relaxed">
             Inicializa una sesión de recaudación fiscal o cobro de trámite en la pasarela distrital
             B-Pay. Genera un identificador de pago único con estampado cronológico y enlace seguro
-            de liquidación ciudadana.
+            de liquidación para la ciudadanía.
           </p>
         </div>
 

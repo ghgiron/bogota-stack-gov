@@ -130,7 +130,7 @@ export const DropdownStateMatrix: React.FC = () => {
         </div>
 
         <p className="font-body text-sm text-on-surface-variant leading-relaxed">
-          Cada estado visual responde de forma predecible a las interacciones del ciudadano y a las
+          Cada estado visual responde de forma predecible a las interacciones de la ciudadanía y a las
           respuestas de validación del sistema, preservando el contraste cromático y la
           accesibilidad.
         </p>

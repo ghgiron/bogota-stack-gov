@@ -1,673 +1,201 @@
 "use client";
 
-import {
-  Accessibility,
-  ArrowRight,
-  Building2,
-  ChevronDown,
-  Code2,
-  Component,
-  CreditCard,
-  FileCheck2,
-  FileKey,
-  FileText,
-  KeyRound,
-  Layers,
-  Menu,
-  MessageSquare,
-  Palette,
-  ShieldCheck,
-  UserCheck,
-  X,
-  Zap,
-} from "lucide-react";
+import { Contrast, Menu, Search, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type React from "react";
-import { useEffect, useRef, useState } from "react";
-import { MegamenuDropdown } from "../MegamenuDropdown";
+import { useEffect, useState } from "react";
+import { GlobalSearchModal } from "./GlobalSearchModal";
 
-type ActiveMegamenu = "empezar" | "guias" | "soluciones" | "libreria" | null;
+const NAV_ITEMS = [
+  { label: "Empezar", href: "/empezar", matchPrefix: "/empezar" },
+  {
+    label: "Guías de Vinculación",
+    href: "/guias-de-vinculacion",
+    matchPrefix: "/guias-de-vinculacion",
+  },
+  {
+    label: "Soluciones Compartidas",
+    href: "/soluciones-compartidas",
+    matchPrefix: "/soluciones-compartidas",
+  },
+  { label: "Kit UI", href: "/kit-ui", matchPrefix: "/kit-ui" },
+  { label: "IA Distrital", href: "/ia-distrital", matchPrefix: "/ia-distrital" },
+];
 
 export const HeaderBogota: React.FC = () => {
-  const [activeMenu, setActiveMenu] = useState<ActiveMegamenu>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [highContrast, setHighContrast] = useState(false);
-  const [fontSizeScale, setFontSizeScale] = useState(100);
   const pathname = usePathname();
-  const navContainerRef = useRef<HTMLElement>(null);
 
-  // Close menus on route change
   useEffect(() => {
     if (pathname) {
-      setActiveMenu(null);
       setMobileMenuOpen(false);
     }
   }, [pathname]);
 
-  // Admin routes handle their own layout
+  // Atajo global Cmd+K / Ctrl+K para abrir el buscador
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
   if (pathname?.startsWith("/admin")) {
     return null;
   }
 
-  const handleDecreaseFont = () => {
-    setFontSizeScale((prev) => Math.max(90, prev - 5));
-    document.documentElement.style.fontSize = `${Math.max(90, fontSizeScale - 5)}%`;
-  };
-
-  const handleIncreaseFont = () => {
-    setFontSizeScale((prev) => Math.min(120, prev + 5));
-    document.documentElement.style.fontSize = `${Math.min(120, fontSizeScale + 5)}%`;
-  };
-
   const handleToggleContrast = () => {
-    setHighContrast(!highContrast);
-    document.documentElement.classList.toggle("high-contrast");
-  };
-
-  const toggleMenu = (menu: ActiveMegamenu) => {
-    setActiveMenu((prev) => (prev === menu ? null : menu));
+    const next = !highContrast;
+    setHighContrast(next);
+    document.documentElement.classList.toggle("high-contrast", next);
   };
 
   return (
-    <div className="sticky top-0 w-full z-50">
-      {/* 1. TOP BAR OFICIAL DE LA ALCALDÍA MAYOR (Fondo Rojo Bogotá) */}
-      <div className="bg-primary text-on-primary border-b border-primary-dark/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-9">
-          {/* Identificación institucional */}
-          <div className="flex items-center gap-2">
-            <span
-              className="w-2 h-2 rounded-full bg-secondary-container animate-pulse"
-              aria-hidden="true"
-            />
-            <span className="text-[11px] sm:text-xs tracking-wide uppercase font-semibold font-heading">
-              ALCALDÍA MAYOR DE BOGOTÁ D.C. | SECRETARÍA GENERAL
-            </span>
-          </div>
+    <div className="sticky top-0 z-40 w-full bg-white">
+      {/* 1. Barra Institucional Superior Sobria */}
+      <div className="border-b border-[#E5E7EB] bg-[#F8F9FA] text-[#1E1E1E]">
+        <div className="mx-auto flex h-8 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <span className="font-heading text-[11px] font-semibold tracking-wide uppercase">
+            ALCALDÍA DE BOGOTÁ
+          </span>
 
-          {/* Herramientas de Accesibilidad */}
-          <div className="flex items-center gap-2 sm:gap-4 text-xs font-heading">
-            <div className="flex items-center gap-1">
-              <span className="opacity-80 text-[11px] hidden sm:inline">Accesibilidad:</span>
-              <button
-                type="button"
-                onClick={handleDecreaseFont}
-                aria-label="Disminuir tamaño de texto"
-                className="px-2 py-0.5 rounded hover:bg-primary-container transition-colors focus:ring-1 focus:ring-white focus:outline-none min-h-[28px] min-w-[28px] flex items-center justify-center font-bold"
-              >
-                A-
-              </button>
-              <button
-                type="button"
-                onClick={handleIncreaseFont}
-                aria-label="Aumentar tamaño de texto"
-                className="px-2 py-0.5 rounded hover:bg-primary-container transition-colors focus:ring-1 focus:ring-white focus:outline-none min-h-[28px] min-w-[28px] flex items-center justify-center font-bold"
-              >
-                A+
-              </button>
-              <button
-                type="button"
-                onClick={handleToggleContrast}
-                aria-label="Alternar alto contraste"
-                className={`flex items-center gap-1 px-2 py-0.5 rounded transition-colors focus:ring-1 focus:ring-white focus:outline-none min-h-[28px] ${
-                  highContrast ? "bg-white text-black font-bold" : "hover:bg-primary-container"
-                }`}
-              >
-                <span className="material-symbols-outlined text-[14px]">contrast</span>
-                <span className="hidden md:inline">Contraste</span>
-              </button>
-            </div>
-
-            <div className="h-3 w-px bg-white/30 hidden sm:block" aria-hidden="true" />
-
-            <div className="flex items-center gap-1">
-              <button
-                type="button"
-                aria-label="Lengua de Señas Colombiana"
-                className="flex items-center gap-1 px-2 py-0.5 rounded hover:bg-primary-container transition-colors focus:ring-1 focus:ring-white focus:outline-none min-h-[28px]"
-              >
-                <span className="material-symbols-outlined text-[16px]">sign_language</span>
-                <span className="hidden md:inline">LSC</span>
-              </button>
-              <span className="px-1.5 py-0.5 rounded bg-white/20 font-bold text-[10px]">ES</span>
-            </div>
-          </div>
+          <button
+            type="button"
+            onClick={handleToggleContrast}
+            aria-pressed={highContrast}
+            className={`inline-flex min-h-[26px] items-center gap-1.5 rounded-[5px] px-2.5 py-0.5 font-heading text-[11px] font-medium transition-colors ${
+              highContrast
+                ? "bg-[#1E1E1E] text-white"
+                : "text-[#1E1E1E] hover:bg-[#E5E7EB]/60"
+            }`}
+          >
+            <Contrast className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Alto Contraste</span>
+          </button>
         </div>
       </div>
 
-      {/* 2. NAVBAR PRINCIPAL CON ELEVACIÓN Y MEGAMENÚS ACCESIBLES */}
-      <header className="bg-surface/95 backdrop-blur-xl border-b border-surface-container-highest shadow-[0_1px_8px_rgba(0,0,0,0.04)] relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-8 h-20">
-          {/* Logo y Branding */}
+      {/* 2. Barra de Navegación Principal */}
+      <header className="border-b border-[#E5E7EB] bg-white">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Link
             href="/"
-            className="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-primary rounded-lg p-1 shrink-0"
+            className="flex shrink-0 items-center gap-3 rounded-[5px] py-1"
           >
             <Image
               src="/Logo-Bogota-Color.png"
-              alt="Logo Alcaldía Mayor de Bogotá"
-              width={79}
-              height={40}
-              className="h-10 w-auto object-contain shrink-0 m-0 p-0"
+              alt="Alcaldía de Bogotá"
+              width={72}
+              height={36}
+              className="h-9 w-auto object-contain"
               priority
             />
-            <span className="font-heading text-[20px] font-bold text-primary tracking-tight leading-none flex items-center whitespace-nowrap m-0 p-0">
+            <span className="font-heading text-lg font-bold tracking-tight text-[#1E1E1E]">
               Bogotá Stack
             </span>
           </Link>
 
-          {/* Menú de Navegación de Escritorio con 6 Opciones y Megamenús */}
           <nav
-            ref={navContainerRef}
-            aria-label="Navegación principal del Bogotá Stack"
-            className="hidden lg:flex items-center gap-1 xl:gap-2 relative"
+            aria-label="Navegación principal"
+            className="hidden lg:flex lg:items-center lg:gap-1"
           >
-            {/* 1. EMPEZAR */}
-            <div className="relative">
-              <button
-                id="btn-nav-empezar"
-                type="button"
-                aria-expanded={activeMenu === "empezar"}
-                aria-haspopup="true"
-                onClick={() => toggleMenu("empezar")}
-                className={`whitespace-nowrap flex items-center gap-1 px-3 py-2 border-b-2 font-heading text-[14px] transition-all min-h-[44px] h-10 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary ${
-                  activeMenu === "empezar" || pathname.startsWith("/empezar")
-                    ? "border-primary text-primary font-semibold"
-                    : "border-transparent text-on-surface hover:text-primary hover:bg-surface-container/60 font-medium"
-                }`}
-              >
-                <span>Empezar</span>
-                <ChevronDown
-                  className={`w-4 h-4 transition-transform duration-200 shrink-0 ${
-                    activeMenu === "empezar" ? "rotate-180 text-primary" : "text-on-surface-variant"
+            {NAV_ITEMS.map((item) => {
+              const isActive =
+                pathname === item.href ||
+                (item.matchPrefix && pathname?.startsWith(item.matchPrefix));
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`inline-flex min-h-[44px] items-center border-b-2 px-3 font-heading text-sm transition-colors ${
+                    isActive
+                      ? "border-[#CC0E35] font-semibold text-[#CC0E35]"
+                      : "border-transparent font-medium text-[#1E1E1E] hover:text-[#CC0E35]"
                   }`}
-                  aria-hidden="true"
-                />
-              </button>
-
-              <MegamenuDropdown
-                id="megamenu-empezar"
-                labelledBy="btn-nav-empezar"
-                isOpen={activeMenu === "empezar"}
-                onClose={() => setActiveMenu(null)}
-                widthClass="w-[520px]"
-                alignClass="left-0"
-              >
-                <div className="flex flex-col gap-4">
-                  <div className="flex items-center justify-between border-b border-surface-container-high pb-3">
-                    <div className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-primary" aria-hidden="true" />
-                      <span className="font-heading text-sm font-bold uppercase tracking-wider text-on-surface">
-                        Primeros Pasos con Bogotá Stack
-                      </span>
-                    </div>
-                    <Link
-                      href="/empezar"
-                      className="text-xs text-primary font-semibold hover:underline flex items-center gap-1"
-                    >
-                      Iniciar <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <Link
-                      href="/empezar#sobre-bogota-stack"
-                      className="p-3 rounded-[8px] hover:bg-surface-container transition-colors flex flex-col gap-1 border border-surface-container-high/60 group"
-                    >
-                      <span className="font-heading text-sm font-semibold text-on-surface group-hover:text-primary flex items-center gap-1.5">
-                        <Building2 className="w-4 h-4 text-primary" />
-                        Sobre Bogotá Stack
-                      </span>
-                      <span className="text-xs text-on-surface-variant leading-relaxed">
-                        Arquitectura base, gobernanza institucional y marco distrital.
-                      </span>
-                    </Link>
-
-                    <Link
-                      href="/empezar#rutas-adopcion"
-                      className="p-3 rounded-[8px] hover:bg-surface-container transition-colors flex flex-col gap-1 border border-surface-container-high/60 group"
-                    >
-                      <span className="font-heading text-sm font-semibold text-on-surface group-hover:text-primary flex items-center gap-1.5">
-                        <UserCheck className="w-4 h-4 text-tertiary" />
-                        Guía de Adopción por Rol
-                      </span>
-                      <span className="text-xs text-on-surface-variant leading-relaxed">
-                        Rutas especializadas para Directivos, Diseñadores UX y Desarrolladores.
-                      </span>
-                    </Link>
-                  </div>
-                </div>
-              </MegamenuDropdown>
-            </div>
-
-            {/* 2. GUÍAS DE VINCULACIÓN */}
-            <div className="relative">
-              <button
-                id="btn-nav-guias"
-                type="button"
-                aria-expanded={activeMenu === "guias"}
-                aria-haspopup="true"
-                onClick={() => toggleMenu("guias")}
-                className={`whitespace-nowrap flex items-center gap-1 px-3 py-2 border-b-2 font-heading text-[14px] transition-all min-h-[44px] h-10 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary ${
-                  activeMenu === "guias" || pathname.startsWith("/guias-de-vinculacion")
-                    ? "border-primary text-primary font-semibold"
-                    : "border-transparent text-on-surface hover:text-primary hover:bg-surface-container/60 font-medium"
-                }`}
-              >
-                <span>Guías de Vinculación</span>
-                <ChevronDown
-                  className={`w-4 h-4 transition-transform duration-200 shrink-0 ${
-                    activeMenu === "guias" ? "rotate-180 text-primary" : "text-on-surface-variant"
-                  }`}
-                  aria-hidden="true"
-                />
-              </button>
-
-              <MegamenuDropdown
-                id="megamenu-guias"
-                labelledBy="btn-nav-guias"
-                isOpen={activeMenu === "guias"}
-                onClose={() => setActiveMenu(null)}
-                widthClass="w-[560px]"
-                alignClass="left-0"
-              >
-                <div className="flex flex-col gap-4">
-                  <div className="flex items-center justify-between border-b border-surface-container-high pb-3">
-                    <span className="font-heading text-sm font-bold uppercase tracking-wider text-on-surface">
-                      Consulta las guías de vinculación
-                    </span>
-                    <Link
-                      href="/guias-de-vinculacion"
-                      className="text-xs text-primary font-semibold hover:underline flex items-center gap-1"
-                    >
-                      Ver todas <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-
-                  <div className="flex flex-col gap-2">
-                    <Link
-                      href="/guias-de-vinculacion/diseno-y-usabilidad"
-                      className="p-3 rounded-[8px] hover:bg-surface-container transition-colors flex items-start gap-3 border border-surface-container-high/60 group"
-                    >
-                      <div className="p-2 rounded-[5px] bg-primary/10 text-primary shrink-0 mt-0.5">
-                        <Palette className="w-4 h-4" />
-                      </div>
-                      <div className="flex flex-col">
-                        <span className="font-heading text-sm font-semibold text-on-surface group-hover:text-primary">
-                          Guía de Diseño y Usabilidad
-                        </span>
-                        <span className="text-xs text-on-surface-variant">
-                          Arquitectura de información, momentos de la experiencia.
-                        </span>
-                      </div>
-                    </Link>
-
-                    <Link
-                      href="/guias-de-vinculacion/integracion-distrital"
-                      className="p-3 rounded-[8px] hover:bg-surface-container transition-colors flex items-start gap-3 border border-surface-container-high/60 group"
-                    >
-                      <div className="p-2 rounded-[5px] bg-tertiary/10 text-tertiary shrink-0 mt-0.5">
-                        <Layers className="w-4 h-4" />
-                      </div>
-                      <div className="flex flex-col">
-                        <span className="font-heading text-sm font-semibold text-on-surface group-hover:text-primary">
-                          Guía de Interoperabilidad
-                        </span>
-                        <span className="text-xs text-on-surface-variant">
-                          SDK de interoperabilidad para la integración de servicios
-                        </span>
-                      </div>
-                    </Link>
-                  </div>
-                </div>
-              </MegamenuDropdown>
-            </div>
-
-            {/* 3. SOLUCIONES COMPARTIDAS (MEGAMENÚ 3 COLUMNAS) */}
-            <div className="relative">
-              <button
-                id="btn-nav-soluciones"
-                type="button"
-                aria-expanded={activeMenu === "soluciones"}
-                aria-haspopup="true"
-                onClick={() => toggleMenu("soluciones")}
-                className={`whitespace-nowrap flex items-center gap-1 px-3 py-2 border-b-2 font-heading text-[14px] transition-all min-h-[44px] h-10 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary ${
-                  activeMenu === "soluciones" || pathname.startsWith("/soluciones-compartidas")
-                    ? "border-primary text-primary font-semibold"
-                    : "border-transparent text-on-surface hover:text-primary hover:bg-surface-container/60 font-medium"
-                }`}
-              >
-                <span>Soluciones Compartidas</span>
-                <ChevronDown
-                  className={`w-4 h-4 transition-transform duration-200 shrink-0 ${
-                    activeMenu === "soluciones"
-                      ? "rotate-180 text-primary"
-                      : "text-on-surface-variant"
-                  }`}
-                  aria-hidden="true"
-                />
-              </button>
-
-              <MegamenuDropdown
-                id="megamenu-soluciones"
-                labelledBy="btn-nav-soluciones"
-                isOpen={activeMenu === "soluciones"}
-                onClose={() => setActiveMenu(null)}
-                widthClass="w-[90vw] max-w-sm sm:max-w-md"
-                alignClass="left-1/2 transform -translate-x-1/2"
-                paddingClass="p-0"
-              >
-                <div className="flex flex-col p-4 gap-4 divide-y divide-surface-container-high">
-                  {/* Sección 1: Building Blocks */}
-                  <div className="flex flex-col">
-                    <span className="font-label-sm text-[11px] text-on-surface-variant font-bold uppercase tracking-wider mb-2">
-                      Building Blocks
-                    </span>
-                    <div className="flex flex-col gap-1">
-                      <Link
-                        href="/soluciones-compartidas/bb-payment"
-                        onClick={() => setActiveMenu(null)}
-                        className="py-2 px-3 rounded-lg hover:bg-surface-container-low transition-colors flex flex-col group"
-                      >
-                        <span className="font-heading text-xs font-bold text-on-surface group-hover:text-primary flex items-center gap-1.5">
-                          <CreditCard className="w-3.5 h-3.5 text-primary shrink-0" />
-                          Pagos Distritales (bb-payment)
-                        </span>
-                        <span className="text-[11px] text-on-surface-variant pl-5">
-                          Recaudo Distrital
-                        </span>
-                      </Link>
-
-                      <Link
-                        href="/soluciones-compartidas/bb-messaging"
-                        onClick={() => setActiveMenu(null)}
-                        className="py-2 px-3 rounded-lg hover:bg-surface-container-low transition-colors flex flex-col group"
-                      >
-                        <span className="font-heading text-xs font-bold text-on-surface group-hover:text-primary flex items-center gap-1.5">
-                          <MessageSquare className="w-3.5 h-3.5 text-tertiary shrink-0" />
-                          Notificaciones (bb-messaging)
-                        </span>
-                        <span className="text-[11px] text-on-surface-variant pl-5">
-                          SMS, WhatsApp
-                        </span>
-                      </Link>
-                    </div>
-                  </div>
-
-                  {/* Sección 2: Identidad & Interoperabilidad */}
-                  <div className="flex flex-col pt-4">
-                    <span className="font-label-sm text-[11px] text-on-surface-variant font-bold uppercase tracking-wider mb-2">
-                      Identidad &amp; Interoperabilidad
-                    </span>
-                    <div className="flex flex-col gap-1">
-                      <Link
-                        href="/soluciones-compartidas/autenticacion#federada"
-                        onClick={() => setActiveMenu(null)}
-                        className="py-2 px-3 rounded-lg hover:bg-surface-container-low transition-colors flex flex-col group"
-                      >
-                        <span className="font-heading text-xs font-bold text-on-surface group-hover:text-primary flex items-center gap-1.5">
-                          <ShieldCheck className="w-3.5 h-3.5 text-tertiary shrink-0" />
-                          Autenticación Federada
-                        </span>
-                        <span className="text-[11px] text-on-surface-variant pl-5">
-                          Keycloak SSO, OAuth2/OIDC
-                        </span>
-                      </Link>
-
-                      <Link
-                        href="/soluciones-compartidas/sdk-interop"
-                        onClick={() => setActiveMenu(null)}
-                        className="py-2 px-3 rounded-lg hover:bg-surface-container-low transition-colors flex flex-col group"
-                      >
-                        <span className="font-heading text-xs font-bold text-on-surface group-hover:text-primary flex items-center gap-1.5">
-                          <Zap className="w-3.5 h-3.5 text-primary shrink-0" />
-                          SDK Distrital (@bogota/gov-sdk)
-                        </span>
-                        <span className="text-[11px] text-on-surface-variant pl-5">
-                          Framework para intercambio de datos
-                        </span>
-                      </Link>
-                    </div>
-                  </div>
-
-                  {/* Footer del menú */}
-                  <div className="pt-3 flex items-center justify-end">
-                    <Link
-                      href="/soluciones-compartidas"
-                      onClick={() => setActiveMenu(null)}
-                      className="text-xs text-primary font-bold hover:underline flex items-center gap-1.5 group transition-colors"
-                    >
-                      <span>Ver catálogo completo</span>
-                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-                    </Link>
-                  </div>
-                </div>
-              </MegamenuDropdown>
-            </div>
-
-            {/* 4. KIT UI */}
-            <div
-              className="relative"
-              onMouseEnter={() => setActiveMenu("libreria")}
-              onMouseLeave={() => setActiveMenu(null)}
-            >
-              <Link
-                id="btn-nav-libreria"
-                href="/kit-ui/colores"
-                onClick={() => setActiveMenu(null)}
-                className={`whitespace-nowrap flex items-center gap-1 px-3 py-2 border-b-2 font-heading text-[14px] transition-all min-h-[44px] h-10 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary ${
-                  activeMenu === "libreria" ||
-                  pathname.startsWith("/kit-ui") ||
-                  pathname.startsWith("/libreria-ui") ||
-                  pathname.includes("/componentes/")
-                    ? "border-primary text-primary font-semibold"
-                    : "border-transparent text-on-surface hover:text-primary hover:bg-surface-container/60 font-medium"
-                }`}
-              >
-                <span>Kit UI</span>
-                <ChevronDown
-                  className={`w-4 h-4 transition-transform duration-200 shrink-0 ${
-                    activeMenu === "libreria"
-                      ? "rotate-180 text-primary"
-                      : "text-on-surface-variant"
-                  }`}
-                  aria-hidden="true"
-                />
-              </Link>
-
-              <MegamenuDropdown
-                id="megamenu-libreria"
-                labelledBy="btn-nav-libreria"
-                isOpen={activeMenu === "libreria"}
-                onClose={() => setActiveMenu(null)}
-                widthClass="w-[90vw] max-w-sm sm:max-w-md"
-                alignClass="left-1/2 transform -translate-x-1/2"
-                paddingClass="p-0"
-              >
-                <div className="flex flex-col p-4 gap-4 divide-y divide-surface-container-high">
-                  {/* Sección 1: Fundamentos */}
-                  <div className="flex flex-col">
-                    <span className="font-label-sm text-[11px] text-on-surface-variant font-bold uppercase tracking-wider mb-2">
-                      Fundamentos
-                    </span>
-                    <div className="flex flex-col gap-1">
-                      <Link
-                        href="/kit-ui/colores"
-                        onClick={() => setActiveMenu(null)}
-                        className="py-2 px-3 rounded-lg hover:bg-surface-container-low transition-colors flex flex-col group"
-                      >
-                        <span className="font-heading text-xs font-bold text-on-surface group-hover:text-primary flex items-center gap-1.5">
-                          <Palette className="w-3.5 h-3.5 text-primary shrink-0" />
-                          Colores y Paleta Oficial
-                        </span>
-                        <span className="text-[11px] text-on-surface-variant pl-5">
-                          Tokens y paletas institucionales
-                        </span>
-                      </Link>
-
-                      <Link
-                        href="/kit-ui/tipografia"
-                        onClick={() => setActiveMenu(null)}
-                        className="py-2 px-3 rounded-lg hover:bg-surface-container-low transition-colors flex flex-col group"
-                      >
-                        <span className="font-heading text-xs font-bold text-on-surface group-hover:text-primary flex items-center gap-1.5">
-                          <span className="material-symbols-outlined text-[15px] text-primary shrink-0">
-                            text_fields
-                          </span>
-                          Tipografía y Grillas
-                        </span>
-                        <span className="text-[11px] text-on-surface-variant pl-5">
-                          Escalas tipográficas y grilla 4px
-                        </span>
-                      </Link>
-                    </div>
-                  </div>
-
-                  {/* Sección 2: Componentes */}
-                  <div className="flex flex-col pt-4">
-                    <span className="font-label-sm text-[11px] text-on-surface-variant font-bold uppercase tracking-wider mb-2">
-                      Componentes
-                    </span>
-                    <div className="flex flex-col gap-1">
-                      <Link
-                        href="/kit-ui/componentes/colapsables"
-                        onClick={() => setActiveMenu(null)}
-                        className="py-2 px-3 rounded-lg hover:bg-surface-container-low transition-colors flex flex-col group"
-                      >
-                        <span className="font-heading text-xs font-bold text-on-surface group-hover:text-primary flex items-center gap-1.5">
-                          <Component className="w-3.5 h-3.5 text-primary shrink-0" />
-                          Colapsables (Acordeón)
-                        </span>
-                        <span className="text-[11px] text-on-surface-variant pl-5">
-                          Estructuras desplegables accesibles
-                        </span>
-                      </Link>
-
-                      <Link
-                        href="/kit-ui/componentes/inputs"
-                        onClick={() => setActiveMenu(null)}
-                        className="py-2 px-3 rounded-lg hover:bg-surface-container-low transition-colors flex flex-col group"
-                      >
-                        <span className="font-heading text-xs font-bold text-on-surface group-hover:text-primary flex items-center gap-1.5">
-                          <span className="material-symbols-outlined text-[15px] text-primary shrink-0">
-                            edit_note
-                          </span>
-                          Inputs y Formularios
-                        </span>
-                        <span className="text-[11px] text-on-surface-variant pl-5">
-                          Campos de texto y validaciones
-                        </span>
-                      </Link>
-                    </div>
-                  </div>
-
-                  {/* Footer del menú */}
-                  <div className="pt-3 flex items-center justify-end">
-                    <Link
-                      href="/kit-ui/colores"
-                      onClick={() => setActiveMenu(null)}
-                      className="text-xs text-primary font-bold hover:underline flex items-center gap-1.5 group transition-colors"
-                    >
-                      <span>Explorar Kit UI completo</span>
-                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-                    </Link>
-                  </div>
-                </div>
-              </MegamenuDropdown>
-            </div>
-
-            {/* 5. IA DISTRITAL (Enlace directo simple sin megamenú) */}
-            <Link
-              id="btn-nav-ia"
-              href="/ia-distrital"
-              className={`whitespace-nowrap flex items-center px-3 py-2 border-b-2 font-heading text-[14px] transition-all min-h-[44px] h-10 cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary ${
-                pathname.startsWith("/ia-distrital")
-                  ? "border-primary text-primary font-semibold"
-                  : "border-transparent text-on-surface hover:text-primary hover:bg-surface-container/60 font-medium"
-              }`}
-            >
-              <span>IA Distrital</span>
-            </Link>
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
 
-          {/* Botón Móvil */}
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center gap-2">
+            {/* Disparador compacto de búsqueda global */}
             <button
               type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2.5 rounded-[5px] bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors focus:ring-2 focus:ring-primary focus:outline-none min-h-[44px] min-w-[44px] flex items-center justify-center"
-              aria-label="Abrir menú de navegación móvil"
+              onClick={() => setSearchOpen(true)}
+              aria-label="Abrir búsqueda global (Comando K)"
+              className="inline-flex min-h-[38px] items-center gap-3 rounded-[5px] border border-[#E5E7EB] bg-[#F8F9FA] px-3 py-1.5 text-xs text-gray-600 transition-colors hover:border-gray-300 hover:text-[#1E1E1E]"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              <span className="inline-flex items-center gap-1.5">
+                <Search className="h-3.5 w-3.5 text-gray-500" aria-hidden="true" />
+                <span>Buscar...</span>
+              </span>
+              <kbd className="hidden rounded border border-[#E5E7EB] bg-white px-1.5 py-0.5 font-mono text-[10px] font-medium text-gray-500 sm:inline-block">
+                ⌘K
+              </kbd>
+            </button>
+
+            {/* Menú móvil */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-expanded={mobileMenuOpen}
+              aria-label={mobileMenuOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación"}
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[5px] border border-[#E5E7EB] bg-white text-[#1E1E1E] hover:bg-[#F8F9FA] lg:hidden"
+            >
+              {mobileMenuOpen ? (
+                <X className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Menu className="h-5 w-5" aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>
 
-        {/* 3. MENÚ MÓVIL DESPLEGABLE */}
         {mobileMenuOpen && (
-          <div
-            id="mobile-navigation-drawer"
-            className="lg:hidden bg-surface-container-lowest border-b border-surface-container-high px-4 py-6 shadow-xl animate-in slide-in-from-top-4 duration-200"
+          <nav
+            aria-label="Navegación móvil"
+            className="border-t border-[#E5E7EB] bg-white px-4 py-3 lg:hidden"
           >
-            <nav className="flex flex-col gap-3 font-heading font-semibold text-sm">
-              <Link
-                href="/empezar"
-                className="px-3 py-2.5 rounded-[5px] hover:bg-surface-container text-on-surface flex items-center justify-between"
-              >
-                <span>Empezar</span>
-                <ArrowRight className="w-4 h-4 text-on-surface-variant" />
-              </Link>
+            <ul className="flex flex-col divide-y divide-[#E5E7EB]">
+              {NAV_ITEMS.map((item) => {
+                const isActive =
+                  pathname === item.href ||
+                  (item.matchPrefix && pathname?.startsWith(item.matchPrefix));
 
-              <Link
-                href="/guias-de-vinculacion"
-                className="px-3 py-2.5 rounded-[5px] hover:bg-surface-container text-on-surface flex items-center justify-between"
-              >
-                <span>Guías de Vinculación</span>
-                <ArrowRight className="w-4 h-4 text-on-surface-variant" />
-              </Link>
-
-              <Link
-                href="/soluciones-compartidas"
-                className="px-3 py-2.5 rounded-[5px] hover:bg-surface-container text-on-surface flex items-center justify-between"
-              >
-                <span>Soluciones Compartidas</span>
-                <ArrowRight className="w-4 h-4 text-on-surface-variant" />
-              </Link>
-
-              <Link
-                href="/soluciones-compartidas/bb-payment"
-                className="px-6 py-1.5 text-xs text-on-surface-variant hover:text-primary flex items-center gap-1"
-              >
-                • Pagos Distritales (bb-payment)
-              </Link>
-
-              <Link
-                href="/soluciones-compartidas/autenticacion"
-                className="px-6 py-1.5 text-xs text-on-surface-variant hover:text-primary flex items-center gap-1"
-              >
-                • Autenticación Federada &amp; Descentralizada
-              </Link>
-
-              <Link
-                href="/kit-ui/colores"
-                className="px-3 py-2.5 rounded-[5px] hover:bg-surface-container text-on-surface flex items-center justify-between"
-              >
-                <span>Kit UI</span>
-                <ArrowRight className="w-4 h-4 text-on-surface-variant" />
-              </Link>
-
-              <Link
-                href="/ia-distrital"
-                className="px-3 py-2.5 rounded-[5px] hover:bg-surface-container text-on-surface flex items-center justify-between"
-              >
-                <span>IA Distrital</span>
-                <ArrowRight className="w-4 h-4 text-on-surface-variant" />
-              </Link>
-            </nav>
-          </div>
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={isActive ? "page" : undefined}
+                      className={`flex min-h-[44px] items-center font-heading text-sm ${
+                        isActive ? "font-semibold text-[#CC0E35]" : "font-medium text-[#1E1E1E]"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
         )}
       </header>
+
+      <GlobalSearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
     </div>
   );
 };
+
+export const Header = HeaderBogota;

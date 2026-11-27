@@ -32,7 +32,7 @@ export const C4ArchitectureDiagram: React.FC = () => {
             <span className="px-2.5 py-0.5 rounded-[5px] bg-[#0049AE]/10 text-[#0049AE] font-heading font-bold text-[11px] uppercase tracking-wider">
               Arquitectura Técnica y Gobernanza
             </span>
-            <span className="text-xs text-text-muted">• GovStack Identity §6.8</span>
+            <span className="text-xs text-text-muted">• Estándar de Identidad Distrital</span>
           </div>
           <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-text-main flex items-center gap-2">
             <Network className="w-5 h-5 text-[#0049AE]" />
@@ -88,7 +88,7 @@ export const C4ArchitectureDiagram: React.FC = () => {
             </div>
             <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[5px] bg-purple-50 border border-purple-200 text-purple-900 font-semibold text-[11px]">
               <span className="w-2.5 h-2.5 rounded-full bg-purple-600"></span>
-              <span>🟨 Keycloak IdP (SSO Distrital)</span>
+              <span>🟨 IdP OIDC (SSO Distrital)</span>
             </div>
           </div>
 
@@ -107,7 +107,7 @@ export const C4ArchitectureDiagram: React.FC = () => {
                 <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-600 text-white font-mono">
                   BLOQUE 1 • AUTORIDAD
                 </span>
-                <span className="text-[11px] font-bold text-blue-700">GovStack Core</span>
+                <span className="text-[11px] font-bold text-blue-700">Bogotá Stack Core</span>
               </div>
               <h4 className="font-heading font-extrabold text-base text-blue-950 flex items-center gap-2 mb-2">
                 <Shield className="w-5 h-5 text-blue-600" />
@@ -199,11 +199,11 @@ export const C4ArchitectureDiagram: React.FC = () => {
               </div>
             </div>
 
-            {/* 4. Keycloak IdP */}
+            {/* 4. IdP OIDC Distrital */}
             <div
-              onClick={() => setSelectedNode("keycloak")}
+              onClick={() => setSelectedNode("oidc-idp")}
               className={`p-5 rounded-[12px] border transition-all cursor-pointer ${
-                selectedNode === "keycloak"
+                selectedNode === "oidc-idp"
                   ? "bg-purple-50/70 border-purple-500 ring-2 ring-purple-500/20 shadow-xs"
                   : "bg-white border-purple-200 hover:border-purple-300"
               }`}
@@ -216,7 +216,7 @@ export const C4ArchitectureDiagram: React.FC = () => {
               </div>
               <h4 className="font-heading font-extrabold text-base text-purple-950 flex items-center gap-2 mb-2">
                 <Server className="w-5 h-5 text-purple-600" />
-                Keycloak IdP (OIDC + PKCE S256)
+                IdP OIDC Distrital (OIDC + PKCE S256)
               </h4>
               <p className="text-xs text-purple-900/80 leading-relaxed mb-3">
                 Punto central de inicio de sesión para trámites distritales. Emite tokens JWT de
@@ -241,10 +241,10 @@ export const C4ArchitectureDiagram: React.FC = () => {
               <span>Contrato de Integración entre Bloques (Secuencia Resumida):</span>
             </div>
             <p className="text-gray-300 leading-relaxed">
-              1. <strong>Trámite</strong> inicia Auth Code + PKCE con Keycloak → 2.{" "}
-              <strong>Keycloak</strong> redirige a vp-oidc-bridge → 3. <strong>BWallet</strong>{" "}
+              1. <strong>Trámite</strong> inicia Auth Code + PKCE con el IdP OIDC → 2.{" "}
+              <strong>IdP OIDC</strong> redirige a vp-oidc-bridge → 3. <strong>BWallet</strong>{" "}
               presenta credencial vía OID4VP → 4. <strong>vp-bridge</strong> valida contra la lista
-              de revocación de bb-identity-access → 5. <strong>Keycloak</strong> emite JWT final al
+              de revocación de bb-identity-access → 5. <strong>IdP OIDC</strong> emite JWT final al
               trámite.
             </p>
           </div>

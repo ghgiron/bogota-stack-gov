@@ -1,40 +1,23 @@
+import {
+  BbConsentAdoptionRoutes,
+  BbConsentLifecyclePhases,
+  BbConsentTypedAuthorizations,
+} from "@/components/building-blocks/BbConsentInteractiveBlocks";
 import CodeBlock from "@/components/guias/CodeBlock";
+import { GuideTocAside, type TocItem } from "@/components/guias/GuideTocAside";
 import { GuidesSidebarNav } from "@/components/guias/GuidesSidebarNav";
-import { HorizontalMomentsAxis } from "@/components/guias/HorizontalMomentsAxis";
 import IaiFormulaBox from "@/components/guias/IaiFormulaBox";
 import { LanguageClaroChecklist } from "@/components/guias/LanguageClaroChecklist";
 import MaturityMatrixTable from "@/components/guias/MaturityMatrixTable";
-import { PlainLanguageComparisonCard } from "@/components/guias/PlainLanguageComparisonCard";
-import { SdkCodeSnippet } from "@/components/guias/SdkCodeSnippet";
-import { UxPrinciplesCards } from "@/components/guias/UxPrinciplesCards";
 import { VerticalStepperPlayground } from "@/components/guias/VerticalStepperPlayground";
-import AuthParadigmComparator from "@/components/guias/identity/AuthParadigmComparator";
-import BWalletOid4vciSimulator from "@/components/guias/identity/BWalletOid4vciSimulator";
-import Kyc4StepsWizard from "@/components/guias/identity/Kyc4StepsWizard";
-import { getGuiaBySlug, getGuias } from "@/lib/firebase/db";
-import type { ContentBlock } from "@/types/guide";
-import {
-  AlertCircle,
-  AlertTriangle,
-  ArrowLeft,
-  ArrowRight,
-  BookOpen,
-  Check,
-  CheckCircle2,
-  FileText,
-  Info,
-  Layers,
-  Network,
-  ShieldCheck,
-  Table,
-  Tag,
-  Users,
-  X,
-} from "lucide-react";
+import { getGuiaPublicadaBySlug, getGuias } from "@/lib/firebase/db";
+import { type ContentBlock, normalizeContentBlockType } from "@/types/guide";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import React from "react";
+import { notFound, redirect } from "next/navigation";
+
+export const dynamic = "force-dynamic";
 
 interface PageProps {
   params: {
@@ -42,16 +25,14 @@ interface PageProps {
   };
 }
 
-/**
- * Metadatos dinámicos generados a partir de los datos en Firestore / store distrital
- */
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const guia = await getGuiaBySlug(params.slug);
+  const guia = await getGuiaPublicadaBySlug(params.slug);
 
   if (!guia) {
     return {
-      title: "Guía de Vinculación no encontrada | Bogotá Stack",
-      description: "La guía solicitada no existe o ha sido despublicada del catálogo distrital.",
+      title: "Guía de Vinculación no disponible | Alcaldía de Bogotá",
+      description:
+        "La guía solicitada no se encuentra publicada en el catálogo oficial de la Alcaldía de Bogotá.",
     };
   }
 
@@ -60,161 +41,144 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const desc =
     guia.resumenEjecutivo ||
     guia.summary ||
-    "Especificación técnica oficial y estándar distrital de vinculación al Portal Transaccional de Bogotá D.C.";
+    "Especificación técnica oficial de vinculación al Portal Transaccional de la Alcaldía de Bogotá.";
 
   return {
-    title: `${num ? `Guía ${num}: ` : ""}${tit} | Bogotá Stack`,
+    title: `${num ? `Guía ${num}: ` : ""}${tit} | Alcaldía de Bogotá`,
     description: desc,
   };
 }
 
-/**
- * Renderizador de bloques de contenido dinámicos
- */
+function getBlockAnchor(block: ContentBlock, index: number): { id: string; label: string } {
+  const id = `seccion-${index + 1}`;
+  const kind = normalizeContentBlockType(block.type);
+  if (kind === "texto" && block.content?.text?.html) {
+    const match = block.content.text.html.match(/<h[23][^>]*>(.*?)<\/h[23]>/i);
+    if (match?.[1]) {
+      return { id, label: match[1].replace(/<[^>]+>/g, "").trim() };
+    }
+  }
+  if (kind === "alerta" && block.content?.alert?.title) {
+    return { id, label: block.content.alert.title };
+  }
+  if (kind === "componente" && block.content?.component?.componentName) {
+    return { id, label: block.content.component.componentName };
+  }
+  if (kind === "diagram" && block.content?.diagram?.title) {
+    return { id, label: block.content.diagram.title };
+  }
+  if (kind === "matrix" && block.content?.matrix?.title) {
+    return { id, label: block.content.matrix.title };
+  }
+  if (kind === "codigo" && block.content?.code?.filename) {
+    return { id, label: `Código: ${block.content.code.filename}` };
+  }
+  return { id, label: `Sección ${index + 1}` };
+}
+
 function renderContentBlock(block: ContentBlock, index: number) {
-  if (block.type === "texto" && block.content?.text?.html) {
+  const anchorId = `seccion-${index + 1}`;
+  const kind = normalizeContentBlockType(block.type);
+
+  if (kind === "texto" && block.content?.text?.html) {
     return (
       <section
+        id={anchorId}
+        tabIndex={-1}
         key={block.id || `b-text-${index}`}
-        aria-label={`Bloque de contenido ${block.order || index + 1}`}
-        className="bg-surface-container-lowest rounded-[15px] p-6 sm:p-8 shadow-xs border border-surface-container-high font-body text-on-surface"
+        className="scroll-mt-28 border-t border-[#E5E7EB] pt-10 first:border-t-0 first:pt-0"
       >
         <div
-          className="prose prose-slate max-w-none text-sm sm:text-base leading-relaxed text-on-surface
-            prose-headings:font-heading prose-headings:font-extrabold prose-headings:text-on-surface
-            prose-h2:text-xl sm:prose-h2:text-2xl prose-h2:border-b prose-h2:border-surface-container-high prose-h2:pb-2 prose-h2:mt-0 prose-h2:mb-4
-            prose-h3:text-lg sm:prose-h3:text-xl prose-h3:text-primary prose-h3:mt-6 prose-h3:mb-2
-            prose-p:text-on-surface-variant prose-p:mb-4
-            prose-strong:text-on-surface prose-strong:font-bold
-            prose-ul:list-disc prose-ul:pl-6 prose-ul:mb-4
-            prose-li:text-on-surface-variant prose-li:mb-1
-            prose-code:text-primary prose-code:bg-primary/5 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:font-mono prose-code:text-xs"
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: Contenido enriquecido gestionado desde el CMS oficial distrital
+          className="prose prose-slate max-w-none text-sm leading-relaxed text-[#1E1E1E] sm:text-base
+            prose-headings:font-heading prose-headings:font-bold prose-headings:text-[#1E1E1E]
+            prose-h2:mb-3 prose-h2:mt-0 prose-h2:text-xl sm:prose-h2:text-2xl
+            prose-h3:mb-2.5 prose-h3:mt-8 prose-h3:text-base sm:prose-h3:text-lg
+            prose-p:mb-4 prose-p:leading-relaxed prose-p:text-gray-600
+            prose-strong:font-semibold prose-strong:text-[#1E1E1E]
+            prose-ul:mb-4 prose-ul:list-disc prose-ul:space-y-1.5 prose-ul:pl-5
+            prose-ol:mb-4 prose-ol:list-decimal prose-ol:space-y-1.5 prose-ol:pl-5
+            prose-li:leading-relaxed prose-li:text-gray-600
+            prose-code:rounded prose-code:bg-[#F8F9FA] prose-code:px-1.5 prose-code:py-0.5 prose-code:font-mono prose-code:text-xs prose-code:text-[#1E1E1E]"
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: Contenido administrado desde el CMS institucional
           dangerouslySetInnerHTML={{ __html: block.content.text.html }}
         />
       </section>
     );
   }
 
-  if (block.type === "alerta" && block.content?.alert) {
+  if (kind === "alerta" && block.content?.alert) {
     const alert = block.content.alert;
-    const variantStyles = {
-      info: {
-        container: "bg-[#EBF2FC] border-[#0049AE]/30 text-[#002B66]",
-        icon: Info,
-        iconColor: "text-[#0049AE]",
-        titleColor: "text-[#0049AE]",
-      },
-      warning: {
-        container: "bg-[#FEF9E7] border-[#FAB62D]/60 text-[#594000]",
-        icon: AlertTriangle,
-        iconColor: "text-[#B37B00]",
-        titleColor: "text-[#B37B00]",
-      },
-      success: {
-        container: "bg-[#EAF5EC] border-[#1B7A2E]/30 text-[#0A3D14]",
-        icon: CheckCircle2,
-        iconColor: "text-[#1B7A2E]",
-        titleColor: "text-[#1B7A2E]",
-      },
-      error: {
-        container: "bg-[#FDF2F4] border-[#CC0E35]/30 text-[#5C0617]",
-        icon: AlertCircle,
-        iconColor: "text-[#CC0E35]",
-        titleColor: "text-[#CC0E35]",
-      },
-    };
-
-    const style = variantStyles[alert.variant] || variantStyles.info;
-    const Icon = style.icon;
-
     return (
-      <div
+      <section
+        id={anchorId}
+        tabIndex={-1}
         key={block.id || `b-alert-${index}`}
-        role="alert"
-        className={`rounded-[12px] p-5 border flex items-start gap-4 shadow-2xs font-body ${style.container}`}
+        role="note"
+        className="scroll-mt-28 border-l-2 border-[#CC0E35] bg-[#F8F9FA] py-4 pr-4 pl-5"
       >
-        <Icon className={`w-5 h-5 shrink-0 mt-0.5 ${style.iconColor}`} aria-hidden="true" />
-        <div className="flex-1 min-w-0">
-          {alert.title && (
-            <h3 className={`font-heading font-bold text-sm sm:text-base mb-1 ${style.titleColor}`}>
-              {alert.title}
-            </h3>
-          )}
-          <p className="text-xs sm:text-sm leading-relaxed">{alert.message}</p>
-        </div>
-      </div>
+        {alert.title && (
+          <h3 className="font-heading text-sm font-bold text-[#1E1E1E]">{alert.title}</h3>
+        )}
+        <p className="mt-1 text-sm leading-relaxed text-gray-600">{alert.message}</p>
+      </section>
     );
   }
 
-  if (block.type === "codigo" && block.content?.code) {
+  if (kind === "codigo" && block.content?.code) {
     return (
-      <div key={block.id || `b-code-${index}`} className="w-full">
+      <section
+        id={anchorId}
+        tabIndex={-1}
+        key={block.id || `b-code-${index}`}
+        className="scroll-mt-28 w-full"
+      >
         <CodeBlock
           code={block.content.code.code}
           language={block.content.code.language}
           title={block.content.code.filename}
         />
-      </div>
+      </section>
     );
   }
 
-  if (block.type === "componente" && block.content?.component) {
+  if (kind === "componente" && block.content?.component) {
     const comp = block.content.component;
     const cId = (comp.componentId || "").toLowerCase();
 
-    // Inyección de componentes interactivos GovTech
     if (cId === "checklist" || cId === "language-claro-checklist") {
       return (
-        <section key={block.id || `b-comp-${index}`} className="w-full">
+        <section
+          id={anchorId}
+          tabIndex={-1}
+          key={block.id || `b-comp-${index}`}
+          className="scroll-mt-28 border-t border-[#E5E7EB] pt-8"
+        >
           <LanguageClaroChecklist />
-        </section>
-      );
-    }
-
-    if (cId === "comparison" || cId === "plain-language-comparison") {
-      const p = (comp.props || {}) as Record<string, string | undefined>;
-      return (
-        <section key={block.id || `b-comp-${index}`} className="w-full">
-          <PlainLanguageComparisonCard
-            category={p.category || "Redacción Transaccional"}
-            title={p.title || "Regla de Oro: Hablar en Primera y Segunda Persona"}
-            dontText={
-              p.dontText ||
-              "El ciudadano deberá proceder a la radicación de la documentación exigida a través de la ventanilla."
-            }
-            dontReason={
-              p.dontReason || "Tercera persona burocrática, verbo futuro compuesto y tono distante."
-            }
-            doText={p.doText || "Sube tus documentos aquí para iniciar tu trámite en 5 minutos."}
-            doReason={
-              p.doReason ||
-              "Voz activa directa ('tú'), verbo en presente claro y expectativa de tiempo concreta."
-            }
-          />
         </section>
       );
     }
 
     if (cId === "stepper" || cId === "vertical-stepper") {
       return (
-        <section key={block.id || `b-comp-${index}`} className="w-full">
+        <section
+          id={anchorId}
+          tabIndex={-1}
+          key={block.id || `b-comp-${index}`}
+          className="scroll-mt-28 border-t border-[#E5E7EB] pt-8"
+        >
           <VerticalStepperPlayground />
-        </section>
-      );
-    }
-
-    if (cId === "axis" || cId === "horizontal-moments") {
-      return (
-        <section key={block.id || `b-comp-${index}`} className="w-full">
-          <HorizontalMomentsAxis />
         </section>
       );
     }
 
     if (cId === "maturity-matrix") {
       return (
-        <section key={block.id || `b-comp-${index}`} className="w-full">
+        <section
+          id={anchorId}
+          tabIndex={-1}
+          key={block.id || `b-comp-${index}`}
+          className="scroll-mt-28 border-t border-[#E5E7EB] pt-8"
+        >
           <MaturityMatrixTable />
         </section>
       );
@@ -222,206 +186,159 @@ function renderContentBlock(block: ContentBlock, index: number) {
 
     if (cId === "iai-formula") {
       return (
-        <section key={block.id || `b-comp-${index}`} className="w-full">
+        <section
+          id={anchorId}
+          tabIndex={-1}
+          key={block.id || `b-comp-${index}`}
+          className="scroll-mt-28 border-t border-[#E5E7EB] pt-8"
+        >
           <IaiFormulaBox />
         </section>
       );
     }
 
-    if (cId === "sdk-snippet") {
+    if (cId === "bb-consent-lifecycle-phases") {
       return (
-        <section key={block.id || `b-comp-${index}`} className="w-full">
-          <SdkCodeSnippet />
+        <section
+          id={anchorId}
+          tabIndex={-1}
+          key={block.id || `b-comp-${index}`}
+          className="scroll-mt-28 border-t border-[#E5E7EB] pt-8"
+        >
+          <BbConsentLifecyclePhases />
         </section>
       );
     }
 
-    if (cId === "ux-principles") {
+    if (cId === "bb-consent-adoption-routes") {
       return (
-        <section key={block.id || `b-comp-${index}`} className="w-full">
-          <UxPrinciplesCards />
+        <section
+          id={anchorId}
+          tabIndex={-1}
+          key={block.id || `b-comp-${index}`}
+          className="scroll-mt-28 border-t border-[#E5E7EB] pt-8"
+        >
+          <BbConsentAdoptionRoutes />
         </section>
       );
     }
 
-    if (cId === "bwallet-oid4vci-simulator") {
+    if (cId === "bb-consent-capture-widget") {
       return (
-        <section key={block.id || `b-comp-${index}`} className="w-full">
-          <BWalletOid4vciSimulator />
+        <section
+          id={anchorId}
+          tabIndex={-1}
+          key={block.id || `b-comp-${index}`}
+          className="scroll-mt-28 border-t border-[#E5E7EB] pt-8"
+        >
+          <BbConsentTypedAuthorizations />
         </section>
       );
     }
 
-    if (cId === "kyc-4steps-wizard") {
-      return (
-        <section key={block.id || `b-comp-${index}`} className="w-full">
-          <Kyc4StepsWizard />
-        </section>
-      );
-    }
-
-    if (cId === "auth-paradigm-comparator") {
-      return (
-        <section key={block.id || `b-comp-${index}`} className="w-full">
-          <AuthParadigmComparator />
-        </section>
-      );
-    }
-
-    // Tarjeta representativa para otros componentes
     return (
-      <div
+      <section
+        id={anchorId}
+        tabIndex={-1}
         key={block.id || `b-comp-${index}`}
-        className="bg-surface-container-lowest rounded-[15px] p-6 border border-surface-container-high shadow-xs flex flex-col gap-3 font-body"
+        className="scroll-mt-28 border-t border-[#E5E7EB] pt-8"
       >
-        <div className="flex items-center justify-between gap-2 border-b border-surface-container-high pb-3">
-          <div className="flex items-center gap-2">
-            <Layers className="w-5 h-5 text-primary" aria-hidden="true" />
-            <h3 className="font-heading font-bold text-base text-on-surface">
-              {comp.componentName}
-            </h3>
-          </div>
-          <span className="font-mono text-xs px-2.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-semibold">
-            ID: {comp.componentId}
-          </span>
-        </div>
+        <h3 className="font-heading text-lg font-bold text-[#1E1E1E]">{comp.componentName}</h3>
         {comp.description && (
-          <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-            {comp.description}
-          </p>
+          <p className="mt-1 text-sm leading-relaxed text-gray-600">{comp.description}</p>
         )}
-      </div>
+      </section>
     );
   }
 
-  // Renderizado de Diagramas Arquitectónicos (C4, Secuencia, Gobernanza)
-  if ((block.type === "diagram" || block.type === "diagrama") && block.content?.diagram) {
+  if (kind === "diagram" && block.content?.diagram) {
     const diag = block.content.diagram;
-    const typeLabels: Record<string, string> = {
-      c4: "C4 Contexto / Contenedores GovStack",
-      sequence: "Diagrama de Secuencia OIDC / OID4VCI",
-      governance: "Flujo de Gobernanza y Ciclo de Vida",
-    };
-    const dType = (diag.type || diag.diagramType || "c4").toString();
-
     return (
-      <div
+      <section
+        id={anchorId}
+        tabIndex={-1}
         key={block.id || `b-diag-${index}`}
-        className="rounded-[15px] p-6 bg-surface-container-lowest border border-blue-200/80 shadow-xs space-y-4 font-body"
+        className="scroll-mt-28 space-y-3 border-t border-[#E5E7EB] pt-8"
       >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-100 pb-3">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-[5px] text-[10px] font-bold bg-[#EBF2FC] text-[#0049AE] uppercase tracking-wider">
-                {typeLabels[dType] || dType}
-              </span>
-              <h3 className="font-heading font-bold text-base text-text-main flex items-center gap-2">
-                <Network className="w-4 h-4 text-[#0049AE]" />
-                {diag.title || "Diagrama de Arquitectura"}
-              </h3>
-            </div>
-            {diag.boundaryDescription && (
-              <p className="text-xs text-text-muted mt-1">
-                <strong className="text-text-main font-semibold">Frontera GovStack:</strong>{" "}
-                {diag.boundaryDescription}
-              </p>
-            )}
-          </div>
-        </div>
-
-        <div className="rounded-[10px] bg-gray-900 border border-gray-800 p-4 font-mono text-xs text-gray-100 overflow-x-auto">
+        <h3 className="font-heading text-lg font-bold text-[#1E1E1E]">
+          {diag.title || "Diagrama de Arquitectura"}
+        </h3>
+        {diag.boundaryDescription && (
+          <p className="text-sm text-gray-600">{diag.boundaryDescription}</p>
+        )}
+        <div className="overflow-x-auto rounded-[6px] border border-[#E5E7EB] bg-[#F8F9FA] p-4 font-mono text-xs text-[#1E1E1E]">
           <pre className="whitespace-pre-wrap">{diag.code}</pre>
         </div>
-      </div>
+      </section>
     );
   }
 
-  // Renderizado de Matrices Técnicas y Tablas de Tratamiento de Datos
-  if ((block.type === "matrix" || block.type === "matriz") && block.content?.matrix) {
+  if (kind === "matrix" && block.content?.matrix) {
     const m = block.content.matrix;
-
     return (
-      <div
+      <section
+        id={anchorId}
+        tabIndex={-1}
         key={block.id || `b-matrix-${index}`}
-        className="rounded-[15px] p-6 bg-surface-container-lowest border border-gray-200 shadow-xs space-y-4 font-body"
+        className="scroll-mt-28 space-y-4 border-t border-[#E5E7EB] pt-8"
       >
         <div>
-          <div className="flex items-center gap-2">
-            <Table className="w-4 h-4 text-[#1B7A2E]" />
-            <h3 className="font-heading font-bold text-base text-text-main">
-              {m.title || "Matriz Técnica Estructurada"}
-            </h3>
-          </div>
-          {m.description && <p className="text-xs text-text-muted mt-1">{m.description}</p>}
+          <h3 className="font-heading text-lg font-bold text-[#1E1E1E]">
+            {m.title || "Matriz Técnica"}
+          </h3>
+          {m.description && <p className="mt-1 text-sm text-gray-600">{m.description}</p>}
         </div>
 
-        <div className="overflow-x-auto rounded-[10px] border border-gray-200">
-          <table className="w-full text-left text-xs">
-            <thead className="bg-gray-50 border-b border-gray-200 font-heading font-bold text-gray-700">
+        <div
+          tabIndex={0}
+          role="region"
+          aria-label={m.title || "Matriz técnica"}
+          className="overflow-x-auto rounded-[6px] border border-gray-200 bg-white"
+        >
+          <table className="w-full min-w-[520px] border-collapse text-left text-sm">
+            <thead className="border-b border-gray-200 bg-[#F8F9FA] font-heading text-xs font-semibold text-[#1E1E1E]">
               <tr>
-                {m.columns?.map((col) => (
-                  <th key={col.key} className="px-4 py-3">
+                {m.columns?.slice(0, 4).map((col) => (
+                  <th key={col.key} scope="col" className="px-4 py-3.5">
                     {col.label}
                   </th>
                 ))}
-                <th className="px-4 py-3 text-right">Estado</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-gray-200 bg-white">
               {m.rows?.map((row, rIdx) => (
-                <tr key={row.id || rIdx} className="hover:bg-gray-50/60 transition-colors">
-                  {m.columns?.map((col) => (
-                    <td key={col.key} className="px-4 py-3 text-text-main">
+                <tr key={row.id || rIdx} className="align-top hover:bg-[#F8F9FA]/60">
+                  {m.columns?.slice(0, 4).map((col) => (
+                    <td key={col.key} className="px-4 py-3.5 text-xs leading-relaxed text-gray-600">
                       {row.cells[col.key] || "—"}
                     </td>
                   ))}
-                  <td className="px-4 py-3 text-right whitespace-nowrap">
-                    {row.status === "success" && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[5px] bg-[#EAF5EC] text-[#1B7A2E] font-semibold text-[11px]">
-                        <Check className="w-3 h-3" /> Conforme
-                      </span>
-                    )}
-                    {row.status === "error" && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[5px] bg-[#FDF2F4] text-[#CC0E35] font-semibold text-[11px]">
-                        <X className="w-3 h-3" /> Restringido
-                      </span>
-                    )}
-                    {row.status === "warning" && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[5px] bg-[#FEF9E7] text-[#B37B00] font-semibold text-[11px]">
-                        <AlertTriangle className="w-3 h-3" /> Condicional
-                      </span>
-                    )}
-                    {(!row.status || row.status === "neutral") && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[5px] bg-gray-100 text-gray-600 font-medium text-[11px]">
-                        N/A
-                      </span>
-                    )}
-                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-      </div>
+      </section>
     );
   }
 
   return null;
 }
 
-/**
- * Server Component Asíncrono de Detalle de Guía
- * Conexión completa a Firestore y revalidación bajo demanda.
- */
 export default async function GuiaDetallePage({ params }: PageProps) {
-  // Carga paralela de la guía actual y de todas las guías para el Sidebar dinámico
-  const [guia, allGuias] = await Promise.all([getGuiaBySlug(params.slug), getGuias()]);
+  if (params.slug === "kit-ui-bogota" || params.slug === "kit-ui") {
+    redirect("/kit-ui");
+  }
+
+  const [guia, allGuias] = await Promise.all([
+    getGuiaPublicadaBySlug(params.slug),
+    getGuias({ status: "Publicado" }),
+  ]);
 
   if (!guia) {
     notFound();
   }
 
-  // Identificar guías adyacentes para el footer de navegación
   const currentIndex = allGuias.findIndex(
     (g) =>
       g.slug === guia.slug ||
@@ -432,164 +349,94 @@ export default async function GuiaDetallePage({ params }: PageProps) {
   const nextGuide =
     currentIndex >= 0 && currentIndex < allGuias.length - 1 ? allGuias[currentIndex + 1] : null;
 
-  // Lista unificada de bloques de contenido
-  const blocksToRender =
+  const sortedBlocks = (
     guia.bloquesContenido && guia.bloquesContenido.length > 0
       ? guia.bloquesContenido
-      : guia.blocks || [];
+      : guia.blocks || []
+  )
+    .slice()
+    .sort((a, b) => (a.order || 0) - (b.order || 0));
+
+  const tocItems: TocItem[] = sortedBlocks.map((b, i) => getBlockAnchor(b, i));
 
   return (
-    <div className="flex flex-col w-full bg-background min-h-screen text-on-surface font-body">
-      {/* 1. Barra de Migas de Pan y Metadatos Rápidos */}
-      <div className="w-full bg-surface-container-lowest border-b border-surface-container-high">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
-          <nav aria-label="Migas de pan" className="flex items-center gap-1.5 font-medium">
-            <Link
-              href="/"
-              className="hover:text-primary transition-colors flex items-center gap-1 focus:outline-none focus:ring-2 focus:ring-[#0049AE] rounded"
-            >
-              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                home
-              </span>
-              <span>Inicio</span>
-            </Link>
-            <span className="text-on-surface-variant/40" aria-hidden="true">
-              /
-            </span>
-            <Link
-              href="/guias-de-vinculacion"
-              className="hover:text-primary transition-colors font-medium focus:outline-none focus:ring-2 focus:ring-[#0049AE] rounded"
-            >
-              Guías de Vinculación
-            </Link>
-            <span className="text-on-surface-variant/40" aria-hidden="true">
-              /
-            </span>
-            <span
-              className="text-primary font-semibold truncate max-w-xs sm:max-w-md"
-              aria-current="page"
-            >
-              Guía {guia.numeroIdentificador || guia.number}: {guia.titulo || guia.title}
-            </span>
-          </nav>
+    <div className="min-h-screen w-full bg-white text-[#1E1E1E]">
+      <div className="border-b border-[#E5E7EB] bg-[#F8F9FA]">
+        <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-2.5 text-xs text-gray-600 sm:px-6 lg:px-8">
+          <Link href="/" className="hover:text-[#CC0E35]">
+            Inicio
+          </Link>
+          <span aria-hidden="true">/</span>
+          <Link href="/guias-de-vinculacion" className="hover:text-[#CC0E35]">
+            Guías de Vinculación
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span className="truncate font-medium text-[#1E1E1E]">
+            {guia.numeroIdentificador || guia.number} {guia.titulo || guia.title}
+          </span>
         </div>
       </div>
 
-      {/* 2. Layout Principal a Dos Columnas */}
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10">
-        <div className="flex flex-col lg:flex-row gap-8 items-start w-full">
-          {/* Sidebar Izquierdo: Dinámico a partir de await getGuias() */}
+      {/* Layout de 3 Columnas: Índice Izquierdo · Lectura Editorial Continua · En esta página */}
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-10 lg:flex-row lg:items-start">
           <GuidesSidebarNav activeGuideSlug={guia.slug} guides={allGuias} />
 
-          {/* Panel Derecho: Contenido Dinámico de la Guía */}
-          <main className="flex-1 min-w-0 flex flex-col gap-8 w-full">
-            {/* ENCABEZADO TÉCNICO HERO (100% DINÁMICO DESDE FIRESTORE) */}
-            <article className="bg-surface-container-lowest rounded-[15px] p-6 sm:p-8 shadow-xs border border-surface-container-high flex flex-col gap-6">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-body">
-                <span className="inline-flex items-center gap-1.5 font-bold text-primary">
-                  <ShieldCheck className="w-4 h-4 text-primary" />
-                  <span>GUÍA TÉCNICA DISTRITAL</span>
+          <article className="min-w-0 flex-1 space-y-10">
+            <header className="border-b border-[#E5E7EB] pb-8">
+              <p className="font-mono text-xs font-semibold text-[#CC0E35] uppercase">
+                Guía {guia.numeroIdentificador || guia.number || "1.X"} · Alcaldía de Bogotá
+              </p>
+              <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight text-[#1E1E1E] sm:text-4xl">
+                {guia.titulo || guia.title}
+              </h1>
+              <p className="mt-3 max-w-3xl text-base leading-relaxed text-gray-600">
+                {guia.resumenEjecutivo || guia.summary}
+              </p>
+              <div className="mt-4 flex flex-wrap gap-6 text-xs text-gray-500">
+                <span>
+                  Audiencia:{" "}
+                  <strong className="font-medium text-[#1E1E1E]">
+                    {(guia.audiencias || guia.audiences || ["General"]).join(", ")}
+                  </strong>
                 </span>
-                <div className="flex items-center gap-2 text-on-surface-variant font-medium flex-wrap">
-                  <span className="px-2.5 py-0.5 rounded-[5px] bg-primary/10 text-primary font-bold border border-primary/20 font-heading text-[11px]">
-                    {guia.categoriaPrincipal || guia.category || "General"}
-                  </span>
-                  <span>•</span>
-                  <span className="px-2.5 py-0.5 rounded-[5px] bg-[#EAF5EC] text-[#1B7A2E] font-bold border border-[#1B7A2E]/30 font-heading text-[11px]">
+                <span>
+                  Accesibilidad:{" "}
+                  <strong className="font-medium text-[#1E1E1E]">
                     {guia.nivelAccesibilidad || guia.accessibilityLevel || "WCAG 2.2 AA"}
-                  </span>
-                </div>
+                  </strong>
+                </span>
               </div>
+            </header>
 
-              {/* Título de la Guía y Resumen Ejecutivo */}
-              <div className="flex flex-col gap-3">
-                <div className="flex items-center gap-3">
-                  <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-[6px] bg-primary text-white flex items-center justify-center font-heading font-extrabold text-sm sm:text-base shadow-xs shrink-0">
-                    {guia.numeroIdentificador || guia.number || "1.X"}
-                  </span>
-                  <h1 className="font-heading text-2xl sm:text-3xl lg:text-4xl text-on-surface font-extrabold tracking-tight leading-tight">
-                    {guia.titulo || guia.title}
-                  </h1>
-                </div>
-                <p className="font-body text-base sm:text-lg text-on-surface-variant leading-relaxed">
-                  {guia.resumenEjecutivo || guia.summary}
-                </p>
-              </div>
-
-              {/* Matriz de Atributos Técnicos Dinámicos */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-surface-container-high/60 bg-surface-container-low/50 rounded-[10px] p-4 font-body">
-                <div>
-                  <span className="block text-[11px] text-on-surface-variant uppercase tracking-wider font-semibold">
-                    Audiencia
-                  </span>
-                  <span className="text-xs sm:text-sm font-bold text-on-surface font-heading truncate block">
-                    {guia.audiencias && guia.audiencias.length > 0
-                      ? guia.audiencias.join(", ")
-                      : "General"}
-                  </span>
-                </div>
-                <div>
-                  <span className="block text-[11px] text-on-surface-variant uppercase tracking-wider font-semibold">
-                    Última Modificación
-                  </span>
-                  <span className="text-xs sm:text-sm font-semibold text-on-surface truncate block">
-                    {new Date(
-                      guia.ultimaModificacion || guia.updatedAt || new Date(),
-                    ).toLocaleDateString("es-CO", {
-                      day: "2-digit",
-                      month: "short",
-                      year: "numeric",
-                    })}
-                  </span>
-                </div>
-              </div>
-            </article>
-
-            {/* SECCIÓN DE BLOQUES DE CONTENIDO ESTRUCTURADOS (JSON) */}
-            <div className="flex flex-col gap-6">
-              {blocksToRender.length > 0 ? (
-                blocksToRender
-                  .sort((a, b) => (a.order || 0) - (b.order || 0))
-                  .map((block, idx) => renderContentBlock(block, idx))
+            <div className="space-y-10">
+              {sortedBlocks.length > 0 ? (
+                sortedBlocks.map((block, idx) => renderContentBlock(block, idx))
               ) : (
-                <div className="p-8 rounded-[15px] bg-surface-container-lowest border border-dashed border-gray-300 text-center space-y-3">
-                  <BookOpen className="w-10 h-10 text-gray-400 mx-auto" />
-                  <h3 className="font-heading font-bold text-base text-on-surface">
-                    Especificación en Proceso de Redacción
-                  </h3>
-                  <p className="text-xs sm:text-sm text-on-surface-variant max-w-md mx-auto leading-relaxed">
-                    Esta guía aún no tiene bloques de contenido publicados. Puedes ingresar al
-                    Backoffice CMS para agregar bloques de texto, fragmentos de código, alertas
-                    institucionales o componentes interactivos.
-                  </p>
-                  <Link
-                    href={`/admin/guias/${guia.id || guia.slug}`}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-primary text-white text-xs font-heading font-bold shadow-xs hover:bg-[#A80B2B] transition-colors"
-                  >
-                    <span>Editar Contenido de esta Guía</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
+                <p className="text-sm text-gray-600">
+                  Esta guía se encuentra en actualización editorial dentro del repositorio de la
+                  Alcaldía de Bogotá.
+                </p>
               )}
             </div>
 
-            {/* NAVEGACIÓN ANTERIOR / SIGUIENTE ENTRE GUÍAS */}
             <nav
               aria-label="Navegación secuencial entre guías"
-              className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-surface-container-high"
+              className="grid grid-cols-1 gap-4 border-t border-[#E5E7EB] pt-8 sm:grid-cols-2"
             >
               {prevGuide ? (
                 <Link
                   href={`/guias-de-vinculacion/${prevGuide.slug}`}
-                  className="p-4 rounded-[12px] bg-surface-container-lowest hover:bg-surface-container-low border border-surface-container-high transition-colors flex items-center gap-3 group"
+                  className="group flex items-center gap-3 py-2 transition-colors"
                 >
-                  <ArrowLeft className="w-5 h-5 text-on-surface-variant group-hover:text-primary transition-colors shrink-0" />
-                  <div className="min-w-0 flex-1">
-                    <span className="text-[11px] font-semibold text-on-surface-variant uppercase tracking-wider block">
-                      Guía Anterior
-                    </span>
-                    <span className="font-heading text-sm font-bold text-on-surface group-hover:text-primary transition-colors truncate block">
-                      {prevGuide.numeroIdentificador || prevGuide.number} -{" "}
+                  <ArrowLeft
+                    className="h-4 w-4 shrink-0 text-gray-500 group-hover:text-[#CC0E35]"
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0">
+                    <span className="block text-[11px] text-gray-500 uppercase">Anterior</span>
+                    <span className="block truncate font-heading text-sm font-semibold text-[#1E1E1E] group-hover:text-[#CC0E35]">
+                      {prevGuide.numeroIdentificador || prevGuide.number}{" "}
                       {prevGuide.titulo || prevGuide.title}
                     </span>
                   </div>
@@ -601,24 +448,27 @@ export default async function GuiaDetallePage({ params }: PageProps) {
               {nextGuide ? (
                 <Link
                   href={`/guias-de-vinculacion/${nextGuide.slug}`}
-                  className="p-4 rounded-[12px] bg-surface-container-lowest hover:bg-surface-container-low border border-surface-container-high transition-colors flex items-center justify-between gap-3 text-right group ml-auto w-full sm:w-auto sm:min-w-[240px]"
+                  className="group flex items-center justify-between gap-3 py-2 text-right transition-colors"
                 >
                   <div className="min-w-0 flex-1">
-                    <span className="text-[11px] font-semibold text-on-surface-variant uppercase tracking-wider block">
-                      Siguiente Guía
-                    </span>
-                    <span className="font-heading text-sm font-bold text-on-surface group-hover:text-primary transition-colors truncate block">
-                      {nextGuide.numeroIdentificador || nextGuide.number} -{" "}
+                    <span className="block text-[11px] text-gray-500 uppercase">Siguiente</span>
+                    <span className="block truncate font-heading text-sm font-semibold text-[#1E1E1E] group-hover:text-[#CC0E35]">
+                      {nextGuide.numeroIdentificador || nextGuide.number}{" "}
                       {nextGuide.titulo || nextGuide.title}
                     </span>
                   </div>
-                  <ArrowRight className="w-5 h-5 text-on-surface-variant group-hover:text-primary transition-colors shrink-0" />
+                  <ArrowRight
+                    className="h-4 w-4 shrink-0 text-gray-500 group-hover:text-[#CC0E35]"
+                    aria-hidden="true"
+                  />
                 </Link>
               ) : (
                 <div />
               )}
             </nav>
-          </main>
+          </article>
+
+          <GuideTocAside items={tocItems} />
         </div>
       </div>
     </div>

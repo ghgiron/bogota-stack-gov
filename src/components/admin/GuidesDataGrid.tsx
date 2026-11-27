@@ -277,7 +277,7 @@ export const GuidesDataGrid: React.FC<GuidesDataGridProps> = ({
 
                     {/* Autor */}
                     <td className="py-3.5 px-4 text-text-muted">
-                      {guide.author || "Secretaría General"}
+                      {guide.author || "Alcaldía de Bogotá"}
                     </td>
 
                     {/* Fecha de Actualización */}

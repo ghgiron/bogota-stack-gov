@@ -16,15 +16,20 @@
 # misc
 .DS_Store
 *.pem
+*.swp
+*.swo
+*~
 
 # debug
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# local env files
-.env*.local
+# local env files (protege todas las variantes .env* manteniendo .env.example versionado)
 .env
+.env.*
+.env*.local
+!.env.example
 
 # vercel
 .vercel
@@ -32,3 +37,21 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# IDEs y editores (repositorio 100% agnóstico a herramientas)
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Asistentes de IA y configuraciones locales de agentes (evita conflictos entre equipos)
+.claude/
+.gemini/
+.antigravity/
+.agents/
+.cursor/
+.windsurf/
+.copilot/
+.aider*
+CLAUDE.md
+GEMINI.md

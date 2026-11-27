@@ -406,7 +406,7 @@ export const InputTabs: React.FC = () => {
                     <td className="p-3.5 text-on-surface">
                       <span className="inline-flex items-center gap-1 text-[#1B7A2E] font-medium">
                         ✓ "El correo electrónico no es válido. Asegúrate de incluir el signo @ y un
-                        dominio como @bogota.gov.co"
+                        dominio como @alcaldiabogota.co"
                       </span>
                     </td>
                   </tr>

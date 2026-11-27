@@ -1,145 +1,113 @@
-import {
-  ArrowRight,
-  CheckCircle2,
-  Code2,
-  Download,
-  ExternalLink,
-  KeyRound,
-  Search,
-  ShieldCheck,
-} from "lucide-react";
+import { listarApis } from "@/lib/actions/cms";
+import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
-  title: "Catálogo de APIs Distritales & OpenAPI 3.1 | Bogotá Stack",
+  title: "Catálogo de APIs Distritales | Alcaldía de Bogotá",
   description:
-    "Directorio de interfaces de programación de aplicaciones de la Alcaldía Mayor de Bogotá D.C. con especificaciones OpenAPI 3.1.",
+    "Directorio de interfaces de programación de aplicaciones de la Alcaldía de Bogotá bajo especificación OpenAPI 3.1 y dominio api.alcaldiabogota.co.",
 };
 
-const SAMPLE_APIS = [
-  {
-    id: "api-payments",
-    title: "API Pagos Distritales (B-Pay)",
-    entity: "Secretaría Distrital de Hacienda",
-    method: "POST",
-    path: "/v2/payments/initiate",
-    version: "v2.4.1",
-    tag: "Finanzas",
-    href: "/soluciones-compartidas/bb-payment",
-  },
-  {
-    id: "api-catastro",
-    title: "API Nomenclatura & Predial",
-    entity: "Unidad Administrativa Especial de Catastro (UAECD)",
-    method: "GET",
-    path: "/v1/predios/{chip}/nomenclatura",
-    version: "v1.8.0",
-    tag: "Catastro",
-    href: "/soluciones-compartidas/bb-payment",
-  },
-  {
-    id: "api-movilidad",
-    title: "API Comparendos & Patios",
-    entity: "Secretaría Distrital de Movilidad",
-    method: "GET",
-    path: "/v2/comparendos/consulta",
-    version: "v2.1.0",
-    tag: "Movilidad",
-    href: "/soluciones-compartidas/bb-payment",
-  },
-  {
-    id: "api-notifications",
-    title: "API Notificaciones Multicanal",
-    entity: "Secretaría General (OTIC)",
-    method: "POST",
-    path: "/v1/notifications/send",
-    version: "v2.0.0",
-    tag: "Mensajería",
-    href: "/soluciones-compartidas/bb-messaging",
-  },
-];
+export default async function ApisCatalogPage() {
+  const apisPublicadas = await listarApis({ estado: "Publicado" });
 
-export default function ApisCatalogPage() {
   return (
-    <div className="flex flex-col w-full bg-background min-h-screen text-on-surface">
-      <div className="w-full bg-surface-container-low border-b border-surface-container-high">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between text-xs text-on-surface-variant">
-          <nav aria-label="Ruta de migas" className="flex items-center gap-1.5 flex-wrap">
-            <Link href="/" className="hover:text-primary transition-colors">
-              Inicio
-            </Link>
-            <span>/</span>
-            <Link href="/soluciones-compartidas" className="hover:text-primary transition-colors">
-              Soluciones Compartidas
-            </Link>
-            <span>/</span>
-            <span className="text-on-surface font-semibold">Catálogo de APIs</span>
-          </nav>
-          <span className="px-2 py-0.5 rounded bg-surface-container font-mono text-[11px]">
-            OpenAPI 3.1
-          </span>
+    <div className="min-h-screen w-full bg-white text-[#1E1E1E]">
+      <div className="border-b border-[#E5E7EB] bg-[#F8F9FA]">
+        <div className="mx-auto flex max-w-5xl items-center gap-2 px-4 py-2.5 text-xs text-gray-600 sm:px-6 lg:px-8">
+          <Link href="/" className="hover:text-[#CC0E35]">
+            Inicio
+          </Link>
+          <span aria-hidden="true">/</span>
+          <Link href="/soluciones-compartidas" className="hover:text-[#CC0E35]">
+            Soluciones Compartidas
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span className="font-medium text-[#1E1E1E]">Catálogo de APIs</span>
         </div>
       </div>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col gap-8">
-        <div className="flex flex-col gap-3">
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-1 rounded-[5px] bg-tertiary-fixed text-on-tertiary-fixed text-xs font-semibold uppercase">
-              Distrital v7.1
-            </span>
-            <span className="px-2.5 py-1 rounded-[5px] bg-secondary-fixed text-on-secondary-fixed text-xs font-semibold">
-              45+ Servicios Publicados
-            </span>
-          </div>
-          <h1 className="font-heading text-2xl sm:text-4xl font-extrabold text-on-surface">
-            Catálogo de APIs &amp; <span className="text-primary">OpenAPI 3.1</span>
-          </h1>
-          <p className="text-sm sm:text-base text-on-surface-variant max-w-3xl leading-relaxed">
-            Directorio consolidado de servicios interoperables para entidades distritales y
-            contratistas autorizados. Todas las APIs se comunican bajo estándares RESTful, mTLS y
-            contratos auditables.
+      <main className="mx-auto max-w-5xl space-y-10 px-4 py-12 sm:px-6 lg:px-8">
+        <header className="border-b border-[#E5E7EB] pb-8">
+          <p className="font-mono text-xs font-semibold text-[#CC0E35] uppercase">
+            Especificación OpenAPI 3.1 · https://api.alcaldiabogota.co
           </p>
-        </div>
+          <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight text-[#1E1E1E] sm:text-4xl">
+            Catálogo de APIs de la Alcaldía de Bogotá
+          </h1>
+          <p className="mt-3 max-w-3xl text-base leading-relaxed text-gray-600">
+            Directorio de servicios interoperables expuestos por la Alcaldía de Bogotá para
+            optimizar trámites y servicios orientados a la ciudadanía.
+          </p>
+        </header>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {SAMPLE_APIS.map((api) => (
-            <div
-              key={api.id}
-              className="p-6 rounded-[15px] bg-surface-container-lowest border border-surface-container-high shadow-sm flex flex-col justify-between gap-4 hover:border-primary transition-all group"
-            >
-              <div className="flex flex-col gap-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-surface-container text-on-surface-variant">
-                    {api.tag}
-                  </span>
-                  <span className="font-mono text-xs text-neutral-400">{api.version}</span>
-                </div>
-                <h2 className="font-heading text-lg font-bold text-on-surface group-hover:text-primary transition-colors">
-                  {api.title}
-                </h2>
-                <span className="text-xs text-on-surface-variant font-medium">{api.entity}</span>
-                <div className="flex items-center gap-2 bg-surface-container-low p-2 rounded-[6px] font-mono text-xs text-on-surface border border-surface-container-high/60">
-                  <span className="px-1.5 py-0.5 rounded bg-primary text-white text-[10px] font-bold">
-                    {api.method}
-                  </span>
-                  <span className="truncate">{api.path}</span>
-                </div>
-              </div>
+        <section aria-labelledby="apis-table-heading" className="space-y-4">
+          <h2 id="apis-table-heading" className="font-heading text-2xl font-bold text-[#1E1E1E]">
+            Servicios publicados ({apisPublicadas.length})
+          </h2>
 
-              <div className="flex items-center justify-between pt-2 border-t border-surface-container-high text-xs">
-                <Link
-                  href={api.href}
-                  className="font-heading font-semibold text-primary hover:underline flex items-center gap-1"
-                >
-                  <span>Ver Documentación &amp; Sandbox</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-                <span className="text-neutral-400 font-mono text-[11px]">mTLS Requerido</span>
-              </div>
-            </div>
-          ))}
-        </div>
+          <div
+            tabIndex={0}
+            role="region"
+            aria-labelledby="apis-table-heading"
+            className="overflow-x-auto rounded-[6px] border border-gray-200 bg-white"
+          >
+            <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 bg-[#F8F9FA] font-heading text-xs font-semibold text-[#1E1E1E]">
+                  <th scope="col" className="px-4 py-3">
+                    Servicio
+                  </th>
+                  <th scope="col" className="px-4 py-3">
+                    Categoría
+                  </th>
+                  <th scope="col" className="px-4 py-3">
+                    Endpoint Principal
+                  </th>
+                  <th scope="col" className="px-4 py-3">
+                    Descripción
+                  </th>
+                  <th scope="col" className="w-28 px-4 py-3 text-right">
+                    Referencia
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-200 bg-white">
+                {apisPublicadas.map((api) => (
+                  <tr key={api.id} className="align-top hover:bg-[#F8F9FA]">
+                    <th scope="row" className="px-4 py-3.5 font-medium text-[#1E1E1E]">
+                      {api.nombreServicio}
+                    </th>
+                    <td className="px-4 py-3.5 text-xs text-gray-600 whitespace-nowrap">
+                      {api.categoria}
+                    </td>
+                    <td className="px-4 py-3.5 font-mono text-xs text-[#1E1E1E] whitespace-nowrap">
+                      <span className="mr-1.5 rounded-[4px] border border-[#E5E7EB] bg-[#F8F9FA] px-1.5 py-0.5 font-bold">
+                        {api.metodo}
+                      </span>
+                      {api.endpoint}
+                    </td>
+                    <td className="px-4 py-3.5 text-xs leading-relaxed text-gray-600">
+                      {api.descripcion}
+                    </td>
+                    <td className="px-4 py-3.5 text-right whitespace-nowrap">
+                      <Link
+                        href={`/soluciones-compartidas/${api.slug}`}
+                        className="inline-flex items-center gap-1 font-heading text-xs font-semibold text-[#CC0E35] hover:underline"
+                      >
+                        <span>Ver API</span>
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
       </main>
     </div>
   );

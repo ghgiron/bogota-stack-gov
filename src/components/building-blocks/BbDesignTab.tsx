@@ -20,12 +20,12 @@ export const BbDesignTab: React.FC = () => {
 
   const handleDownloadReceipt = () => {
     const receiptContent = `=========================================
-ALCALDÍA MAYOR DE BOGOTÁ D.C.
+ALCALDÍA DE BOGOTÁ
 SECRETARÍA DISTRITAL DE HACIENDA
 COMPROBANTE ÚNICO DISTRITAL (B-PAY)
 =========================================
 Código CUS ACH:    884910294
-Radicado BOGDATA:  BOG-REC-2025-7718
+Radicado Distrital: BOG-REC-2025-7718
 Liquidación:       RAD-BOG-2025-098192
 Concepto:          Impuesto Predial Unificado 2025
 Monto Pagado:      $ 450.000 COP
@@ -206,7 +206,7 @@ Firma Digital:     SHA256:d8a9f24b8109ca82fe712...
                   <span className="font-mono font-bold text-on-surface">884910294</span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-on-surface-variant">Radicado BOGDATA:</span>
+                  <span className="text-on-surface-variant">Radicado Distrital:</span>
                   <span className="font-mono font-bold text-on-surface">BOG-REC-2025-7718</span>
                 </div>
                 <div className="flex justify-between items-center">

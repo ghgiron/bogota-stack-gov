@@ -39,7 +39,7 @@ export const BbTechnicalTab: React.FC = () => {
           <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
             Toda comunicación hacia el Building Block de Pagos Distritales debe canalizarse mediante
             API Rest con cifrado mutuo mTLS y tokens Bearer emitidos por el Servidor Central de
-            Autenticación de la Secretaría General.
+            Autenticación de la Alcaldía de Bogotá.
           </p>
         </div>
 
@@ -159,7 +159,7 @@ export const BbTechnicalTab: React.FC = () => {
                     INVALID_INVOICE_DATA
                   </td>
                   <td className="py-2.5 px-3 text-on-surface-variant">
-                    Monto inconsistente con BOGDATA.
+                    Monto inconsistente con el sistema financiero distrital.
                   </td>
                 </tr>
               </tbody>

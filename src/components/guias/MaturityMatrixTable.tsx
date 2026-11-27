@@ -1,137 +1,288 @@
-import { CheckCircle2, ShieldCheck, Sparkles, Zap } from "lucide-react";
+"use client";
 
-export interface MaturityLevel {
+import { useEffect, useId, useRef, useState } from "react";
+
+export interface MaturityLevelSpec {
+  id: string;
+  tabLabel: string;
   level: string;
   name: string;
-  badgeColor: string;
-  interchange: string;
-  architecture: string;
-  auth: string;
-  processes: string;
-  governance: string;
-  highlight?: boolean;
+  summary: string;
+  dimensions: {
+    label: string;
+    value: string;
+  }[];
 }
 
-const MATURITY_LEVELS: MaturityLevel[] = [
+const MATURITY_LEVELS: MaturityLevelSpec[] = [
   {
+    id: "nivel-1",
+    tabLabel: "Nivel 1: Electrónica",
     level: "Nivel 1",
     name: "Electrónica",
-    badgeColor:
-      "bg-surface-container-high text-on-surface-variant border-surface-container-highest",
-    interchange: "Consulta informativa unidireccional",
-    architecture: "Sin servicios compartidos (Silos)",
-    auth: "API Key estática / Sin autenticación",
-    processes: "Procesos independientes y manuales",
-    governance: "Responsabilidad exclusiva del Consumidor",
+    summary:
+      "Publicación clara de información del trámite en línea sin exigir registro previo a la ciudadanía.",
+    dimensions: [
+      {
+        label: "Intercambio de Datos",
+        value: "Consulta informativa unidireccional con ficha pública actualizada.",
+      },
+      {
+        label: "Arquitectura",
+        value: "Publicación independiente sin consumo de capacidades compartidas.",
+      },
+      {
+        label: "Autenticación y Seguridad",
+        value: "Acceso público abierto o llave de aplicación para consultas básicas.",
+      },
+      {
+        label: "Interacción de Procesos",
+        value: "Procesos informativos y radicación asistida o parcialmente manual.",
+      },
+      {
+        label: "Gobernanza / SLA",
+        value: "Responsabilidad operativa exclusiva de la entidad publicadora.",
+      },
+    ],
   },
   {
+    id: "nivel-2",
+    tabLabel: "Nivel 2: Interoperable",
     level: "Nivel 2",
     name: "Interoperable",
-    badgeColor: "bg-secondary-container/50 text-on-secondary-container border-secondary/30",
-    interchange: "Lectura y Escritura de datos",
-    architecture: "Servicios web / APIs RESTful",
-    auth: "OAuth 2.0 estándar",
-    processes: "Invocación punto a punto controlada",
-    governance: "Responsabilidad Compartida básica",
+    summary:
+      "Nivel mínimo de homologación en el Portal Transaccional con consumo de APIs estándar y sesión única.",
+    dimensions: [
+      {
+        label: "Intercambio de Datos",
+        value: "Lectura y escritura estructurada de datos entre sistemas distritales.",
+      },
+      {
+        label: "Arquitectura",
+        value: "Servicios web y APIs RESTful documentadas bajo OpenAPI 3.1.",
+      },
+      {
+        label: "Autenticación y Seguridad",
+        value: "Inicio de sesión federado OAuth 2.0 / OIDC con trazabilidad de acceso.",
+      },
+      {
+        label: "Interacción de Procesos",
+        value: "Invocación controlada punto a punto y formularios digitales validados.",
+      },
+      {
+        label: "Gobernanza / SLA",
+        value: "Responsabilidad compartida básica con acuerdos de servicio entre entidades.",
+      },
+    ],
   },
   {
+    id: "nivel-3",
+    tabLabel: "Nivel 3: Automatizada",
     level: "Nivel 3",
     name: "Automatizada",
-    badgeColor: "bg-tertiary/10 text-tertiary border-tertiary/30",
-    interchange: "Sincronización continua de estados",
-    architecture: "API Gateway + Eventos (Kafka EventStore)",
-    auth: "OIDC Federado (Keycloak) + Roles RBAC",
-    processes: "Orquestación distribuida (Once-Only)",
-    governance: "Responsabilidad Compartida con SLA (99.9%)",
-    highlight: true,
+    summary:
+      "Trámites de alto impacto con principio de una sola vez, pagos distritales integrados y sincronización en vivo.",
+    dimensions: [
+      {
+        label: "Intercambio de Datos",
+        value: "Sincronización continua de estados y validaciones automáticas entre entidades.",
+      },
+      {
+        label: "Arquitectura",
+        value: "API Gateway distrital, arquitectura orientada a eventos y bus de integración.",
+      },
+      {
+        label: "Autenticación y Seguridad",
+        value: "Autenticación única federada OIDC + PKCE, mTLS y control de acceso por roles.",
+      },
+      {
+        label: "Interacción de Procesos",
+        value: "Orquestación distribuida bajo el principio de una sola vez (cero fotocopias).",
+      },
+      {
+        label: "Gobernanza / SLA",
+        value: "Responsabilidad compartida con acuerdos de disponibilidad del 99.9%.",
+      },
+    ],
   },
   {
+    id: "nivel-4",
+    tabLabel: "Nivel 4: Proactiva",
     level: "Nivel 4",
     name: "Proactiva",
-    badgeColor: "bg-primary/10 text-primary border-primary/30",
-    interchange: "Servicios proactivos en tiempo real",
-    architecture: "Building Blocks GovStack + Micro-frontends",
-    auth: "Identidad Soberana (W3C DIDs / VCs + ZKP)",
-    processes: "Proceso ciudadano continuo y anticipatorio",
-    governance: "Operación Conjunta y Monitoreo BOGDATA",
-    highlight: true,
+    summary:
+      "Servicios anticipatorios que operan sobre credenciales verificables y soluciones transversales reutilizables.",
+    dimensions: [
+      {
+        label: "Intercambio de Datos",
+        value: "Servicios proactivos en tiempo real con depósito automático en Carpeta de la Ciudadanía.",
+      },
+      {
+        label: "Arquitectura",
+        value: "Soluciones Compartidas de la Alcaldía de Bogotá y micro-frontends desacoplados.",
+      },
+      {
+        label: "Autenticación y Seguridad",
+        value: "Credenciales Verificables W3C en Billetera Digital con divulgación selectiva.",
+      },
+      {
+        label: "Interacción de Procesos",
+        value: "Atención continua y anticipatoria centrada en los eventos de vida de la ciudadanía.",
+      },
+      {
+        label: "Gobernanza / SLA",
+        value: "Operación conjunta y monitoreo continuo coordinado por la Alcaldía de Bogotá.",
+      },
+    ],
   },
 ];
 
 export default function MaturityMatrixTable() {
+  const [selectedIndex, setSelectedIndex] = useState<number>(1);
+  const baseId = useId();
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const panelRefs = useRef<Array<HTMLDivElement | null>>([]);
+
+  // Sincronizar pestaña activa cuando el navegador revela un panel oculto con "Find in page" (beforematch)
+  useEffect(() => {
+    const cleanups: Array<() => void> = [];
+    panelRefs.current.forEach((panel, idx) => {
+      if (!panel) return;
+      const onBeforeMatch = () => setSelectedIndex(idx);
+      panel.addEventListener("beforematch", onBeforeMatch);
+      cleanups.push(() => panel.removeEventListener("beforematch", onBeforeMatch));
+    });
+    return () => {
+      cleanups.forEach((fn) => fn());
+    };
+  }, []);
+
+  const selectTab = (index: number, moveFocus = false) => {
+    setSelectedIndex(index);
+    const target = tabRefs.current[index];
+    if (target) {
+      if (moveFocus) target.focus();
+      target.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const total = MATURITY_LEVELS.length;
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      selectTab((index + 1) % total, true);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      selectTab((index - 1 + total) % total, true);
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      selectTab(0, true);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      selectTab(total - 1, true);
+    }
+  };
+
   return (
-    <div className="w-full flex flex-col gap-4">
-      <div className="overflow-x-auto rounded-[12px] border border-surface-container-high shadow-xs">
-        <table className="w-full text-left border-collapse text-xs sm:text-sm font-body">
-          <caption className="sr-only">
-            Matriz de Alcance y Niveles de Madurez de Transformación Digital (Estándar BID /
-            GovTech)
-          </caption>
-          <thead>
-            <tr className="bg-surface-container-low border-b border-surface-container-high text-on-surface font-heading text-xs uppercase tracking-wider">
-              <th scope="col" className="p-3.5 font-bold min-w-[130px]">
-                Nivel de Madurez
-              </th>
-              <th scope="col" className="p-3.5 font-bold min-w-[160px]">
-                Intercambio de Datos
-              </th>
-              <th scope="col" className="p-3.5 font-bold min-w-[170px]">
-                Arquitectura
-              </th>
-              <th scope="col" className="p-3.5 font-bold min-w-[160px]">
-                Autenticación &amp; Seguridad
-              </th>
-              <th scope="col" className="p-3.5 font-bold min-w-[160px]">
-                Interacción de Procesos
-              </th>
-              <th scope="col" className="p-3.5 font-bold min-w-[180px]">
-                Gobernanza / SLA
-              </th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-surface-container-high bg-surface-container-lowest">
-            {MATURITY_LEVELS.map((item) => (
-              <tr
-                key={item.level}
-                className={`hover:bg-surface-container-low/60 transition-colors ${
-                  item.level === "Nivel 4"
-                    ? "bg-primary/[0.02]"
-                    : item.level === "Nivel 3"
-                      ? "bg-tertiary/[0.02]"
-                      : ""
+    <div className="w-full space-y-4">
+      <div className="rounded-[8px] border border-[#E5E7EB] bg-white">
+        {/* Lista de pestañas en una sola fila con desplazamiento suave si falta espacio */}
+        <div
+          role="tablist"
+          aria-label="Niveles de Madurez Distrital"
+          {...({ focusgroup: "tablist nomemory" } as React.HTMLAttributes<HTMLDivElement>)}
+          className="no-scrollbar flex overflow-x-auto border-b border-[#E5E7EB] bg-[#F8F9FA] px-2"
+        >
+          {MATURITY_LEVELS.map((item, idx) => {
+            const isSelected = idx === selectedIndex;
+            const tabId = `${baseId}-tab-${item.id}`;
+            return (
+              <button
+                key={item.id}
+                ref={(el) => {
+                  tabRefs.current[idx] = el;
+                }}
+                id={tabId}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                tabIndex={isSelected ? 0 : -1}
+                {...(isSelected
+                  ? ({ focusgroupstart: "" } as React.ButtonHTMLAttributes<HTMLButtonElement>)
+                  : {})}
+                onClick={() => selectTab(idx)}
+                onKeyDown={(e) => handleKeyDown(e, idx)}
+                className={`bogota-tab min-h-[44px] flex-none whitespace-nowrap px-4 py-3 font-heading text-xs sm:text-sm transition-colors ${
+                  isSelected ? "text-[#CC0E35]" : "text-gray-600 hover:text-[#1E1E1E]"
                 }`}
               >
-                <th scope="row" className="p-3.5 font-heading">
-                  <div className="flex flex-col gap-1 items-start">
-                    <span
-                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-[5px] text-[11px] font-bold border ${item.badgeColor}`}
-                    >
-                      {item.level}
-                    </span>
-                    <span className="font-bold text-on-surface text-sm">{item.name}</span>
+                {item.tabLabel}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Paneles de contenido: sin padding/borde/gap en el propio tabpanel por compatibilidad con hidden="until-found" */}
+        <div>
+          {MATURITY_LEVELS.map((item, idx) => {
+            const isSelected = idx === selectedIndex;
+            const tabId = `${baseId}-tab-${item.id}`;
+            return (
+              <div
+                key={item.id}
+                ref={(el) => {
+                  panelRefs.current[idx] = el;
+                }}
+                role="tabpanel"
+                aria-labelledby={tabId}
+                tabIndex={isSelected ? 0 : undefined}
+                hidden={!isSelected ? ("until-found" as unknown as boolean) : undefined}
+              >
+                <div className="p-5 sm:p-6">
+                  <div className="border-b border-[#E5E7EB] pb-4">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-mono text-xs font-semibold text-[#CC0E35] uppercase">
+                        {item.level}
+                      </span>
+                      <span aria-hidden="true" className="text-gray-300">
+                        ·
+                      </span>
+                      <h3 className="font-heading text-lg font-bold text-[#1E1E1E]">{item.name}</h3>
+                    </div>
+                    <p className="mt-1.5 text-sm leading-relaxed text-gray-600">{item.summary}</p>
                   </div>
-                </th>
-                <td className="p-3.5 text-on-surface-variant font-medium">{item.interchange}</td>
-                <td className="p-3.5 text-on-surface-variant font-medium">{item.architecture}</td>
-                <td className="p-3.5 text-on-surface-variant font-medium">{item.auth}</td>
-                <td className="p-3.5 text-on-surface-variant font-medium">{item.processes}</td>
-                <td className="p-3.5 text-on-surface-variant font-medium">{item.governance}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+
+                  {/* Ficha limpia de 2 columnas con las 5 dimensiones */}
+                  <dl className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    {item.dimensions.map((dim, dIdx) => (
+                      <div
+                        key={dim.label}
+                        className={`rounded-[6px] border border-[#E5E7EB] bg-[#F8F9FA] p-4 ${
+                          dIdx === item.dimensions.length - 1 ? "sm:col-span-2" : ""
+                        }`}
+                      >
+                        <dt className="font-heading text-xs font-bold tracking-wide text-[#1E1E1E] uppercase">
+                          {dim.label}
+                        </dt>
+                        <dd className="mt-1.5 text-sm leading-relaxed text-gray-600">
+                          {dim.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-on-surface-variant bg-surface-container-low p-3 rounded-[8px] border border-surface-container-high/60">
-        <span className="flex items-center gap-1.5">
-          <ShieldCheck className="w-4 h-4 text-emerald-700" />
-          <span>
-            <strong>Nivel Mínimo Distrital:</strong> Las entidades deben alcanzar como mínimo{" "}
-            <strong>Nivel 2</strong> para homologación, y <strong>Nivel 3 o 4</strong> para trámites
-            de alto impacto ciudadano (Decreto 640/2025).
-          </span>
-        </span>
-      </div>
+      <p className="border-l-2 border-[#CC0E35] bg-[#F8F9FA] py-3 pr-4 pl-4 text-xs leading-relaxed text-gray-600">
+        <strong className="font-semibold text-[#1E1E1E]">Nivel mínimo distrital:</strong> Las
+        entidades de la Alcaldía de Bogotá deben alcanzar al menos <strong>Nivel 2</strong> para
+        homologación, y <strong>Nivel 3 o 4</strong> para trámites de alto impacto dirigidos a la
+        ciudadanía (Decreto Distrital 640 de 2025).
+      </p>
     </div>
   );
 }

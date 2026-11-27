@@ -23,19 +23,19 @@ function createSimulatedStream(userQuery: string): ReadableStream<Uint8Array> {
   if (q.includes("once-only") || q.includes("una sola vez") || q.includes("datos")) {
     responseText = `### Aplicación del Principio Once-Only en el Trámite
 
-Como **Arquitecto Jefe del Bogotá Stack**, la regla fundamental es **no solicitar al ciudadano datos que el Distrito o el Estado ya poseen**:
+Como **Arquitecto Jefe del Bogotá Stack**, la regla fundamental es **no solicitar a la ciudadanía datos que el Distrito o el Estado ya poseen**:
 
 1. **Precarga Automática de Identidad y Residencia:**
-   - Mediante la autenticación federada con **Keycloak / Carpeta Ciudadana**, se deben precargar automáticamente:
+   - Mediante la autenticación federada **SSO OIDC / Carpeta Ciudadana**, se deben precargar automáticamente:
      * Nombres, Apellidos y Cédula de Ciudadanía.
-     * Correo institucional o personal verificado.
+     * Correo electrónico verificado.
      * Dirección de notificación registrada en Catastro Distrital.
 
 2. **Interoperabilidad con Entidades Distritales:**
    - Si el trámite requiere validar el estrato socioeconómico o titularidad de un predio, se debe invocar el API del **Catastro Distrital** mediante microservicios internos en lugar de exigir adjuntar certificados PDF de tradición y libertad.
 
-3. **Experiencia Ciudadana:**
-   - Presenta los datos precargados en un panel de confirmación de solo lectura: *"Estos son tus datos registrados en la Alcaldía Mayor. ¿Deseas actualizarlos para este trámite?"*
+3. **Experiencia para la Ciudadanía:**
+   - Presenta los datos precargados en un panel de confirmación de solo lectura: *"Estos son tus datos registrados en la Alcaldía de Bogotá. ¿Deseas actualizarlos para este trámite?"*
 
 4. **Beneficio:**
    - Reduce el tiempo promedio del trámite de 25 minutos a menos de **3 minutos**, eliminando hasta el 80% de los rechazos por errores de digitación.`;
@@ -47,36 +47,36 @@ Como **Arquitecto Jefe del Bogotá Stack**, la regla fundamental es **no solicit
   ) {
     responseText = `### Diseño de Trámite con Divulgación Progresiva (Steppers)
 
-Para evitar la saturación cognitiva del ciudadano, estructuramos el trámite en **4 pasos secuenciales accesibles**:
+Para evitar la saturación cognitiva de la ciudadanía, estructuramos el trámite en **4 pasos secuenciales accesibles**:
 
 \`\`\`
 [1. Validación Identidad] ➔ [2. Datos Específicos] ➔ [3. Liquidación B-Pay] ➔ [4. Radicado Oficial]
 \`\`\`
 
 #### Paso 1: Identificación y Validación (Once-Only)
-- Inicio de sesión con **Keycloak**.
-- Autocompletado de Cédula y datos básicos.
+- Inicio de sesión con **Autenticación SSO Distrital**.
+- Autocompletado de documento y datos básicos.
 - Verificación automática de requisitos habilitantes en segundo plano.
 
 #### Paso 2: Datos Específicos del Trámite
 - Solicitud de información novedosa que no repose en bases distritales.
 - Formularios accesibles por teclado (WCAG 2.2 AA) con área táctil de al menos **44x44px** en botones y selectores.
 
-#### Paso 3: Liquidación y Pago (Building Block B-Pay)
+#### Paso 3: Liquidación y Pago (Pasarela B-Pay)
 - Si el trámite tiene costo administrativo, se conecta directamente con la pasarela **B-Pay** para pago por PSE o billeteras digitales, sin redirecciones inseguras.
 
 #### Paso 4: Confirmación y Notificación
 - Generación de radicado oficial con código QR y estampado cronológico.
 - Envío automático de confirmación a la **Carpeta Ciudadana** y vía SMS.`;
   } else if (q.includes("b-pay") || q.includes("pago") || q.includes("recaudo")) {
-    responseText = `### Integración con el Building Block B-Pay (Pasarela Distrital)
+    responseText = `### Integración con la Solución Compartida B-Pay (Pasarela Distrital)
 
-**B-Pay** es el bloque de construcción oficial de la Secretaría General para recaudos distritales centralizados.
+**B-Pay** es el bloque oficial de la Alcaldía de Bogotá para recaudos distritales centralizados.
 
 #### 1. Arquitectura de Integración
 \`\`\`bash
 # Endpoint oficial para iniciar una sesión de pago distrital
-POST https://api.bogota.gov.co/v2/bpay/transacciones
+POST https://api.alcaldiabogota.co/api/v1/pagos/iniciar
 Content-Type: application/json
 Authorization: Bearer <token_distrital>
 
@@ -85,7 +85,7 @@ Authorization: Bearer <token_distrital>
   "referenciaDistrital": "RAD-893214",
   "valor": 32500,
   "descripcion": "Expedición Certificado Especial Distrital",
-  "urlRetorno": "https://tramites.bogota.gov.co/confirmacion"
+  "urlRetorno": "https://api.alcaldiabogota.co/v1/tramites/confirmacion"
 }
 \`\`\`
 
@@ -94,21 +94,21 @@ Authorization: Bearer <token_distrital>
 - La confirmación de pago debe escucharse mediante **Webhooks con firma HMAC SHA-256**.
 
 #### 3. UX en el Frontend (Kit UI Bogotá)
-- Botón de acción con estilo \`ButtonBogota\` en color primario \`#CC0E35\` o secundario \`#FAB62D\`.
+- Botón de acción con estilo \`ButtonBogota\` en color primario \`#CC0E35\`.
 - Tamaño táctil mínimo de **44x44 píxeles** con anillo de foco visible (\`:focus-visible\`).`;
   } else {
     responseText = `### Recomendación de Arquitectura Bogotá Stack
 
-Como **Arquitecto Jefe del Bogotá Stack**, te sugiero el siguiente enfoque estandarizado para la Secretaría General:
+Como **Arquitecto Jefe del Bogotá Stack**, te sugiero el siguiente enfoque estandarizado para la Alcaldía de Bogotá:
 
 1. **Principio Once-Only:**
-   - No solicites documentos ni datos que la Alcaldía Mayor de Bogotá ya posee. Conecta los servicios mediante la **Carpeta Ciudadana Distrital**.
+   - No solicites documentos ni datos que la Alcaldía de Bogotá ya posee. Conecta los servicios mediante interoperabilidad distrital.
 
 2. **Divulgación Progresiva (Steppers):**
    - Estructura el trámite en pasos claros y secuenciales: Validación previa ➔ Datos específicos ➔ Pago/Adjuntos ➔ Radicado.
 
-3. **Building Blocks Distritales Reutilizables:**
-   - Utiliza **Keycloak** para autenticación única ciudadana.
+3. **Soluciones Compartidas Reutilizables:**
+   - Utiliza **Autenticación SSO OIDC** para inicio de sesión único de la ciudadanía.
    - Utiliza **B-Pay** para recaudos y pasarelas de pago PSE.
    - Conecta el servicio de **Notificaciones Electrónicas** para enviar radicados por SMS y correo.
 

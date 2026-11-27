@@ -1,30 +1,69 @@
 "use client";
 
 import {
-  AlertCircle,
   Camera,
   Check,
   CheckCircle2,
   ChevronRight,
   Database,
   FileBadge,
-  FileCheck2,
   Fingerprint,
   IdCard,
-  KeyRound,
   Loader2,
-  Lock,
-  Mail,
   MapPin,
   MessageSquare,
   RefreshCw,
   ScanFace,
   ShieldCheck,
   Smartphone,
-  Sparkles,
-  UserCheck,
 } from "lucide-react";
-import React, { useState } from "react";
+import type React from "react";
+import { useState } from "react";
+
+const KYC_SUBSTEPS = [
+  {
+    code: "1a",
+    title: "Captura nativa",
+    doneLabel: "Capturado",
+    desc: "Documento (anverso y reverso) y fotografía en vivo en el navegador.",
+    icon: Camera,
+  },
+  {
+    code: "1b",
+    title: "Extracción OCR",
+    doneLabel: "Extraído",
+    desc: "Lectura estructurada de número de documento, nombres y fecha de nacimiento.",
+    icon: IdCard,
+  },
+  {
+    code: "1c",
+    title: "Detección facial",
+    doneLabel: "Válido",
+    desc: "Validación de iluminación, ángulo frontal y ausencia de oclusiones.",
+    icon: ScanFace,
+  },
+  {
+    code: "1d",
+    title: "Prueba de vida",
+    doneLabel: "99.8%",
+    desc: "Control anti-suplantación ante fotografías impresas o pantallas.",
+    icon: ShieldCheck,
+  },
+  {
+    code: "1e",
+    title: "Cotejo facial 1:1",
+    doneLabel: "98.4%",
+    desc: "Comparación vectorial entre la captura en vivo y el documento.",
+    icon: Fingerprint,
+  },
+  {
+    code: "1f",
+    title: "Cotejo registral ANI",
+    doneLabel: "Vigente",
+    desc: "Verificación de vigencia del documento contra la Registraduría Nacional.",
+    icon: Database,
+  },
+];
 
 export const Kyc4StepsWizard: React.FC = () => {
   const [currentStep, setCurrentStep] = useState<number>(1);
@@ -33,17 +72,11 @@ export const Kyc4StepsWizard: React.FC = () => {
     completed: number;
   }>({ isRunning: false, completed: 0 });
 
-  // Paso 2: OTP
   const [otpCode, setOtpCode] = useState<string>("894120");
   const [otpVerified, setOtpVerified] = useState<boolean>(true);
-
-  // Paso 3: Domicilio
   const [localidad, setLocalidad] = useState<string>("Kennedy");
   const [direccion, setDireccion] = useState<string>("Calle 38 Sur # 78K - 14");
-
-  // Paso 4: Consentimiento
   const [consentAceptado, setConsentAceptado] = useState<boolean>(true);
-  const [unicidadVerificada, setUnicidadVerificada] = useState<boolean>(true);
 
   const runSubstepsSim = () => {
     setSubstepExecution({ isRunning: true, completed: 0 });
@@ -55,27 +88,27 @@ export const Kyc4StepsWizard: React.FC = () => {
         clearInterval(interval);
         setSubstepExecution({ isRunning: false, completed: 6 });
       }
-    }, 450);
+    }, 350);
   };
 
+  const steps = [
+    { num: 1, label: "Prueba Documental" },
+    { num: 2, label: "Desafío OTP" },
+    { num: 3, label: "Domicilio" },
+    { num: 4, label: "Consentimiento" },
+  ];
+
   return (
-    <div className="w-full bg-surface-container-lowest rounded-[15px] border border-surface-container-high shadow-xs overflow-hidden font-body">
-      {/* Cabecera */}
-      <div className="p-5 sm:p-6 bg-surface-container-low border-b border-surface-container-high flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="w-full overflow-hidden rounded-[8px] border border-[#E5E7EB] bg-white font-body">
+      {/* Cabecera compacta */}
+      <div className="flex flex-col justify-between gap-3 border-b border-[#E5E7EB] bg-[#F8F9FA] p-4 sm:flex-row sm:items-center sm:px-5">
         <div>
-          <div className="flex items-center gap-2 mb-1.5">
-            <span className="px-2.5 py-0.5 rounded-[5px] bg-[#1B7A2E]/10 text-[#1B7A2E] text-xs font-heading font-bold uppercase tracking-wider">
-              Micro-Frontend µFE · IdentityVerificationService
-            </span>
-            <span className="text-xs text-on-surface-variant font-medium">• Guía 1.7</span>
-          </div>
-          <h3 className="font-heading font-bold text-lg sm:text-xl text-on-surface">
-            Wizard Interactivo: Enrolamiento Biométrico KYC (4 Pasos)
-          </h3>
-          <p className="text-xs sm:text-sm text-on-surface-variant mt-1 leading-relaxed max-w-3xl">
-            Simula el flujo completo de prueba de identidad que valida a la ciudadanía contra la
-            Registraduría Nacional (ANI) y Azure AI antes de autorizar la expedición de credenciales.
+          <p className="font-mono text-[11px] font-semibold text-gray-500 uppercase">
+            Flujo de Enrolamiento · Guía 1.5
           </p>
+          <h3 className="mt-0.5 font-heading text-base font-bold text-[#1E1E1E]">
+            Simulador interactivo de verificación en 4 pasos
+          </h3>
         </div>
 
         <button
@@ -84,423 +117,161 @@ export const Kyc4StepsWizard: React.FC = () => {
             setCurrentStep(1);
             setSubstepExecution({ isRunning: false, completed: 0 });
           }}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[5px] bg-white border border-gray-300 text-xs font-heading font-semibold text-on-surface hover:bg-gray-50 transition-colors shadow-2xs cursor-pointer self-start sm:self-auto"
+          className="inline-flex min-h-[38px] items-center gap-1.5 self-start rounded-[5px] border border-[#E5E7EB] bg-white px-3 py-1.5 font-heading text-xs font-semibold text-[#1E1E1E] transition-colors hover:bg-[#F8F9FA] sm:self-auto"
         >
-          <RefreshCw className="w-3.5 h-3.5 text-primary" />
-          <span>Reiniciar Wizard</span>
+          <RefreshCw className="h-3.5 w-3.5 text-[#CC0E35]" aria-hidden="true" />
+          <span>Reiniciar</span>
         </button>
       </div>
 
-      {/* Stepper Superior Accesible */}
-      <div className="px-5 sm:px-8 pt-6 pb-2 border-b border-surface-container-high/60 bg-white">
-        <nav aria-label="Progreso del enrolamiento KYC" className="w-full">
-          <ol className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            {/* Paso 1 */}
-            <li
-              onClick={() => setCurrentStep(1)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  setCurrentStep(1);
-                }
-              }}
-              tabIndex={0}
-              className={`p-3 rounded-[8px] border transition-all cursor-pointer flex items-center gap-2.5 ${
-                currentStep === 1
-                  ? "bg-primary/5 border-primary text-primary"
-                  : currentStep > 1
-                    ? "bg-[#EAF5EC] border-[#1B7A2E]/30 text-[#1B7A2E]"
-                    : "bg-surface-container-low border-gray-200 text-on-surface-variant"
-              }`}
-            >
-              <div
-                className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold font-heading shrink-0 ${
-                  currentStep === 1
-                    ? "bg-primary text-white"
-                    : currentStep > 1
-                      ? "bg-[#1B7A2E] text-white"
-                      : "bg-gray-200 text-gray-700"
-                }`}
-              >
-                {currentStep > 1 ? <Check className="w-4 h-4" /> : "1"}
-              </div>
-              <div className="min-w-0">
-                <span className="block text-[11px] font-bold uppercase tracking-wider">Paso 1</span>
-                <span className="block text-xs font-semibold truncate text-on-surface">
-                  Prueba Documental &amp; Bio
-                </span>
-              </div>
-            </li>
-
-            {/* Paso 2 */}
-            <li
-              onClick={() => setCurrentStep(2)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  setCurrentStep(2);
-                }
-              }}
-              tabIndex={0}
-              className={`p-3 rounded-[8px] border transition-all cursor-pointer flex items-center gap-2.5 ${
-                currentStep === 2
-                  ? "bg-primary/5 border-primary text-primary"
-                  : currentStep > 2
-                    ? "bg-[#EAF5EC] border-[#1B7A2E]/30 text-[#1B7A2E]"
-                    : "bg-surface-container-low border-gray-200 text-on-surface-variant"
-              }`}
-            >
-              <div
-                className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold font-heading shrink-0 ${
-                  currentStep === 2
-                    ? "bg-primary text-white"
-                    : currentStep > 2
-                      ? "bg-[#1B7A2E] text-white"
-                      : "bg-gray-200 text-gray-700"
-                }`}
-              >
-                {currentStep > 2 ? <Check className="w-4 h-4" /> : "2"}
-              </div>
-              <div className="min-w-0">
-                <span className="block text-[11px] font-bold uppercase tracking-wider">Paso 2</span>
-                <span className="block text-xs font-semibold truncate text-on-surface">
-                  Desafío OTP Contacto
-                </span>
-              </div>
-            </li>
-
-            {/* Paso 3 */}
-            <li
-              onClick={() => setCurrentStep(3)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  setCurrentStep(3);
-                }
-              }}
-              tabIndex={0}
-              className={`p-3 rounded-[8px] border transition-all cursor-pointer flex items-center gap-2.5 ${
-                currentStep === 3
-                  ? "bg-primary/5 border-primary text-primary"
-                  : currentStep > 3
-                    ? "bg-[#EAF5EC] border-[#1B7A2E]/30 text-[#1B7A2E]"
-                    : "bg-surface-container-low border-gray-200 text-on-surface-variant"
-              }`}
-            >
-              <div
-                className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold font-heading shrink-0 ${
-                  currentStep === 3
-                    ? "bg-primary text-white"
-                    : currentStep > 3
-                      ? "bg-[#1B7A2E] text-white"
-                      : "bg-gray-200 text-gray-700"
-                }`}
-              >
-                {currentStep > 3 ? <Check className="w-4 h-4" /> : "3"}
-              </div>
-              <div className="min-w-0">
-                <span className="block text-[11px] font-bold uppercase tracking-wider">Paso 3</span>
-                <span className="block text-xs font-semibold truncate text-on-surface">
-                  Datos de Domicilio
-                </span>
-              </div>
-            </li>
-
-            {/* Paso 4 */}
-            <li
-              onClick={() => setCurrentStep(4)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  setCurrentStep(4);
-                }
-              }}
-              tabIndex={0}
-              className={`p-3 rounded-[8px] border transition-all cursor-pointer flex items-center gap-2.5 ${
-                currentStep === 4
-                  ? "bg-primary/5 border-primary text-primary"
-                  : "bg-surface-container-low border-gray-200 text-on-surface-variant"
-              }`}
-            >
-              <div
-                className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold font-heading shrink-0 ${
-                  currentStep === 4 ? "bg-primary text-white" : "bg-gray-200 text-gray-700"
-                }`}
-              >
-                4
-              </div>
-              <div className="min-w-0">
-                <span className="block text-[11px] font-bold uppercase tracking-wider">Paso 4</span>
-                <span className="block text-xs font-semibold truncate text-on-surface">
-                  Consentimiento &amp; Emisión
-                </span>
-              </div>
-            </li>
+      {/* Selector de pasos */}
+      <div className="border-b border-[#E5E7EB] bg-white px-4 py-3 sm:px-5">
+        <nav aria-label="Progreso de verificación de identidad">
+          <ol className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+            {steps.map((s) => {
+              const isCurrent = currentStep === s.num;
+              const isDone = currentStep > s.num;
+              return (
+                <li key={s.num}>
+                  <button
+                    type="button"
+                    onClick={() => setCurrentStep(s.num)}
+                    aria-current={isCurrent ? "step" : undefined}
+                    className={`flex w-full items-center gap-2.5 rounded-[6px] border p-2.5 text-left transition-colors ${
+                      isCurrent
+                        ? "border-[#CC0E35] bg-white text-[#1E1E1E]"
+                        : "border-[#E5E7EB] bg-[#F8F9FA] text-gray-600 hover:text-[#1E1E1E]"
+                    }`}
+                  >
+                    <span
+                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold ${
+                        isCurrent
+                          ? "bg-[#CC0E35] text-white"
+                          : isDone
+                            ? "bg-[#1E1E1E] text-white"
+                            : "bg-[#E5E7EB] text-[#1E1E1E]"
+                      }`}
+                    >
+                      {isDone ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : s.num}
+                    </span>
+                    <span className="truncate font-heading text-xs font-semibold">{s.label}</span>
+                  </button>
+                </li>
+              );
+            })}
           </ol>
         </nav>
       </div>
 
-      {/* CONTENIDO DEL PASO ACTIVO */}
-      <div className="p-5 sm:p-8">
-        {/* PASO 1: SUB-PASOS 1a A 1f */}
+      {/* Contenido del paso activo */}
+      <div className="p-4 sm:p-5">
         {currentStep === 1 && (
-          <div className="space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-surface-container-low p-4 rounded-[10px] border border-surface-container-high">
+          <div className="space-y-4">
+            <div className="flex flex-col justify-between gap-3 rounded-[6px] border border-[#E5E7EB] bg-[#F8F9FA] p-3.5 sm:flex-row sm:items-center">
               <div>
-                <h4 className="font-heading font-bold text-sm text-on-surface">
-                  Paso 1: Validación Biométrica y Documental en 6 Sub-etapas (1a a 1f)
+                <h4 className="font-heading text-sm font-bold text-[#1E1E1E]">
+                  Paso 1: Validación documental y biométrica (6 controles)
                 </h4>
-                <p className="text-xs text-on-surface-variant mt-0.5">
-                  El navegador ejecuta la captura nativa y el backend orquesta Azure AI y la
-                  Registraduría (ANI).
+                <p className="mt-0.5 text-xs text-gray-600">
+                  Verificación efímera contra fuentes autoritativas sin almacenamiento de imágenes.
                 </p>
               </div>
               <button
                 type="button"
                 disabled={substepExecution.isRunning}
                 onClick={runSubstepsSim}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-[5px] bg-[#CC0E35] hover:bg-[#A60B2B] text-white text-xs font-heading font-bold transition-all shadow-xs disabled:opacity-50 shrink-0 cursor-pointer"
+                className="inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-[5px] bg-[#CC0E35] px-4 py-2 font-heading text-xs font-semibold text-white transition-colors hover:bg-[#A60B2B] disabled:opacity-50"
               >
                 {substepExecution.isRunning ? (
                   <>
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                    <span>Verificando con ANI...</span>
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                    <span>Verificando...</span>
                   </>
                 ) : (
                   <>
-                    <ScanFace className="w-4 h-4" />
-                    <span>Simular Ejecución de los 6 Sub-pasos</span>
+                    <ScanFace className="h-4 w-4" aria-hidden="true" />
+                    <span>Simular controles</span>
                   </>
                 )}
               </button>
             </div>
 
-            {/* Grilla de los 6 Sub-pasos */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
-              {/* 1a */}
-              <div
-                className={`p-4 rounded-[10px] border transition-all ${
-                  substepExecution.completed >= 1
-                    ? "bg-[#EAF5EC] border-[#1B7A2E]/40"
-                    : "bg-white border-gray-200"
-                }`}
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-gray-100 text-gray-700">
-                    Sub-paso 1a
-                  </span>
-                  {substepExecution.completed >= 1 ? (
-                    <span className="text-xs font-bold text-[#1B7A2E] flex items-center gap-1">
-                      <Check className="w-3.5 h-3.5" /> Capturado
-                    </span>
-                  ) : (
-                    <Camera className="w-4 h-4 text-gray-400" />
-                  )}
-                </div>
-                <h5 className="font-heading font-bold text-xs text-on-surface mb-1">
-                  1a. Captura Nativa en Shadow DOM
-                </h5>
-                <p className="text-[11px] text-on-surface-variant leading-relaxed">
-                  Cédula física (anverso y reverso) + Selfie en vivo directamente en el navegador
-                  mediante WebRTC TLS, sin librerías de terceros.
-                </p>
-              </div>
-
-              {/* 1b */}
-              <div
-                className={`p-4 rounded-[10px] border transition-all ${
-                  substepExecution.completed >= 2
-                    ? "bg-[#EAF5EC] border-[#1B7A2E]/40"
-                    : "bg-white border-gray-200"
-                }`}
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-gray-100 text-gray-700">
-                    Sub-paso 1b
-                  </span>
-                  {substepExecution.completed >= 2 ? (
-                    <span className="text-xs font-bold text-[#1B7A2E] flex items-center gap-1">
-                      <Check className="w-3.5 h-3.5" /> OCR Exitoso
-                    </span>
-                  ) : (
-                    <IdCard className="w-4 h-4 text-gray-400" />
-                  )}
-                </div>
-                <h5 className="font-heading font-bold text-xs text-on-surface mb-1">
-                  1b. OCR Document Intelligence
-                </h5>
-                <p className="text-[11px] text-on-surface-variant leading-relaxed">
-                  Extracción estructurada de NUIP (C.C. 1.024.892.120), nombres, apellidos, fecha de
-                  nacimiento y coordenadas faciales del documento.
-                </p>
-              </div>
-
-              {/* 1c */}
-              <div
-                className={`p-4 rounded-[10px] border transition-all ${
-                  substepExecution.completed >= 3
-                    ? "bg-[#EAF5EC] border-[#1B7A2E]/40"
-                    : "bg-white border-gray-200"
-                }`}
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-gray-100 text-gray-700">
-                    Sub-paso 1c
-                  </span>
-                  {substepExecution.completed >= 3 ? (
-                    <span className="text-xs font-bold text-[#1B7A2E] flex items-center gap-1">
-                      <Check className="w-3.5 h-3.5" /> Rostro Válido
-                    </span>
-                  ) : (
-                    <ScanFace className="w-4 h-4 text-gray-400" />
-                  )}
-                </div>
-                <h5 className="font-heading font-bold text-xs text-on-surface mb-1">
-                  1c. Detección Facial Azure Face Detect
-                </h5>
-                <p className="text-[11px] text-on-surface-variant leading-relaxed">
-                  Verificación de ángulo frontal, iluminación óptima y ausencia de oclusiones
-                  (gafas de sol o mascarillas que impidan la lectura).
-                </p>
-              </div>
-
-              {/* 1d */}
-              <div
-                className={`p-4 rounded-[10px] border transition-all ${
-                  substepExecution.completed >= 4
-                    ? "bg-[#EAF5EC] border-[#1B7A2E]/40"
-                    : "bg-white border-gray-200"
-                }`}
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-gray-100 text-gray-700">
-                    Sub-paso 1d
-                  </span>
-                  {substepExecution.completed >= 4 ? (
-                    <span className="text-xs font-bold text-[#1B7A2E] flex items-center gap-1">
-                      <Check className="w-3.5 h-3.5" /> Score: 99.8%
-                    </span>
-                  ) : (
-                    <ShieldCheck className="w-4 h-4 text-gray-400" />
-                  )}
-                </div>
-                <h5 className="font-heading font-bold text-xs text-on-surface mb-1">
-                  1d. Prueba de Vida (Liveness Anti-Spoofing)
-                </h5>
-                <p className="text-[11px] text-on-surface-variant leading-relaxed">
-                  Descarte automático de ataques por presentación: fotos impresas, pantallas de celular
-                  reproduciendo videos o máscaras de silicona 3D.
-                </p>
-              </div>
-
-              {/* 1e */}
-              <div
-                className={`p-4 rounded-[10px] border transition-all ${
-                  substepExecution.completed >= 5
-                    ? "bg-[#EAF5EC] border-[#1B7A2E]/40"
-                    : "bg-white border-gray-200"
-                }`}
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-gray-100 text-gray-700">
-                    Sub-paso 1e
-                  </span>
-                  {substepExecution.completed >= 5 ? (
-                    <span className="text-xs font-bold text-[#1B7A2E] flex items-center gap-1">
-                      <Check className="w-3.5 h-3.5" /> Coincidencia 98.4%
-                    </span>
-                  ) : (
-                    <Fingerprint className="w-4 h-4 text-gray-400" />
-                  )}
-                </div>
-                <h5 className="font-heading font-bold text-xs text-on-surface mb-1">
-                  1e. Cotejo Facial 1:1 (Azure Face Verify)
-                </h5>
-                <p className="text-[11px] text-on-surface-variant leading-relaxed">
-                  Comparación matemática vectorial entre la selfie viva y la fotografía del holograma
-                  de la cédula. Umbral exigido: &gt;95%.
-                </p>
-              </div>
-
-              {/* 1f */}
-              <div
-                className={`p-4 rounded-[10px] border transition-all ${
-                  substepExecution.completed >= 6
-                    ? "bg-[#EAF5EC] border-[#1B7A2E]/40"
-                    : "bg-white border-gray-200"
-                }`}
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-gray-100 text-gray-700">
-                    Sub-paso 1f
-                  </span>
-                  {substepExecution.completed >= 6 ? (
-                    <span className="text-xs font-bold text-[#1B7A2E] flex items-center gap-1">
-                      <Check className="w-3.5 h-3.5" /> C.C. VIGENTE
-                    </span>
-                  ) : (
-                    <Database className="w-4 h-4 text-gray-400" />
-                  )}
-                </div>
-                <h5 className="font-heading font-bold text-xs text-on-surface mb-1">
-                  1f. Consulta SOAP ANI (RNEC)
-                </h5>
-                <p className="text-[11px] text-on-surface-variant leading-relaxed">
-                  Validación contra el Archivo Nacional de Identificación (~46M de registros):
-                  estadoCedula=VIGENTE (descarta canceladas por defunción o suplantación).
-                </p>
-              </div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {KYC_SUBSTEPS.map((sub, idx) => {
+                const Icon = sub.icon;
+                const isDone = substepExecution.completed >= idx + 1;
+                return (
+                  <div
+                    key={sub.code}
+                    className={`rounded-[6px] border p-3.5 transition-colors ${
+                      isDone ? "border-[#1E1E1E] bg-[#F8F9FA]" : "border-[#E5E7EB] bg-white"
+                    }`}
+                  >
+                    <div className="mb-1.5 flex items-center justify-between gap-2">
+                      <span className="font-mono text-[11px] font-semibold text-gray-500">
+                        {sub.code}
+                      </span>
+                      {isDone ? (
+                        <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#1E1E1E]">
+                          <Check className="h-3 w-3 text-[#CC0E35]" aria-hidden="true" />
+                          {sub.doneLabel}
+                        </span>
+                      ) : (
+                        <Icon className="h-3.5 w-3.5 text-gray-400" aria-hidden="true" />
+                      )}
+                    </div>
+                    <h5 className="font-heading text-xs font-bold text-[#1E1E1E]">{sub.title}</h5>
+                    <p className="mt-1 text-[11px] leading-relaxed text-gray-600">{sub.desc}</p>
+                  </div>
+                );
+              })}
             </div>
 
-            <div className="flex justify-end pt-2">
+            <div className="flex justify-end">
               <button
                 type="button"
                 onClick={() => setCurrentStep(2)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[5px] bg-[#CC0E35] hover:bg-[#A60B2B] text-white text-xs font-heading font-bold transition-all shadow-xs cursor-pointer"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[5px] bg-[#CC0E35] px-4 py-2 font-heading text-xs font-semibold text-white transition-colors hover:bg-[#A60B2B]"
               >
-                <span>Avanzar al Paso 2: Desafío de Contacto</span>
-                <ChevronRight className="w-4 h-4" />
+                <span>Siguiente: Desafío OTP</span>
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
           </div>
         )}
 
-        {/* PASO 2: DESAFÍO OTP */}
         {currentStep === 2 && (
-          <div className="max-w-2xl mx-auto space-y-6">
-            <div className="text-center space-y-2">
-              <div className="w-12 h-12 rounded-full bg-primary/10 text-primary mx-auto flex items-center justify-center">
-                <MessageSquare className="w-6 h-6" />
+          <div className="mx-auto max-w-xl space-y-4">
+            <div className="flex items-start gap-3">
+              <MessageSquare className="mt-0.5 h-5 w-5 shrink-0 text-[#CC0E35]" aria-hidden="true" />
+              <div>
+                <h4 className="font-heading text-sm font-bold text-[#1E1E1E]">
+                  Paso 2: Verificación de canales de contacto (OTP)
+                </h4>
+                <p className="mt-0.5 text-xs text-gray-600">
+                  Validación de posesión efectiva de teléfono celular y correo electrónico con
+                  código de un solo uso.
+                </p>
               </div>
-              <h4 className="font-heading font-bold text-base text-on-surface">
-                Paso 2: Desafío de Contacto (ContactChallengeService)
-              </h4>
-              <p className="text-xs text-on-surface-variant leading-relaxed">
-                Antes de emitir cualquier credencial, la plataforma verifica la posesión efectiva del
-                celular y correo electrónico enviando un código de un solo uso (OTP).
-              </p>
             </div>
 
-            <div className="p-6 rounded-[12px] bg-surface-container-low border border-surface-container-high space-y-4">
-              <div className="flex items-center justify-between p-3 rounded-[8px] bg-white border border-gray-200 text-xs">
-                <div className="flex items-center gap-2.5">
-                  <Smartphone className="w-4 h-4 text-tertiary" />
-                  <div>
-                    <span className="font-bold text-on-surface block">Teléfono Celular Registrado</span>
-                    <span className="text-on-surface-variant">+57 312 ••• ••89</span>
-                  </div>
+            <div className="space-y-3 rounded-[6px] border border-[#E5E7EB] bg-[#F8F9FA] p-4">
+              <div className="flex items-center justify-between rounded-[6px] border border-[#E5E7EB] bg-white p-3 text-xs">
+                <div className="flex items-center gap-2">
+                  <Smartphone className="h-4 w-4 text-[#1E1E1E]" aria-hidden="true" />
+                  <span className="font-medium text-[#1E1E1E]">+57 312 ••• ••89</span>
                 </div>
-                <span className="px-2 py-0.5 rounded bg-[#EAF5EC] text-[#1B7A2E] text-[11px] font-bold">
-                  Código SMS Enviado
+                <span className="font-mono text-[11px] font-semibold text-gray-600">
+                  SMS enviado
                 </span>
               </div>
 
               <div>
                 <label
                   htmlFor="otp-code-input"
-                  className="font-heading font-bold text-xs text-on-surface block mb-1.5"
+                  className="mb-1.5 block font-heading text-xs font-semibold text-[#1E1E1E]"
                 >
-                  Ingresa el código OTP de 6 dígitos:
+                  Código OTP de 6 dígitos
                 </label>
                 <div className="flex items-center gap-2">
                   <input
@@ -509,74 +280,73 @@ export const Kyc4StepsWizard: React.FC = () => {
                     maxLength={6}
                     value={otpCode}
                     onChange={(e) => setOtpCode(e.target.value)}
-                    className="w-44 text-center font-mono text-lg font-bold tracking-widest px-3 py-2 rounded-[6px] border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-primary"
+                    className="min-h-[40px] w-36 rounded-[5px] border border-[#E5E7EB] bg-white px-3 text-center font-mono text-base font-bold tracking-widest text-[#1E1E1E]"
                   />
                   <button
                     type="button"
                     onClick={() => setOtpVerified(true)}
-                    className="px-4 py-2 rounded-[5px] bg-primary text-white text-xs font-heading font-bold hover:bg-primary-hover transition-colors cursor-pointer"
+                    className="min-h-[40px] rounded-[5px] bg-[#CC0E35] px-4 font-heading text-xs font-semibold text-white hover:bg-[#A60B2B]"
                   >
                     Verificar
                   </button>
                 </div>
                 {otpVerified && (
-                  <p className="text-xs text-[#1B7A2E] font-semibold mt-2 flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4" />
-                    Canal móvil y correo validados satisfactoriamente con TTL de un solo uso.
+                  <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-[#1E1E1E]">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#CC0E35]" aria-hidden="true" />
+                    Canal validado con vigencia de un solo uso.
                   </p>
                 )}
               </div>
             </div>
 
-            <div className="flex justify-between pt-2">
+            <div className="flex justify-between">
               <button
                 type="button"
                 onClick={() => setCurrentStep(1)}
-                className="px-4 py-2 rounded-[5px] border border-gray-300 text-xs font-semibold text-on-surface hover:bg-gray-50 cursor-pointer"
+                className="min-h-[40px] rounded-[5px] border border-[#E5E7EB] bg-white px-4 font-heading text-xs font-semibold text-[#1E1E1E] hover:bg-[#F8F9FA]"
               >
                 Volver
               </button>
               <button
                 type="button"
                 onClick={() => setCurrentStep(3)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[5px] bg-[#CC0E35] hover:bg-[#A60B2B] text-white text-xs font-heading font-bold transition-all shadow-xs cursor-pointer"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[5px] bg-[#CC0E35] px-4 font-heading text-xs font-semibold text-white hover:bg-[#A60B2B]"
               >
-                <span>Avanzar al Paso 3: Datos de Domicilio</span>
-                <ChevronRight className="w-4 h-4" />
+                <span>Siguiente: Domicilio</span>
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
           </div>
         )}
 
-        {/* PASO 3: DOMICILIO */}
         {currentStep === 3 && (
-          <div className="max-w-2xl mx-auto space-y-6">
-            <div className="text-center space-y-2">
-              <div className="w-12 h-12 rounded-full bg-secondary-container/20 text-[#9E6900] mx-auto flex items-center justify-center">
-                <MapPin className="w-6 h-6" />
+          <div className="mx-auto max-w-xl space-y-4">
+            <div className="flex items-start gap-3">
+              <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#CC0E35]" aria-hidden="true" />
+              <div>
+                <h4 className="font-heading text-sm font-bold text-[#1E1E1E]">
+                  Paso 3: Residencia y normalización territorial
+                </h4>
+                <p className="mt-0.5 text-xs text-gray-600">
+                  Datos declarados por la ciudadanía para trámites y programas territoriales de la
+                  Alcaldía de Bogotá.
+                </p>
               </div>
-              <h4 className="font-heading font-bold text-base text-on-surface">
-                Paso 3: Información de Residencia y Focalización Distrital
-              </h4>
-              <p className="text-xs text-on-surface-variant leading-relaxed">
-                Datos declarados por la persona en el componente µFE para habilitar subsidios locales y
-                trámites territoriales de Bogotá D.C.
-              </p>
             </div>
 
-            <div className="p-6 rounded-[12px] bg-surface-container-low border border-surface-container-high space-y-4 text-xs">
+            <div className="grid grid-cols-1 gap-3 rounded-[6px] border border-[#E5E7EB] bg-[#F8F9FA] p-4 text-xs sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="localidad-select"
-                  className="font-heading font-bold text-on-surface block mb-1.5"
+                  className="mb-1 block font-heading font-semibold text-[#1E1E1E]"
                 >
-                  Localidad de Bogotá:
+                  Localidad
                 </label>
                 <select
                   id="localidad-select"
                   value={localidad}
                   onChange={(e) => setLocalidad(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-[6px] border border-gray-300 bg-white text-on-surface font-medium focus:outline-none focus:ring-2 focus:ring-primary"
+                  className="min-h-[40px] w-full rounded-[5px] border border-[#E5E7EB] bg-white px-3 text-[#1E1E1E]"
                 >
                   <option value="Kennedy">08 - Kennedy</option>
                   <option value="Suba">11 - Suba</option>
@@ -586,130 +356,97 @@ export const Kyc4StepsWizard: React.FC = () => {
                   <option value="Ciudad Bolívar">19 - Ciudad Bolívar</option>
                 </select>
               </div>
-
               <div>
                 <label
                   htmlFor="direccion-input"
-                  className="font-heading font-bold text-on-surface block mb-1.5"
+                  className="mb-1 block font-heading font-semibold text-[#1E1E1E]"
                 >
-                  Dirección Declarada:
+                  Dirección declarada
                 </label>
                 <input
                   id="direccion-input"
                   type="text"
                   value={direccion}
                   onChange={(e) => setDireccion(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-[6px] border border-gray-300 bg-white text-on-surface font-medium focus:outline-none focus:ring-2 focus:ring-primary"
+                  className="min-h-[40px] w-full rounded-[5px] border border-[#E5E7EB] bg-white px-3 text-[#1E1E1E]"
                 />
-              </div>
-
-              <div className="p-3 bg-white rounded-[8px] border border-gray-200 flex items-center justify-between">
-                <span className="text-on-surface-variant font-medium">
-                  Validación catastral IDECA / Datos Maestros:
-                </span>
-                <span className="text-[#1B7A2E] font-bold flex items-center gap-1">
-                  <Check className="w-3.5 h-3.5" /> CHIP Normalizado
-                </span>
               </div>
             </div>
 
-            <div className="flex justify-between pt-2">
+            <div className="flex justify-between">
               <button
                 type="button"
                 onClick={() => setCurrentStep(2)}
-                className="px-4 py-2 rounded-[5px] border border-gray-300 text-xs font-semibold text-on-surface hover:bg-gray-50 cursor-pointer"
+                className="min-h-[40px] rounded-[5px] border border-[#E5E7EB] bg-white px-4 font-heading text-xs font-semibold text-[#1E1E1E] hover:bg-[#F8F9FA]"
               >
                 Volver
               </button>
               <button
                 type="button"
                 onClick={() => setCurrentStep(4)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[5px] bg-[#CC0E35] hover:bg-[#A60B2B] text-white text-xs font-heading font-bold transition-all shadow-xs cursor-pointer"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[5px] bg-[#CC0E35] px-4 font-heading text-xs font-semibold text-white hover:bg-[#A60B2B]"
               >
-                <span>Avanzar al Paso 4: Consentimiento</span>
-                <ChevronRight className="w-4 h-4" />
+                <span>Siguiente: Consentimiento</span>
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
           </div>
         )}
 
-        {/* PASO 4: CONSENTIMIENTO Y EMISIÓN */}
         {currentStep === 4 && (
-          <div className="max-w-2xl mx-auto space-y-6">
-            <div className="text-center space-y-2">
-              <div className="w-12 h-12 rounded-full bg-[#1B7A2E]/10 text-[#1B7A2E] mx-auto flex items-center justify-center">
-                <ShieldCheck className="w-6 h-6" />
-              </div>
-              <h4 className="font-heading font-bold text-base text-on-surface">
-                Paso 4: Consentimiento Informado y Regla de Unicidad Activa
-              </h4>
-              <p className="text-xs text-on-surface-variant leading-relaxed">
-                Aprobación legal bajo la Ley 1581 de 2012 y verificación invariante en el servicio
-                (<code>assertSingleActiveCredential</code>).
-              </p>
-            </div>
-
-            <div className="p-6 rounded-[12px] bg-surface-container-low border border-surface-container-high space-y-4 text-xs">
-              <label className="flex items-start gap-3 p-3 bg-white rounded-[8px] border border-gray-200 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={consentAceptado}
-                  onChange={(e) => setConsentAceptado(e.target.checked)}
-                  className="mt-0.5 rounded text-primary focus:ring-primary w-4 h-4"
-                />
-                <span className="text-on-surface leading-relaxed">
-                  Autorizo el tratamiento de mis datos personales conforme a la política de privacidad de
-                  la Alcaldía Mayor de Bogotá D.C. y acepto la emisión de mi Credencial de Identidad
-                  Base en mi billetera BWallet.
-                </span>
-              </label>
-
-              <div className="p-3 bg-white rounded-[8px] border border-gray-200 flex items-center justify-between">
-                <div>
-                  <span className="font-heading font-bold text-on-surface block">
-                    Regla Invariante: assertSingleActiveCredential
-                  </span>
-                  <span className="text-on-surface-variant text-[11px]">
-                    Garantiza que una persona solo posea 1 credencial base activa simultáneamente.
-                  </span>
-                </div>
-                <span className="px-2.5 py-1 rounded bg-[#EAF5EC] text-[#1B7A2E] font-bold text-[11px]">
-                  ✓ Verificada
-                </span>
-              </div>
-
-              {/* Resultado del Enrolamiento */}
-              <div className="p-4 rounded-[8px] bg-primary/5 border border-primary/20 space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="font-heading font-bold text-primary flex items-center gap-1.5">
-                    <FileBadge className="w-4 h-4" />
-                    IssuanceAuthorization Generada
-                  </span>
-                  <span className="font-mono text-[11px] font-bold bg-white px-2 py-0.5 rounded border border-primary/20 text-primary">
-                    auth_98f4e2...b71c
-                  </span>
-                </div>
-                <p className="text-[11px] text-on-surface-variant leading-relaxed">
-                  El Identity Verification Service ha sellado el diagnóstico. Se ha generado la
-                  autorización de emisión para Walt.id Issuer con un TTL de 15 minutos para ser
-                  reclamada desde BWallet.
+          <div className="mx-auto max-w-xl space-y-4">
+            <div className="flex items-start gap-3">
+              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#CC0E35]" aria-hidden="true" />
+              <div>
+                <h4 className="font-heading text-sm font-bold text-[#1E1E1E]">
+                  Paso 4: Consentimiento informado y autorización de emisión
+                </h4>
+                <p className="mt-0.5 text-xs text-gray-600">
+                  Aprobación bajo la Ley 1581 de 2012 y regla de credencial base única activa.
                 </p>
               </div>
             </div>
 
-            <div className="flex justify-between pt-2">
+            <div className="space-y-3 rounded-[6px] border border-[#E5E7EB] bg-[#F8F9FA] p-4 text-xs">
+              <label className="flex cursor-pointer items-start gap-2.5 rounded-[6px] border border-[#E5E7EB] bg-white p-3">
+                <input
+                  type="checkbox"
+                  checked={consentAceptado}
+                  onChange={(e) => setConsentAceptado(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 accent-[#CC0E35]"
+                />
+                <span className="leading-relaxed text-[#1E1E1E]">
+                  Autorizo el tratamiento de mis datos personales conforme a la política de la
+                  Alcaldía de Bogotá y la emisión de mi credencial en la Billetera Digital.
+                </span>
+              </label>
+
+              <div className="rounded-[6px] border-l-2 border-[#CC0E35] bg-white p-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 font-heading font-bold text-[#1E1E1E]">
+                    <FileBadge className="h-4 w-4 text-[#CC0E35]" aria-hidden="true" />
+                    IssuanceAuthorization emitida
+                  </span>
+                  <code className="font-mono text-[11px] text-gray-600">auth_98f4e2...b71c</code>
+                </div>
+                <p className="mt-1 text-[11px] text-gray-600">
+                  Autorización de un solo uso con vigencia de 15 minutos lista para reclamo OID4VCI.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between">
               <button
                 type="button"
                 onClick={() => setCurrentStep(3)}
-                className="px-4 py-2 rounded-[5px] border border-gray-300 text-xs font-semibold text-on-surface hover:bg-gray-50 cursor-pointer"
+                className="min-h-[40px] rounded-[5px] border border-[#E5E7EB] bg-white px-4 font-heading text-xs font-semibold text-[#1E1E1E] hover:bg-[#F8F9FA]"
               >
                 Volver
               </button>
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-[#1B7A2E] flex items-center gap-1">
-                  <CheckCircle2 className="w-4 h-4" /> Enrolamiento Completado
-                </span>
-              </div>
+              <span className="inline-flex items-center gap-1.5 font-heading text-xs font-semibold text-[#1E1E1E]">
+                <CheckCircle2 className="h-4 w-4 text-[#CC0E35]" aria-hidden="true" />
+                Enrolamiento completado
+              </span>
             </div>
           </div>
         )}

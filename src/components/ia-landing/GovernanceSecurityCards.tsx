@@ -20,7 +20,7 @@ export const GovernanceSecurityCards: React.FC = () => {
 
           <p className="font-sans text-sm sm:text-base text-on-surface-variant leading-relaxed">
             Estructurado bajo los lineamientos de seguridad de la información y transparencia pública de la
-            Alcaldía Mayor de Bogotá D.C. y la Secretaría General.
+            Alcaldía de Bogotá.
           </p>
         </div>
 
@@ -86,8 +86,8 @@ export const GovernanceSecurityCards: React.FC = () => {
                   Gestión y Custodia Pública Institucional
                 </h3>
                 <p className="font-sans text-xs sm:text-sm text-on-surface-variant mb-4 leading-relaxed">
-                  Operación bajo las directrices tecnológicas de la Secretaría General de la Alcaldía Mayor de
-                  Bogotá D.C., asegurando la permanencia de la información en servidores seguros y bajo control público.
+                  Operación bajo las directrices tecnológicas de la Alcaldía de Bogotá, asegurando
+                  la permanencia de la información en servidores seguros y bajo control público.
                 </p>
                 <ul className="flex flex-col gap-2 text-xs sm:text-sm text-on-surface">
                   <li className="flex items-start gap-2">
@@ -107,7 +107,7 @@ export const GovernanceSecurityCards: React.FC = () => {
                       check
                     </span>
                     <span className="font-sans">
-                      Supervisión continua por parte de las dependencias técnicas de la Alcaldía Mayor.
+                      Supervisión continua por parte de las dependencias técnicas de la Alcaldía de Bogotá.
                     </span>
                   </li>
                 </ul>
@@ -158,7 +158,7 @@ export const GovernanceSecurityCards: React.FC = () => {
             </div>
           </div>
 
-          {/* Pilar 4: Inclusión Ciudadana */}
+          {/* Pilar 4: Inclusión de la Ciudadanía */}
           <div className="rounded-[15px] bg-surface-container-lowest p-6 shadow-sm border border-outline-variant/20 hover:shadow-md transition-shadow">
             <div className="flex items-start gap-4">
               <div className="w-12 h-12 rounded-[10px] bg-primary/10 flex items-center justify-center text-primary shrink-0">

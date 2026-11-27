@@ -9,6 +9,8 @@ export const SidebarKitUi: React.FC = () => {
   const pathname = usePathname();
   const [isCollapsed, setIsCollapsed] = useState(false);
 
+  const resumen = [{ label: "Galería de Componentes (CMS)", href: "/kit-ui", icon: "widgets" }];
+
   const fundamentos = [
     { label: "Colores y Paleta", href: "/kit-ui/colores", icon: "palette" },
     { label: "Tipografía (Montserrat)", href: "/kit-ui/tipografia", icon: "text_fields" },
@@ -32,33 +34,33 @@ export const SidebarKitUi: React.FC = () => {
   return (
     <aside
       aria-label="Navegación del Kit UI Bogotá"
-      className={`bg-surface-container-lowest rounded-[15px] border border-surface-container-high shadow-xs shrink-0 lg:sticky lg:top-28 max-h-[calc(100vh-8rem)] overflow-y-auto transition-all duration-300 ease-in-out ${isCollapsed ? "w-full lg:w-16 p-2 lg:p-2.5" : "w-full lg:w-64 p-4"
-        }`}
+      className={`shrink-0 rounded-[8px] border border-[#E5E7EB] bg-white transition-all duration-200 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto ${
+        isCollapsed ? "w-full p-2 lg:w-16 lg:p-2.5" : "w-full p-4 lg:w-64"
+      }`}
     >
-      {/* Cabecera del Sidebar con Botón Accesible de Alternancia (Toggle) */}
       <div
-        className={`flex items-center mb-4 pb-2 border-b border-surface-container-high transition-all ${isCollapsed ? "justify-center" : "justify-between"
-          }`}
+        className={`mb-4 flex items-center border-b border-[#E5E7EB] pb-2 ${
+          isCollapsed ? "justify-center" : "justify-between"
+        }`}
       >
         {!isCollapsed && (
           <div className="flex items-center gap-2 overflow-hidden">
-            <span className="font-heading font-bold text-on-surface text-base truncate">
+            <span className="truncate font-heading text-base font-bold text-[#1E1E1E]">
               Kit UI Bogotá
             </span>
-            <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-container text-on-surface-variant shrink-0">
+            <span className="shrink-0 rounded border border-[#E5E7EB] bg-[#F8F9FA] px-2 py-0.5 font-mono text-[11px] font-semibold text-gray-600">
               v1.0
             </span>
           </div>
         )}
 
-        {/* Botón Accesible de Colapso / Expansión (WCAG 2.2 AA - Área táctil >= 44x44px) */}
         <button
           type="button"
           onClick={() => setIsCollapsed(!isCollapsed)}
           aria-label={isCollapsed ? "Expandir menú lateral" : "Colapsar menú lateral"}
           aria-expanded={!isCollapsed}
           title={isCollapsed ? "Expandir menú lateral" : "Colapsar menú lateral"}
-          className="min-w-[44px] min-h-[44px] w-11 h-11 rounded-[8px] flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0049AE] focus-visible:ring-offset-2 shrink-0 cursor-pointer"
+          className="flex h-11 min-h-[44px] w-11 min-w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-[5px] text-gray-600 transition-colors hover:bg-[#F8F9FA] hover:text-[#CC0E35]"
         >
           <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
             {isCollapsed ? "last_page" : "first_page"}
@@ -66,12 +68,48 @@ export const SidebarKitUi: React.FC = () => {
         </button>
       </div>
 
-      {/* Contenido del Sidebar */}
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-5">
+        {/* Catálogo Principal Conectado al CMS */}
+        <div>
+          {!isCollapsed && (
+            <span className="mb-2 block truncate px-2 font-heading text-[11px] font-bold tracking-wider text-[#1E1E1E] uppercase">
+              Catálogo Oficial
+            </span>
+          )}
+          <nav className="flex flex-col gap-1" aria-label="Catálogo Oficial Kit UI">
+            {resumen.map((item) => {
+              const isActive = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  title={item.label}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`flex min-h-[44px] items-center rounded-[5px] text-xs transition-colors ${
+                    isCollapsed ? "justify-center p-2.5" : "gap-2.5 px-3 py-2"
+                  } ${
+                    isActive
+                      ? "border-l-2 border-[#CC0E35] bg-[#F8F9FA] font-semibold text-[#CC0E35]"
+                      : "font-medium text-gray-600 hover:bg-[#F8F9FA] hover:text-[#1E1E1E]"
+                  }`}
+                >
+                  <span
+                    className="material-symbols-outlined shrink-0 text-[20px]"
+                    aria-hidden="true"
+                  >
+                    {item.icon}
+                  </span>
+                  {!isCollapsed && <span className="truncate">{item.label}</span>}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+
         {/* Sección Estilos y Fundamentos */}
         <div>
           {!isCollapsed && (
-            <span className="font-heading uppercase tracking-wider text-on-surface-variant font-bold text-xs px-2 block mb-2 truncate">
+            <span className="mb-2 block truncate px-2 font-heading text-[11px] font-bold tracking-wider text-[#1E1E1E] uppercase">
               Estilos y Fundamentos
             </span>
           )}
@@ -86,15 +124,17 @@ export const SidebarKitUi: React.FC = () => {
                   key={item.href}
                   href={item.href}
                   title={item.label}
-                  aria-label={item.label}
-                  className={`flex items-center rounded-[5px] text-xs font-body transition-all min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0049AE] ${isCollapsed ? "justify-center p-2.5" : "gap-2.5 px-3 py-2"
-                    } ${isActive
-                      ? "bg-[#FAE7EB] border-l-4 border-[#CC0E35] text-[#CC0E35] font-semibold shadow-xs"
-                      : "text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-medium"
-                    }`}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`flex min-h-[44px] items-center rounded-[5px] text-xs transition-colors ${
+                    isCollapsed ? "justify-center p-2.5" : "gap-2.5 px-3 py-2"
+                  } ${
+                    isActive
+                      ? "border-l-2 border-[#CC0E35] bg-[#F8F9FA] font-semibold text-[#CC0E35]"
+                      : "font-medium text-gray-600 hover:bg-[#F8F9FA] hover:text-[#1E1E1E]"
+                  }`}
                 >
                   <span
-                    className="material-symbols-outlined text-[20px] shrink-0"
+                    className="material-symbols-outlined shrink-0 text-[20px]"
                     aria-hidden="true"
                   >
                     {item.icon}
@@ -109,8 +149,8 @@ export const SidebarKitUi: React.FC = () => {
         {/* Sección Componentes UI */}
         <div>
           {!isCollapsed && (
-            <span className="font-heading uppercase tracking-wider text-on-surface-variant font-bold text-xs px-2 block mb-2 truncate">
-              Componentes UI
+            <span className="mb-2 block truncate px-2 font-heading text-[11px] font-bold tracking-wider text-[#1E1E1E] uppercase">
+              Playgrounds Interactivos
             </span>
           )}
           <nav
@@ -124,15 +164,17 @@ export const SidebarKitUi: React.FC = () => {
                   key={item.href}
                   href={item.href}
                   title={item.label}
-                  aria-label={item.label}
-                  className={`flex items-center rounded-[5px] text-xs font-body transition-all min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0049AE] ${isCollapsed ? "justify-center p-2.5" : "gap-2.5 px-3 py-2"
-                    } ${isActive
-                      ? "bg-[#FAE7EB] border-l-4 border-[#CC0E35] text-[#CC0E35] font-semibold shadow-xs"
-                      : "text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-medium"
-                    }`}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`flex min-h-[44px] items-center rounded-[5px] text-xs transition-colors ${
+                    isCollapsed ? "justify-center p-2.5" : "gap-2.5 px-3 py-2"
+                  } ${
+                    isActive
+                      ? "border-l-2 border-[#CC0E35] bg-[#F8F9FA] font-semibold text-[#CC0E35]"
+                      : "font-medium text-gray-600 hover:bg-[#F8F9FA] hover:text-[#1E1E1E]"
+                  }`}
                 >
                   <span
-                    className="material-symbols-outlined text-[20px] shrink-0"
+                    className="material-symbols-outlined shrink-0 text-[20px]"
                     aria-hidden="true"
                   >
                     {item.icon}

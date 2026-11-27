@@ -33,19 +33,19 @@ const INITIAL_BLOCKS: BuildingBlock[] = [
     category: "Transaccional",
     status: "Activo",
     version: "v2.1.0",
-    endpoint: "https://api.bogota.gov.co/v2/pagos",
+    endpoint: "https://api.alcaldiabogota.co/api/v1/pagos/iniciar",
     description:
-      "Módulo centralizado para recaudos distritales con conciliación automática de transacciones ciudadanas.",
+      "Módulo centralizado para recaudos distritales con conciliación automática de transacciones de la ciudadanía.",
   },
   {
     id: "bb-carpeta",
-    name: "Conector Carpeta Ciudadana Distrital",
+    name: "Conector Carpeta Digital de la Ciudadanía",
     category: "Identidad",
     status: "Activo",
     version: "v1.4.2",
-    endpoint: "https://api.bogota.gov.co/v1/carpeta",
+    endpoint: "https://api.alcaldiabogota.co/api/v1/carpeta",
     description:
-      "Autenticación única y entrega de notificaciones electrónicas estandarizadas a ciudadanos.",
+      "Autenticación única y entrega de notificaciones electrónicas estandarizadas para la ciudadanía.",
   },
   {
     id: "bb-notificaciones",
@@ -53,7 +53,7 @@ const INITIAL_BLOCKS: BuildingBlock[] = [
     category: "Comunicación",
     status: "Activo",
     version: "v3.0.1",
-    endpoint: "https://api.bogota.gov.co/v3/notificaciones",
+    endpoint: "https://api.alcaldiabogota.co/api/v1/notificaciones/enviar",
     description:
       "Despacho automatizado de mensajes SMS institucionales, correos transaccionales y alertas prioritarias.",
   },
@@ -63,7 +63,7 @@ const INITIAL_BLOCKS: BuildingBlock[] = [
     category: "Seguridad",
     status: "Piloto",
     version: "v1.0.0-rc",
-    endpoint: "https://api.bogota.gov.co/v1/firma",
+    endpoint: "https://api.alcaldiabogota.co/api/v1/firma/estampar",
     description:
       "Servicio PKI distrital para suscripción y validación jurídica de actas y certificados oficiales.",
   },

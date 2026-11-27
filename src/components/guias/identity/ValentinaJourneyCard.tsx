@@ -74,7 +74,7 @@ const STEPS: JourneyStep[] = [
     description:
       "Valentina chatea con Chatico para verificar una cita médica. El asistente le envía un enlace seguro que abre su BWallet y autoriza la sesión al instante con biometría del teléfono.",
     technicalBehind:
-      "Autenticación descentralizada federada hacia Keycloak mediante vp-oidc-bridge. Cero contraseñas vulnerables a phishing; llaves custodiadas en el Secure Enclave (WSCD) del dispositivo.",
+      "Autenticación descentralizada federada hacia el IdP OIDC Distrital mediante vp-oidc-bridge. Cero contraseñas vulnerables a phishing; llaves custodiadas en el Secure Enclave (WSCD) del dispositivo.",
     icon: Bot,
     accentColor: "text-[#B37B00]",
     accentBg: "bg-[#FEF9E7]",
@@ -104,7 +104,7 @@ export const ValentinaJourneyCard: React.FC = () => {
         </div>
         <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-white border border-gray-200 text-xs text-text-muted shadow-2xs shrink-0">
           <Smartphone className="w-4 h-4 text-[#0049AE]" />
-          <span>Experiencia Ciudadana Omnicanal</span>
+          <span>Experiencia Omnicanal de la Ciudadanía</span>
         </div>
       </div>
 
@@ -184,7 +184,7 @@ export const ValentinaJourneyCard: React.FC = () => {
         <div className="p-3.5 rounded-[8px] bg-surface-container-low border border-gray-200 text-xs">
           <div className="flex items-center gap-1.5 font-heading font-bold text-text-main mb-1">
             <ShieldCheck className="w-4 h-4 text-[#0049AE]" />
-            <span>Arquitectura GovStack detrás de escena:</span>
+            <span>Arquitectura Bogotá Stack detrás de escena:</span>
           </div>
           <p className="font-mono text-[11px] text-gray-700 leading-relaxed">
             {current.technicalBehind}
@@ -200,15 +200,15 @@ export const ValentinaJourneyCard: React.FC = () => {
               1
             </div>
             <h5 className="font-heading font-bold text-sm text-text-main">
-              Subsecretaría de Servicio a la Ciudadanía
+              Alcaldía de Bogotá — Identidad Digital
             </h5>
           </div>
           <p className="text-xs text-text-muted leading-relaxed">
             <strong className="text-text-main font-semibold">
               &ldquo;La puerta de confianza&rdquo;:
             </strong>{" "}
-            Valida la identidad de la ciudadanía contra la Registraduría (RNEC/ANI) y emite la{" "}
-            <strong>Credencial de Identidad Base</strong> en nombre de la Alcaldía Mayor de Bogotá.
+            Valida la identidad de la ciudadanía contra fuentes autoritativas y emite la{" "}
+            <strong>Credencial de Identidad Base</strong> en nombre de la Alcaldía de Bogotá.
           </p>
         </div>
 
@@ -218,7 +218,7 @@ export const ValentinaJourneyCard: React.FC = () => {
               2
             </div>
             <h5 className="font-heading font-bold text-sm text-text-main">
-              Consejería TIC y Entidades Sectoriales
+              Entidades Distritales Vinculadas
             </h5>
           </div>
           <p className="text-xs text-text-muted leading-relaxed">

@@ -1,101 +1,117 @@
-import {
-  ArrowRight,
-  Bell,
-  CheckCircle2,
-  MessageSquare,
-  Send,
-  ShieldCheck,
-  Smartphone,
-} from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Building Block: Notificaciones (bb-messaging) | Bogotá Stack",
+  title: "Notificaciones Multicanal (bb-messaging) | Alcaldía de Bogotá",
   description:
-    "Servicio distrital de mensajería multicanal: SMS, WhatsApp Meta Cloud API y correo electrónico certificado.",
+    "Capacidad compartida de la Alcaldía de Bogotá para envío transaccional de SMS, mensajería verificada y correo electrónico certificado.",
 };
+
+const CHANNELS = [
+  {
+    channel: "SMS Transaccional",
+    sla: "< 3 segundos",
+    usage: "Códigos de verificación, alertas críticas y recordatorios de citas para la ciudadanía.",
+  },
+  {
+    channel: "Mensajería Instantánea Oficial",
+    sla: "< 5 segundos",
+    usage: "Plantillas institucionales verificadas para confirmación y seguimiento de solicitudes.",
+  },
+  {
+    channel: "Correo Electrónico Certificado",
+    sla: "Acuse legal",
+    usage: "Notificación de actos administrativos y radicados con estampado cronológico conforme a la Ley 527 de 1999.",
+  },
+];
 
 export default function BbMessagingPage() {
   return (
-    <div className="flex flex-col w-full bg-background min-h-screen text-on-surface">
-      <div className="w-full bg-surface-container-low border-b border-surface-container-high">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between text-xs text-on-surface-variant">
-          <nav aria-label="Ruta de migas" className="flex items-center gap-1.5 flex-wrap">
-            <Link href="/" className="hover:text-primary transition-colors">
-              Inicio
-            </Link>
-            <span>/</span>
-            <Link href="/soluciones-compartidas" className="hover:text-primary transition-colors">
-              Soluciones Compartidas
-            </Link>
-            <span>/</span>
-            <span className="text-on-surface font-semibold">Notificaciones (bb-messaging)</span>
-          </nav>
+    <div className="min-h-screen w-full bg-white text-[#1E1E1E]">
+      <div className="border-b border-[#E5E7EB] bg-[#F8F9FA]">
+        <div className="mx-auto flex max-w-5xl items-center gap-2 px-4 py-2.5 text-xs text-gray-600 sm:px-6 lg:px-8">
+          <Link href="/" className="hover:text-[#CC0E35]">
+            Inicio
+          </Link>
+          <span aria-hidden="true">/</span>
+          <Link href="/soluciones-compartidas" className="hover:text-[#CC0E35]">
+            Soluciones Compartidas
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span className="font-medium text-[#1E1E1E]">Notificaciones (bb-messaging)</span>
         </div>
       </div>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col gap-8">
-        <div className="flex flex-col gap-3">
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-1 rounded-[5px] bg-emerald-50 text-emerald-800 text-xs font-semibold">
-              En Producción
-            </span>
-          </div>
-          <h1 className="font-heading text-2xl sm:text-4xl font-extrabold text-on-surface">
-            Building Block: Notificaciones <span className="text-primary">(bb-messaging)</span>
-          </h1>
-          <p className="text-sm sm:text-base text-on-surface-variant max-w-3xl leading-relaxed">
-            Canal oficial para el envío masivo y transaccional de avisos de vencimiento, radicados,
-            citas médicas y confirmaciones de pago para todas las entidades distritales.
+      <main className="mx-auto max-w-5xl space-y-10 px-4 py-12 sm:px-6 lg:px-8">
+        <header className="border-b border-[#E5E7EB] pb-8">
+          <p className="font-mono text-xs font-semibold text-[#CC0E35] uppercase">
+            Capacidad Compartida · bb-messaging
           </p>
-        </div>
+          <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight text-[#1E1E1E] sm:text-4xl">
+            Notificaciones Multicanal
+          </h1>
+          <p className="mt-3 max-w-3xl text-base leading-relaxed text-gray-600">
+            Motor centralizado de comunicaciones transaccionales de la Alcaldía de Bogotá para
+            informar a la ciudadanía sobre el avance y resolución de sus trámites. Consulta el
+            endpoint técnico en la{" "}
+            <Link
+              href="/soluciones-compartidas/notificaciones-multicanal"
+              className="font-medium text-[#CC0E35] underline underline-offset-2"
+            >
+              referencia de API de notificaciones
+            </Link>
+            .
+          </p>
+        </header>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-6 rounded-[15px] bg-surface-container-lowest border border-surface-container-high shadow-sm flex flex-col gap-3">
-            <Smartphone className="w-8 h-8 text-primary" />
-            <h2 className="font-heading text-lg font-bold text-on-surface">SMS Transaccional</h2>
-            <p className="text-xs text-on-surface-variant leading-relaxed">
-              Entrega inmediata en menos de 3 segundos con remitente alfanumérico institucional
-              "ALCALDIA BOGOTA".
-            </p>
-          </div>
+        <section aria-labelledby="canales-heading" className="space-y-4">
+          <h2 id="canales-heading" className="font-heading text-2xl font-bold text-[#1E1E1E]">
+            Canales soportados y acuerdos de servicio
+          </h2>
 
-          <div className="p-6 rounded-[15px] bg-surface-container-lowest border border-surface-container-high shadow-sm flex flex-col gap-3">
-            <MessageSquare className="w-8 h-8 text-emerald-600" />
-            <h2 className="font-heading text-lg font-bold text-on-surface">WhatsApp Cloud API</h2>
-            <p className="text-xs text-on-surface-variant leading-relaxed">
-              Plantillas oficiales verificadas por Meta para interacciones seguras y confirmación de
-              citas en SuperCADE.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-[15px] bg-surface-container-lowest border border-surface-container-high shadow-sm flex flex-col gap-3">
-            <Send className="w-8 h-8 text-tertiary" />
-            <h2 className="font-heading text-lg font-bold text-on-surface">Correo Certificado</h2>
-            <p className="text-xs text-on-surface-variant leading-relaxed">
-              Sellado de tiempo y acuse de recibo legalmente vinculante conforme a la Ley 527 de
-              1999.
-            </p>
-          </div>
-        </div>
-
-        <div className="p-6 rounded-[15px] bg-surface-container-low border border-surface-container-high flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div>
-            <h3 className="font-heading text-base font-bold text-on-surface">
-              ¿Deseas conectar tu entidad a bb-messaging?
-            </h3>
-            <p className="text-xs text-on-surface-variant">
-              Consulta la especificación técnica en el catálogo de APIs o solicita credenciales M2M.
-            </p>
-          </div>
-          <Link
-            href="/soluciones-compartidas/apis"
-            className="px-4 py-2.5 rounded-[5px] bg-primary text-white text-xs font-heading font-semibold hover:bg-primary-container transition-colors shrink-0"
+          <div
+            tabIndex={0}
+            role="region"
+            aria-label="Tabla de canales de notificación"
+            className="overflow-x-auto rounded-[6px] border border-[#E5E7EB]"
           >
-            Ver Especificación API
-          </Link>
-        </div>
+            <table className="w-full min-w-[540px] border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-[#E5E7EB] bg-[#F8F9FA] font-heading text-xs font-semibold text-[#1E1E1E]">
+                  <th scope="col" className="w-56 px-4 py-3">
+                    Canal
+                  </th>
+                  <th scope="col" className="w-36 px-4 py-3">
+                    Nivel de Servicio
+                  </th>
+                  <th scope="col" className="px-4 py-3">
+                    Uso Recomendado
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E5E7EB] bg-white">
+                {CHANNELS.map((c) => (
+                  <tr key={c.channel} className="align-top">
+                    <td className="px-4 py-3.5 font-medium text-[#1E1E1E]">{c.channel}</td>
+                    <td className="px-4 py-3.5 font-mono text-xs text-gray-600">{c.sla}</td>
+                    <td className="px-4 py-3.5 text-gray-600">{c.usage}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <p className="pt-2 text-sm text-gray-600">
+            Solicita credenciales de integración escribiendo a{" "}
+            <a
+              href="mailto:bogotastack@alcaldiabogota.co"
+              className="font-medium text-[#CC0E35] underline"
+            >
+              bogotastack@alcaldiabogota.co
+            </a>
+            .
+          </p>
+        </section>
       </main>
     </div>
   );

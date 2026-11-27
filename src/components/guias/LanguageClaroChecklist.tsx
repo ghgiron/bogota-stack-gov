@@ -36,9 +36,9 @@ const CHECKLIST_ITEMS: CheckItem[] = [
     category: "Enfoque Distrital",
     title: "¿Se aplica la regla oficial de 'la ciudadanía'?",
     description:
-      "Sustitución sistemática de 'el ciudadano' o 'los ciudadanos' por el término institucional unificado 'la ciudadanía' o giros neutros.",
+      "Uso sistemático del término institucional unificado 'la ciudadanía' o giros neutros en todo el contenido cívico.",
     auditQuestion:
-      "¿Se eliminaron las referencias en masculino genérico individual ('el solicitante', 'el ciudadano')?",
+      "¿Se eliminaron las referencias en masculino genérico individual ('el solicitante', 'el usuario') en favor de 'la ciudadanía'?",
   },
   {
     id: "cero-simbolos-inaccesibles",
@@ -94,20 +94,20 @@ export const LanguageClaroChecklist: React.FC = () => {
     if (percentage === 100) {
       return {
         text: "Certificado en Lenguaje Claro Distrital",
-        classes: "bg-[#EAF5EC] text-[#1B7A2E] border border-[#1B7A2E]/30",
+        classes: "bg-[#1E1E1E] text-white border border-[#1E1E1E]",
         icon: ShieldCheck,
       };
     }
     if (percentage >= 60) {
       return {
         text: "En subsanación léxica (Faltan criterios)",
-        classes: "bg-secondary-container/40 text-on-secondary-container border border-secondary/30",
+        classes: "bg-[#F8F9FA] text-[#1E1E1E] border border-[#E5E7EB]",
         icon: Sparkles,
       };
     }
     return {
-      text: "En revisión crítica (No apto para pase a producción)",
-      classes: "bg-red-500/10 text-red-700 border border-red-200",
+      text: "En revisión (Pendiente de verificación)",
+      classes: "bg-white text-[#CC0E35] border border-[#CC0E35]/40",
       icon: RotateCcw,
     };
   };
@@ -172,10 +172,11 @@ export const LanguageClaroChecklist: React.FC = () => {
         </div>
 
         {/* Barra Visual */}
-        <div className="w-full h-2.5 bg-surface-container rounded-full overflow-hidden">
+        <div className="w-full h-2.5 bg-[#E5E7EB] rounded-full overflow-hidden">
           <div
-            className={`h-full transition-all duration-300 rounded-full ${percentage === 100 ? "bg-[#1B7A2E]" : percentage >= 60 ? "bg-secondary" : "bg-primary"
-              }`}
+            className={`h-full transition-all duration-300 rounded-full ${
+              percentage === 100 ? "bg-[#1E1E1E]" : "bg-[#CC0E35]"
+            }`}
             style={{ width: `${percentage}%` }}
           />
         </div>
@@ -198,36 +199,35 @@ export const LanguageClaroChecklist: React.FC = () => {
               tabIndex={0}
               role="checkbox"
               aria-checked={isChecked}
-              className={`p-4 rounded-[12px] border transition-all cursor-pointer select-none flex items-start gap-3.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0049AE] ${isChecked
-                ? "bg-[#EAF5EC]/70 border-[#1B7A2E]/40 shadow-xs"
-                : "bg-surface-container-lowest border-surface-container-high hover:border-outline-variant hover:bg-surface-container-low"
-                }`}
+              className={`p-4 rounded-[8px] border transition-colors cursor-pointer select-none flex items-start gap-3.5 ${
+                isChecked
+                  ? "bg-[#F8F9FA] border-[#1E1E1E]"
+                  : "bg-white border-[#E5E7EB] hover:bg-[#F8F9FA]"
+              }`}
             >
               <div
-                className={`w-5 h-5 rounded-[4px] mt-0.5 shrink-0 flex items-center justify-center transition-colors border ${isChecked
-                  ? "bg-[#1B7A2E] border-[#1B7A2E] text-white"
-                  : "border-surface-container-highest bg-surface-container-low"
-                  }`}
+                className={`w-5 h-5 rounded-[4px] mt-0.5 shrink-0 flex items-center justify-center transition-colors border ${
+                  isChecked
+                    ? "bg-[#1E1E1E] border-[#1E1E1E] text-white"
+                    : "border-[#E5E7EB] bg-white"
+                }`}
               >
                 {isChecked && <Check className="w-3.5 h-3.5 stroke-[3]" />}
               </div>
 
               <div className="min-w-0 flex-1 flex flex-col gap-1">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant font-heading">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500 font-heading">
                     {item.category}
                   </span>
                   {isChecked && (
-                    <span className="text-[10px] font-bold text-[#1B7A2E] bg-[#EAF5EC] px-1.5 py-0.5 rounded shrink-0">
+                    <span className="text-[10px] font-bold text-[#1E1E1E] bg-white border border-[#E5E7EB] px-1.5 py-0.5 rounded shrink-0">
                       Cumplido
                     </span>
                   )}
                 </div>
 
-                <h4
-                  className={`font-heading text-xs sm:text-sm font-bold ${isChecked ? "text-[#1B7A2E]" : "text-on-surface"
-                    }`}
-                >
+                <h4 className="font-heading text-xs sm:text-sm font-bold text-[#1E1E1E]">
                   {item.title}
                 </h4>
 

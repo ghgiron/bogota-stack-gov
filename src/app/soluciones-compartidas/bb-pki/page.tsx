@@ -1,85 +1,105 @@
-import { CheckCircle2, FileCheck, FileKey, ShieldAlert, ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Building Block: Firma Digital (bb-pki) | Bogotá Stack",
+  title: "Firma Digital (bb-pki) | Alcaldía de Bogotá",
   description:
-    "Infraestructura de clave pública distrital para firma electrónica y digital de actos administrativos y certificaciones.",
+    "Infraestructura criptográfica compartida de la Alcaldía de Bogotá para firma digital, sellado de tiempo y verificación documental.",
 };
+
+const PKI_CAPABILITIES = [
+  {
+    capability: "Firma digital en custodia segura",
+    standard: "X.509 / PAdES",
+    detail: "Suscripción remota de documentos PDF sin requerir dispositivos físicos USB.",
+  },
+  {
+    capability: "Estampado cronológico",
+    standard: "RFC 3161 (TSA)",
+    detail: "Sellos de tiempo emitidos por entidades de certificación acreditadas en Colombia.",
+  },
+  {
+    capability: "Verificación de integridad",
+    standard: "SHA-256 + Código QR",
+    detail: "Validación pública inmediata de autenticidad y no repudio por parte de la ciudadanía.",
+  },
+];
 
 export default function BbPkiPage() {
   return (
-    <div className="flex flex-col w-full bg-background min-h-screen text-on-surface">
-      <div className="w-full bg-surface-container-low border-b border-surface-container-high">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between text-xs text-on-surface-variant">
-          <nav aria-label="Ruta de migas" className="flex items-center gap-1.5 flex-wrap">
-            <Link href="/" className="hover:text-primary transition-colors">
-              Inicio
-            </Link>
-            <span>/</span>
-            <Link href="/soluciones-compartidas" className="hover:text-primary transition-colors">
-              Soluciones Compartidas
-            </Link>
-            <span>/</span>
-            <span className="text-on-surface font-semibold">Firma Digital (bb-pki)</span>
-          </nav>
+    <div className="min-h-screen w-full bg-white text-[#1E1E1E]">
+      <div className="border-b border-[#E5E7EB] bg-[#F8F9FA]">
+        <div className="mx-auto flex max-w-5xl items-center gap-2 px-4 py-2.5 text-xs text-gray-600 sm:px-6 lg:px-8">
+          <Link href="/" className="hover:text-[#CC0E35]">
+            Inicio
+          </Link>
+          <span aria-hidden="true">/</span>
+          <Link href="/soluciones-compartidas" className="hover:text-[#CC0E35]">
+            Soluciones Compartidas
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span className="font-medium text-[#1E1E1E]">Firma Digital (bb-pki)</span>
         </div>
       </div>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col gap-8">
-        <div className="flex flex-col gap-3">
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-1 rounded-[5px] bg-secondary-container/20 text-on-surface text-xs font-semibold uppercase">
-              GovStack Compliant
-            </span>
-            <span className="px-2.5 py-1 rounded-[5px] bg-emerald-50 text-emerald-800 text-xs font-semibold">
-              Ley 527 de 1999
-            </span>
-          </div>
-          <h1 className="font-heading text-2xl sm:text-4xl font-extrabold text-on-surface">
-            Building Block: Firma Digital <span className="text-primary">(bb-pki)</span>
-          </h1>
-          <p className="text-sm sm:text-base text-on-surface-variant max-w-3xl leading-relaxed">
-            Módulo criptográfico para la generación, validación y sellado de tiempo de documentos
-            PDF y actos administrativos distritales con plena validez probatoria.
+      <main className="mx-auto max-w-5xl space-y-10 px-4 py-12 sm:px-6 lg:px-8">
+        <header className="border-b border-[#E5E7EB] pb-8">
+          <p className="font-mono text-xs font-semibold text-[#CC0E35] uppercase">
+            Capacidad Compartida · bb-pki · Ley 527 de 1999
           </p>
-        </div>
+          <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight text-[#1E1E1E] sm:text-4xl">
+            Firma Digital y Sellado de Tiempo
+          </h1>
+          <p className="mt-3 max-w-3xl text-base leading-relaxed text-gray-600">
+            Capacidad transversal de la Alcaldía de Bogotá para emitir certificaciones, conceptos y
+            actos electrónicos con plena validez probatoria. Consulta su contrato en la{" "}
+            <Link
+              href="/soluciones-compartidas/firma-digital-estampado-pki"
+              className="font-medium text-[#CC0E35] underline underline-offset-2"
+            >
+              referencia de API de firma digital
+            </Link>
+            .
+          </p>
+        </header>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-6 rounded-[15px] bg-surface-container-lowest border border-surface-container-high shadow-sm flex flex-col gap-3">
-            <FileKey className="w-8 h-8 text-primary" />
-            <h2 className="font-heading text-lg font-bold text-on-surface">
-              Firma Digital con Token Cloud
-            </h2>
-            <p className="text-xs text-on-surface-variant leading-relaxed">
-              Firma electrónica y digital remota para funcionarios públicos sin requerir tokens
-              criptográficos físicos USB.
-            </p>
-          </div>
+        <section aria-labelledby="pki-heading" className="space-y-4">
+          <h2 id="pki-heading" className="font-heading text-2xl font-bold text-[#1E1E1E]">
+            Componentes criptográficos disponibles
+          </h2>
 
-          <div className="p-6 rounded-[15px] bg-surface-container-lowest border border-surface-container-high shadow-sm flex flex-col gap-3">
-            <FileCheck className="w-8 h-8 text-emerald-600" />
-            <h2 className="font-heading text-lg font-bold text-on-surface">
-              Estampa Cronológica (TSA)
-            </h2>
-            <p className="text-xs text-on-surface-variant leading-relaxed">
-              Sellos de tiempo emitidos por Autoridades de Certificación autorizadas por ONAC en
-              Colombia.
-            </p>
+          <div
+            tabIndex={0}
+            role="region"
+            aria-label="Componentes criptográficos de bb-pki"
+            className="overflow-x-auto rounded-[6px] border border-[#E5E7EB]"
+          >
+            <table className="w-full min-w-[540px] border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-[#E5E7EB] bg-[#F8F9FA] font-heading text-xs font-semibold text-[#1E1E1E]">
+                  <th scope="col" className="w-56 px-4 py-3">
+                    Componente
+                  </th>
+                  <th scope="col" className="w-40 px-4 py-3">
+                    Estándar
+                  </th>
+                  <th scope="col" className="px-4 py-3">
+                    Descripción Técnica
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E5E7EB] bg-white">
+                {PKI_CAPABILITIES.map((row) => (
+                  <tr key={row.capability} className="align-top">
+                    <td className="px-4 py-3.5 font-medium text-[#1E1E1E]">{row.capability}</td>
+                    <td className="px-4 py-3.5 font-mono text-xs text-gray-600">{row.standard}</td>
+                    <td className="px-4 py-3.5 text-gray-600">{row.detail}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-
-          <div className="p-6 rounded-[15px] bg-surface-container-lowest border border-surface-container-high shadow-sm flex flex-col gap-3">
-            <ShieldCheck className="w-8 h-8 text-tertiary" />
-            <h2 className="font-heading text-lg font-bold text-on-surface">
-              Verificador de Integridad
-            </h2>
-            <p className="text-xs text-on-surface-variant leading-relaxed">
-              Endpoint para validar la autenticidad y el no repudio de cualquier documento expedido
-              por entidades distritales.
-            </p>
-          </div>
-        </div>
+        </section>
       </main>
     </div>
   );

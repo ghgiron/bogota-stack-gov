@@ -47,7 +47,7 @@ const TYPOGRAPHY_SCALE = [
     lineHeight: "1.3",
     weight: "700",
     role: "Títulos de tarjetas y agrupadores secundarios",
-    sample: "Requisitos s y tiempos de respuesta",
+    sample: "Requisitos y tiempos de respuesta",
     tailwind: "font-heading font-bold text-[22px] leading-normal",
   },
   {
@@ -82,7 +82,7 @@ const TYPOGRAPHY_SCALE = [
     weight: "400",
     role: "Cuerpo de lectura, instrucciones y campos de texto",
     sample:
-      "El ciudadano podrá realizar la radicación de su documento presentando su cédula de ciudadanía original o contraseña vigente, previo agendamiento de cita en línea para garantizar una atención oportuna y sin filas.",
+      "La ciudadanía podrá realizar la radicación de su documento presentando su cédula de ciudadanía original o contraseña vigente, previo agendamiento de cita en línea para garantizar una atención oportuna y sin filas.",
     tailwind: "font-body font-normal text-[16px] leading-relaxed",
   },
   {
@@ -183,8 +183,8 @@ export default function TipografiaPage() {
                 <p className="font-body text-sm sm:text-base text-on-surface-variant leading-relaxed max-w-3xl">
                   En esta sección se define el sistema de fuentes y su jerarquía dentro de la
                   interfaz. Incluye familias tipográficas, tamaños, pesos, interlineados y estilos
-                  para títulos, textos y etiquetas, garantizando legibilidad óptima para todos los
-                  ciudadanos en múltiples resoluciones.
+                  para títulos, textos y etiquetas, garantizando legibilidad óptima para toda la
+                  ciudadanía en múltiples resoluciones.
                 </p>
               </div>
 
@@ -474,7 +474,7 @@ export default function TipografiaPage() {
 
                         <p className="text-xs text-on-surface-variant font-body pt-3 border-t border-surface-container-high">
                           Optimizada para pantallas de alta densidad y lectura prolongada en
-                          formularios, párrafos y tablas del ecosistema B2G y ciudadano.
+                          formularios, párrafos y tablas del ecosistema B2G y de la ciudadanía.
                         </p>
                       </div>
                     </div>
@@ -496,7 +496,7 @@ export default function TipografiaPage() {
                         Pautas de Legibilidad y Lenguaje Claro
                       </h2>
                       <p className="font-body text-xs sm:text-sm text-on-surface-variant mt-1.5 leading-relaxed">
-                        Recomendaciones ergonómicas para evitar fatiga cognitiva en el ciudadano
+                        Recomendaciones ergonómicas para evitar fatiga cognitiva en la ciudadanía
                         durante la realización de trámites distritales.
                       </p>
                     </div>

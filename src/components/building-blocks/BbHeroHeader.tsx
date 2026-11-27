@@ -18,11 +18,11 @@ export const BbHeroHeader: React.FC = () => {
       },
       servers: [
         {
-          url: "https://sandbox.api.bogota.gov.co/v2",
+          url: "https://sandbox.api.bogota.co/v2",
           description: "Entorno Sandbox Institucional",
         },
         {
-          url: "https://xroad.bogota.gov.co/r1/DIST/SDH/v2",
+          url: "https://xroad.bogota.co/r1/DIST/SDH/v2",
           description: "Entorno Producción mTLS  Distrital",
         },
       ],
@@ -66,7 +66,7 @@ export const BbHeroHeader: React.FC = () => {
 
   return (
     <>
-      {/* Sub-Header Status Strip & GovStack Breadcrumb */}
+      {/* Sub-Header Status Strip & Bogotá Stack Breadcrumb */}
       <div className="w-full bg-surface-container-low border-b border-surface-container-high">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
           <nav
@@ -101,7 +101,7 @@ export const BbHeroHeader: React.FC = () => {
               >
                 layers
               </span>
-              GovStack Reference BB #04
+              Bogotá Stack Reference BB #04
             </span>
           </div>
         </div>
@@ -177,7 +177,7 @@ export const BbHeroHeader: React.FC = () => {
                 </Link>
 
                 <a
-                  href="mailto:soporte.bogotastack@alcaldiabogota.gov.co?subject=Solicitud%20Credenciales%20M2M%20bb-payment"
+                  href="mailto:bogotastack@alcaldiabogota.co?subject=Solicitud%20Credenciales%20M2M%20bb-payment"
                   className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[5px] font-heading text-sm font-semibold text-on-primary bg-primary hover:bg-primary-container transition-all shadow-sm min-h-[44px] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
                 >
                   <span className="material-symbols-outlined text-[18px]" aria-hidden="true">

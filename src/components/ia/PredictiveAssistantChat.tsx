@@ -98,7 +98,7 @@ export const PredictiveAssistantChat: React.FC<PredictiveAssistantChatProps> = (
             </div>
             <span className="text-xs text-[#1B7A2E] flex items-center gap-1 font-medium">
               <span className="inline-block w-1.5 h-1.5 bg-[#1B7A2E] rounded-full animate-pulse" />
-              En línea • GovStack Agent
+              En línea • Agente Bogotá Stack
             </span>
           </div>
         </div>
@@ -170,7 +170,7 @@ export const PredictiveAssistantChat: React.FC<PredictiveAssistantChatProps> = (
           <span className="font-semibold text-[11px] sm:text-xs">
             {isGenerating
               ? "Calculando ponderaciones IAI,  endpoints y Building Blocks..."
-              : "Analizando 14 APIs distritales, matriz de madurez BID y 6 Building Blocks..."}
+              : "Analizando 14 APIs distritales, matriz de madurez distrital y 6 Building Blocks..."}
           </span>
         </div>
       </div>
@@ -289,7 +289,7 @@ export const PredictiveAssistantChat: React.FC<PredictiveAssistantChatProps> = (
           Latencia: <strong>240ms</strong>
         </span>
         <span>
-          Seguridad: <strong>Nivel 4 GovStack</strong>
+          Seguridad: <strong>Nivel 4 Bogotá Stack</strong>
         </span>
         <span>
           Algoritmo: <strong>IAI v3-Distrital</strong>

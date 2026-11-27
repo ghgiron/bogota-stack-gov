@@ -38,7 +38,7 @@ export const GuideEditor: React.FC<GuideEditorProps> = ({
   const [content, setContent] = useState("");
   const [category, setCategory] = useState("Interoperabilidad");
   const [status, setStatus] = useState<GuideStatus>("Publicado");
-  const [author, setAuthor] = useState("Secretaría General");
+  const [author, setAuthor] = useState("Alcaldía de Bogotá");
   const [summary, setSummary] = useState("");
   const [activeTab, setActiveTab] = useState<"editor" | "preview">("editor");
   const [saving, setSaving] = useState(false);
@@ -51,7 +51,7 @@ export const GuideEditor: React.FC<GuideEditorProps> = ({
       setContent(initialGuide.content);
       setCategory(initialGuide.category || "Interoperabilidad");
       setStatus(initialGuide.status);
-      setAuthor(initialGuide.author || "Secretaría General");
+      setAuthor(initialGuide.author || "Alcaldía de Bogotá");
       setSummary(initialGuide.summary || "");
     } else {
       setTitle("");
@@ -60,7 +60,7 @@ export const GuideEditor: React.FC<GuideEditorProps> = ({
       );
       setCategory("Interoperabilidad");
       setStatus("Publicado");
-      setAuthor("Secretaría General");
+      setAuthor("Alcaldía de Bogotá");
       setSummary("");
     }
     setErrorMessage(null);
@@ -277,7 +277,7 @@ export const GuideEditor: React.FC<GuideEditorProps> = ({
                   type="text"
                   value={author}
                   onChange={(e) => setAuthor(e.target.value)}
-                  placeholder="Secretaría General"
+                  placeholder="Alcaldía de Bogotá"
                   className="w-full px-3 py-2 text-sm bg-bg-main border border-gray-300 rounded-btn text-text-main focus:outline-none focus:ring-2 focus:ring-tertiary"
                 />
               </div>

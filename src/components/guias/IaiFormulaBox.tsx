@@ -1,198 +1,167 @@
-import {
-  ArrowRight,
-  Calculator,
-  CheckCircle2,
-  FileCode2,
-  HelpCircle,
-  Percent,
-  Sparkles,
-} from "lucide-react";
 import Link from "next/link";
 
+const IAI_CRITERIA = [
+  {
+    code: "ID",
+    weight: "25%",
+    name: "Identidad Digital",
+    description:
+      "Vinculación al inicio de sesión único federado (OIDC + PKCE) y soporte de credenciales verificables para la ciudadanía.",
+  },
+  {
+    code: "IO",
+    weight: "20%",
+    name: "Interoperabilidad",
+    description:
+      "Consumo e intercambio seguro de datos entre entidades de la Alcaldía de Bogotá aplicando el principio de una sola vez.",
+  },
+  {
+    code: "UX",
+    weight: "20%",
+    name: "Diseño y Accesibilidad",
+    description:
+      "Cumplimiento de WCAG 2.2 AA, Lenguaje Claro y adopción de componentes estandarizados del Kit UI.",
+  },
+  {
+    code: "PA",
+    weight: "20%",
+    name: "Pagos Distritales",
+    description:
+      "Integración de recaudos en línea mediante la pasarela compartida B-Pay cuando el servicio involucra tarifa.",
+  },
+  {
+    code: "DC",
+    weight: "15%",
+    name: "Datos y Carpeta de la Ciudadanía",
+    description:
+      "Entrega de certificados firmados, trazabilidad del radicado y disponibilidad automática para la ciudadanía.",
+  },
+];
+
+const IAI_RANGES = [
+  {
+    range: "0 – 29 pts",
+    label: "Básica",
+    detail: "Servicio informativo con ficha clara y redirección asistida.",
+    governance: "Acompañamiento inicial de la Alcaldía de Bogotá.",
+  },
+  {
+    range: "30 – 59 pts",
+    label: "Estándar",
+    detail: "Trámite digital con APIs REST, inicio de sesión único y validaciones básicas.",
+    governance: "Revisión técnica de arquitectura distrital.",
+  },
+  {
+    range: "60 – 79 pts",
+    label: "Avanzada",
+    detail: "Integración con pagos B-Pay, notificaciones multicanal, firma digital y mTLS.",
+    governance: "Mesa de homologación prioritaria.",
+  },
+  {
+    range: "80 – 100 pts",
+    label: "Estratégica",
+    detail: "Servicio proactivo con eventos en tiempo real y credenciales verificables.",
+    governance: "Certificación integral de la Alcaldía de Bogotá.",
+    emphasized: true,
+  },
+];
+
 export default function IaiFormulaBox() {
-  const variables = [
-    {
-      symbol: "N",
-      weight: "30%",
-      name: "Impacto en Negocio y Ciudadanía",
-      desc: "Volumen transaccional proyectado, cantidad de usuarios beneficiarios, criticidad social y prioridad en el Plan Distrital de Desarrollo.",
-    },
-    {
-      symbol: "T",
-      weight: "25%",
-      name: "Complejidad Tecnológica",
-      desc: "Arquitectura actual del sistema origen, nivel de desacoplamiento, deuda técnica heredada y disponibilidad de APIs RESTful.",
-    },
-    {
-      symbol: "S",
-      weight: "20%",
-      name: "Seguridad y Privacidad de la Información",
-      desc: "Sensibilidad de datos personales (Habeas Data Ley 1581/2012), clasificación de activos, confidencialidad y requerimiento de mTLS.",
-    },
-    {
-      symbol: "D",
-      weight: "15%",
-      name: "Dependencias Interinstitucionales",
-      desc: "Nivel de interoperabilidad con otras entidades (RNEC, Catastro, DIAN, Secretaría General, BOGDATA) para validaciones automáticas Once-Only.",
-    },
-    {
-      symbol: "O",
-      weight: "10%",
-      name: "Disponibilidad Operativa y Soporte",
-      desc: "Capacidad de monitoreo continuo, soporte de incidentes Nivel 2, infraestructura de réplicas y cumplimiento de SLA de 99.9%.",
-    },
-  ];
-
-  const typologies = [
-    {
-      range: "< 30 pts",
-      label: "Básica",
-      badgeColor:
-        "bg-surface-container-high text-on-surface-variant border-surface-container-highest",
-      desc: "Integración informativa, redirección autenticada y consulta básica.",
-      governance: "Acompañamiento estándar.",
-    },
-    {
-      range: "30 - 60 pts",
-      label: "Estándar",
-      badgeColor: "bg-emerald-100 text-emerald-800 border-emerald-300",
-      desc: "Integración de APIs REST, SSO distrital  y validaciones Once-Only.",
-      governance: "Revisión técnica de arquitectura SGAB.",
-    },
-    {
-      range: "60 - 80 pts",
-      label: "Avanzada",
-      badgeColor: "bg-amber-100 text-amber-900 border-amber-300",
-      desc: "Orquestación con pagos B-Pay, notificaciones, firma digital y mTLS.",
-      governance: "Mesa de homologación prioritaria.",
-    },
-    {
-      range: "≥ 80 pts",
-      label: "Estratégica",
-      badgeColor: "bg-primary/10 text-primary border-primary/30",
-      desc: "Misión crítica distrital, arquitectura orientada a eventos, credenciales verificables y monitoreo BOGDATA.",
-      governance: "Certificación mandatoria de Secretaría General.",
-    },
-  ];
-
   return (
-    <div className="w-full flex flex-col gap-6 p-6 sm:p-8 rounded-[15px] bg-[#E3EEFC]/60 border border-tertiary/25 shadow-xs">
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center justify-between flex-wrap gap-2">
-          <div className="flex items-center gap-2 text-tertiary">
-            <Calculator className="w-5 h-5 text-tertiary" />
-            <span className="text-xs font-bold uppercase tracking-wider text-tertiary">
-              Modelo Matemático de Ponderación Distrital
-            </span>
-          </div>
-          <span className="px-2.5 py-0.5 rounded-[5px] bg-tertiary/10 text-tertiary text-xs font-semibold border border-tertiary/20">
-            Algoritmo Oficial SGAB
-          </span>
-        </div>
-
-        <h3 className="font-heading text-xl sm:text-2xl font-bold text-on-surface">
-          Fórmula del Índice de Alcance de Integración (IAI)
+    <div className="w-full space-y-6 rounded-[8px] border border-[#E5E7EB] bg-white p-5 sm:p-6">
+      <div className="border-b border-[#E5E7EB] pb-4">
+        <p className="font-mono text-xs font-semibold text-[#CC0E35] uppercase">
+          Decreto Distrital 207 de 2026 · Alcaldía de Bogotá
+        </p>
+        <h3 className="mt-1 font-heading text-xl font-bold text-[#1E1E1E]">
+          Índice de Adopción e Integración (IAI)
         </h3>
-        <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-          El IAI cuantifica objetivamente el nivel de esfuerzo, criticidad y profundidad técnica
-          requerida para que un servicio de cualquier entidad distrital sea homologado al Portal
-          Transaccional.
+        <p className="mt-1.5 text-sm leading-relaxed text-gray-600">
+          El IAI mide de forma objetiva el avance de cada entidad de la Alcaldía de Bogotá en la
+          vinculación de sus trámites y servicios al Portal Transaccional sobre una escala de 0 a
+          100 puntos.
         </p>
       </div>
 
-      {/* Fórmula Visual Matemática */}
-      <div className="w-full p-4 sm:p-5 rounded-[10px] bg-surface-container-lowest border border-tertiary/30 shadow-xs flex flex-col items-center justify-center text-center gap-2">
-        <span className="text-[11px] font-heading font-semibold text-on-surface-variant uppercase tracking-wider">
-          Ecuación Ponderada de Evaluación
+      {/* Fórmula Ponderada */}
+      <div className="rounded-[6px] border border-[#E5E7EB] bg-[#F8F9FA] p-4 text-center">
+        <span className="block font-heading text-[11px] font-semibold tracking-wider text-gray-500 uppercase">
+          Fórmula de ponderación institucional
         </span>
-        <code className="font-mono text-base sm:text-xl lg:text-2xl font-bold text-tertiary tracking-tight">
-          IAI = 0.30·N + 0.25·T + 0.20·S + 0.15·D + 0.10·O
+        <code className="mt-1.5 block font-mono text-sm font-bold text-[#1E1E1E] sm:text-base">
+          IAI = 0.25·ID + 0.20·IO + 0.20·UX + 0.20·PA + 0.15·DC
         </code>
-        <span className="text-xs text-on-surface-variant">
-          Escala continua de 0 a 100 puntos ponderados
-        </span>
       </div>
 
-      {/* Desglose de Variables */}
-      <div className="flex flex-col gap-3">
-        <h4 className="font-heading text-sm font-bold text-on-surface">
-          Variables y Ponderaciones del Modelo:
+      {/* Criterios y Pesos */}
+      <div className="space-y-3">
+        <h4 className="font-heading text-sm font-bold text-[#1E1E1E]">
+          Criterios y pesos de evaluación (100%)
         </h4>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-          {variables.map((v) => (
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {IAI_CRITERIA.map((item, idx) => (
             <div
-              key={v.symbol}
-              className="p-3.5 rounded-[10px] bg-surface-container-lowest border border-surface-container-high flex flex-col gap-1.5 shadow-2xs"
+              key={item.code}
+              className={`rounded-[6px] border border-[#E5E7EB] bg-white p-4 ${
+                idx === IAI_CRITERIA.length - 1 ? "sm:col-span-2" : ""
+              }`}
             >
-              <div className="flex items-center justify-between">
-                <span className="w-7 h-7 rounded-full bg-tertiary text-white flex items-center justify-center font-mono text-xs font-bold">
-                  {v.symbol}
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-heading text-sm font-bold text-[#1E1E1E]">
+                  <span className="mr-2 font-mono text-xs text-gray-500">{item.code}</span>
+                  {item.name}
                 </span>
-                <span className="px-2 py-0.5 rounded-[4px] bg-surface-container text-[11px] font-bold text-tertiary font-mono">
-                  {v.weight}
+                <span className="rounded-[4px] border border-[#E5E7EB] bg-[#F8F9FA] px-2 py-0.5 font-mono text-xs font-semibold text-[#1E1E1E] tabular-nums">
+                  {item.weight}
                 </span>
               </div>
-              <span className="font-heading text-xs font-bold text-on-surface leading-tight mt-1">
-                {v.name}
-              </span>
-              <p className="text-[11px] text-on-surface-variant leading-relaxed">{v.desc}</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-gray-600">{item.description}</p>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Tipología de Integración según IAI */}
-      <div className="flex flex-col gap-3 pt-2">
-        <h4 className="font-heading text-sm font-bold text-on-surface">
-          Tipologías de Integración según el Puntaje Obtenido:
+      {/* Clasificación según puntaje */}
+      <div className="space-y-3 border-t border-[#E5E7EB] pt-5">
+        <h4 className="font-heading text-sm font-bold text-[#1E1E1E]">
+          Clasificación de avance por entidad
         </h4>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {typologies.map((t) => (
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {IAI_RANGES.map((tier) => (
             <div
-              key={t.label}
-              className="p-4 rounded-[10px] bg-surface-container-lowest border border-surface-container-high flex flex-col justify-between gap-3 shadow-2xs"
+              key={tier.label}
+              className={`flex flex-col justify-between rounded-[6px] border bg-[#F8F9FA] p-4 ${
+                tier.emphasized ? "border-[#CC0E35]" : "border-[#E5E7EB]"
+              }`}
             >
-              <div className="flex flex-col gap-1.5">
+              <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-heading text-sm font-bold text-on-surface">{t.label}</span>
-                  <span
-                    className={`px-2 py-0.5 rounded-[5px] text-[11px] font-bold font-mono border ${t.badgeColor}`}
-                  >
-                    {t.range}
+                  <span className="font-heading text-sm font-bold text-[#1E1E1E]">
+                    {tier.label}
+                  </span>
+                  <span className="font-mono text-xs font-semibold text-gray-600 tabular-nums">
+                    {tier.range}
                   </span>
                 </div>
-                <p className="text-xs text-on-surface-variant leading-relaxed">{t.desc}</p>
+                <p className="mt-1.5 text-xs leading-relaxed text-gray-600">{tier.detail}</p>
               </div>
-              <span className="text-[11px] font-semibold text-tertiary pt-2 border-t border-surface-container-high/60">
-                {t.governance}
-              </span>
+              <p className="mt-3 border-t border-[#E5E7EB] pt-2 text-[11px] font-medium text-[#1E1E1E]">
+                {tier.governance}
+              </p>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Callout de Acción hacia la Calculadora Interactiva de IAI */}
-      <div className="p-4 rounded-[10px] bg-surface-container-lowest border border-tertiary/40 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xs">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-[8px] bg-primary/10 text-primary shrink-0">
-            <Sparkles className="w-5 h-5 text-primary" />
-          </div>
-          <div className="flex flex-col">
-            <span className="font-heading text-sm font-bold text-on-surface">
-              Adopción y Asistencia con IA Distrital
-            </span>
-            <span className="text-xs text-on-surface-variant">
-              Conoce los lineamientos institucionales y solicita la integración del modelo oficial para tu entidad.
-            </span>
-          </div>
-        </div>
-
+      <div className="flex flex-col justify-between gap-3 border-t border-[#E5E7EB] pt-4 sm:flex-row sm:items-center">
+        <p className="text-xs text-gray-600">
+          ¿Quieres proyectar el nivel de integración de un servicio de tu entidad?
+        </p>
         <Link
-          href="/ia-distrital"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-[5px] bg-tertiary text-white text-xs font-heading font-semibold hover:bg-tertiary/90 transition-colors shadow-sm shrink-0 min-h-[44px] focus:outline-none focus:ring-2 focus:ring-[#0049AE] focus:ring-offset-2"
+          href="/ia-distrital/recomendador"
+          className="inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-[5px] bg-[#CC0E35] px-4 py-2 font-heading text-xs font-semibold text-white transition-colors hover:bg-[#A60B2B]"
         >
-          <span>Conocer IA Distrital</span>
-          <ArrowRight className="w-4 h-4" />
+          Evaluar servicio en IA Distrital
         </Link>
       </div>
     </div>

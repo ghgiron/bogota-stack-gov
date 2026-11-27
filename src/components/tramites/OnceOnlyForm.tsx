@@ -26,7 +26,7 @@ const DEFAULT_USER_DATA: OnceOnlyUserData = {
   apellidos: "Gómez Restrepo",
   tipoDocumento: "Cédula de Ciudadanía",
   numeroDocumento: "1.018.456.789",
-  entidadOrigen: "Carpeta Ciudadana / Registraduría Nacional del Estado Civil",
+  entidadOrigen: "Carpeta de la Ciudadanía / Registraduría Nacional del Estado Civil",
   fechaValidacion: "21 de Septiembre de 2026, 08:30 AM",
 };
 
@@ -57,7 +57,7 @@ const BOGOTA_LOCALIDADES = [
  * Componente de Formulario de Trámite con directriz Once-Only
  * - Campos de Nombres y Cédula precargados y bloqueados (readOnly) con ícono de candado.
  * - Validación accesible sin alert(): mensajes de error debajo de cada campo en #CC0E35.
- * - UX Writing adaptado a servicios de la Alcaldía Mayor de Bogotá.
+ * - UX Writing adaptado a servicios de la Alcaldía de Bogotá.
  */
 export const OnceOnlyForm: React.FC<OnceOnlyFormProps> = ({
   userData = DEFAULT_USER_DATA,
@@ -88,7 +88,7 @@ export const OnceOnlyForm: React.FC<OnceOnlyFormProps> = ({
         }
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!emailRegex.test(emailStr)) {
-          return "Ingresa un correo electrónico válido (ej. usuario@bogota.gov.co).";
+          return "Ingresa un correo electrónico válido (ej. usuario@bogotastack.co).";
         }
         return "";
       }
@@ -236,7 +236,7 @@ export const OnceOnlyForm: React.FC<OnceOnlyFormProps> = ({
               </h2>
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">
                 <ShieldCheck className="w-3 h-3 text-emerald-600" aria-hidden="true" />
-                Interoperabilidad SGAB
+                Interoperabilidad Alcaldía de Bogotá
               </span>
             </div>
             <p className="text-xs sm:text-sm text-text-muted mt-1 leading-relaxed">
@@ -289,7 +289,7 @@ export const OnceOnlyForm: React.FC<OnceOnlyFormProps> = ({
                 </div>
               </div>
               <p id="nombres-help" className="text-[11px] text-gray-500 mt-1">
-                Verificado mediante Registraduría Nacional / Carpeta Ciudadana.
+                Verificado mediante Registraduría Nacional / Carpeta de la Ciudadanía.
               </p>
             </div>
 
@@ -357,7 +357,7 @@ export const OnceOnlyForm: React.FC<OnceOnlyFormProps> = ({
                   }`}
               >
                 <option value="Certificado de Residencia Distrital">
-                  Certificado de Residencia Distrital (SGAB)
+                  Certificado de Residencia Distrital (Alcaldía de Bogotá)
                 </option>
                 <option value="Concepto de Uso de Suelo">
                   Concepto Técnico de Uso de Suelo (Secretaría de Planeación)
@@ -395,7 +395,7 @@ export const OnceOnlyForm: React.FC<OnceOnlyFormProps> = ({
                   id="field-email"
                   name="email"
                   type="email"
-                  placeholder="ejemplo@correo.gov.co"
+                  placeholder="ejemplo@correo.co"
                   value={values.email}
                   onChange={handleChange}
                   onBlur={handleBlur}
@@ -558,7 +558,7 @@ export const OnceOnlyForm: React.FC<OnceOnlyFormProps> = ({
                 <span className="text-xs sm:text-sm text-text-main leading-relaxed">
                   Declaro bajo la gravedad de juramento que la información suministrada es verídica
                   y autorizo el tratamiento de mis datos personales a la{" "}
-                  <strong>Secretaría General de la Alcaldía Mayor de Bogotá</strong> conforme a la
+                  <strong>Alcaldía de Bogotá</strong> conforme a la
                   Ley 1581 de 2012 y la política distrital de protección de datos.
                 </span>
               </label>

@@ -7,7 +7,7 @@ import type React from "react";
 export const metadata: Metadata = {
   title: "Dropdowns (Selectores Desplegables) | Kit UI Bogotá",
   description:
-    "Especificación técnica oficial, matriz de 6 estados del manual, playground interactivo de variantes y accesibilidad WCAG 2.2 AA para el componente Dropdowns de la Alcaldía Mayor de Bogotá D.C.",
+    "Especificación técnica oficial, matriz de 6 estados del manual, playground interactivo de variantes y accesibilidad WCAG 2.2 AA para el componente Dropdowns de la Alcaldía de Bogotá",
 };
 
 export default function DropdownsComponentPage() {

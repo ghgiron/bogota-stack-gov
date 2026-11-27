@@ -80,7 +80,7 @@ export const ComponentDocHeader: React.FC = () => {
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <a
-              href="https://storybook.gobiernobogota.gov.co"
+              href="https://storybook.bogotastack.co"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[5px] border-2 border-primary-container text-primary-container font-heading text-sm font-semibold hover:bg-primary-fixed/20 transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 min-h-[44px]"

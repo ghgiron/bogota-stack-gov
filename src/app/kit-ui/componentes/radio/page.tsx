@@ -7,7 +7,7 @@ import type React from "react";
 export const metadata: Metadata = {
   title: "Botón de radio (radio button) | Kit UI Bogotá",
   description:
-    "Documentación técnica viva, guía de uso, especificaciones visuales, playground y accesibilidad WCAG 2.2 AA para el componente Botón de Radio de la Alcaldía Mayor de Bogotá D.C.",
+    "Documentación técnica viva, guía de uso, especificaciones visuales, playground y accesibilidad WCAG 2.2 AA para el componente Botón de Radio de la Alcaldía de Bogotá",
 };
 
 export default function RadioButtonComponentPage() {

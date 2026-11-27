@@ -87,7 +87,7 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-btn bg-surface-container mb-6 shadow-xs border border-surface-container-highest">
           <span aria-hidden="true" className="w-2 h-2 rounded-full bg-primary animate-pulse" />
           <span className="text-[11px] sm:text-xs font-semibold tracking-wider text-on-surface uppercase font-heading">
-            Estándar oficial de diseño, interoperabilidad y servicios compartidos de la Alcaldía Mayor de Bogotá
+            Estándar oficial de diseño, interoperabilidad y servicios compartidos de la Alcaldía de Bogotá
           </span>
         </div>
 

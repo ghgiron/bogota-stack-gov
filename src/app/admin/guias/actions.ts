@@ -111,6 +111,8 @@ export async function saveGuiaAction(guiaData: Partial<GuiaVinculacion>): Promis
     revalidatePath("/guias-de-vinculacion");
     revalidatePath(`/guias-de-vinculacion/${saved.slug}`);
     revalidatePath("/guias-de-vinculacion/[slug]", "page");
+    revalidatePath("/soluciones-compartidas");
+    revalidatePath("/soluciones-compartidas/bb-consent");
     revalidatePath("/admin/guias");
     if (saved.id) {
       revalidatePath(`/admin/guias/${saved.id}`);
@@ -188,6 +190,7 @@ export async function toggleGuiaStatusAction(
     revalidatePath("/guias-de-vinculacion");
     revalidatePath(`/guias-de-vinculacion/${updated.slug}`);
     revalidatePath("/guias-de-vinculacion/[slug]", "page");
+    revalidatePath("/soluciones-compartidas/bb-consent");
 
     return {
       success: true,

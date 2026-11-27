@@ -1,1 +1,5 @@
-export { default, metadata } from "@/app/soluciones-compartidas/bb-payment/page";
+import { redirect } from "next/navigation";
+
+export default function LegacyPagosRedirectPage() {
+  redirect("/soluciones-compartidas/bb-payment");
+}

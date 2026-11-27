@@ -27,9 +27,9 @@ export const AdoptionCtaBanner: React.FC = () => {
               </h2>
 
               <p className="font-sans text-sm sm:text-base text-on-surface-variant max-w-2xl mb-6 leading-relaxed">
-                Coordina una sesión de trabajo técnico con la Secretaría General de la Alcaldía Mayor de
-                Bogotá D.C. para evaluar el diagnóstico de viabilidad y estructurar la hoja de ruta de vinculación
-                de tus fuentes oficiales.
+                Coordina una sesión de trabajo técnico con la Alcaldía de Bogotá para evaluar el
+                diagnóstico de viabilidad y estructurar la hoja de ruta de vinculación de tus fuentes
+                oficiales.
               </p>
 
               {/* Botonera de Acción */}
@@ -77,7 +77,7 @@ export const AdoptionCtaBanner: React.FC = () => {
                   >
                     call
                   </span>
-                  <span>Línea 195 · Alcaldía Mayor de Bogotá D.C.</span>
+                  <span>Línea 195 · Alcaldía de Bogotá</span>
                 </div>
               </div>
             </div>
@@ -93,7 +93,7 @@ export const AdoptionCtaBanner: React.FC = () => {
                 Acompañamiento Distrital
               </span>
               <p className="font-sans text-xs text-on-surface-variant leading-relaxed">
-                Coordinación técnica y metodológica con la Secretaría General de la Alcaldía Mayor de Bogotá D.C.
+                Coordinación técnica y metodológica con la Alcaldía de Bogotá.
               </p>
             </div>
           </div>
@@ -135,7 +135,7 @@ export const AdoptionCtaBanner: React.FC = () => {
                 <span className="material-symbols-outlined text-[40px]">check_circle</span>
                 <span className="font-heading font-bold text-base">¡Solicitud Radicada con Éxito!</span>
                 <p className="font-sans text-xs text-on-surface-variant">
-                  El equipo técnico de la Secretaría General se comunicará con el enlace designado para
+                  El equipo técnico de la Alcaldía de Bogotá se comunicará con el enlace designado para
                   coordinar la sesión de trabajo.
                 </p>
               </div>

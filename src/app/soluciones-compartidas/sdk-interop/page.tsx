@@ -1,104 +1,100 @@
-import { ArrowRight, CheckCircle2, Code2, Copy, Terminal, Zap } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "SDK Distrital (@bogota/gov-sdk) | Bogotá Stack",
+  title: "SDK Distrital de Interoperabilidad | Alcaldía de Bogotá",
   description:
-    "Librería oficial de interoperabilidad y desarrollo para entidades distritales y contratistas de tecnología.",
+    "Librería oficial de interoperabilidad para entidades de la Alcaldía de Bogotá con soporte mTLS y tipos estrictos.",
 };
+
+const SDK_FEATURES = [
+  {
+    name: "Autenticación mutua TLS (mTLS)",
+    detail: "Carga estandarizada de certificados X.509 para comunicación cifrada servidor a servidor.",
+  },
+  {
+    name: "Contratos tipados OpenAPI 3.1",
+    detail: "Interfaces autogeneradas para TypeScript, Python y Go sin errores de serialización.",
+  },
+  {
+    name: "Idempotencia integrada",
+    detail: "Inyección automática de cabeceras Idempotency-Key y reintentos con retroceso exponencial.",
+  },
+];
 
 export default function SdkInteropPage() {
   return (
-    <div className="flex flex-col w-full bg-background min-h-screen text-on-surface">
-      <div className="w-full bg-surface-container-low border-b border-surface-container-high">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between text-xs text-on-surface-variant">
-          <nav aria-label="Ruta de migas" className="flex items-center gap-1.5 flex-wrap">
-            <Link href="/" className="hover:text-primary transition-colors">
-              Inicio
-            </Link>
-            <span>/</span>
-            <Link href="/soluciones-compartidas" className="hover:text-primary transition-colors">
-              Soluciones Compartidas
-            </Link>
-            <span>/</span>
-            <span className="text-on-surface font-semibold">SDK Distrital</span>
-          </nav>
-          <span className="px-2 py-0.5 rounded bg-surface-container font-mono text-[11px]">
-            v2.4.1
-          </span>
+    <div className="min-h-screen w-full bg-white text-[#1E1E1E]">
+      <div className="border-b border-[#E5E7EB] bg-[#F8F9FA]">
+        <div className="mx-auto flex max-w-5xl items-center gap-2 px-4 py-2.5 text-xs text-gray-600 sm:px-6 lg:px-8">
+          <Link href="/" className="hover:text-[#CC0E35]">
+            Inicio
+          </Link>
+          <span aria-hidden="true">/</span>
+          <Link href="/soluciones-compartidas" className="hover:text-[#CC0E35]">
+            Soluciones Compartidas
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span className="font-medium text-[#1E1E1E]">SDK Distrital</span>
         </div>
       </div>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col gap-8">
-        <div className="flex flex-col gap-3">
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-1 rounded-[5px] bg-primary-fixed text-on-primary-fixed text-xs font-semibold uppercase">
-              TypeScript / Python / Go
-            </span>
-            <span className="px-2.5 py-1 rounded-[5px] bg-emerald-50 text-emerald-800 text-xs font-semibold">
-              Open Source B2G
-            </span>
-          </div>
-          <h1 className="font-heading text-2xl sm:text-4xl font-extrabold text-on-surface">
-            SDK Distrital <span className="text-primary">(@bogota/gov-sdk)</span>
-          </h1>
-          <p className="text-sm sm:text-base text-on-surface-variant max-w-3xl leading-relaxed">
-            Kit de desarrollo acelerado con clientes tipados para conectarse a , firmar peticiones
-            con mTLS distrital y consumir los Building Blocks sin configurar librerías
-            criptográficas complejas.
+      <main className="mx-auto max-w-5xl space-y-10 px-4 py-12 sm:px-6 lg:px-8">
+        <header className="border-b border-[#E5E7EB] pb-8">
+          <p className="font-mono text-xs font-semibold text-[#CC0E35] uppercase">
+            Interoperabilidad · v2.4.1
           </p>
-        </div>
+          <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight text-[#1E1E1E] sm:text-4xl">
+            SDK Distrital de Interoperabilidad
+          </h1>
+          <p className="mt-3 max-w-3xl text-base leading-relaxed text-gray-600">
+            Cliente oficial para conectar los sistemas de las entidades distritales con las
+            capacidades compartidas bajo el principio de una sola vez en favor de la ciudadanía.
+          </p>
+        </header>
 
-        {/* Bloque Terminal */}
-        <div className="p-6 rounded-[15px] bg-[#121316] text-white flex flex-col gap-4 shadow-xl border border-[#2B2D31]">
-          <div className="flex items-center justify-between border-b border-[#2B2D31] pb-3 text-xs text-neutral-400 font-mono">
-            <span className="flex items-center gap-2">
-              <Terminal className="w-4 h-4 text-primary" />
-              Instalación rápida npm
-            </span>
-            <span>Node.js &gt;= 18.0</span>
-          </div>
-          <div className="flex items-center justify-between bg-[#0E0F12] p-3 rounded-[8px] font-mono text-xs sm:text-sm text-emerald-400">
-            <code>npm install @bogota/gov-sdk</code>
-            <span className="text-neutral-500 text-xs">Versión estable 2.4.1</span>
-          </div>
-        </div>
+        <section aria-labelledby="install-heading" className="space-y-3">
+          <h2 id="install-heading" className="font-heading text-xl font-bold text-[#1E1E1E]">
+            Instalación
+          </h2>
+          <pre className="overflow-x-auto rounded-[6px] border border-[#E5E7EB] bg-[#1E1E1E] p-4 font-mono text-xs text-gray-100">
+            <code>npm install @bogota/interop-sdk</code>
+          </pre>
+        </section>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-6 rounded-[15px] bg-surface-container-lowest border border-surface-container-high shadow-sm flex flex-col gap-3">
-            <Zap className="w-8 h-8 text-primary" />
-            <h2 className="font-heading text-lg font-bold text-on-surface">
-              Gestión Automática mTLS
-            </h2>
-            <p className="text-xs text-on-surface-variant leading-relaxed">
-              Carga y rotación automática de certificados cliente emitidos por la OTIC para el canal
-              seguro .
-            </p>
-          </div>
+        <section aria-labelledby="features-heading" className="space-y-4 border-t border-[#E5E7EB] pt-10">
+          <h2 id="features-heading" className="font-heading text-2xl font-bold text-[#1E1E1E]">
+            Características técnicas
+          </h2>
 
-          <div className="p-6 rounded-[15px] bg-surface-container-lowest border border-surface-container-high shadow-sm flex flex-col gap-3">
-            <Code2 className="w-8 h-8 text-tertiary" />
-            <h2 className="font-heading text-lg font-bold text-on-surface">
-              Tipos TypeScript Estrictos
-            </h2>
-            <p className="text-xs text-on-surface-variant leading-relaxed">
-              Modelos de datos autogenerados a partir de los contratos OpenAPI 3.1 de las 60
-              entidades distritales.
-            </p>
+          <div
+            tabIndex={0}
+            role="region"
+            aria-label="Características del SDK Distrital"
+            className="overflow-x-auto rounded-[6px] border border-[#E5E7EB]"
+          >
+            <table className="w-full min-w-[500px] border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-[#E5E7EB] bg-[#F8F9FA] font-heading text-xs font-semibold text-[#1E1E1E]">
+                  <th scope="col" className="w-64 px-4 py-3">
+                    Capacidad
+                  </th>
+                  <th scope="col" className="px-4 py-3">
+                    Detalle
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E5E7EB] bg-white">
+                {SDK_FEATURES.map((f) => (
+                  <tr key={f.name} className="align-top">
+                    <td className="px-4 py-3.5 font-medium text-[#1E1E1E]">{f.name}</td>
+                    <td className="px-4 py-3.5 text-gray-600">{f.detail}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-
-          <div className="p-6 rounded-[15px] bg-surface-container-lowest border border-surface-container-high shadow-sm flex flex-col gap-3">
-            <CheckCircle2 className="w-8 h-8 text-emerald-600" />
-            <h2 className="font-heading text-lg font-bold text-on-surface">
-              Reintentos Idempotentes
-            </h2>
-            <p className="text-xs text-on-surface-variant leading-relaxed">
-              Header `Idempotency-Key` integrado por defecto para evitar cobros dobles o duplicidad
-              de radicados.
-            </p>
-          </div>
-        </div>
+        </section>
       </main>
     </div>
   );

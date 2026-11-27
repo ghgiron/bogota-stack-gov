@@ -6,15 +6,15 @@ import { useState } from "react";
 export type FrameworkTab = "react" | "webcomponents" | "lit" | "vue";
 
 const CODE_EXAMPLES: Record<FrameworkTab, string> = {
-  react: `// 1. Importación del kit de componentes certificados por la Alcaldía Mayor
+  react: `// 1. Importación del kit de componentes certificados por la Alcaldía de Bogotá
 import React, { useState } from 'react';
 import { OnceOnlyForm, TextInput, TransactionButton } from '@bogota/ui-kit';
 import { useBogotaInterop, CitizenIdentity } from '@bogota/bb-interop';
 
 export const TramiteDistritalPage = () => {
-  // Conexión automática al bus  y Keycloak distrital
+  // Conexión automática al bus y SSO OIDC distrital
   const { citizenData, isVerifiedByRegistraduria, isCatastroLinked } = useBogotaInterop();
-  const [email, setEmail] = useState(citizenData?.email || 'sofia.restrepo@gobiernobogota.gov.co');
+  const [email, setEmail] = useState(citizenData?.email || 'sofia.restrepo@bogotastack.co');
 
   const handleSafeContinue = async (payload: CitizenIdentity) => {
     // Sincronización en caliente con Kafka EventStore
@@ -56,7 +56,7 @@ export const TramiteDistritalPage = () => {
 };`,
 
   webcomponents: `<!-- Web Component Nativo de Bogotá Stack (HTML5 Custom Elements) -->
-<script type="module" src="https://cdn.bogota.gov.co/ui-kit/v2.4/bogota-once-only.js"></script>
+<script type="module" src="https://cdn.bogota.co/ui-kit/v2.4/bogota-once-only.js"></script>
 
 <bogota-once-only-form
   cedula="1020884219"
@@ -129,7 +129,7 @@ import { useKafkaSync } from '@bogota/bb-interop-vue';
 const isLocked = ref(true);
 const citizen = ref({
   cedula: '1.020.884.219',
-  email: 'sofia.restrepo@gobiernobogota.gov.co'
+  email: 'sofia.restrepo@bogotastack.co'
 });
 
 const { emitSnapshot } = useKafkaSync();

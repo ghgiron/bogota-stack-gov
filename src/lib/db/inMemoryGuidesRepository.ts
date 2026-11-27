@@ -16,7 +16,7 @@ Establecer los estándares de intercambio de información entre los sistemas mis
 ## 2. Requisitos Previos
 1. Certificado digital emitido por entidad acreditada.
 2. Homologación de esquemas de datos distritales.
-3. Validación de políticas de privacidad de la Secretaría General.
+3. Validación de políticas de privacidad de la Alcaldía de Bogotá.
 
 ## 3. Arquitectura de Integración
 Las entidades deben exponer APIs REST seguras bajo el protocolo OAuth2 / OpenID Connect distrital.
@@ -46,7 +46,7 @@ Authorization: Bearer <token_distrital>
     content: `# Estándar de Accesibilidad Web WCAG 2.2 AA
 
 ## 1. Alcance
-Aplica a todos los sitios web, formularios y aplicaciones móviles desarrolladas por o para la Alcaldía Mayor de Bogotá.
+Aplica a todos los sitios web, formularios y aplicaciones móviles desarrolladas por o para la Alcaldía de Bogotá.
 
 ## 2. Puntos Críticos de Cumplimiento
 - **Área táctil mínima (Target Size):** Los controles interactivos deben contar con un área activa mínima de **44x44 píxeles**.
@@ -68,7 +68,7 @@ El equipo de calidad debe auditar mediante lectores de pantalla (NVDA / VoiceOve
     title: "Lineamientos de Arquitectura B2G y Building Blocks Distritales",
     slug: "arquitectura-b2g-building-blocks",
     summary:
-      "Catálogo y reglas de consumo de los bloques de construcción reutilizables de la Secretaría General.",
+      "Catálogo y reglas de consumo de los bloques de construcción reutilizables de la Alcaldía de Bogotá.",
     content: `# Lineamientos de Arquitectura B2G y Building Blocks
 
 ## 1. Visión Estratégica
@@ -84,7 +84,7 @@ Todo proyecto debe implementar pruebas de rendimiento y análisis de código est
 `,
     status: "Borrador",
     category: "Arquitectura",
-    author: "Secretaría General - Oficina de Tecnología",
+    author: "Alcaldía de Bogotá",
     createdAt: "2026-09-10T11:00:00.000Z",
     updatedAt: "2026-09-20T09:15:00.000Z",
   },

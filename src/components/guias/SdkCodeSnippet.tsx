@@ -4,8 +4,8 @@ import type React from "react";
 import { useState } from "react";
 
 const CODE_STRING = `// Registro de componente de Stepper Vertical según Guía 1.3
-import { BogotaTransactionStepper } from '@sgab-bb/ui-stepper';
-import { EventStorePublisher } from '@sgab-bb/interop';
+import { BogotaTransactionStepper } from '@bogotastack/ui-stepper';
+import { EventStorePublisher } from '@bogotastack/interop';
 
 const stepper = new BogotaTransactionStepper({
   tramiteId: 'BOG-TRA-2025-089',

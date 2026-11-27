@@ -38,7 +38,7 @@ export const DevSupportBanner: React.FC = () => {
               ¿Necesitas soporte para homologar tu micro-frontend o API distrital?
             </h4>
             <p className="font-body text-xs sm:text-sm text-on-surface-variant mt-1 leading-relaxed">
-              La Oficina de Tecnologías de la Información y las Comunicaciones (OTIC) acompaña la
+              La Alcaldía de Bogotá acompaña la
               integración arquitectural de entidades y contratistas.
             </p>
           </div>
@@ -68,7 +68,7 @@ export const DevSupportBanner: React.FC = () => {
             <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
               confirmation_number
             </span>
-            <span>Abrir Ticket en OTIC DevDesk</span>
+            <span>Abrir Ticket en Mesa Técnica DevDesk</span>
           </button>
         </div>
       </div>
@@ -89,7 +89,7 @@ export const DevSupportBanner: React.FC = () => {
                 </div>
                 <div>
                   <h3 id={modalTitleId} className="font-heading text-lg font-bold text-on-surface">
-                    Mesa Técnica OTIC DevDesk
+                    Mesa Técnica Alcaldía de Bogotá DevDesk
                   </h3>
                   <span className="text-xs text-on-surface-variant font-body">
                     Acompañamiento a Desarrolladores y Contratistas
@@ -113,8 +113,8 @@ export const DevSupportBanner: React.FC = () => {
                   ¡Ticket DevDesk Creado Exitosamente!
                 </h4>
                 <p className="text-xs text-green-900 font-body">
-                  Tu solicitud ha sido asignada a la célula de arquitectura de interoperabilidad
-                  OTIC. Número de seguimiento: #OTIC-DEV-8924.
+                  Tu solicitud ha sido asignada a la célula de arquitectura de interoperabilidad de
+                  la Alcaldía de Bogotá. Número de seguimiento: #BOG-DEV-8924.
                 </p>
               </div>
             ) : (

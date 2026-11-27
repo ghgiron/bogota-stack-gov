@@ -18,7 +18,7 @@ import React, { useMemo, useState } from "react";
 
 interface GlossaryTerm {
   term: string;
-  category: "GovStack" | "Criptografía" | "Protocolo" | "Nacional";
+  category: "Bogotá Stack" | "Criptografía" | "Protocolo" | "Nacional";
   shortDef: string;
   fullDef: string;
   icon: React.ElementType;
@@ -27,10 +27,10 @@ interface GlossaryTerm {
 const GLOSSARY_TERMS: GlossaryTerm[] = [
   {
     term: "Bounded Context (Contexto Delimitado)",
-    category: "GovStack",
+    category: "Bogotá Stack",
     shortDef: "Frontera arquitectónica que delimita responsabilidades exactas de un Building Block.",
     fullDef:
-      "En GovStack y Domain-Driven Design (DDD), define los límites semánticos y técnicos de bb-identity-access. Este bloque es la autoridad de identidad y ciclo de vida de credenciales, pero delega estrictamente la autenticación de sesión corporativa a Keycloak y la ejecución criptográfica de emisión/verificación a Walt.id.",
+      "En Bogotá Stack y Domain-Driven Design (DDD), define los límites semánticos y técnicos de bb-identity-access. Este bloque es la autoridad de identidad y ciclo de vida de credenciales, pero delega estrictamente la autenticación de sesión corporativa al IdP OIDC Distrital y la ejecución criptográfica de emisión/verificación a Walt.id.",
     icon: Shield,
   },
   {
@@ -59,15 +59,15 @@ const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     term: "vp-oidc-bridge",
-    category: "GovStack",
-    shortDef: "Puente que transforma una presentación de billetera en una sesión de Keycloak.",
+    category: "Bogotá Stack",
+    shortDef: "Puente que transforma una presentación de billetera en una sesión OIDC estándar.",
     fullDef:
-      "Microservicio arquitectónico que actúa como intermediario entre el mundo descentralizado de BWallet (OID4VP) y el mundo federado tradicional de las entidades distritales (Keycloak IdP). Keycloak se federa hacia este puente para que los trámites reciban un JWT corporativo estándar.",
+      "Microservicio arquitectónico que actúa como intermediario entre el mundo descentralizado de BWallet (OID4VP) y el mundo federado tradicional de las entidades distritales (IdP OIDC). El IdP se federa hacia este puente para que los trámites reciban un JWT corporativo estándar.",
     icon: Cpu,
   },
   {
     term: "IssuanceAuthorization",
-    category: "GovStack",
+    category: "Bogotá Stack",
     shortDef: "Registro autoritativo de un solo uso que habilita la emisión de una credencial.",
     fullDef:
       "Contrato central emitido por bb-identity-access tras validar la identidad de la persona (KYC con ANI o sesión autenticada). Posee un TTL estricto (típicamente 5 minutos), un operationType ('issue' o 'renew') y una lista de claims autorizados que el emisor criptográfico no puede alterar.",
@@ -112,7 +112,7 @@ export const IdentityGlossary: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>("Todos");
   const [openTerm, setOpenTerm] = useState<string | null>("Bounded Context (Contexto Delimitado)");
 
-  const categories = ["Todos", "GovStack", "Protocolo", "Criptografía", "Nacional"];
+  const categories = ["Todos", "Bogotá Stack", "Protocolo", "Criptografía", "Nacional"];
 
   const filteredTerms = useMemo(() => {
     return GLOSSARY_TERMS.filter((item) => {
@@ -132,7 +132,7 @@ export const IdentityGlossary: React.FC = () => {
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="px-2.5 py-0.5 rounded-[5px] bg-[#FAB62D]/20 text-[#594000] font-heading font-bold text-[11px] uppercase tracking-wider">
-              Glosario Técnico GovStack
+              Glosario Técnico Bogotá Stack
             </span>
             <span className="text-xs text-text-muted">• Terminología en Español Oficial</span>
           </div>

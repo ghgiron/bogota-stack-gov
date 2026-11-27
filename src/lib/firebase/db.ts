@@ -1,3 +1,4 @@
+import { BB_CONSENT_CMS_GUIDE } from "@/data/bb-consent-data";
 import {
   INITIAL_CMS_GUIDES,
   deleteCmsGuide,
@@ -18,6 +19,56 @@ import {
 } from "@/types/guide";
 
 const COLLECTION_NAME = "guias";
+
+const REMOVED_GUIDE_SLUGS = new Set([
+  "sobre-bogota-stack",
+  "guia-marco-gobernanza",
+  "marco-gobernanza",
+  "marco-general",
+  "kit-ui-bogota",
+  "guia-kit-ui-bogota",
+  "kit-ui",
+  "design-system-kit-ui",
+]);
+
+const CANONICAL_GUIDE_NUMBERS: Record<string, string> = {
+  "integracion-distrital": "1.1",
+  "diseno-y-usabilidad": "1.2",
+  "lenguaje-claro": "1.3",
+  "contenido-lenguaje-claro": "1.3",
+  interoperabilidad: "1.4",
+  "interoperabilidad-distrital": "1.4",
+  autenticacion: "1.5",
+  "vinculacion-autenticacion": "1.5",
+  "bb-adopcion": "1.6",
+  "building-blocks-adopcion": "1.6",
+  "bb-implementacion-tecnica": "1.7",
+  "integracion-de-datos": "1.8",
+  "integracion-datos": "1.8",
+  "accesibilidad-digital": "1.9",
+  "bb-consent": "1.10",
+};
+
+function compareGuideNumbers(a: string, b: string): number {
+  const partsA = a.split(".").map((n) => Number.parseInt(n.replace(/\D/g, ""), 10) || 0);
+  const partsB = b.split(".").map((n) => Number.parseInt(n.replace(/\D/g, ""), 10) || 0);
+  const len = Math.max(partsA.length, partsB.length);
+  for (let i = 0; i < len; i++) {
+    const diff = (partsA[i] || 0) - (partsB[i] || 0);
+    if (diff !== 0) return diff;
+  }
+  return 0;
+}
+
+function applyCanonicalGuideNumber(guia: GuiaVinculacion): GuiaVinculacion {
+  const canonical = CANONICAL_GUIDE_NUMBERS[guia.slug];
+  if (!canonical) return guia;
+  return {
+    ...guia,
+    numeroIdentificador: canonical,
+    number: canonical,
+  };
+}
 
 /**
  * Limpia propiedades undefined para evitar errores de Firestore Admin SDK
@@ -59,7 +110,11 @@ async function seedInitialGuidesIfEmpty(): Promise<void> {
     }
     isSeeded = true;
   } catch (error) {
-    console.warn("[Firestore DB] No se pudo verificar/sembrar guías iniciales:", error);
+    isSeeded = true;
+    const msg = error instanceof Error ? error.message.split("\n")[0] : "sin conexión";
+    console.warn(
+      `[Firestore DB] Respaldo local activo para colección "${COLLECTION_NAME}" (${msg}).`,
+    );
   }
 }
 
@@ -73,17 +128,15 @@ export async function getGuias(filter?: GuideFilter): Promise<GuiaVinculacion[]>
     try {
       await seedInitialGuidesIfEmpty();
       const snapshot = await firestoreAdminDb.collection(COLLECTION_NAME).get();
-      let guias: GuiaVinculacion[] = snapshot.docs.map((doc) => {
-        const data = doc.data();
-        return normalizeGuia({ id: doc.id, ...data });
-      });
+      let guias: GuiaVinculacion[] = snapshot.docs
+        .map((doc) => {
+          const data = doc.data();
+          return applyCanonicalGuideNumber(normalizeGuia({ id: doc.id, ...data }));
+        })
+        .filter((g) => !REMOVED_GUIDE_SLUGS.has(g.slug) && !REMOVED_GUIDE_SLUGS.has(g.id || ""));
 
-      // Ordenar por número identificador
-      guias.sort((a, b) => {
-        const numA = Number.parseFloat(a.numeroIdentificador.replace(/[^\d.]/g, "")) || 0;
-        const numB = Number.parseFloat(b.numeroIdentificador.replace(/[^\d.]/g, "")) || 0;
-        return numA - numB;
-      });
+      // Ordenar por número identificador consecutivo (1.1, 1.2, ..., 1.9, 1.10)
+      guias.sort((a, b) => compareGuideNumbers(a.numeroIdentificador, b.numeroIdentificador));
 
       // Aplicar filtros en memoria
       if (filter) {
@@ -117,13 +170,17 @@ export async function getGuias(filter?: GuideFilter): Promise<GuiaVinculacion[]>
 
       return guias;
     } catch (err) {
-      console.warn("[Firestore DB] Error consultando colección guias, usando store local:", err);
+      const msg = err instanceof Error ? err.message.split("\n")[0] : "lectura local";
+      console.warn(`[Firestore DB] Usando respaldo local en getGuias (${msg}).`);
     }
   }
 
   // Fallback seguro a store en memoria con soporte globalThis
   const rawList = getAllCmsGuides(filter);
-  return rawList.map((g) => normalizeGuia(g));
+  return rawList
+    .map((g) => applyCanonicalGuideNumber(normalizeGuia(g)))
+    .filter((g) => !REMOVED_GUIDE_SLUGS.has(g.slug) && !REMOVED_GUIDE_SLUGS.has(g.id || ""))
+    .sort((a, b) => compareGuideNumbers(a.numeroIdentificador, b.numeroIdentificador));
 }
 
 /**
@@ -132,6 +189,10 @@ export async function getGuias(filter?: GuideFilter): Promise<GuiaVinculacion[]>
  */
 export async function getGuiaBySlug(slug: string): Promise<GuiaVinculacion | null> {
   const cleanSlug = slug.toLowerCase().trim();
+
+  if (REMOVED_GUIDE_SLUGS.has(cleanSlug)) {
+    return null;
+  }
 
   // Entorno Servidor con Firebase Admin
   if (firestoreAdminDb && isFirebaseAdminConfigured) {
@@ -147,13 +208,13 @@ export async function getGuiaBySlug(slug: string): Promise<GuiaVinculacion | nul
 
       if (!snapshot.empty) {
         const doc = snapshot.docs[0];
-        return normalizeGuia({ id: doc.id, ...doc.data() });
+        return applyCanonicalGuideNumber(normalizeGuia({ id: doc.id, ...doc.data() }));
       }
 
       // Intento 2: Búsqueda directa por ID de documento
       const docSnap = await firestoreAdminDb.collection(COLLECTION_NAME).doc(cleanSlug).get();
       if (docSnap.exists) {
-        return normalizeGuia({ id: docSnap.id, ...docSnap.data() });
+        return applyCanonicalGuideNumber(normalizeGuia({ id: docSnap.id, ...docSnap.data() }));
       }
 
       // Intento 3: Búsqueda con prefijo 'guia-'
@@ -162,7 +223,9 @@ export async function getGuiaBySlug(slug: string): Promise<GuiaVinculacion | nul
         .doc(`guia-${cleanSlug}`)
         .get();
       if (prefixedSnap.exists) {
-        return normalizeGuia({ id: prefixedSnap.id, ...prefixedSnap.data() });
+        return applyCanonicalGuideNumber(
+          normalizeGuia({ id: prefixedSnap.id, ...prefixedSnap.data() }),
+        );
       }
 
       // Intento 4: Resolución por aliases comunes
@@ -175,13 +238,8 @@ export async function getGuiaBySlug(slug: string): Promise<GuiaVinculacion | nul
         "vinculacion-autenticacion": "autenticacion",
         "bb-adopcion": "building-blocks-adopcion",
         "building-blocks-adopcion": "bb-adopcion",
-        "kit-ui": "design-system-kit-ui",
-        "design-system-kit-ui": "kit-ui-bogota",
-        "kit-ui-bogota": "design-system-kit-ui",
         "integracion-datos": "integracion-de-datos",
         "integracion-de-datos": "integracion-datos",
-        "marco-general": "sobre-bogota-stack",
-        "sobre-bogota-stack": "marco-gobernanza",
       };
 
       const alias = aliasMap[cleanSlug];
@@ -193,17 +251,43 @@ export async function getGuiaBySlug(slug: string): Promise<GuiaVinculacion | nul
           .get();
         if (!aliasSnapshot.empty) {
           const doc = aliasSnapshot.docs[0];
-          return normalizeGuia({ id: doc.id, ...doc.data() });
+          return applyCanonicalGuideNumber(normalizeGuia({ id: doc.id, ...doc.data() }));
         }
       }
+      // Fallback controlado para bb-consent si Firestore ya estaba sembrado previamente
+      if (cleanSlug === "bb-consent" || cleanSlug === "guia-bb-consent") {
+        const seedConsent = normalizeGuia(BB_CONSENT_CMS_GUIDE);
+        try {
+          await firestoreAdminDb
+            .collection(COLLECTION_NAME)
+            .doc(seedConsent.id || "guia-bb-consent")
+            .set(cleanUndefined(seedConsent as unknown as Record<string, unknown>));
+        } catch {
+          // Devolver semilla curada aunque Firestore no permita escritura
+        }
+        return applyCanonicalGuideNumber(seedConsent);
+      }
     } catch (err) {
-      console.warn("[Firestore DB] Error en getGuiaBySlug, usando fallback local:", err);
+      const msg = err instanceof Error ? err.message.split("\n")[0] : "lectura local";
+      console.warn(`[Firestore DB] Usando respaldo local en getGuiaBySlug (${msg}).`);
     }
   }
 
   // Fallback seguro a store en memoria
   const local = getCmsGuideById(cleanSlug);
-  return local ? normalizeGuia(local) : null;
+  return local ? applyCanonicalGuideNumber(normalizeGuia(local)) : null;
+}
+
+/**
+ * 2b. getGuiaPublicadaBySlug(slug: string): Retorna únicamente una guía con estado `Publicado`
+ */
+export async function getGuiaPublicadaBySlug(slug: string): Promise<GuiaVinculacion | null> {
+  const guia = await getGuiaBySlug(slug);
+  if (!guia) return null;
+  if (guia.estado !== "Publicado" && guia.status !== "Publicado") {
+    return null;
+  }
+  return guia;
 }
 
 /**

@@ -6,13 +6,13 @@ import { useState } from "react";
 export const OnboardingRoadmapAndCode: React.FC = () => {
   const [copied, setCopied] = useState(false);
 
-  const curlCode = `curl -X POST https://ia.alcaldiabogota.gov/v1/consulta \\
+  const curlCode = `curl -X POST https://api.alcaldiabogota.co/api/v1/ia/consulta \\
   -H "Authorization: Bearer sec_distrital_98a72b..." \\
-  -H "X-Entity-ID: SECRETARIA-DISTRITAL-MOVILIDAD" \\
+  -H "X-Entity-ID: ALCALDIA-BOGOTA-MOVILIDAD" \\
   -H "Content-Type: application/json" \\
   -d '{
     "canal": "atencion_ciudadania",
-    "consulta_ciudadana": "¿Cómo impugno un comparendo de tránsito en Bogotá?",
+    "consulta_ciudadania": "¿Cómo impugno un comparendo de tránsito en Bogotá?",
     "anonimizar_datos": true,
     "fuentes_estrictas": true,
     "umbral_consistencia": 0.985
@@ -43,8 +43,8 @@ export const OnboardingRoadmapAndCode: React.FC = () => {
           </h2>
 
           <p className="font-sans text-sm sm:text-base text-on-surface-variant leading-relaxed">
-            Procedimiento estructurado y coordinado por la Secretaría General de la Alcaldía Mayor de
-            Bogotá D.C. para acompañar a las entidades en la integración segura del modelo.
+            Procedimiento estructurado y coordinado por la Alcaldía de Bogotá para acompañar a las
+            entidades en la integración segura del modelo.
           </p>
         </div>
 
@@ -61,7 +61,7 @@ export const OnboardingRoadmapAndCode: React.FC = () => {
               </h3>
               <p className="font-sans text-xs sm:text-sm text-on-surface-variant leading-relaxed">
                 Radicación de la solicitud institucional y evaluación conjunta de la arquitectura y
-                necesidades de atención con el equipo técnico de la Secretaría General.
+                necesidades de atención con el equipo técnico de la Alcaldía de Bogotá.
               </p>
             </div>
             <div className="mt-5 pt-3 border-t border-outline-variant/20 text-xs font-semibold text-on-surface-variant font-sans">
@@ -189,7 +189,7 @@ export const OnboardingRoadmapAndCode: React.FC = () => {
     { "tipo": "Decreto Distrital", "id": "Decreto Distrital 019 de 2022" }
   ],
   "texto_lenguaje_claro": "Para impugnar un comparendo en Bogotá, cuentas con 11 días hábiles para agendar audiencia virtual gratuita...",
-  "enlace_oficial": "https://movilidadbogota.gov/audiencias",
+  "enlace_oficial": "https://api.alcaldiabogota.co/v1/movilidad/audiencias",
   "datos_anonimizados": true,
   "escalado_humano": false
 }`}</code>
@@ -207,7 +207,7 @@ export const OnboardingRoadmapAndCode: React.FC = () => {
                 code
               </span>
               <span>
-                Conectores oficiales disponibles para las entidades de la Alcaldía Mayor de Bogotá D.C.
+                Conectores oficiales disponibles para las entidades de la Alcaldía de Bogotá.
               </span>
             </div>
             <div className="flex items-center gap-2">
@@ -217,7 +217,7 @@ export const OnboardingRoadmapAndCode: React.FC = () => {
               >
                 shield
               </span>
-              <span>Supervisado por la Secretaría General · Alcaldía Mayor de Bogotá D.C.</span>
+              <span>Supervisado por la Alcaldía de Bogotá</span>
             </div>
           </div>
         </div>

@@ -18,7 +18,7 @@ export const OnceOnlyPlayground: React.FC<OnceOnlyPlaygroundProps> = ({
   isOnceOnlyLocked,
   isKafkaEnabled,
 }) => {
-  const [email, setEmail] = useState("sofia.restrepo@gobiernobogota.gov.co");
+  const [email, setEmail] = useState("sofia.restrepo@bogotastack.co");
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [successModalOpen, setSuccessModalOpen] = useState(false);
 
@@ -145,7 +145,7 @@ export const OnceOnlyPlayground: React.FC<OnceOnlyPlaygroundProps> = ({
             <p className="font-body text-xs sm:text-sm">
               <strong className="font-semibold">Error de Validación (ARIA live):</strong> El formato
               del correo electrónico institucional no pertenece al dominio permitido
-              (@bogota.gov.co).
+              (@alcaldiabogota.co).
             </p>
           </div>
         )}
@@ -205,7 +205,7 @@ export const OnceOnlyPlayground: React.FC<OnceOnlyPlaygroundProps> = ({
                 htmlFor="input-name"
                 className="text-xs font-semibold text-on-surface uppercase"
               >
-                Nombre Completo del Ciudadano / Razón Social
+                Nombre Completo / Razón Social
               </label>
               <span className="inline-flex items-center gap-1 text-xs text-tertiary bg-tertiary/10 px-2 py-0.5 rounded-[5px] font-semibold">
                 Dato Oficial Distrital
@@ -249,7 +249,7 @@ export const OnceOnlyPlayground: React.FC<OnceOnlyPlaygroundProps> = ({
                 aria-describedby={emailHintId}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="sofia.restrepo@gobiernobogota.gov.co"
+                placeholder="sofia.restrepo@bogotastack.co"
                 className="w-full h-11 px-3.5 pr-10 rounded-[5px] bg-surface-container-lowest font-body text-sm text-on-surface border border-surface-container-highest focus:outline-none focus:ring-2 focus:ring-tertiary"
               />
               <span

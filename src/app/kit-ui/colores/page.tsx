@@ -210,7 +210,7 @@ export default function ColoresPage() {
                   Aquí se define la paleta cromática del sistema y su uso dentro de la interfaz. Su
                   correcta aplicación garantiza consistencia visual, jerarquía de la información y
                   cumplimiento de estándares de accesibilidad en todos los servicios digitales de la
-                  Alcaldía Mayor de Bogotá D.C.
+                  Alcaldía de Bogotá.
                 </p>
               </div>
 

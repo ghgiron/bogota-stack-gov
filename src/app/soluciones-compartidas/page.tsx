@@ -1,307 +1,245 @@
-import {
-  ArrowRight,
-  CheckCircle2,
-  Code2,
-  CreditCard,
-  FileKey,
-  KeyRound,
-  Layers,
-  MessageSquare,
-  ShieldCheck,
-  Wallet,
-  Zap,
-} from "lucide-react";
+import { ApiReferenceSidebar } from "@/components/api-reference/ApiReferenceSidebar";
+import { CromaApiCodePanel } from "@/components/api-reference/CromaApiCodePanel";
+import { listarApis } from "@/lib/actions/cms";
+import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
-  title: "Soluciones Compartidas | Bogotá Stack",
+  title: "Soluciones Compartidas y Referencia de APIs | Alcaldía de Bogotá",
   description:
-    "Catálogo de Building Blocks, servicios de autenticación federada y descentralizada, y SDK de interoperabilidad del Distrito.",
+    "Catálogo de capacidades técnicas compartidas y referencia de APIs REST bajo OpenAPI 3.1 de la Alcaldía de Bogotá para servicios dirigidos a la ciudadanía.",
 };
 
-export default function SolucionesCompartidasPage() {
+const COMPLEMENTARY_CAPABILITIES = [
+  {
+    code: "bb-payment",
+    name: "Pagos Distritales",
+    scope:
+      "Recaudo electrónico unificado con soporte PSE, medios digitales y conciliación automática.",
+    href: "/soluciones-compartidas/bb-payment",
+  },
+  {
+    code: "bb-messaging",
+    name: "Notificaciones Multicanal",
+    scope:
+      "Envío transaccional de SMS, mensajería verificada y correo electrónico certificado para avisos a la ciudadanía.",
+    href: "/soluciones-compartidas/bb-messaging",
+  },
+  {
+    code: "bb-pki",
+    name: "Firma Digital y Estampado",
+    scope:
+      "Firma electrónica X.509 PAdES y sellado cronológico RFC 3161 para certificados y actos oficiales.",
+    href: "/soluciones-compartidas/bb-pki",
+  },
+  {
+    code: "bb-consent",
+    name: "Consentimiento de Datos",
+    scope:
+      "Registro auditable de autorizaciones de tratamiento de datos personales y derechos ARCO bajo la Ley 1581.",
+    href: "/soluciones-compartidas/bb-consent",
+  },
+  {
+    code: "bb-identity-access",
+    name: "Autenticación Federada y Credenciales W3C",
+    scope:
+      "Inicio de sesión único OIDC + PKCE y credenciales verificables custodiadas por la ciudadanía.",
+    href: "/soluciones-compartidas/autenticacion",
+  },
+  {
+    code: "@bogota/interop-sdk",
+    name: "SDK Distrital de Interoperabilidad",
+    scope:
+      "Cliente tipado oficial con gestión estandarizada de certificados mTLS y cabeceras de idempotencia.",
+    href: "/soluciones-compartidas/sdk-interop",
+  },
+];
+
+export default async function SolucionesCompartidasPage() {
+  const apisPublicadas = await listarApis({ estado: "Publicado" });
+  const featuredApi =
+    apisPublicadas.find((a) => a.slug === "bb-payment") ?? apisPublicadas[0] ?? null;
+
   return (
-    <div className="flex flex-col w-full bg-background min-h-screen text-on-surface">
-      {/* Sub-Header y Migas de Pan */}
-      <div className="w-full bg-surface-container-low border-b border-surface-container-high">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
-          <nav
-            aria-label="Ruta de migas"
-            className="flex items-center gap-1.5 text-xs sm:text-sm text-on-surface-variant flex-wrap"
-          >
-            <Link href="/" className="hover:text-primary transition-colors flex items-center gap-1">
-              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                home
-              </span>
-              Inicio
-            </Link>
-            <span className="text-on-surface-variant/40" aria-hidden="true">
-              /
-            </span>
-            <span className="text-on-surface font-semibold" aria-current="page">
-              Soluciones Compartidas
-            </span>
-          </nav>
+    <div className="min-h-screen w-full bg-white text-[#1E1E1E]">
+      <div className="border-b border-[#E5E7EB] bg-[#F8F9FA]">
+        <div className="mx-auto flex max-w-[1380px] items-center gap-2 px-4 py-2.5 text-xs text-gray-600 sm:px-6 lg:px-8">
+          <Link href="/" className="hover:text-[#CC0E35]">
+            Inicio
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span className="font-medium text-[#1E1E1E]">Soluciones Compartidas</span>
         </div>
       </div>
 
-      {/* Hero Section */}
-      <section className="w-full bg-surface-container-lowest border-b border-surface-container-high py-8 sm:py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-6">
-          <div className="max-w-3xl">
-            <h1 className="font-heading text-2xl sm:text-4xl lg:text-5xl font-extrabold text-on-surface tracking-tight leading-tight">
-              Soluciones <span className="text-primary">Compartidas</span>
-            </h1>
-            <p className="text-base sm:text-lg text-on-surface-variant mt-3 leading-relaxed">
-              Módulos desacoplados y servicios de misión crítica preconfigurados para conectar
-              cualquier entidad de la administración distrital con pagos, notificaciones,
-              autenticación e interoperabilidad en tiempo récord.
-            </p>
-          </div>
+      {/* Layout de 3 Columnas sincronizado con apis_distritales */}
+      <div className="mx-auto max-w-[1380px] px-4 py-10 sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-10 lg:flex-row lg:items-start">
+          {/* Columna Izquierda: Árbol de endpoints por categoría */}
+          <ApiReferenceSidebar apis={apisPublicadas} activeSlug="catalogo" />
+
+          {/* Columna Central: Catálogo de APIs en vivo + Capacidades Transversales */}
+          <article className="min-w-0 flex-1 space-y-12">
+            <header className="border-b border-[#E5E7EB] pb-8">
+              <p className="font-mono text-xs font-semibold text-[#CC0E35] uppercase">
+                OpenAPI 3.1 · https://api.alcaldiabogota.co
+              </p>
+              <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight text-[#1E1E1E] sm:text-4xl">
+                Soluciones Compartidas y Referencia de APIs
+              </h1>
+              <p className="mt-3 max-w-3xl text-base leading-relaxed text-gray-600">
+                Capacidades técnicas reutilizables y contratos REST publicados por la Alcaldía de
+                Bogotá para integrar pagos, identidad, notificaciones, firma digital e
+                interoperabilidad en servicios dirigidos a la ciudadanía.
+              </p>
+            </header>
+
+            {/* 1. Referencia de APIs publicadas desde Firestore */}
+            <section aria-labelledby="heading-apis-cms" className="space-y-4">
+              <div>
+                <h2
+                  id="heading-apis-cms"
+                  className="font-heading text-2xl font-bold text-[#1E1E1E]"
+                >
+                  1. Endpoints publicados ({apisPublicadas.length})
+                </h2>
+                <p className="mt-1 text-sm text-gray-600">
+                  Selecciona cualquier servicio para inspeccionar parámetros del request, códigos de
+                  respuesta HTTP y ejemplos interactivos en cURL y JSON.
+                </p>
+              </div>
+
+              <div
+                tabIndex={0}
+                role="region"
+                aria-labelledby="heading-apis-cms"
+                className="overflow-x-auto rounded-[6px] border border-gray-200 bg-white"
+              >
+                <table className="w-full min-w-[580px] border-collapse text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-gray-200 bg-[#F8F9FA] font-heading text-xs font-semibold text-[#1E1E1E]">
+                      <th scope="col" className="px-4 py-3">
+                        Servicio
+                      </th>
+                      <th scope="col" className="w-36 px-4 py-3">
+                        Categoría
+                      </th>
+                      <th scope="col" className="px-4 py-3">
+                        Endpoint
+                      </th>
+                      <th scope="col" className="w-28 px-4 py-3 text-right">
+                        Referencia
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-200 bg-white">
+                    {apisPublicadas.map((api) => (
+                      <tr key={api.id} className="align-top hover:bg-[#F8F9FA]">
+                        <th scope="row" className="px-4 py-3.5 font-medium text-[#1E1E1E]">
+                          <span className="block">{api.nombreServicio}</span>
+                          <span className="mt-0.5 block font-normal text-xs text-gray-600">
+                            {api.descripcion}
+                          </span>
+                        </th>
+                        <td className="px-4 py-3.5 text-xs text-gray-600 whitespace-nowrap">
+                          {api.categoria}
+                        </td>
+                        <td className="px-4 py-3.5 font-mono text-xs text-[#1E1E1E] whitespace-nowrap">
+                          <span className="mr-1.5 rounded-[4px] border border-[#E5E7EB] bg-[#F8F9FA] px-1.5 py-0.5 font-bold uppercase">
+                            {api.metodo}
+                          </span>
+                          {api.endpoint}
+                        </td>
+                        <td className="px-4 py-3.5 text-right whitespace-nowrap">
+                          <Link
+                            href={`/soluciones-compartidas/${api.slug}`}
+                            className="inline-flex items-center gap-1 font-heading text-xs font-semibold text-[#CC0E35] hover:underline"
+                          >
+                            <span>Explorar</span>
+                            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </Link>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            {/* 2. Fichas de Capacidades Transversales */}
+            <section
+              aria-labelledby="heading-capacidades"
+              className="space-y-4 border-t border-[#E5E7EB] pt-10"
+            >
+              <div>
+                <h2
+                  id="heading-capacidades"
+                  className="font-heading text-2xl font-bold text-[#1E1E1E]"
+                >
+                  2. Fichas de capacidades y herramientas transversales
+                </h2>
+                <p className="mt-1 text-sm text-gray-600">
+                  Documentación funcional, acuerdos de servicio y clientes oficiales mantenidos por
+                  la Alcaldía de Bogotá.
+                </p>
+              </div>
+
+              <div
+                tabIndex={0}
+                role="region"
+                aria-labelledby="heading-capacidades"
+                className="overflow-x-auto rounded-[6px] border border-gray-200 bg-white"
+              >
+                <table className="w-full min-w-[560px] border-collapse text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-gray-200 bg-[#F8F9FA] font-heading text-xs font-semibold text-[#1E1E1E]">
+                      <th scope="col" className="w-44 px-4 py-3">
+                        Módulo
+                      </th>
+                      <th scope="col" className="w-56 px-4 py-3">
+                        Capacidad
+                      </th>
+                      <th scope="col" className="px-4 py-3">
+                        Alcance
+                      </th>
+                      <th scope="col" className="w-24 px-4 py-3 text-right">
+                        Guía
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-200 bg-white">
+                    {COMPLEMENTARY_CAPABILITIES.map((cap) => (
+                      <tr key={cap.code} className="align-top hover:bg-[#F8F9FA]">
+                        <td className="px-4 py-3.5 font-mono text-xs text-gray-600">{cap.code}</td>
+                        <th scope="row" className="px-4 py-3.5 font-medium text-[#1E1E1E]">
+                          {cap.name}
+                        </th>
+                        <td className="px-4 py-3.5 text-xs leading-relaxed text-gray-600">
+                          {cap.scope}
+                        </td>
+                        <td className="px-4 py-3.5 text-right whitespace-nowrap">
+                          <Link
+                            href={cap.href}
+                            className="font-heading text-xs font-semibold text-[#CC0E35] hover:underline"
+                          >
+                            Abrir →
+                          </Link>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </article>
+
+          {/* Columna Derecha: Vista Rápida de Código Estilo Croma */}
+          {featuredApi && <CromaApiCodePanel api={featuredApi} showDetailLink />}
         </div>
-      </section>
-
-      {/* Grid de las 3 Macro-Áreas */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 flex flex-col gap-12">
-        {/* ÁREA 1: BUILDING BLOCKS */}
-        <section aria-labelledby="heading-bb" className="flex flex-col gap-6">
-          <div className="flex flex-col gap-1 border-b border-surface-container-high pb-3">
-            <h2
-              id="heading-bb"
-              className="font-heading text-xl sm:text-2xl font-bold text-on-surface flex items-center gap-2"
-            >
-              <Layers className="w-6 h-6 text-primary" />
-              1. Building Blocks Oficiales (GovStack)
-            </h2>
-            <p className="text-xs sm:text-sm text-on-surface-variant">
-              Servicios horizontales listos para integrar mediante API REST y SDK Distrital.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {/* BB 1: Pagos Distritales */}
-            <div className="p-6 rounded-[15px] bg-surface-container-lowest border-2 border-primary shadow-sm flex flex-col justify-between gap-4">
-              <div className="flex flex-col gap-2.5">
-                <div className="flex items-center justify-between">
-                  <div className="p-2.5 rounded-[8px] bg-primary/10 text-primary w-fit">
-                    <CreditCard className="w-6 h-6" />
-                  </div>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#EAF5EC] text-[#1B7A2E] uppercase">
-                    Activo
-                  </span>
-                </div>
-                <h3 className="font-heading text-base font-bold text-on-surface">
-                  Pagos Distritales (bb-payment)
-                </h3>
-                <p className="text-xs text-on-surface-variant leading-relaxed">
-                  Recaudo unificado ante la SDH, B-Pay, pasarela PSE, tarjetas de crédito y
-                  conciliación BOGDATA en T+1.
-                </p>
-              </div>
-              <Link
-                href="/soluciones-compartidas/bb-payment"
-                className="inline-flex items-center gap-1.5 text-xs font-heading font-semibold text-primary hover:underline pt-2 border-t border-surface-container-high"
-              >
-                <span>Ver Sandbox &amp; Especificación</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-
-            {/* BB 2: Notificaciones */}
-            <div className="p-6 rounded-[15px] bg-surface-container-lowest border border-surface-container-high shadow-sm flex flex-col justify-between gap-4">
-              <div className="flex flex-col gap-2.5">
-                <div className="flex items-center justify-between">
-                  <div className="p-2.5 rounded-[8px] bg-tertiary/10 text-tertiary w-fit">
-                    <MessageSquare className="w-6 h-6" />
-                  </div>
-                </div>
-                <h3 className="font-heading text-base font-bold text-on-surface">
-                  Notificaciones (bb-messaging)
-                </h3>
-                <p className="text-xs text-on-surface-variant leading-relaxed">
-                  Envío masivo y transaccional de SMS, WhatsApp Meta Cloud API y correos
-                  certificados distritales.
-                </p>
-              </div>
-              <Link
-                href="/soluciones-compartidas/bb-messaging"
-                className="inline-flex items-center gap-1.5 text-xs font-heading font-semibold text-primary hover:underline pt-2 border-t border-surface-container-high"
-              >
-                <span>Explorar Mensajería</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-
-            {/* BB 3: PKI */}
-            <div className="p-6 rounded-[15px] bg-surface-container-lowest border border-surface-container-high shadow-sm flex flex-col justify-between gap-4">
-              <div className="flex flex-col gap-2.5">
-                <div className="flex items-center justify-between">
-                  <div className="p-2.5 rounded-[8px] bg-secondary-container/20 text-on-surface w-fit">
-                    <FileKey className="w-6 h-6 text-secondary" />
-                  </div>
-                </div>
-                <h3 className="font-heading text-base font-bold text-on-surface">
-                  Firma Digital (bb-pki)
-                </h3>
-                <p className="text-xs text-on-surface-variant leading-relaxed">
-                  Firma electrónica avanzada, sellado de tiempo criptográfico y verificación de
-                  documentos oficiales PDF.
-                </p>
-              </div>
-              <Link
-                href="/soluciones-compartidas/bb-pki"
-                className="inline-flex items-center gap-1.5 text-xs font-heading font-semibold text-primary hover:underline pt-2 border-t border-surface-container-high"
-              >
-                <span>Especificación PKI</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-
-            {/* BB 4: Consentimiento */}
-            <div className="p-6 rounded-[15px] bg-surface-container-lowest border border-surface-container-high shadow-sm flex flex-col justify-between gap-4">
-              <div className="flex flex-col gap-2.5">
-                <div className="flex items-center justify-between">
-                  <div className="p-2.5 rounded-[8px] bg-emerald-50 text-emerald-800 w-fit">
-                    <ShieldCheck className="w-6 h-6" />
-                  </div>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface-variant uppercase">
-                    Ley 1581
-                  </span>
-                </div>
-                <h3 className="font-heading text-base font-bold text-on-surface">
-                  Consentimiento (bb-consent)
-                </h3>
-                <p className="text-xs text-on-surface-variant leading-relaxed">
-                  Registro auditable de aceptación de términos, tratamiento de datos y trazabilidad
-                  para trámites ciudadanos.
-                </p>
-              </div>
-              <Link
-                href="/soluciones-compartidas/bb-consent"
-                className="inline-flex items-center gap-1.5 text-xs font-heading font-semibold text-primary hover:underline pt-2 border-t border-surface-container-high"
-              >
-                <span>Gestión de Habeas Data</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* ÁREA 2: AUTENTICACIÓN DISTRITAL */}
-        <section aria-labelledby="heading-auth" className="flex flex-col gap-6">
-          <div className="flex flex-col gap-1 border-b border-surface-container-high pb-3">
-            <h2
-              id="heading-auth"
-              className="font-heading text-xl sm:text-2xl font-bold text-on-surface flex items-center gap-2"
-            >
-              <KeyRound className="w-6 h-6 text-tertiary" />
-              2. Autenticación Distrital: Federada &amp; Descentralizada
-            </h2>
-            <p className="text-xs sm:text-sm text-on-surface-variant">
-              Dos esquemas de identidad digital para garantizar acceso unificado y soberanía
-              ciudadana.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="p-6 rounded-[15px] bg-surface-container-lowest border border-surface-container-high shadow-sm flex flex-col justify-between gap-4">
-              <div className="flex flex-col gap-2.5">
-                <span className="text-xs font-mono font-bold text-tertiary uppercase">
-                  Single Sign-On Institucional
-                </span>
-                <h3 className="font-heading text-lg font-bold text-on-surface">
-                  Autenticación Federada (Keycloak / OIDC)
-                </h3>
-                <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-                  Inicio de sesión unificado con biometría RNEC, tokens JWT y autorización basada en
-                  roles (RBAC) para trámites masivos en web.
-                </p>
-              </div>
-              <Link
-                href="/soluciones-compartidas/autenticacion#federada"
-                className="inline-flex items-center gap-1.5 text-xs font-heading font-semibold text-tertiary hover:underline"
-              >
-                <span>Ver arquitectura Keycloak OIDC</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-
-            <div className="p-6 rounded-[15px] bg-surface-container-lowest border border-surface-container-high shadow-sm flex flex-col justify-between gap-4">
-              <div className="flex flex-col gap-2.5">
-                <span className="text-xs font-mono font-bold text-primary uppercase">
-                  Self-Sovereign Identity (SSI)
-                </span>
-                <h3 className="font-heading text-lg font-bold text-on-surface">
-                  Autenticación Descentralizada (W3C DIDs &amp; VCs)
-                </h3>
-                <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-                  Identidad en manos del ciudadano mediante Billetera Bogotá y Carpeta Ciudadana.
-                  Verificación criptográfica offline y privacidad por diseño.
-                </p>
-              </div>
-              <Link
-                href="/soluciones-compartidas/autenticacion#descentralizada"
-                className="inline-flex items-center gap-1.5 text-xs font-heading font-semibold text-primary hover:underline"
-              >
-                <span>Ver esquema de Credenciales Verificables</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* ÁREA 3: INTEROPERABILIDAD Y APIS */}
-        <section aria-labelledby="heading-interop" className="flex flex-col gap-6">
-          <div className="flex flex-col gap-1 border-b border-surface-container-high pb-3">
-            <h2
-              id="heading-interop"
-              className="font-heading text-xl sm:text-2xl font-bold text-on-surface flex items-center gap-2"
-            >
-              <Code2 className="w-6 h-6 text-emerald-700" />
-              3. Herramientas de Interoperabilidad para Desarrolladores
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <Link
-              href="/soluciones-compartidas/sdk-interop"
-              className="p-6 rounded-[15px] bg-surface-container-lowest border border-surface-container-high hover:border-primary transition-all shadow-sm flex items-start gap-4 group"
-            >
-              <div className="p-3 rounded-[8px] bg-primary/10 text-primary shrink-0">
-                <Zap className="w-6 h-6" />
-              </div>
-              <div className="flex flex-col gap-1">
-                <h3 className="font-heading text-base font-bold text-on-surface group-hover:text-primary">
-                  SDK Distrital (@bogota/gov-sdk)
-                </h3>
-                <p className="text-xs text-on-surface-variant leading-relaxed">
-                  Librería oficial para TypeScript, Python y Go con clientes tipados para , manejo
-                  automático de mTLS y reintentos idempotentes.
-                </p>
-              </div>
-            </Link>
-
-            <Link
-              href="/soluciones-compartidas/apis"
-              className="p-6 rounded-[15px] bg-surface-container-lowest border border-surface-container-high hover:border-tertiary transition-all shadow-sm flex items-start gap-4 group"
-            >
-              <div className="p-3 rounded-[8px] bg-tertiary/10 text-tertiary shrink-0">
-                <Code2 className="w-6 h-6" />
-              </div>
-              <div className="flex flex-col gap-1">
-                <h3 className="font-heading text-base font-bold text-on-surface group-hover:text-tertiary">
-                  Catálogo de APIs &amp; OpenAPI 3.1
-                </h3>
-                <p className="text-xs text-on-surface-variant leading-relaxed">
-                  Directorio de servicios de las 60+ entidades distritales con especificaciones
-                  abiertas descargables y ambientes de prueba seguros.
-                </p>
-              </div>
-            </Link>
-          </div>
-        </section>
-      </main>
+      </div>
     </div>
   );
 }

@@ -30,7 +30,7 @@ const SNIPPETS: CodeSnippet[] = [
     badge: "Cliente Web / µFE",
     title: "Embeber el Web Component de Identidad y Redirección OIDC",
     description:
-      "Embebe el micro-frontend oficial <bogota-identity-access> en cualquier trámite distrital para invocar el flujo OIDC Auth Code con PKCE S256 apuntando a Keycloak con el hint de credenciales.",
+      "Embebe el micro-frontend oficial <bogota-identity-access> en cualquier trámite distrital para invocar el flujo OIDC Auth Code con PKCE S256 apuntando al proveedor SSO con el hint de credenciales.",
     filename: "TramiteLogin.tsx",
     language: "tsx",
     code: `import React, { useEffect } from "react";
@@ -69,9 +69,9 @@ export const TramiteLoginPage: React.FC = () => {
     };
   }, []);
 
-  // Iniciar flujo OIDC estándar hacia Keycloak con hint del puente VC
-  const iniciarLoginConKeycloak = () => {
-    const keycloakUrl = "https://autenticacion.bogota.gov.co/realms/bogota-distrito/protocol/openid-connect/auth";
+  // Iniciar flujo OIDC estándar hacia el proveedor SSO distrital con hint del puente VC
+  const iniciarLoginOidc = () => {
+    const oidcAuthUrl = "https://api.alcaldiabogota.co/realms/alcaldia-bogota/protocol/openid-connect/auth";
     const params = new URLSearchParams({
       client_id: "tramite-subsidio-movilidad",
       response_type: "code",
@@ -82,7 +82,7 @@ export const TramiteLoginPage: React.FC = () => {
       code_challenge_method: "S256",
     });
 
-    window.location.href = \`\${keycloakUrl}?\${params.toString()}\`;
+    window.location.href = \`\${oidcAuthUrl}?\${params.toString()}\`;
   };
 
   return (
@@ -92,14 +92,14 @@ export const TramiteLoginPage: React.FC = () => {
       {/* Opción A: Web Component embebible Lit / Custom Element */}
       <bogota-identity-access
         client-id="tramite-subsidio-movilidad"
-        redirect-uri="https://bogota.gov.co/tramites/movilidad/callback"
+        redirect-uri="https://api.alcaldiabogota.co/v1/auth/callback"
         auth-mode="hybrid"
         theme="distrital"
       />
 
       <div className="mt-4 text-center">
         <button
-          onClick={iniciarLoginConKeycloak}
+          onClick={iniciarLoginOidc}
           className="px-4 py-2.5 rounded-[5px] bg-[#CC0E35] text-white font-heading font-bold text-sm shadow-xs"
         >
           Iniciar Sesión con BWallet Móvil (Sin Contraseña)
@@ -157,7 +157,7 @@ export async function autorizarEmisionSisben(
 
   // Llamada a la µAPI de bb-identity-access con idempotencia y token mTLS
   const response = await axios.post(
-    "https://api.identidad.bogota.gov.co/v1/issuance/authorizations",
+    "https://api.identidad.bogota.co/v1/issuance/authorizations",
     payload,
     {
       headers: {
@@ -222,11 +222,11 @@ export async function crearSesionVerificacionTramite() {
         },
       },
     ],
-    callbackUrl: "https://tramites.bogota.gov.co/api/verificacion/callback",
+    callbackUrl: "https://tramites.bogota.co/api/verificacion/callback",
   };
 
   const response = await axios.post(
-    "https://api.identidad.bogota.gov.co/v1/verification/sessions",
+    "https://api.identidad.bogota.co/v1/verification/sessions",
     requestBody,
     {
       headers: {

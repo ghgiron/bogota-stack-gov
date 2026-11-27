@@ -43,7 +43,7 @@ const PRINCIPLES: UxPrinciple[] = [
     iconColorClass: "text-on-secondary-container",
     title: "Cero Callejones Sin Salida",
     description:
-      "Si un ciudadano no cumple un prerrequisito o falta un documento emitido por un tercero, la interfaz jamás muestra un error genérico; despliega la ruta de rescate, agendamiento asistido en Red CADE o contacto directo con el gestor.",
+      "Si una persona de la ciudadanía no cumple un prerrequisito o falta un documento emitido por un tercero, la interfaz jamás muestra un error genérico; despliega la ruta de rescate, agendamiento asistido en Red CADE o contacto directo con el gestor.",
     footerText: "Ruta de rescate obligatoria",
     footerColorClass: "text-on-secondary-container",
   },
@@ -62,7 +62,7 @@ export const UxPrinciplesCards: React.FC = () => {
         <p className="font-body text-sm sm:text-base text-on-surface-variant mt-1.5 leading-relaxed">
           Todo trámite certificado para entrar a{" "}
           <code className="text-primary font-mono text-sm bg-primary/5 px-1.5 py-0.5 rounded font-semibold">
-            bogota.gov.co
+            bogotastack.co
           </code>{" "}
           debe evidenciar cumplimiento auditable de estos 3 pilares:
         </p>

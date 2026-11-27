@@ -30,7 +30,7 @@ export const RequiredBuildingBlocksGrid: React.FC<RequiredBuildingBlocksGridProp
             className="font-heading text-lg sm:text-xl text-on-surface font-bold"
             id="building-blocks-title"
           >
-            2. Building Blocks Requeridos (GovStack)
+            2. Soluciones Compartidas Requeridas
           </h3>
         </div>
         <span className="text-xs font-medium text-[#7E5700] bg-[#FFF8EA] px-2.5 py-0.5 rounded-[5px] border border-[#FAB62D]/30 self-start sm:self-auto">

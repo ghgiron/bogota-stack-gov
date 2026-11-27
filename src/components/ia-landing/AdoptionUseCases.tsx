@@ -18,7 +18,7 @@ export const AdoptionUseCases: React.FC = () => {
 
           <p className="font-sans text-sm sm:text-base text-on-surface-variant leading-relaxed">
             El modelo se acopla a las plataformas de servicio existentes en cada secretaría y entidad
-            distrital, manteniendo los estándares de interoperabilidad y seguridad fijados por la Alcaldía Mayor.
+            distrital, manteniendo los estándares de interoperabilidad y seguridad fijados por la Alcaldía de Bogotá.
           </p>
         </div>
 
@@ -146,7 +146,7 @@ export const AdoptionUseCases: React.FC = () => {
               </h3>
 
               <p className="font-sans text-xs sm:text-sm text-on-surface-variant mb-4 leading-relaxed">
-                Herramienta de soporte operativo para la proyección de respuestas motivadas a solicitudes ciudadanas,
+                Herramienta de soporte operativo para la proyección de respuestas motivadas a solicitudes de la ciudadanía,
                 identificando artículos vigentes para revisión final del equipo técnico.
               </p>
 
@@ -172,7 +172,7 @@ export const AdoptionUseCases: React.FC = () => {
             <div className="pt-3 bg-surface-container-low rounded-lg p-3 border border-outline-variant/20">
               <span className="text-xs text-[#7E5700] font-bold block mb-1">Objetivo de Gestión:</span>
               <p className="font-sans text-xs text-on-surface-variant leading-snug">
-                Optimización en los tiempos de respuesta a peticiones ciudadanas con estricta rigurosidad jurídica.
+                Optimización en los tiempos de respuesta a peticiones de la ciudadanía con estricta rigurosidad jurídica.
               </p>
             </div>
           </div>

@@ -1,21 +1,68 @@
 /**
  * Tipos y modelos de datos para el CMS de Guías de Vinculación
- * Ecosistema Bogotá Stack - Secretaría General
+ * Ecosistema Bogotá Stack - Alcaldía de Bogotá
  */
 
-export type GuideStatus = "Borrador" | "Revisión" | "Publicado";
+export type GuideStatus = "Borrador" | "Revisión" | "En Revisión" | "Publicado";
 
 export type AudienceType = "UX / UI" | "Ingeniería" | "Directivo";
 
 export type ContentBlockType =
   | "texto"
+  | "text"
   | "codigo"
+  | "code"
   | "componente"
+  | "ui_component"
   | "alerta"
+  | "alert"
   | "diagram"
   | "diagrama"
   | "matrix"
   | "matriz";
+
+export type CanonicalContentBlockType =
+  | "texto"
+  | "codigo"
+  | "componente"
+  | "alerta"
+  | "diagram"
+  | "matrix";
+
+export function normalizeContentBlockType(type: string | undefined): CanonicalContentBlockType {
+  switch ((type || "").toLowerCase().trim()) {
+    case "text":
+    case "texto":
+      return "texto";
+    case "code":
+    case "codigo":
+      return "codigo";
+    case "ui_component":
+    case "componente":
+      return "componente";
+    case "alert":
+    case "alerta":
+      return "alerta";
+    case "diagram":
+    case "diagrama":
+      return "diagram";
+    case "matrix":
+    case "matriz":
+      return "matrix";
+    default:
+      return "texto";
+  }
+}
+
+export function normalizeContentBlock(raw: ContentBlock, fallbackOrder = 1): ContentBlock {
+  return {
+    ...raw,
+    id: raw.id || `block-${fallbackOrder}`,
+    type: normalizeContentBlockType(raw.type),
+    order: typeof raw.order === "number" && raw.order > 0 ? raw.order : fallbackOrder,
+    content: raw.content || {},
+  };
+}
 
 export interface TextBlockContent {
   html: string;
@@ -150,37 +197,101 @@ export function normalizeGuia(
     (r.audiences as string[]) || ["UX / UI"];
   const nivelAccesibilidad =
     (r.nivelAccesibilidad as string) || (r.accessibilityLevel as string) || "WCAG 2.2 AA";
-  const bloquesContenido: ContentBlock[] =
-    (r.bloquesContenido as ContentBlock[]) || (r.blocks as ContentBlock[]) || [];
+  const rawBlocks =
+    (r.bloquesModulares as unknown[]) ||
+    (r.bloquesContenido as unknown[]) ||
+    (r.blocks as unknown[]) ||
+    [];
+  const bloquesContenido: ContentBlock[] = rawBlocks.flatMap((item, idx) => {
+    const obj = (item || {}) as Record<string, unknown>;
+    if ("subtitulo" in obj || "cuerpoMarkdown" in obj) {
+      const sub = String(obj.subtitulo || "").trim();
+      const body = String(obj.cuerpoMarkdown || "").trim();
+      const codeOpt = obj.codigoOpcional ? String(obj.codigoOpcional).trim() : "";
+      const out: ContentBlock[] = [];
+      if (sub || body) {
+        const safeSub = sub.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const safeBody = body
+          .split(/\n{2,}/)
+          .map((p) => p.trim())
+          .filter(Boolean)
+          .map((p) => {
+            if (p.startsWith("- ")) {
+              const items = p
+                .split("\n")
+                .map((line) => line.replace(/^-\s*/, "").trim())
+                .filter(Boolean)
+                .map(
+                  (li) =>
+                    `<li>${li.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</li>`,
+                )
+                .join("");
+              return `<ul>${items}</ul>`;
+            }
+            return `<p>${p.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br />")}</p>`;
+          })
+          .join("");
+        out.push({
+          id: (obj.id as string) || `cms-sec-${idx + 1}`,
+          type: "texto",
+          order: idx * 2 + 1,
+          content: {
+            text: {
+              html: `${safeSub ? `<h2>${safeSub}</h2>` : ""}${safeBody}`,
+            },
+          },
+        });
+      }
+      if (codeOpt) {
+        out.push({
+          id: `${(obj.id as string) || `cms-sec-${idx + 1}`}-code`,
+          type: "codigo",
+          order: idx * 2 + 2,
+          content: {
+            code: {
+              language: "typescript",
+              code: codeOpt,
+            },
+          },
+        });
+      }
+      return out;
+    }
+    return [normalizeContentBlock(item as ContentBlock, idx + 1)];
+  });
   const now = new Date().toISOString();
-  const ultimaModificacion = (r.ultimaModificacion as string) || (r.updatedAt as string) || now;
+  const ultimaModificacion =
+    (r.ultimaModificacion as string) ||
+    (r.fechaActualizacion as string) ||
+    (r.updatedAt as string) ||
+    now;
 
   return {
     id: r.id as string | undefined,
-    numeroIdentificador,
+    numeroIdentificador: (r.codigo as string) || numeroIdentificador,
     titulo,
     slug,
-    resumenEjecutivo,
+    resumenEjecutivo: (r.resumen as string) || resumenEjecutivo,
     estado,
-    categoriaPrincipal,
-    audiencias,
+    categoriaPrincipal: (r.categoria as string) || categoriaPrincipal,
+    audiencias: r.audiencia ? [String(r.audiencia)] : audiencias,
     nivelAccesibilidad,
     bloquesContenido,
     ultimaModificacion,
 
     // Aliases para máxima compatibilidad
-    number: numeroIdentificador,
+    number: (r.codigo as string) || numeroIdentificador,
     title: titulo,
-    summary: resumenEjecutivo,
+    summary: (r.resumen as string) || resumenEjecutivo,
     status: estado,
-    category: categoriaPrincipal,
-    audiences: audiencias as AudienceType[],
+    category: (r.categoria as string) || categoriaPrincipal,
+    audiences: (r.audiencia ? [r.audiencia] : audiencias) as AudienceType[],
     accessibilityLevel: nivelAccesibilidad,
-    badges: (r.badges as string[]) || [categoriaPrincipal],
+    badges: (r.badges as string[]) || [(r.categoria as string) || categoriaPrincipal],
     blocks: bloquesContenido,
     repoUrl: (r.repoUrl as string) || "",
     relatedGuides: (r.relatedGuides as string[]) || [],
-    author: (r.author as string) || "Secretaría General - Dirección Distrital de TIC",
+    author: "Alcaldía de Bogotá",
     createdAt: (r.createdAt as string) || now,
     updatedAt: ultimaModificacion,
   };

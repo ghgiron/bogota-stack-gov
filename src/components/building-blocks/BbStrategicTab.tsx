@@ -50,8 +50,8 @@ export const BbStrategicTab: React.FC = () => {
               Conciliación Unificada
             </span>
             <span className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-              Cierre contable automático enlazado con el Sistema de Información Financiera BOGDATA
-              (SAP).
+              Cierre contable automático enlazado con el Sistema de Información Financiera de la
+              Alcaldía de Bogotá (SAP).
             </span>
           </div>
 
@@ -66,8 +66,8 @@ export const BbStrategicTab: React.FC = () => {
               Soberanía de Datos
             </span>
             <span className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-              Resguardo de la información tributaria y financiera ciudadana en la nube privada del
-              Distrito.
+              Resguardo de la información tributaria y financiera de la ciudadanía en la nube
+              privada del Distrito.
             </span>
           </div>
         </div>

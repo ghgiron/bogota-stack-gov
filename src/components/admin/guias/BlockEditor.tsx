@@ -1,17 +1,18 @@
 "use client";
 
-import type {
-  AlertBlockContent,
-  CodeBlockContent,
-  ComponentBlockContent,
-  ContentBlock,
-  ContentBlockType,
-  DiagramBlockContent,
-  DiagramType,
-  MatrixBlockContent,
-  MatrixColumn,
-  MatrixRow,
-  TextBlockContent,
+import {
+  type AlertBlockContent,
+  type CodeBlockContent,
+  type ComponentBlockContent,
+  type ContentBlock,
+  type ContentBlockType,
+  type DiagramBlockContent,
+  type DiagramType,
+  type MatrixBlockContent,
+  type MatrixColumn,
+  type MatrixRow,
+  type TextBlockContent,
+  normalizeContentBlockType,
 } from "@/types/guide";
 import {
   AlertCircle,
@@ -71,7 +72,7 @@ export const REGISTERED_COMPONENTS = [
   },
   {
     id: "maturity-matrix",
-    name: "Matriz de Madurez de Integración BID",
+    name: "Matriz de Madurez de Integración Distrital",
     description:
       "Tabla de evaluación de 4 niveles de madurez técnica, interoperabilidad y gobernanza.",
     icon: LayoutGrid,
@@ -120,9 +121,33 @@ export const REGISTERED_COMPONENTS = [
     id: "auth-paradigm-comparator",
     name: "Comparador Arquitectónico: Autenticación Federada vs. Descentralizada [Identidad]",
     description:
-      "Matriz interactiva de separación de responsabilidades entre Keycloak SSO y BWallet W3C.",
+      "Matriz interactiva de separación de responsabilidades entre SSO OIDC y BWallet W3C.",
     icon: KeyRound,
     badge: "Identidad",
+  },
+  {
+    id: "bb-consent-lifecycle-phases",
+    name: "Ciclo de Vida del Consentimiento en 4 Fases [bb-consent]",
+    description:
+      "Recorrido interactivo por Definición, Preparación, Captura y Prueba con actores y artefactos verificables.",
+    icon: Workflow,
+    badge: "bb-consent",
+  },
+  {
+    id: "bb-consent-adoption-routes",
+    name: "Modalidades de Adopción (A, B y C) [bb-consent]",
+    description:
+      "Comparador entre Web Component embebible, consumo directo de API REST e instancia propia contenerizada.",
+    icon: LayoutGrid,
+    badge: "bb-consent",
+  },
+  {
+    id: "bb-consent-capture-widget",
+    name: "Tipos de Autorización Tipada (6 Tipos) [bb-consent]",
+    description:
+      "Reglas de validación y ejemplos JSON para boolean, string, date, number, choice y multichoice.",
+    icon: CheckCircle2,
+    badge: "bb-consent",
   },
 ];
 
@@ -194,14 +219,14 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
             type: "c4",
             title: "Arquitectura C4: Contexto de Identidad y Acceso Distrital",
             boundaryDescription:
-              "Frontera segura entre bb-identity-access, Keycloak y Autenticador Walt.id",
+              "Frontera segura entre bb-identity-access, Proveedor OIDC y Autenticador Walt.id",
             code: `graph TB
   subgraph Ciudadania["La Ciudadanía"]
     User["Persona Titular (BWallet Móvil)"]
   end
   subgraph Distrito["Ecosistema Distrital de Bogotá"]
     BB["bb-identity-access (Autoridad de Ciclo de Vida)"]
-    IdP["Keycloak IdP (OIDC + PKCE S256)"]
+    IdP["IdP OIDC Distrital (OIDC + PKCE S256)"]
     Issuer["Autenticador / Walt.id Issuer"]
   end
   User -->|OID4VP Presentación| IdP
@@ -214,7 +239,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
       case "matriz":
         initialContent = {
           matrix: {
-            title: "Matriz de Tratamiento de Datos y Retención (GovStack §6.8)",
+            title: "Matriz de Tratamiento de Datos y Retención (Bogotá Stack)",
             description:
               "Clasificación de PII y políticas de retención con criterio Once-Only para la ciudadanía",
             columns: [
@@ -585,6 +610,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
           {blocks.map((block, index) => {
             const isFirst = index === 0;
             const isLast = index === blocks.length - 1;
+            const blockKind = normalizeContentBlockType(block.type);
 
             return (
               <div
@@ -598,37 +624,37 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                       {index + 1}
                     </span>
                     <span className="inline-flex items-center gap-1.5 text-xs font-heading font-bold uppercase tracking-wider">
-                      {block.type === "texto" && (
+                      {blockKind === "texto" && (
                         <>
                           <Type className="w-3.5 h-3.5 text-primary" />
                           <span className="text-primary">Bloque de Texto / WYSIWYG</span>
                         </>
                       )}
-                      {block.type === "codigo" && (
+                      {blockKind === "codigo" && (
                         <>
                           <Code2 className="w-3.5 h-3.5 text-tertiary" />
                           <span className="text-tertiary">Bloque de Código / Snippet</span>
                         </>
                       )}
-                      {block.type === "componente" && (
+                      {blockKind === "componente" && (
                         <>
                           <Layers className="w-3.5 h-3.5 text-purple-600" />
                           <span className="text-purple-600">Componente Interactivo UI</span>
                         </>
                       )}
-                      {block.type === "alerta" && (
+                      {blockKind === "alerta" && (
                         <>
                           <AlertCircle className="w-3.5 h-3.5 text-amber-600" />
                           <span className="text-amber-600">Alerta / Regla de Negocio</span>
                         </>
                       )}
-                      {(block.type === "diagram" || block.type === "diagrama") && (
+                      {blockKind === "diagram" && (
                         <>
                           <Network className="w-3.5 h-3.5 text-blue-600" />
-                          <span className="text-blue-600">Diagrama / Arquitectura GovStack</span>
+                          <span className="text-blue-600">Diagrama / Arquitectura Distrital</span>
                         </>
                       )}
-                      {(block.type === "matrix" || block.type === "matriz") && (
+                      {blockKind === "matrix" && (
                         <>
                           <Table className="w-3.5 h-3.5 text-emerald-600" />
                           <span className="text-emerald-600">Matriz / Tabla Técnica Estructurada</span>
@@ -683,7 +709,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                 {/* Contenido según el tipo de bloque */}
                 <div className="p-4 sm:p-5">
                   {/* TIPO 1: TEXTO WYSIWYG */}
-                  {block.type === "texto" && (
+                  {blockKind === "texto" && (
                     <div className="space-y-3">
                       {/* Barra de herramientas WYSIWYG */}
                       <div className="flex flex-wrap items-center gap-1 p-1.5 bg-gray-100 rounded-md border border-gray-200">
@@ -740,7 +766,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                         <button
                           type="button"
                           onClick={() =>
-                            applyTextFormat(block.id, '<a href="https://bogota.gov.co">', "</a>")
+                            applyTextFormat(block.id, '<a href="https://bogotastack.co">', "</a>")
                           }
                           title="Enlace"
                           className="px-2 py-1 rounded hover:bg-white text-gray-700 text-xs font-semibold transition-colors"
@@ -783,7 +809,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                   )}
 
                   {/* TIPO 2: CÓDIGO */}
-                  {block.type === "codigo" && (
+                  {blockKind === "codigo" && (
                     <div className="space-y-3">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
@@ -872,7 +898,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                   )}
 
                   {/* TIPO 3: COMPONENTE UI */}
-                  {block.type === "componente" && (
+                  {blockKind === "componente" && (
                     <div className="space-y-4">
                       <div>
                         <label
@@ -887,6 +913,16 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                           onChange={(e) => handleUpdateComponent(block.id, e.target.value)}
                           className="w-full h-10 px-3 text-xs sm:text-sm rounded-md border border-gray-300 bg-white text-text-main font-semibold focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35]"
                         >
+                          {block.content.component?.componentId &&
+                            !REGISTERED_COMPONENTS.some(
+                              (c) => c.id === block.content.component?.componentId,
+                            ) && (
+                              <option value={block.content.component.componentId}>
+                                {block.content.component.componentName ||
+                                  block.content.component.componentId}{" "}
+                                [Personalizado]
+                              </option>
+                            )}
                           {REGISTERED_COMPONENTS.map((comp) => (
                             <option key={comp.id} value={comp.id}>
                               {comp.name} [{comp.badge}]
@@ -932,7 +968,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                   )}
 
                   {/* TIPO 4: ALERTA / TIP */}
-                  {block.type === "alerta" && (
+                  {blockKind === "alerta" && (
                     <div className="space-y-3">
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
@@ -1031,7 +1067,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                   )}
 
                   {/* TIPO 5: DIAGRAMA / ARQUITECTURA */}
-                  {(block.type === "diagram" || block.type === "diagrama") && (
+                  {blockKind === "diagram" && (
                     <div className="space-y-4">
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
@@ -1090,7 +1126,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                           onChange={(e) =>
                             handleUpdateDiagram(block.id, { boundaryDescription: e.target.value })
                           }
-                          placeholder="ej. Frontera entre bb-identity-access, Keycloak y Autenticador Walt.id"
+                          placeholder="ej. Frontera entre bb-identity-access, Proveedor OIDC y Autenticador Walt.id"
                           className="w-full h-10 px-3 text-xs sm:text-sm rounded-md border border-gray-300 bg-white text-text-main focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35]"
                         />
                       </div>
@@ -1146,7 +1182,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                   )}
 
                   {/* TIPO 6: MATRIZ / TABLA TÉCNICA */}
-                  {(block.type === "matrix" || block.type === "matriz") && (
+                  {blockKind === "matrix" && (
                     <div className="space-y-4">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
@@ -1181,7 +1217,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                             onChange={(e) =>
                               handleUpdateMatrix(block.id, { description: e.target.value })
                             }
-                            placeholder="ej. GovStack Identity §6.8 / Ley 1581 de 2012"
+                            placeholder="ej. Estándar de Identidad Distrital / Ley 1581 de 2012"
                             className="w-full h-10 px-3 text-xs sm:text-sm rounded-md border border-gray-300 bg-white text-text-main focus:outline-none focus:ring-2 focus:ring-[#CC0E35] focus:border-[#CC0E35]"
                           />
                         </div>

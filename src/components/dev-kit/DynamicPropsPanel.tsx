@@ -42,7 +42,7 @@ export const DynamicPropsPanel: React.FC<DynamicPropsPanelProps> = ({
           </span>
         </div>
 
-        {/* Selector de Contexto Ciudadano Mock */}
+        {/* Selector de Contexto de la Ciudadanía Mock */}
         <div className="flex flex-col gap-1.5">
           <span className="text-xs font-bold text-on-surface uppercase tracking-wider font-heading">
             Tipo de Solicitante
@@ -97,7 +97,7 @@ export const DynamicPropsPanel: React.FC<DynamicPropsPanelProps> = ({
               <span className="text-xs sm:text-sm font-semibold text-on-surface">
                 Prellenado SSO /
               </span>
-              <span className="text-xs text-on-surface-variant">Keycloak + Registraduría</span>
+              <span className="text-xs text-on-surface-variant">SSO OIDC + Registraduría</span>
             </div>
             <button
               type="button"

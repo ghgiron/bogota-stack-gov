@@ -31,45 +31,33 @@ export interface GuideMasterItem {
 export const MASTER_GUIDES: GuideMasterItem[] = [
   {
     id: "integracion-distrital",
-    number: "1.2",
-    title: "Integración Distrital al Portal",
-    fullName: "Guía de Integración Distrital",
+    number: "1.1",
+    title: "Integración Distrital al Portal Transaccional",
+    fullName: "1.1 Integración Distrital al Portal Transaccional",
     description:
-      "Metodología, niveles de madurez y requisitos técnicos/jurídicos para integrar la oferta de trámites y servicios al Portal Transaccional.",
+      "Niveles de madurez distrital, Índice de Adopción e Integración (IAI) y momentos de experiencia para integrar trámites al Portal Transaccional.",
     roles: ["estrategico"],
     primaryRoleLabel: "Estratégico",
     route: "/guias-de-vinculacion/integracion-distrital",
-    tags: ["Portal Transaccional", "Homologación", "Madurez", "Ventanilla Única"],
+    tags: ["Portal Transaccional", "Madurez", "IAI", "Momentos"],
   },
   {
     id: "diseno-y-usabilidad",
-    number: "1.3",
+    number: "1.2",
     title: "Diseño y Usabilidad",
-    fullName: "Guía de Diseño y Usabilidad",
+    fullName: "1.2 Diseño y Usabilidad",
     description:
-      "Patrones de interacción, wizards transaccionales (Stepper), formularios Once-Only, heurísticas de usabilidad y lenguaje claro.",
+      "Patrones de interacción, navegación paso a paso, formularios de una sola vez y principios de diseño público para la ciudadanía.",
     roles: ["ux-ui"],
     primaryRoleLabel: "UX / UI",
     route: "/guias-de-vinculacion/diseno-y-usabilidad",
-    tags: ["Stepper", "Formularios", "Heurísticas", "Microcopy", "Kit UI"],
-  },
-  {
-    id: "kit-ui-bogota",
-    number: "1.4",
-    title: "Kit UI Bogotá",
-    fullName: "Kit UI Bogotá",
-    description:
-      "Tokens de diseño, tipografía Montserrat/Work Sans, paleta de colores y librería de componentes.",
-    roles: ["ux-ui"],
-    primaryRoleLabel: "UX / UI",
-    route: "/guias-de-vinculacion/kit-ui-bogota",
-    tags: ["Tokens", "Colores", "Figma", "Componentes", "Web Components"],
+    tags: ["Stepper", "Formularios", "Once-Only", "Kit UI"],
   },
   {
     id: "contenido-lenguaje-claro",
-    number: "1.5",
+    number: "1.3",
     title: "Contenido y Lenguaje Claro",
-    fullName: "Guía de Contenido y Lenguaje Claro",
+    fullName: "1.3 Contenido y Lenguaje Claro",
     description:
       "Guía de redacción, microcopy accesible, tono institucional empático y eliminación de barreras léxicas en trámites públicos.",
     roles: ["ux-ui"],
@@ -79,75 +67,75 @@ export const MASTER_GUIDES: GuideMasterItem[] = [
   },
   {
     id: "interoperabilidad",
-    number: "1.6",
+    number: "1.4",
     title: "Interoperabilidad Distrital",
-    fullName: "Guía de Interoperabilidad Distrital",
+    fullName: "1.4 Interoperabilidad Distrital",
     description:
-      "Arquitectura de integración segura con el bus , EventStore Kafka, políticas mTLS y cliente oficial @bogota/gov-sdk.",
+      "Arquitectura de integración segura con el bus distrital, eventos, políticas mTLS y cliente oficial @bogota/interop-sdk.",
     roles: ["ingenieria"],
     primaryRoleLabel: "Dev",
     route: "/guias-de-vinculacion/interoperabilidad",
-    tags: ["", "mTLS", "Kafka", "@bogota/gov-sdk", "Seguridad"],
+    tags: ["mTLS", "Eventos", "OpenAPI 3.1", "Seguridad"],
   },
   {
     id: "autenticacion",
-    number: "1.7",
-    title: "Vinculación Autenticación",
-    fullName: "Guía de Vinculación Autenticación",
+    number: "1.5",
+    title: "Vinculación de Autenticación y Credenciales Verificables",
+    fullName: "1.5 Vinculación de Autenticación y Credenciales Verificables",
     description:
-      "Implementación de Single Sign-On (SSO) federado con Keycloak, biometría RNEC, y credenciales descentralizadas W3C (DIDs/VCs).",
+      "Inicio de sesión único (SSO) federado con OIDC + PKCE, verificación de identidad y credenciales verificables W3C.",
     roles: ["ingenieria"],
     primaryRoleLabel: "Dev",
     route: "/guias-de-vinculacion/autenticacion",
-    tags: ["Keycloak", "OIDC", "RNEC", "Cédula Digital", "W3C DIDs"],
+    tags: ["SSO OIDC", "PKCE", "Billetera Digital", "W3C VCs"],
   },
   {
     id: "bb-adopcion",
-    number: "1.8",
-    title: "Building Blocks: Adopción Estratégica",
-    fullName: "Guía Building Blocks: Adopción Estratégica",
+    number: "1.6",
+    title: "Adopción de Soluciones Compartidas",
+    fullName: "1.6 Adopción de Soluciones Compartidas",
     description:
-      "Modelo de capacidades reutilizables GovStack, análisis de costo-beneficio (ROI -70%) y criterios para reutilización de componentes comunes.",
+      "Modelo de capacidades reutilizables de la Alcaldía de Bogotá y criterios de adopción para optimizar tiempos y recursos.",
     roles: ["estrategico"],
     primaryRoleLabel: "Estratégico",
     route: "/guias-de-vinculacion/bb-adopcion",
-    tags: ["GovStack", "ROI", "Capacidades Reutilizables", "BOGDATA"],
+    tags: ["Soluciones Compartidas", "Reutilización", "Alcaldía de Bogotá"],
   },
   {
     id: "bb-tecnica",
-    number: "1.9",
-    title: "Building Blocks: Implementación Técnica",
-    fullName: "Guía Building Blocks: Implementación Técnica",
+    number: "1.7",
+    title: "Implementación Técnica de Soluciones",
+    fullName: "1.7 Implementación Técnica de Soluciones",
     description:
-      "Especificación técnica, endpoints RESTful, webhooks, eventos mTLS y sandboxes para pasarela de pagos B-Pay y notificaciones.",
+      "Especificación técnica, endpoints RESTful, webhooks, eventos mTLS y sandboxes para pagos B-Pay y notificaciones.",
     roles: ["ingenieria"],
     primaryRoleLabel: "Dev",
-    route: "/soluciones-compartidas/bb-payment",
-    tags: ["B-Pay", "RESTful", "Webhooks", "Sandbox", "mTLS"],
+    route: "/guias-de-vinculacion/bb-implementacion-tecnica",
+    tags: ["B-Pay", "RESTful", "Webhooks", "mTLS"],
   },
   {
     id: "integracion-datos",
-    number: "1.10",
-    title: "Integración de Datos (DWH)",
-    fullName: "Guía de Integración de Datos (DWH)",
+    number: "1.8",
+    title: "Integración de Datos",
+    fullName: "1.8 Integración de Datos",
     description:
-      "Lineamientos de ingestión, modelos de datos canónicos distritales, trazabilidad analítica y sincronización con el Data Warehouse distrital.",
+      "Lineamientos de ingestión, modelos de datos canónicos distritales y trazabilidad analítica de la Alcaldía de Bogotá.",
     roles: ["ingenieria"],
     primaryRoleLabel: "Dev",
-    route: "/soluciones-compartidas",
-    tags: ["DWH", "OpenAPI 3.1", "Trazabilidad", "Modelos Canónicos"],
+    route: "/guias-de-vinculacion/integracion-de-datos",
+    tags: ["OpenAPI 3.1", "Trazabilidad", "Modelos Canónicos"],
   },
   {
     id: "accesibilidad",
-    number: "1.11",
-    title: "Accesibilidad Digital (WCAG 2.2 AA)",
-    fullName: "Guía de Accesibilidad Digital (WCAG 2.2 AA)",
+    number: "1.9",
+    title: "Accesibilidad Digital",
+    fullName: "1.9 Accesibilidad Digital",
     description:
-      "Criterios de éxito WCAG 2.2 Nivel AA/AAA, navegación por teclado, contraste cromático, lectores de pantalla y auditoría técnica.",
+      "Criterios de éxito WCAG 2.2 Nivel AA/AAA, navegación por teclado, contraste cromático y pruebas con lectores de pantalla.",
     roles: ["ux-ui", "ingenieria"],
     primaryRoleLabel: "UX/UI / Dev",
-    route: "/kit-ui/colores",
-    tags: ["WCAG 2.2", "Teclado", "ARIA", "Contraste", "Auditoría"],
+    route: "/guias-de-vinculacion/accesibilidad-digital",
+    tags: ["WCAG 2.2", "Teclado", "ARIA", "Contraste"],
   },
 ];
 
@@ -265,10 +253,7 @@ export default function GuideCardList({
         const isIngenieria = guide.roles.includes("ingenieria") && !guide.roles.includes("ux-ui");
         const isMixto = guide.roles.includes("ux-ui") && guide.roles.includes("ingenieria");
 
-        let badgeStyles = "bg-primary/10 text-primary border-primary/20";
-        if (isUx) badgeStyles = "bg-tertiary/10 text-tertiary border-tertiary/20";
-        if (isIngenieria) badgeStyles = "bg-emerald-100 text-emerald-800 border-emerald-200";
-        if (isMixto) badgeStyles = "bg-purple-100 text-purple-800 border-purple-200";
+        const badgeStyles = "bg-[#F8F9FA] text-[#1E1E1E] border-[#E5E7EB]";
 
         return (
           <article

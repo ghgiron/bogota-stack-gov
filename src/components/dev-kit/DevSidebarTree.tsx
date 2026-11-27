@@ -99,10 +99,10 @@ export const DevSidebarTree: React.FC<DevSidebarTreeProps> = ({
           {openCore && (
             <div className="pl-7 flex flex-col gap-0.5 text-xs text-on-surface-variant">
               <a
-                href="#keycloak"
+                href="#sso-oidc"
                 className="py-1 px-2 rounded-[5px] hover:text-on-surface hover:bg-surface-container-low transition-colors"
               >
-                Keycloak OIDC Distrital
+                Autenticación OIDC Distrital
               </a>
               <a
                 href="#interop"

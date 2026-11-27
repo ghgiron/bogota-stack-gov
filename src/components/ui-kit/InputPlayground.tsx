@@ -30,7 +30,7 @@ export const InputPlayground: React.FC = () => {
 
   // Estados interactivos para los campos
   const [simpleValue, setSimpleValue] = useState<string>("Carlos Andrés Restrepo");
-  const [emailValue, setEmailValue] = useState<string>("carlos.restrepo@bogota.gov.co");
+  const [emailValue, setEmailValue] = useState<string>("carlos.restrepo@alcaldiabogota.co");
   const [passwordValue, setPasswordValue] = useState<string>("Bogota2026*");
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [searchValue, setSearchValue] = useState<string>("");
@@ -79,7 +79,7 @@ export const InputEmailBogota = () => {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           onBlur={() => setTouched(true)}
-          placeholder="ejemplo@bogota.gov.co"
+          placeholder="ejemplo@alcaldiabogota.co"
           aria-invalid={touched && !isValid}
           aria-describedby="email-helper"
           disabled={${isDisabled}}
@@ -205,7 +205,7 @@ export const InputOnceOnlyBogota = () => {
         return `<div className="flex flex-col gap-1 w-full max-w-md">
   <div className="flex items-center justify-between">
     <label htmlFor="nombre-completo" className="font-body text-[18px] font-medium text-[#1B1C1C]">
-      Nombre completo del ciudadano ${isRequired ? '<span className="text-primary">*</span>' : ""}
+      Nombre completo ${isRequired ? '<span className="text-primary">*</span>' : ""}
     </label>
   </div>
   <input
@@ -401,7 +401,7 @@ export const InputOnceOnlyBogota = () => {
                       htmlFor="live-input-simple"
                       className="font-body text-[18px] font-medium text-[#1B1C1C]"
                     >
-                      Nombre completo del ciudadano{" "}
+                      Nombre completo{" "}
                       {isRequired ? (
                         <span className="text-primary font-bold" aria-hidden="true">
                           *
@@ -460,7 +460,7 @@ export const InputOnceOnlyBogota = () => {
                       disabled={isDisabled}
                       value={emailValue}
                       onChange={(e) => setEmailValue(e.target.value)}
-                      placeholder="usuario@bogota.gov.co"
+                      placeholder="usuario@alcaldiabogota.co"
                       className={`h-[44px] w-full pl-4 pr-11 rounded-[5px] font-body text-[16px] text-[#1B1C1C] placeholder:text-[#8A8A8A] transition-all focus:outline-none ${
                         forceError || (emailValue.length > 0 && !isEmailValid)
                           ? "border-[1.5px] border-[#BA1A1A] ring-2 ring-[#BA1A1A]/20"
@@ -486,7 +486,7 @@ export const InputOnceOnlyBogota = () => {
                       <span className="material-symbols-outlined text-[16px]">error</span>
                       <span>
                         El correo no es válido. Asegúrese de incluir @ y un dominio como
-                        @bogota.gov.co.
+                        @alcaldiabogota.co.
                       </span>
                     </span>
                   ) : isEmailValid ? (
@@ -687,7 +687,7 @@ export const InputOnceOnlyBogota = () => {
               type="button"
               onClick={() => {
                 setSimpleValue("Carlos Andrés Restrepo");
-                setEmailValue("carlos.restrepo@bogota.gov.co");
+                setEmailValue("carlos.restrepo@alcaldiabogota.co");
                 setPasswordValue("Bogota2026*");
                 setSearchValue("");
                 setForceError(false);

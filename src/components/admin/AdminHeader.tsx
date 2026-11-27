@@ -1,49 +1,54 @@
-import { ButtonBogota } from "@/components/ui/ButtonBogota";
-import { Database, Plus, ShieldCheck, User } from "lucide-react";
+import { Plus } from "lucide-react";
+import Link from "next/link";
 import type React from "react";
 
-interface AdminHeaderProps {
+export interface AdminHeaderProps {
   title: string;
   subtitle?: string;
-  onNewGuideClick?: () => void;
+  actionLabel?: string;
+  actionHref?: string;
+  onActionClick?: () => void;
 }
 
-export const AdminHeader: React.FC<AdminHeaderProps> = ({ title, subtitle, onNewGuideClick }) => {
+export const AdminHeader: React.FC<AdminHeaderProps> = ({
+  title,
+  subtitle,
+  actionLabel,
+  actionHref,
+  onActionClick,
+}) => {
   return (
-    <header className="bg-surface border-b border-gray-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-0 z-30 shadow-xs">
-      <div>
-        <div className="flex items-center gap-2 text-xs text-text-muted mb-1">
-          <span className="font-semibold text-primary">SGAB Backoffice</span>
-          <span>/</span>
-          <span>Panel de Gestión</span>
-        </div>
-        <h1 className="font-heading font-extrabold text-2xl text-text-main leading-tight">
-          {title}
-        </h1>
-        {subtitle && <p className="text-xs text-text-muted mt-0.5">{subtitle}</p>}
-      </div>
-
-      <div className="flex items-center gap-3">
-        {/* Identificación del Gestor Distrital */}
-        <div className="hidden md:flex items-center gap-2.5 px-3 py-1.5 rounded-btn bg-bg-main border border-gray-200 text-xs">
-          <div className="w-7 h-7 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold">
-            <User className="w-4 h-4" aria-hidden="true" />
-          </div>
-          <div className="text-left">
-            <div className="font-semibold text-text-main">Gestor Técnico SGAB</div>
-            <div className="text-[10px] text-text-muted">Secretaría General</div>
-          </div>
+    <header className="border-b border-[#E5E7EB] bg-white px-6 py-5 sm:px-8">
+      <div className="mx-auto flex max-w-6xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="font-heading text-[11px] font-semibold tracking-wider text-gray-500 uppercase">
+            Alcaldía de Bogotá · Gestor de Contenidos
+          </p>
+          <h1 className="mt-1 font-heading text-2xl font-bold tracking-tight text-[#1E1E1E]">
+            {title}
+          </h1>
+          {subtitle && <p className="mt-1 text-sm text-gray-600">{subtitle}</p>}
         </div>
 
-        {onNewGuideClick && (
-          <ButtonBogota
-            variant="primary"
-            size="sm"
-            onClick={onNewGuideClick}
-            leftIcon={<Plus className="w-4 h-4" aria-hidden="true" />}
+        {actionLabel && actionHref && (
+          <Link
+            href={actionHref}
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-[5px] bg-[#CC0E35] px-4 py-2.5 font-heading text-xs font-semibold text-white transition-colors hover:bg-[#a80b2b]"
           >
-            Nueva Guía
-          </ButtonBogota>
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            <span>{actionLabel}</span>
+          </Link>
+        )}
+
+        {actionLabel && !actionHref && onActionClick && (
+          <button
+            type="button"
+            onClick={onActionClick}
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-[5px] bg-[#CC0E35] px-4 py-2.5 font-heading text-xs font-semibold text-white transition-colors hover:bg-[#a80b2b]"
+          >
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            <span>{actionLabel}</span>
+          </button>
         )}
       </div>
     </header>

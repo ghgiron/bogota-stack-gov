@@ -251,7 +251,7 @@ export const SidebarLibrary: React.FC<SidebarLibraryProps> = ({ activeComponentS
           <div className="flex flex-col gap-1">
             <h3 className="font-heading text-xs font-bold text-on-surface">Figma UI Kit Bogotá</h3>
             <p className="font-body text-[11px] text-on-surface-variant leading-relaxed">
-              Componentes, variantes y tokens sincronizados con el estándar oficial de la SGAB.
+              Componentes, variantes y tokens sincronizados con el estándar oficial de la Alcaldía de Bogotá.
             </p>
             <a
               href="https://www.figma.com"

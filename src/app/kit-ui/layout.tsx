@@ -3,11 +3,11 @@ import type React from "react";
 
 export const metadata: Metadata = {
   title: {
-    template: "%s | Kit UI Bogotá",
-    default: "Kit UI Bogotá | Sistema de Diseño Distrital",
+    template: "%s | Kit UI Bogotá — Alcaldía de Bogotá",
+    default: "Kit UI Bogotá | Sistema de Diseño de la Alcaldía de Bogotá",
   },
   description:
-    "Sistema de diseño y componentes oficiales de la Alcaldía Mayor de Bogotá D.C. para servicios digitales y plataformas B2G.",
+    "Sistema de diseño y componentes oficiales de la Alcaldía de Bogotá para servicios digitales accesibles orientados a la ciudadanía.",
 };
 
 export default function KitUiLayout({
@@ -15,5 +15,5 @@ export default function KitUiLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <div className="w-full min-h-screen bg-surface flex flex-col">{children}</div>;
+  return <div className="flex min-h-screen w-full flex-col bg-white">{children}</div>;
 }

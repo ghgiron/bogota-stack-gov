@@ -278,7 +278,7 @@ export const ModulesGrid: React.FC = () => {
                     Directrices
                   </span>
                   <span className="text-[10px] text-on-surface-variant leading-tight block">
-                    SGAB &amp; IAI
+                    Alcaldía de Bogotá &amp; IAI
                   </span>
                 </div>
               </div>
@@ -294,7 +294,7 @@ export const ModulesGrid: React.FC = () => {
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" aria-hidden="true" />
-                  <span>Resoluciones MinTIC de accesibilidad digital WCAG.</span>
+                  <span>Resoluciones vigentes de accesibilidad digital WCAG.</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" aria-hidden="true" />

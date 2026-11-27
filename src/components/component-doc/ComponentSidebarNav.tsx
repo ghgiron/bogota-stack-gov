@@ -206,7 +206,7 @@ export const ComponentSidebarNav: React.FC = () => {
                 id="proposal-modal-title"
                 className="font-heading text-base font-bold text-on-surface"
               >
-                Proponer Variación a Mesa OTIC
+                Proponer Variación a la Alcaldía de Bogotá
               </h3>
               <button
                 type="button"

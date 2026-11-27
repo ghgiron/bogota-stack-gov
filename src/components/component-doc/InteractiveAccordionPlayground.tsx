@@ -51,7 +51,7 @@ const ACCORDION_DATA: AccordionItemData[] = [
             </code>
           </span>
           <a
-            href="https://gobiernobogota.gov.co"
+            href="https://bogotastack.co"
             target="_blank"
             rel="noopener noreferrer"
             className="text-primary hover:underline font-semibold flex items-center gap-1"
@@ -71,7 +71,7 @@ const ACCORDION_DATA: AccordionItemData[] = [
       <p className="text-sm leading-relaxed text-on-surface-variant">
         Las radicaciones electrónicas realizadas antes de las 16:30 horas se contabilizan el mismo
         día hábil. Recibirá notificación con código seguro de verificación (CSV) al correo distrital
-        registrado y depósito automático en Carpeta Ciudadana.
+        registrado y depósito automático en la Carpeta de la Ciudadanía.
       </p>
     ),
   },

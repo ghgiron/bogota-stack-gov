@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -8,12 +6,43 @@
   :root {
     --color-primary: #cc0e35;
     --color-secondary: #fab62d;
-    --color-tertiary: #3366cc;
-    --color-text-main: #333333;
-    --color-bg-main: #f8f9fa;
+    --color-tertiary: #1e1e1e;
+    --color-text-main: #1e1e1e;
+    --color-bg-main: #ffffff;
     --color-surface: #ffffff;
+    --color-surface-muted: #f8f9fa;
+    --color-border: #e5e7eb;
     --radius-btn: 5px;
-    --radius-card: 15px;
+    --radius-card: 8px;
+  }
+
+  /* Modo de Alto Contraste Accesible */
+  html.high-contrast {
+    --color-text-main: #000000;
+    --color-bg-main: #ffffff;
+    --color-surface: #ffffff;
+    --color-surface-muted: #ffffff;
+    --color-border: #000000;
+  }
+
+  html.high-contrast body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  html.high-contrast a,
+  html.high-contrast button {
+    text-decoration-thickness: 2px;
+  }
+
+  html.high-contrast header,
+  html.high-contrast footer,
+  html.high-contrast section,
+  html.high-contrast table,
+  html.high-contrast th,
+  html.high-contrast td,
+  html.high-contrast aside {
+    border-color: #000000 !important;
   }
 
   /* Reducción de animaciones según preferencia del usuario (WCAG 2.2 AA) */
@@ -36,6 +65,12 @@
     font-family: var(--font-work-sans), sans-serif;
   }
 
+  /* Selección de texto de máximo contraste (Negro #1E1E1E / Blanco #FFFFFF) */
+  ::selection {
+    background-color: #1e1e1e;
+    color: #ffffff;
+  }
+
   h1,
   h2,
   h3,
@@ -47,10 +82,21 @@
     font-weight: 700;
   }
 
-  /* Estilos de foco universal accesible */
+  /* Foco de teclado reservado en Rojo Bogotá (#CC0E35) */
   :focus-visible {
-    outline: 3px solid #3366cc;
+    outline: 2px solid #cc0e35;
     outline-offset: 2px;
+  }
+
+  /* Contención de scroll para modales nativos <dialog> */
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background-color: rgba(30, 30, 30, 0.45);
   }
 }
 
@@ -72,22 +118,54 @@
     left: 1rem;
     width: auto;
     height: auto;
-    padding: 0.75rem 1.5rem;
+    padding: 0.75rem 1.25rem;
     background-color: #cc0e35;
     color: #ffffff;
     font-weight: 700;
     border-radius: 5px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-    outline: 3px solid #fab62d;
+    outline: 2px solid #1e1e1e;
     outline-offset: 2px;
   }
 
-  /* Ocultar barra de desplazamiento manteniendo funcionalidad de scroll (Chrome, Safari, Firefox, Edge) */
+  /* Seguimiento de scroll nativo + fallback para índice lateral ("En esta página") */
+  .toc-scrollspy {
+    scroll-target-group: auto;
+  }
+
+  .toc-scrollspy a:is(:target-current, .target-current) {
+    color: #cc0e35;
+    border-left-color: #cc0e35;
+    font-weight: 600;
+  }
+
+  /* Ocultar barra de desplazamiento manteniendo funcionalidad de scroll */
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
+  }
+
+  /* Indicador de pestaña activa con pseudo-elemento (compatible con Forced Colors Mode) */
+  .bogota-tab {
+    position: relative;
+  }
+
+  .bogota-tab[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    border-block-end: 2px solid #cc0e35;
+  }
+
+  /* Región viva de confirmación de copiado (transición por opacity sin remover del árbol A11y) */
+  .copy-status-tip {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  .copy-status-tip[data-visible="true"] {
+    opacity: 1;
   }
 }

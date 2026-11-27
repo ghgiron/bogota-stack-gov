@@ -35,7 +35,7 @@ export default function BuildingBlockDetailPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 font-body">
-      {/* Breadcrumb de Navegación GovStack */}
+      {/* Breadcrumb de Navegación Bogotá Stack */}
       <nav aria-label="Ruta de navegación" className="mb-4">
         <ol className="flex items-center gap-1.5 text-xs text-text-muted">
           <li>
@@ -66,7 +66,7 @@ export default function BuildingBlockDetailPage() {
         </ol>
       </nav>
 
-      {/* Encabezado del Building Block (GovStack Pattern) */}
+      {/* Encabezado del Building Block (Bogotá Stack Pattern) */}
       <header className="bg-surface rounded-card p-6 sm:p-8 border border-gray-200 shadow-xs mb-8">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-6 border-b border-gray-100">
           <div>
@@ -83,7 +83,7 @@ export default function BuildingBlockDetailPage() {
                 {block.version}
               </span>
               <span className="text-xs font-semibold text-secondary-dark bg-secondary/15 px-2.5 py-0.5 rounded-full">
-                {block.govstackStandard}
+                {block.architectureStandard}
               </span>
             </div>
 
@@ -108,7 +108,7 @@ export default function BuildingBlockDetailPage() {
           </div>
         </div>
 
-        {/* Barra de Pestañas (GovStack Standard: Adopción, Diseño, Integración) */}
+        {/* Barra de Pestañas (Bogotá Stack: Adopción, Diseño, Integración) */}
         <div className="flex items-center gap-2 mt-6 -mb-6 sm:-mb-8 overflow-x-auto">
           <button
             type="button"
@@ -204,7 +204,7 @@ export default function BuildingBlockDetailPage() {
         <section aria-label="Directrices de diseño y experiencia de usuario" className="space-y-8">
           <div className="bg-surface rounded-card p-6 sm:p-8 border border-gray-200 shadow-xs">
             <h2 className="font-heading font-bold text-xl text-text-main mb-3">
-              Directrices de Diseño Transaccional Ciudadano
+              Directrices de Diseño Transaccional para la Ciudadanía
             </h2>
             <p className="text-sm text-text-muted leading-relaxed mb-6">
               {block.documentation.designUX.summary}

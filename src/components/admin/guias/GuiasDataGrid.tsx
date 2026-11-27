@@ -576,7 +576,7 @@ export const GuiasDataGrid: React.FC<GuiasDataGridProps> = ({ initialGuides }) =
             {guides.filter((g) => g.status === "Revisión").length} en revisión).
           </span>
           <span className="font-mono text-[11px] text-gray-400">
-            Bogotá Stack • Repositorio SGAB
+            Bogotá Stack • Repositorio Alcaldía de Bogotá
           </span>
         </div>
       </div>

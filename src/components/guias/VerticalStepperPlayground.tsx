@@ -77,7 +77,7 @@ export const VerticalStepperPlayground: React.FC = () => {
       {/* Interactive Stepper Simulation Box */}
       <div className="bg-surface-container-low rounded-[15px] p-4 sm:p-6 shadow-xs border border-surface-container-highest/60">
         <div className="flex flex-col gap-6">
-          {/* STEP 1: IDENTIFICACIÓN CIUDADANA */}
+          {/* STEP 1: IDENTIFICACIÓN DE LA CIUDADANÍA */}
           <div className="flex items-start gap-4">
             <div className="flex flex-col items-center shrink-0">
               <div
@@ -102,7 +102,7 @@ export const VerticalStepperPlayground: React.FC = () => {
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-heading text-base font-bold text-on-surface">
-                    Paso 1: Identificación Ciudadana
+                    Paso 1: Identificación de la Ciudadanía
                   </span>
                   <span className="font-body text-xs bg-[#1B7A2E]/10 text-[#1B7A2E] px-2 py-0.5 rounded-[5px] font-semibold flex items-center gap-1">
                     <span className="material-symbols-outlined text-[14px]">done_all</span>
@@ -356,7 +356,7 @@ export const VerticalStepperPlayground: React.FC = () => {
                   Paso 4: Confirmación, Radicación y Entrega
                 </h4>
                 <p className="font-body text-xs text-on-surface-variant mt-0.5">
-                  Generación de radicado único y disponibilidad en Carpeta Ciudadana
+                  Generación de radicado único y disponibilidad en la Carpeta de la Ciudadanía
                 </p>
               </div>
               <span className="font-body text-xs text-on-surface-variant bg-surface-container px-2.5 py-1 rounded-[5px]">
@@ -405,7 +405,7 @@ export const VerticalStepperPlayground: React.FC = () => {
                 check_circle
               </span>
               <span>
-                <strong className="text-on-surface">Sesión asíncrona:</strong> El ciudadano puede
+                <strong className="text-on-surface">Sesión asíncrona:</strong> La ciudadanía puede
                 abandonar el trámite y continuarlo días después sin perder progreso.
               </span>
             </li>
@@ -431,7 +431,7 @@ export const VerticalStepperPlayground: React.FC = () => {
               </span>
               <span>
                 <strong className="text-on-surface">Menos de 5 campos directos:</strong> Consultas
-                de estado, peticiones ciudadanas puntuales o agendamiento simple.
+                de estado, peticiones de la ciudadanía puntuales o agendamiento simple.
               </span>
             </li>
             <li className="flex items-start gap-2">

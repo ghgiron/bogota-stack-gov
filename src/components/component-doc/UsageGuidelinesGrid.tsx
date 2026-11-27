@@ -48,7 +48,7 @@ export const UsageGuidelinesGrid: React.FC = () => {
                 </span>
                 <span>
                   <strong>Información secundaria:</strong> Para agrupar datos de consulta o
-                  preguntas frecuentes que no todos los ciudadanos requieren revisar en paralelo.
+                  preguntas frecuentes que no toda la ciudadanía requiere revisar en paralelo.
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
@@ -94,7 +94,7 @@ export const UsageGuidelinesGrid: React.FC = () => {
             <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
               task_alt
             </span>
-            Garantiza menor carga cognitiva ciudadana
+            Garantiza menor carga cognitiva para la ciudadanía
           </div>
         </div>
 
@@ -171,7 +171,7 @@ export const UsageGuidelinesGrid: React.FC = () => {
             <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
               warning
             </span>
-            Incumple con el estándar de accesibilidad MinTIC
+            Incumple con el estándar de accesibilidad de la Alcaldía de Bogotá
           </div>
         </div>
       </div>

@@ -134,7 +134,7 @@ export const ComponentTabs: React.FC = () => {
                 <li className="flex items-start gap-2">
                   <span className="text-[#1B7A2E] font-bold">•</span>
                   <span>
-                    Cuando hay <strong>5 opciones o menos</strong> y es vital que el ciudadano
+                    Cuando hay <strong>5 opciones o menos</strong> y es vital que la ciudadanía
                     compare todas las alternativas de inmediato sin abrir menús.
                   </span>
                 </li>
@@ -213,7 +213,7 @@ export const ComponentTabs: React.FC = () => {
                       <span className="w-2.5 h-2.5 rounded-full bg-[#CC0E35]" />
                     </span>
                     <span className="font-body text-xs text-on-surface font-semibold">
-                      Opción 1: Persona Natural (Ciudadano)
+                      Opción 1: Persona Natural (Ciudadanía)
                     </span>
                   </div>
                   <div className="flex items-center gap-3 min-h-[36px]">

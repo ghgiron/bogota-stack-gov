@@ -44,7 +44,7 @@ export async function POST(request: NextRequest) {
       content: body.content,
       status: body.status === "Publicado" ? "Publicado" : "Borrador",
       category: body.category || "General",
-      author: body.author || "Secretaría General",
+      author: body.author || "Alcaldía de Bogotá",
       summary: body.summary || body.title,
       slug: body.slug,
     };
