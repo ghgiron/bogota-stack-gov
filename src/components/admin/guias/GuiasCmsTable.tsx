@@ -287,7 +287,9 @@ export const GuiasCmsTable: React.FC<GuiasCmsTableProps> = ({ initialGuias }) =>
                         href={
                           guia.slug === "bb-consent"
                             ? "/soluciones-compartidas/bb-consent"
-                            : `/guias-de-vinculacion/${guia.slug}`
+                            : guia.slug === "sdk-interop"
+                              ? "/soluciones-compartidas/sdk-interop"
+                              : `/guias-de-vinculacion/${guia.slug}`
                         }
                         target="_blank"
                         aria-label={`Ver guía ${guia.titulo} en el portal`}

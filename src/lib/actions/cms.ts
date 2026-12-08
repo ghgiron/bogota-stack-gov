@@ -11,6 +11,7 @@ import {
   BB_CONSENT_CMS_COMPONENT,
   BB_CONSENT_CMS_GUIDE,
 } from "@/data/bb-consent-data";
+import { SDK_INTEROP_CMS_GUIDE } from "@/data/sdk-interop-data";
 import {
   INITIAL_CMS_GUIDES,
   deleteCmsGuide,
@@ -790,6 +791,7 @@ function revalidarRutasCms(extraPaths: string[] = []) {
     "/soluciones-compartidas",
     "/soluciones-compartidas/apis",
     "/soluciones-compartidas/bb-consent",
+    "/soluciones-compartidas/sdk-interop",
   ];
   for (const p of [...basePaths, ...extraPaths]) {
     try {
@@ -879,6 +881,22 @@ export async function listarGuias(filtro?: FiltroGuiaCMS): Promise<GuiaDistrital
           // Continuar con instancia en memoria si Firestore es solo lectura
         }
         lista.push(bbConsentDoc);
+      }
+      // Garantizar disponibilidad de sdk-interop aunque Firestore ya tuviera semillas previas
+      const hasSdkInterop = lista.some(
+        (g) => g.id === SDK_INTEROP_CMS_GUIDE.id || g.slug === SDK_INTEROP_CMS_GUIDE.slug,
+      );
+      if (!hasSdkInterop) {
+        const sdkInteropDoc = normalizarGuiaDistrital(SDK_INTEROP_CMS_GUIDE);
+        try {
+          await firestoreAdminDb
+            .collection(COL_GUIAS)
+            .doc(sdkInteropDoc.id)
+            .set(cleanUndefinedDeep(sdkInteropDoc) as unknown as Record<string, unknown>);
+        } catch {
+          // Continuar con instancia en memoria si Firestore es solo lectura
+        }
+        lista.push(sdkInteropDoc);
       }
       state.guias = [...lista];
     } catch (err) {

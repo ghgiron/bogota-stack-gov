@@ -38,20 +38,20 @@ const BUILDING_BLOCKS = [
 
 const SDK_FEATURES = [
   {
-    label: "Paquete oficial",
-    value: "@bogota/interop-sdk (TypeScript / Node.js)",
+    label: "Paquetes oficiales (v1.0.0)",
+    value: "@sgab-bb-interop/* (core, auth, rest, soap, xroad, server)",
   },
   {
-    label: "Seguridad de transporte",
-    value: "mTLS 1.3 con certificados X.509 institucionales",
+    label: "Protocolos soportados",
+    value: "REST/HTTP (OAS 3.1), SOAP 1.1/1.2 (WS-Security) y X-Road v6 (firma RSA)",
   },
   {
-    label: "Principio de una sola vez",
-    value: "Consulta directa a registros distritales sin duplicar documentos",
+    label: "Seguridad y trazabilidad",
+    value: "OAuth 2.0 / OIDC (JWKS), HTTPS/TLS obligatorio y X-Correlation-Id",
   },
   {
-    label: "Catálogo OpenAPI",
-    value: "Contratos OpenAPI 3.1 en https://api.alcaldiabogota.gov.co",
+    label: "Calidad verificada",
+    value: "311 pruebas aprobadas (cobertura >= 80%) · GovStack Compliant",
   },
 ];
 
@@ -141,8 +141,9 @@ export default function SolucionesCompartidasPage() {
                 SDK de Interoperabilidad
               </h2>
               <p className="mt-1 max-w-2xl text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-                Cliente oficial y contratos OpenAPI 3.1 para intercambiar información entre
-                entidades distritales bajo seguridad mTLS y el principio de una sola vez.
+                SDK modular (@sgab-bb-interop/*) alineado con GovStack para estandarizar el
+                intercambio seguro, trazable y resiliente entre entidades distritales y servicios
+                nacionales en beneficio de la ciudadanía.
               </p>
             </div>
             <div className="flex shrink-0 flex-wrap gap-3">

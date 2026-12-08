@@ -1,4 +1,5 @@
 import { BB_CONSENT_CMS_GUIDE } from "@/data/bb-consent-data";
+import { SDK_INTEROP_CMS_GUIDE } from "@/data/sdk-interop-data";
 import {
   INITIAL_CMS_GUIDES,
   deleteCmsGuide,
@@ -47,6 +48,7 @@ const CANONICAL_GUIDE_NUMBERS: Record<string, string> = {
   "integracion-datos": "1.8",
   "accesibilidad-digital": "1.9",
   "bb-consent": "1.10",
+  "sdk-interop": "1.11",
 };
 
 function compareGuideNumbers(a: string, b: string): number {
@@ -266,6 +268,20 @@ export async function getGuiaBySlug(slug: string): Promise<GuiaVinculacion | nul
           // Devolver semilla curada aunque Firestore no permita escritura
         }
         return applyCanonicalGuideNumber(seedConsent);
+      }
+
+      // Fallback controlado para sdk-interop si Firestore ya estaba sembrado previamente
+      if (cleanSlug === "sdk-interop" || cleanSlug === "guia-sdk-interop") {
+        const seedSdkInterop = normalizeGuia(SDK_INTEROP_CMS_GUIDE);
+        try {
+          await firestoreAdminDb
+            .collection(COLLECTION_NAME)
+            .doc(seedSdkInterop.id || "guia-sdk-interop")
+            .set(cleanUndefined(seedSdkInterop as unknown as Record<string, unknown>));
+        } catch {
+          // Devolver semilla curada aunque Firestore no permita escritura
+        }
+        return applyCanonicalGuideNumber(seedSdkInterop);
       }
     } catch (err) {
       const msg = err instanceof Error ? err.message.split("\n")[0] : "lectura local";

@@ -18,8 +18,8 @@ Cuando un integrante del equipo utiliza un asistente de programación con IA sob
 2. **Lectura Dual Obligatoria (Macro + Micro):**
    - **Capa Macro:** Consulta el documento correspondiente en `/docs/*` (ver Tabla Anti-Drift en la Sección 3).
    - **Capa Micro:** Lee el archivo `README.md` del directorio exacto dentro de `src/` que vas a editar (`src/app/README.md`, `src/app/admin/README.md`, `src/app/api/README.md`, `src/components/README.md`, `src/components/layout/README.md`, `src/components/guias/README.md`, `src/components/ui-kit/README.md`, `src/lib/README.md`, `src/lib/db/README.md`, `src/lib/firebase/README.md`, `src/lib/ai/README.md` o `src/types/README.md`).
-3. **Referencia de Tokens y Seguridad:**
-   - **Para diseño y tokens:** Consulta [`/tokens.json`](../tokens.json) y [`docs/DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md).
+3. **Referencia Obligatoria de Sistema de Diseño y Seguridad:**
+   - **Para diseño, componentes, alertas, tablas y tokens (OBLIGATORIO antes de cualquier edición UI):** Revisa [`DESIGN_SYSTEM.md`](../DESIGN_SYSTEM.md), [`docs/DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) y [`/tokens.json`](../tokens.json). Nunca introduzcas cajas coloreadas decorativas ni tarjetas anidadas fuera del sistema de diseño.
    - **Para reglas de Cloud Firestore (`firestore.rules`):** Sigue estrictamente los 6 controles Red Team documentados en [`docs/SECURITY.md`](./SECURITY.md) y valida siempre en emulador local.
 
 ### Fase 2: Estándares Innegociables DURANTE LA EDICIÓN

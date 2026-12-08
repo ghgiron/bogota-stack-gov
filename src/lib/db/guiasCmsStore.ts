@@ -1,4 +1,5 @@
 import { BB_CONSENT_CMS_GUIDE } from "@/data/bb-consent-data";
+import { SDK_INTEROP_CMS_GUIDE } from "@/data/sdk-interop-data";
 import {
   type AudienceType,
   type GuiaVinculacion,
@@ -394,6 +395,7 @@ const RAW_INITIAL_GUIDES: Record<string, unknown>[] = [
 export const INITIAL_CMS_GUIDES: GuiaVinculacion[] = [
   ...RAW_INITIAL_GUIDES.map((g) => normalizeGuia(g)),
   normalizeGuia(BB_CONSENT_CMS_GUIDE),
+  normalizeGuia(SDK_INTEROP_CMS_GUIDE),
 ];
 
 // Singleton en globalThis para conservar estado en hot-reload
