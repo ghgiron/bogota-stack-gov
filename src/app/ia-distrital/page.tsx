@@ -38,7 +38,7 @@ const GOVERNANCE_CONTROLS = [
   {
     control: "Protección de datos personales (Ley 1581 de 2012)",
     requirement:
-      "Anonimización obligatoria en origen; queda prohibido enviar información personal identificable de la ciudadanía a motores externos.",
+      "Anonimización obligatoria en origen; queda prohibido enviar información personal identificable del ciudadano a motores externos.",
   },
   {
     control: "Cero entrenamiento con información institucional",

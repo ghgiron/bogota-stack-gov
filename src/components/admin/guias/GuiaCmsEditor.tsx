@@ -250,7 +250,9 @@ export const GuiaCmsEditor: React.FC<GuiaCmsEditorProps> = ({ initialGuia }) => 
                   ? "/soluciones-compartidas/bb-consent"
                   : (slug || initialGuia.slug) === "sdk-interop"
                     ? "/soluciones-compartidas/sdk-interop"
-                    : `/guias-de-vinculacion/${slug || initialGuia.slug}`
+                    : (slug || initialGuia.slug) === "autenticacion-cv"
+                      ? "/soluciones-compartidas/autenticacion-cv"
+                      : `/guias-de-vinculacion/${slug || initialGuia.slug}`
               }
               target="_blank"
               className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[5px] border border-[#E5E7EB] bg-[#F8F9FA] px-3 py-1.5 text-xs font-medium text-[#1E1E1E] hover:text-[#CC0E35] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50 dark:hover:text-[#F43F5E]"

@@ -50,7 +50,7 @@ function renderModularBlock(block: ContentBlock, index: number) {
         className="scroll-mt-32 border-t border-[#E5E7EB] pt-10 first:border-t-0 first:pt-0 dark:border-gray-800"
       >
         <div
-          className="prose prose-slate max-w-none text-sm leading-relaxed text-[#1E1E1E] sm:text-base prose-headings:font-heading prose-headings:font-bold prose-headings:text-[#1E1E1E] prose-h2:mb-3 prose-h2:mt-0 prose-h2:text-xl sm:prose-h2:text-2xl prose-h3:mb-2.5 prose-h3:mt-8 prose-h3:text-base sm:prose-h3:text-lg prose-p:mb-4 prose-p:leading-relaxed prose-p:text-gray-600 prose-strong:font-semibold prose-strong:text-[#1E1E1E] prose-ul:mb-4 prose-ul:list-disc prose-ul:space-y-1.5 prose-ul:pl-5 prose-ol:mb-4 prose-ol:list-decimal prose-ol:space-y-1.5 prose-ol:pl-5 prose-li:leading-relaxed prose-li:text-gray-600 prose-code:rounded prose-code:bg-[#F8F9FA] prose-code:px-1.5 prose-code:py-0.5 prose-code:font-mono prose-code:text-xs prose-code:text-[#1E1E1E] dark:text-gray-50 dark:prose-headings:text-gray-50 dark:prose-p:text-gray-300 dark:prose-strong:text-gray-50 dark:prose-li:text-gray-300 dark:prose-code:bg-[#111827] dark:prose-code:text-gray-100"
+          className="prose prose-slate max-w-none text-sm leading-relaxed text-[#1E1E1E] sm:text-base prose-headings:font-heading prose-headings:font-bold prose-headings:text-[#1E1E1E] prose-h2:mb-5 prose-h2:mt-0 prose-h2:text-xl sm:prose-h2:text-2xl prose-h3:mb-3.5 prose-h3:mt-8 prose-h3:text-base sm:prose-h3:text-lg prose-h4:mb-2.5 prose-h4:mt-6 prose-p:mb-4 prose-p:leading-relaxed prose-p:text-gray-600 prose-strong:font-semibold prose-strong:text-[#1E1E1E] prose-ul:mb-5 prose-ul:list-disc prose-ul:space-y-2 prose-ul:pl-5 prose-ol:mb-5 prose-ol:list-decimal prose-ol:space-y-2 prose-ol:pl-5 prose-li:leading-relaxed prose-li:text-gray-600 prose-code:rounded prose-code:bg-[#F8F9FA] prose-code:px-1.5 prose-code:py-0.5 prose-code:font-mono prose-code:text-xs prose-code:text-[#1E1E1E] dark:text-gray-50 dark:prose-headings:text-gray-50 dark:prose-p:text-gray-300 dark:prose-strong:text-gray-50 dark:prose-li:text-gray-300 dark:prose-code:bg-[#111827] dark:prose-code:text-gray-100"
           // biome-ignore lint/security/noDangerouslySetInnerHtml: Contenido técnico administrado desde el Backoffice SGAB
           dangerouslySetInnerHTML={{ __html: block.content.text.html }}
         />
@@ -62,11 +62,11 @@ function renderModularBlock(block: ContentBlock, index: number) {
     const alert = block.content.alert;
     const borderClass =
       alert.variant === "error"
-        ? "border-l-[#CC0E35] bg-red-50/40"
+        ? "border-l-[#CC0E35] bg-[#F8F9FA]"
         : alert.variant === "warning"
-          ? "border-l-amber-500 bg-amber-50/40"
+          ? "border-l-[#475569] bg-[#F8F9FA]"
           : alert.variant === "success"
-            ? "border-l-emerald-600 bg-emerald-50/40"
+            ? "border-l-[#3366CC] bg-[#F8F9FA]"
             : "border-l-[#CC0E35] bg-[#F8F9FA]";
 
     return (
@@ -75,12 +75,14 @@ function renderModularBlock(block: ContentBlock, index: number) {
         tabIndex={-1}
         key={block.id || `bbc-alert-${index}`}
         role="note"
-        className={`scroll-mt-32 rounded-r-[6px] border border-[#E5E7EB] border-l-4 px-5 py-4 dark:border-gray-800 ${borderClass}`}
+        className={`scroll-mt-32 rounded-r-[6px] border border-[#E5E7EB] border-l-4 px-5 py-4 dark:border-gray-800 dark:bg-[#111827] ${borderClass}`}
       >
         {alert.title && (
-          <h3 className="font-heading text-sm font-bold text-[#1E1E1E] dark:text-gray-50">{alert.title}</h3>
+          <h3 className="mb-2 font-heading text-sm font-bold text-[#1E1E1E] dark:text-gray-50">
+            {alert.title}
+          </h3>
         )}
-        <p className="mt-1.5 text-sm leading-relaxed text-gray-600 dark:text-gray-400">{alert.message}</p>
+        <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">{alert.message}</p>
       </section>
     );
   }
@@ -111,7 +113,7 @@ function renderModularBlock(block: ContentBlock, index: number) {
         key={block.id || `bbc-diag-${index}`}
         className="scroll-mt-32 space-y-3"
       >
-        <div className="space-y-1">
+        <div className="space-y-2">
           <span className="inline-block rounded-[4px] border border-[#E5E7EB] bg-[#F8F9FA] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#CC0E35] uppercase dark:border-gray-800 dark:bg-[#111827] dark:text-[#F43F5E]">
             Diagrama · {diag.type || "arquitectura"}
           </span>
@@ -126,6 +128,7 @@ function renderModularBlock(block: ContentBlock, index: number) {
           code={diag.code}
           language={diag.format || "mermaid"}
           title={`${diag.title || "diagrama"}.mmd`}
+          fullHeight
         />
       </section>
     );
@@ -232,7 +235,10 @@ function renderModularBlock(block: ContentBlock, index: number) {
 
 export default async function BbConsentPage() {
   const cmsRecord = await getGuiaBySlug("bb-consent");
-  const activeGuide = cmsRecord ?? BB_CONSENT_CMS_GUIDE;
+  const cmsTime = Date.parse(cmsRecord?.updatedAt || "");
+  const seedTime = Date.parse(BB_CONSENT_CMS_GUIDE.updatedAt || "");
+  const activeGuide =
+    cmsRecord && Number.isFinite(cmsTime) && cmsTime >= seedTime ? cmsRecord : BB_CONSENT_CMS_GUIDE;
   const blocks = (
     activeGuide.bloquesContenido && activeGuide.bloquesContenido.length > 0
       ? activeGuide.bloquesContenido
@@ -312,24 +318,21 @@ export default async function BbConsentPage() {
                 {activeGuide.resumenEjecutivo || BB_CONSENT_METADATA.subtitle}
               </p>
 
-              <div className="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-2 lg:grid-cols-4">
+              <dl className="grid grid-cols-1 gap-x-6 gap-y-4 border-t border-[#E5E7EB] pt-5 sm:grid-cols-2 lg:grid-cols-4 dark:border-gray-800">
                 {BB_CONSENT_METADATA.summaryMetrics.map((metric) => (
-                  <div
-                    key={metric.label}
-                    className="rounded-[6px] border border-[#E5E7EB] bg-[#F8F9FA] p-4 dark:border-gray-800 dark:bg-[#111827]"
-                  >
-                    <span className="block font-heading text-[11px] font-bold tracking-wider text-gray-500 uppercase dark:text-gray-400">
+                  <div key={metric.label} className="min-w-0">
+                    <dt className="font-mono text-[11px] font-semibold tracking-wide text-gray-500 uppercase dark:text-gray-400">
                       {metric.label}
-                    </span>
-                    <span className="mt-1.5 block font-heading text-sm font-bold leading-snug text-[#1E1E1E] dark:text-gray-50">
+                    </dt>
+                    <dd className="mt-1 font-heading text-sm font-bold text-[#1E1E1E] dark:text-gray-50">
                       {metric.value}
-                    </span>
-                    <span className="mt-1.5 block text-xs leading-relaxed text-gray-600 dark:text-gray-400">
+                    </dd>
+                    <dd className="mt-0.5 text-xs leading-relaxed text-gray-600 dark:text-gray-400">
                       {metric.detail}
-                    </span>
+                    </dd>
                   </div>
                 ))}
-              </div>
+              </dl>
             </header>
 
             {/* Secciones técnicas modulares */}

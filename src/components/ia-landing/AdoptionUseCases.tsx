@@ -50,7 +50,7 @@ export const AdoptionUseCases: React.FC = () => {
               <div className="p-3 rounded-lg bg-surface-container-low flex flex-col gap-2.5 mb-4 text-xs border border-outline-variant/20 dark:bg-[#0F1623] dark:border-gray-800">
                 <div className="bg-surface-container-lowest p-2.5 rounded-lg max-w-[90%] self-start shadow-xs text-on-surface dark:bg-[#111827] dark:text-gray-50">
                   <span className="text-on-surface-variant block text-[10px] font-bold mb-0.5 dark:text-gray-400">
-                    Consulta de la ciudadanía (Localidad Suba):
+                    Consulta del ciudadano (Localidad Suba):
                   </span>
                   ¿Cómo consulto el estado del trámite de Sisbén IV y cuál es su costo?
                 </div>

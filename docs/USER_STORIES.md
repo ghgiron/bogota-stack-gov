@@ -29,7 +29,7 @@
   - **Dado** que selecciono una píldora de filtro (`Todo`, `Guías`, `APIs & SDK`, `Kit UI`, `Normativa`), **cuando** ingreso un término de consulta, **entonces** el buscador filtra las sugerencias correspondientes a esa categoría.
 
 #### `US-02` — Controles Globales de Accesibilidad y Salto al Contenido para la Ciudadanía
-- **Como** persona de la ciudadanía o funcionario que navega por teclado o requiere mayor tamaño de letra,
+- **Como** ciudadano o funcionario que navega por teclado o requiere mayor tamaño de letra,
 - **Quiero** disponer de un enlace de salto directo al contenido principal y controles visibles para aumentar/disminuir la fuente (`A-` / `A+`),
 - **Para** navegar por toda la plataforma sin barreras visuales ni motoras conforme a la Resolución 1519 de 2020.
 - **Estado:** **`[HECHO]`** (Controles `A-/A+` y `SkipToContent` en [`src/components/layout/HeaderBogota.tsx`](../src/components/layout/HeaderBogota.tsx) y [`SkipToContent.tsx`](../src/components/layout/SkipToContent.tsx); modo alto contraste global registrado en `DT-08`).
@@ -108,7 +108,7 @@
 ### Dominio D: Repositorio Normativo, IA Distrital y Backoffice Alcaldía de Bogotá
 
 #### `US-10` — Consulta y Filtrado del Repositorio Normativo Distrital
-- **Como** líder jurídico, arquitecto o persona de la ciudadanía interesada en el marco regulatorio de Gobierno Digital de Bogotá,
+- **Como** líder jurídico, arquitecto o ciudadano interesado en el marco regulatorio de Gobierno Digital de Bogotá,
 - **Quiero** buscar y filtrar decretos, leyes y resoluciones por entidad emisora, temática o nivel de obligatoriedad (`Estándar Distrital`, `Lineamiento Distrital`, `Ley Nacional`, `Política Pública`),
 - **Para** acceder directamente al texto oficial en SISJUR o descargar su documento anexo.
 - **Estado:** **`[HECHO]`** ([`src/components/normativa/RepositorioNormativo.tsx`](../src/components/normativa/RepositorioNormativo.tsx), [`src/lib/firebase/normativa.ts`](../src/lib/firebase/normativa.ts)).
@@ -130,3 +130,37 @@
 - **Estado:** **`[PARCIAL]`** (Funcionalidad CRUD y `revalidatePath` 100% implementadas en [`src/app/admin/guias/*`](../src/app/admin/guias/); pendiente cierre de autenticación `DT-01`).
 - **Criterios de Aceptación:**
   - **Dado** el editor modular en `/admin/guias/[id]`, **cuando** agrego o reordeno bloques en `BlockEditor` y pulso `"Guardar y Publicar"`, **entonces** `saveGuiaAction` persiste el documento normalizado en Cloud Firestore (y en `guiasCmsStore`), ejecuta `revalidatePath` y la guía queda inmediatamente disponible en `/guias-de-vinculacion/[slug]`.
+
+---
+
+### Dominio E: Autenticación con Credenciales Verificables (Línea 2) y Diagramas Dinámicos Administrables
+
+#### `US-13` — Consulta Pública de la Guía de Uso: Autenticación con Credenciales Verificables (`/soluciones-compartidas/autenticacion-cv`)
+- **Como** ingeniero o arquitecto de integración de una entidad de la Alcaldía de Bogotá,
+- **Quiero** consultar en `/soluciones-compartidas/autenticacion-cv` los 9 capítulos técnicos, el glosario operativo, los bloques de parámetros OIDC/JWKS, las tablas de pruebas y resultados de autorización, y los diagramas interactivos de arquitectura,
+- **Para** integrar autenticación descentralizada mediante `Keycloak` (`OpenID Connect`, `PKCE S256`, `dcql_query`, `prompt=login`, `max_age`, `auth_time`) sin acoplar la aplicación a `vp-oidc-bridge`, `Walt.id Verifier` ni al `status list`.
+- **Estado:** **`[HECHO]`** ([`src/app/soluciones-compartidas/autenticacion-cv/page.tsx`](../src/app/soluciones-compartidas/autenticacion-cv/page.tsx), [`src/data/autenticacion-cv-data.ts`](../src/data/autenticacion-cv-data.ts), [`src/components/guias/GuideTocAside.tsx`](../src/components/guias/GuideTocAside.tsx)).
+- **Validación WCAG 2.2 AA:** Navegación por teclado en tabla de contenidos lateral y sticky móvil, regiones de tabla con `role="region"` y `tabIndex={0}` enfocable, contraste ≥ 4.5:1 con tokens del Kit UI Bogotá y lenguaje claro orientado a **"la ciudadanía"**.
+- **Criterios de Aceptación:**
+  - **Dado** que accedo a `/soluciones-compartidas/autenticacion-cv`, **cuando** recorro el índice lateral `"En esta página"` o la barra sticky móvil, **entonces** navego directamente a cada uno de los 9 capítulos, el Glosario Técnico, la Tabla 1 (8 pruebas de integración) y la Tabla 2 (4 resultados de autorización).
+  - **Dado** que consulto los ejemplos de configuración y contratos OIDC, **cuando** reviso los dominios y referencias institucionales, **entonces** todos los ejemplos utilizan `alcaldiabogota.gov.co` y la referencia institucional exclusiva es **Alcaldía de Bogotá**.
+
+#### `US-14` — Exploración Interactiva de Diagramas Dinámicos de Credenciales Verificables
+- **Como** arquitecto o desarrollador de una entidad integradora (o persona usuaria que evalúa la arquitectura),
+- **Quiero** interactuar con las tres ilustraciones dinámicas (`diagrama-principio-oidc`, `matriz-responsabilidades-vc`, `secuencia-flujo-vc`) mediante teclado y ratón,
+- **Para** comprender la frontera entre la aplicación y `Keycloak`, la separación de responsabilidades y las tres fases de secuencia entre los cinco actores del ecosistema.
+- **Estado:** **`[HECHO]`** ([`src/components/guias/identity/VcAuthDiagrams.tsx`](../src/components/guias/identity/VcAuthDiagrams.tsx)).
+- **Validación WCAG 2.2 AA:** Botones interactivos con área táctil mínima `44×44px`, atributos `aria-pressed`, regiones `aria-live="polite"`, anillos de foco `:focus-visible` (`#3366CC`) y triple codificación (color + ícono + etiqueta textual).
+- **Criterios de Aceptación:**
+  - **Dado** el componente `DiagramaPrincipioOidc`, **cuando** selecciono cualquier nodo (`Aplicación de la entidad`, `Keycloak`, `vp-oidc-bridge`, `Walt.id Verifier`, `Wallet de la ciudadanía`) con clic o teclado, **entonces** se actualiza el panel de detalle con su protocolo y la regla de frontera.
+  - **Dado** el componente `SecuenciaFlujoVc`, **cuando** selecciono una fase (`1. Inicio OIDC`, `2. Presentación`, `3. Retorno` o `Todas`), **entonces** la lista de pasos se filtra dinámicamente mostrando los parámetros y actores involucrados.
+
+#### `US-15` — Administración y Previsualización en Vivo de la Guía VC y Diagramas Dinámicos en el Backoffice (`/admin/guias/*`)
+- **Como** administrador rector de la Alcaldía de Bogotá en `/admin/guias`,
+- **Quiero** encontrar la guía `1.12` (`autenticacion-cv`) precargada en el listado administrativo, editar sus bloques modulares (texto, código, alertas, tablas de pruebas/errores y los tres diagramas dinámicos `diagrama-principio-oidc`, `matriz-responsabilidades-vc`, `secuencia-flujo-vc`) con previsualización en vivo y guardar cambios en Firestore,
+- **Para** actualizar la documentación oficial y reutilizar estos diagramas en nuevas guías desde `/admin/guias/nueva` sin intervención de código.
+- **Estado:** **`[HECHO]`** ([`src/components/admin/guias/BlockEditor.tsx`](../src/components/admin/guias/BlockEditor.tsx), [`src/components/admin/guias/GuiaCmsEditor.tsx`](../src/components/admin/guias/GuiaCmsEditor.tsx), [`src/components/admin/guias/GuiasCmsTable.tsx`](../src/components/admin/guias/GuiasCmsTable.tsx), [`src/lib/actions/cms.ts`](../src/lib/actions/cms.ts), [`src/lib/db/guiasCmsStore.ts`](../src/lib/db/guiasCmsStore.ts), [`src/lib/firebase/db.ts`](../src/lib/firebase/db.ts)).
+- **Validación WCAG 2.2 AA:** Controles etiquetados con `<label htmlFor>`, selectores accesibles en `BlockEditor` y contraste conforme en modo claro y oscuro.
+- **Criterios de Aceptación:**
+  - **Dado** el listado en `/admin/guias`, **cuando** abro la guía `1.12` o creo una nueva guía en `/admin/guias/nueva` en modo modular, **entonces** el selector de componentes incluye `diagrama-principio-oidc`, `matriz-responsabilidades-vc` y `secuencia-flujo-vc`, permite editar título y pie de ilustración y muestra su previsualización interactiva en vivo.
+  - **Dado** que modifico un bloque o tabla y guardo en el editor, **cuando** se ejecuta `guardarGuia` en `src/lib/actions/cms.ts`, **entonces** se persiste en Firestore (o respaldo local) y se ejecuta `revalidatePath` sobre `/soluciones-compartidas/autenticacion-cv`, `/admin/guias` y las rutas públicas del catálogo.

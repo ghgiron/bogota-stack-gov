@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 const TOC_ITEMS: TocItem[] = [
-  { id: "contexto-ciudadania", label: "Contexto de la ciudadanía" },
+  { id: "contexto-ciudadania", label: "Contexto del ciudadano" },
   { id: "principios-diseno", label: "Principios de diseño público" },
   { id: "momentos-experiencia", label: "Momentos de experiencia" },
   { id: "stepper-transaccional", label: "Navegación paso a paso" },
@@ -28,7 +28,7 @@ const TOC_ITEMS: TocItem[] = [
 const DESIGN_PRINCIPLES = [
   {
     code: "01",
-    name: "Priorizar la lógica de la ciudadanía",
+    name: "Priorizar la lógica del ciudadano",
     rule: "Estructurar el trámite según la necesidad real de las personas, nunca según el organigrama interno de la entidad.",
   },
   {
@@ -149,9 +149,9 @@ export default async function GuiaDisenoUsabilidadPage() {
               </p>
             </header>
 
-            <section id="contexto-ciudadania" tabIndex={-1} className="scroll-mt-28 space-y-3">
+            <section id="contexto-ciudadania" tabIndex={-1} className="scroll-mt-28 space-y-4">
               <h2 className="font-heading text-2xl font-bold text-[#1E1E1E] dark:text-gray-50">
-                1. Contexto de la ciudadanía
+                1. Contexto del ciudadano
               </h2>
               <p className="max-w-3xl text-sm leading-relaxed text-gray-600 dark:text-gray-400">
                 La investigación de campo del Laboratorio de Innovación Pública demuestra que el 80%
@@ -219,7 +219,7 @@ export default async function GuiaDisenoUsabilidadPage() {
                 3. Eje horizontal: cinco momentos de experiencia
               </h2>
               <p className="max-w-3xl text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-                El modelo de navegación estandariza cinco momentos continuos para que la ciudadanía
+                El modelo de navegación estandariza cinco momentos continuos para que el ciudadano
                 reconozca en qué etapa se encuentra sin importar qué entidad opere el trámite.
               </p>
 
@@ -285,7 +285,7 @@ export default async function GuiaDisenoUsabilidadPage() {
                 5. Principio de una sola vez y persistencia asíncrona
               </h2>
               <p className="max-w-3xl text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-                La ciudadanía no debe digitar información ni cargar certificados que las entidades
+                El ciudadano no debe digitar información ni cargar certificados que las entidades
                 públicas ya custodian. Los campos verificados se precargan en solo lectura y cada
                 avance se guarda automáticamente para permitir retomar la solicitud en cualquier
                 momento.

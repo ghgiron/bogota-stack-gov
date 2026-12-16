@@ -84,7 +84,7 @@ export default function InputsComponentPage() {
                   Inputs (Campos de Texto)
                 </h1>
                 <p className="font-body text-sm sm:text-base text-on-surface-variant leading-relaxed max-w-3xl dark:text-gray-400">
-                  Elemento fundamental para la captura estructurada de datos de la ciudadanía en
+                  Elemento fundamental para la captura estructurada de datos del ciudadano en
                   trámites distritales. Diseñado con una altura de interacción accesible de 44px, radio de
                   5px y soporte para 6 estados de interfaz conforme a las pautas de accesibilidad
                   WCAG 2.2 AA.

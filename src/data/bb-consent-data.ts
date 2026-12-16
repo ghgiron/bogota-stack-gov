@@ -66,7 +66,7 @@ export const BB_CONSENT_METADATA: BbConsentMetadata = {
   eyebrow: "BUILDING BLOCK · SEGURIDAD Y PRIVACIDAD · GOVSTACK v1.3.0",
   title: "BB Consentimiento y Protección de Datos (bb-consent)",
   subtitle:
-    "Componente transversal para gestionar políticas de tratamiento de datos, capturar autorizaciones informadas de la ciudadanía y conservar evidencia verificable con firmas criptográficas, en cumplimiento de la Ley 1581 de 2012 e ISO/TS 17975:2022.",
+    "Componente transversal para gestionar políticas de tratamiento de datos, capturar autorizaciones informadas del ciudadano y conservar evidencia verificable con firmas criptográficas, en cumplimiento de la Ley 1581 de 2012 e ISO/TS 17975:2022.",
   govstackVersion: "GovStack Consent BB v1.3.0",
   legalFramework: "Ley Estatutaria 1581 de 2012 · ISO/TS 17975:2022",
   standardAlignment: "OpenAPI 3.0.3 · AsyncAPI 3.1.0 · ISO 8601 · RFC 7159",
@@ -122,9 +122,9 @@ export const BB_CONSENT_LIFECYCLE_PHASES: BbConsentLifecyclePhase[] = [
     step: 3,
     id: "captura",
     name: "3. Captura",
-    actor: "La ciudadanía (Titular / Individual)",
+    actor: "Ciudadano (Titular / Individual)",
     summary:
-      "La ciudadanía revisa el acuerdo completo, responde cada autorización de forma granular o retira su consentimiento en cualquier momento.",
+      "El ciudadano revisa el acuerdo completo, responde cada autorización de forma granular o retira su consentimiento en cualquier momento.",
     technicalMechanism:
       "Web Component @sgab-bb-consent/consent-capture o API REST de captura con control optimista (expectedRevisionHash), seudonimización SHA-256 + UUID v5 y bandera canContinue.",
     artifact: "Agregado ConsentRecord firmado (state: signed) y evento AsyncAPI",
@@ -272,7 +272,7 @@ const DATA_MODELS_EXAMPLE_JSON = `{
     "id": "agr-subsidio-hogar-2026",
     "title": "Autorización de consulta de registros para subsidio distrital",
     "version": "1.0.0",
-    "purpose": "Validar requisitos de elegibilidad y gestionar la entrega del beneficio a la ciudadanía.",
+    "purpose": "Validar requisitos de elegibilidad y gestionar la entrega del beneficio al ciudadano.",
     "lawfulBasis": "consent",
     "dpia": {
       "date": "2026-10-15",
@@ -352,7 +352,7 @@ curl -X POST "https://api.alcaldiabogota.gov.co/api/portal-transaccional/bbconse
   -H "Authorization: Bearer <JWT_RS256_TITULAR>" \\
   -H "organization-id: org-alcaldia-bogota" \\
   -H "Content-Type: application/json" \\
-  -d '{ "reason": "Revocatoria voluntaria ejercida por la ciudadanía" }'`;
+  -d '{ "reason": "Revocatoria voluntaria ejercida por el ciudadano" }'`;
 
 const ASYNCAPI_EVENT_EXAMPLE_JSON = `{
   "spec": "AsyncAPI 3.1.0",
@@ -409,16 +409,16 @@ export const BB_CONSENT_MODULAR_BLOCKS: ContentBlock[] = [
     content: {
       text: {
         html: `<h2>1. Alcance funcional y cuándo usar este Building Block</h2>
-<p><code>bb-consent</code> habilita a las entidades distritales para solicitar, registrar y verificar autorizaciones de tratamiento de datos personales otorgadas por <strong>la ciudadanía</strong>, asegurando trazabilidad criptográfica y respeto efectivo de la revocatoria en todo el ecosistema de interoperabilidad.</p>
+<p><code>bb-consent</code> habilita a las entidades distritales para solicitar, registrar y verificar autorizaciones de tratamiento de datos personales otorgadas por <strong>el ciudadano</strong>, asegurando trazabilidad criptográfica y respeto efectivo de la revocatoria en todo el ecosistema de interoperabilidad.</p>
 <h3>Qué resuelve</h3>
 <ul>
   <li><strong>Autorización granular y voluntaria:</strong> Presenta acuerdos claros con autorizaciones tipadas (incluyendo consentimiento parcial) conforme a <strong>ISO/TS 17975:2022</strong> y la <strong>Ley 1581 de 2012</strong>.</li>
-  <li><strong>Revocación en cualquier momento:</strong> Permite a la ciudadanía retirar su autorización de forma idempotente y propaga el nuevo estado a los sistemas consumidores mediante eventos asíncronos.</li>
+  <li><strong>Revocación en cualquier momento:</strong> Permite al ciudadano retirar su autorización de forma idempotente y propaga el nuevo estado a los sistemas consumidores mediante eventos asíncronos.</li>
   <li><strong>Trazabilidad auditable:</strong> Genera revisiones encadenadas y firmadas con <code>JWS ES256</code>, verificables de forma independiente ante auditorías o entes de control.</li>
 </ul>
 <h3>Cuándo NO debe usarse</h3>
 <ul>
-  <li><strong>Deber legal imperativo:</strong> Cuando el tratamiento responde a un mandato legal o función administrativa que no requiere autorización previa de la ciudadanía (bastando un aviso de privacidad informativo).</li>
+  <li><strong>Deber legal imperativo:</strong> Cuando el tratamiento responde a un mandato legal o función administrativa que no requiere autorización previa del ciudadano (bastando un aviso de privacidad informativo).</li>
   <li><strong>Datos anónimos o no identificables:</strong> Cuando el servicio no identifica ni puede identificar razonablemente a la persona titular.</li>
 </ul>
 <h3>Reparto de responsabilidades</h3>
@@ -511,7 +511,7 @@ export const BB_CONSENT_MODULAR_BLOCKS: ContentBlock[] = [
 <ul>
   <li><strong><code>Policy</code>:</strong> Plantilla reutilizable con versión, URL permanente inmutable (<code>UrlImmutableForVersion</code>), jurisdicción, sector, <code>dataRetentionPeriodDays</code> y entidades autorizadas (<code>companyIds</code>).</li>
   <li><strong><code>DataAgreement</code>:</strong> Acuerdo concreto con finalidad, texto en lenguaje claro, base legal, referencia DPIA, copia congelada de la política (<code>policyRevisionHash</code>) y entre 1 y 20 autorizaciones tipadas.</li>
-  <li><strong><code>ConsentRecord</code>:</strong> Decisión firmada de la ciudadanía (<code>UUID v5</code> determinista por titular y versión del acuerdo), respuestas validadas, banderas <code>optIn</code>, <code>complete</code> y <code>canContinue</code>, y firmas <code>JWS ES256</code>.</li>
+  <li><strong><code>ConsentRecord</code>:</strong> Decisión firmada del ciudadano (<code>UUID v5</code> determinista por titular y versión del acuerdo), respuestas validadas, banderas <code>optIn</code>, <code>complete</code> y <code>canContinue</code>, y firmas <code>JWS ES256</code>.</li>
   <li><strong><code>Individual</code>:</strong> Representación seudonimizada del titular mediante <code>externalId</code> (<code>SHA-256</code> con sal), <code>externalIdType: "identity-hash"</code> e <code>identityProviderId</code>.</li>
 </ul>
 <h3>Bases legales y cadena criptográfica de revisiones</h3>
@@ -593,7 +593,7 @@ export const BB_CONSENT_MODULAR_BLOCKS: ContentBlock[] = [
       matrix: {
         title: "Endpoints REST principales (OpenAPI 3.0.3)",
         description:
-          "Operaciones síncronas para captura de la ciudadanía y administración de políticas, acuerdos y registros.",
+          "Operaciones síncronas para captura del ciudadano y administración de políticas, acuerdos y registros.",
         columns: [
           { key: "operacion", label: "Operación / Método" },
           { key: "ruta", label: "Endpoint" },
@@ -689,7 +689,7 @@ export const BB_CONSENT_MODULAR_BLOCKS: ContentBlock[] = [
             id: "ev-given",
             cells: {
               evento: "ConsentRecord.Given (v1 / v2)",
-              disparador: "Cuando la ciudadanía otorga o actualiza un consentimiento firmado.",
+              disparador: "Cuando el ciudadano otorga o actualiza un consentimiento firmado.",
               consumo:
                 "Registra el estado autorizado y la referencia de revisión en la proyección local del servicio consumidor.",
             },
@@ -698,7 +698,7 @@ export const BB_CONSENT_MODULAR_BLOCKS: ContentBlock[] = [
             id: "ev-revoked",
             cells: {
               evento: "ConsentRecord.Revoked (v1)",
-              disparador: "Cuando la ciudadanía ejecuta el retiro sobre un registro vigente.",
+              disparador: "Cuando el ciudadano ejecuta el retiro sobre un registro vigente.",
               consumo:
                 "Marca el consentimiento como revocado y detiene nuevos usos de datos cubiertos por ese acuerdo.",
             },
@@ -761,8 +761,8 @@ export const BB_CONSENT_MODULAR_BLOCKS: ContentBlock[] = [
         html: `<h2>5. Flujos de integración y escenarios de uso</h2>
 <p>El ciclo operativo de integración se articula en tres flujos deterministas desacoplados que eliminan consultas síncronas bloqueantes entre entidades:</p>
 <ol>
-  <li><strong>Captura en un trámite:</strong> El canal solicita el acuerdo activo (<code>GET /agreement/{agreementId}</code>), exhibe el texto íntegro a la ciudadanía, envía las respuestas junto al <code>expectedRevisionHash</code> (<code>POST /consent-record</code>) y solo habilita el avance del trámite cuando <code>canContinue</code> es <code>true</code>.</li>
-  <li><strong>Retiro y propagación por eventos:</strong> La ciudadanía revoca su autorización (<code>POST /consent-record/{consentRecordId}/withdraw</code>); el servicio vacía las respuestas vigentes conservando el historial firmado y publica <code>ConsentRecord.AuthorizationStateChanged</code> en el bus de eventos para que cada consumidor actualice su proyección local.</li>
+  <li><strong>Captura en un trámite:</strong> El canal solicita el acuerdo activo (<code>GET /agreement/{agreementId}</code>), exhibe el texto íntegro al ciudadano, envía las respuestas junto al <code>expectedRevisionHash</code> (<code>POST /consent-record</code>) y solo habilita el avance del trámite cuando <code>canContinue</code> es <code>true</code>.</li>
+  <li><strong>Retiro y propagación por eventos:</strong> El ciudadano revoca su autorización (<code>POST /consent-record/{consentRecordId}/withdraw</code>); el servicio vacía las respuestas vigentes conservando el historial firmado y publica <code>ConsentRecord.AuthorizationStateChanged</code> en el bus de eventos para que cada consumidor actualice su proyección local.</li>
   <li><strong>Verificación criptográfica offline:</strong> Cualquier auditor o sistema externo valida la autenticidad de un registro sin acceder a la base de datos operativa comprobando la firma <code>JWS ES256</code> contra el JWKS público y recalculando la cadena <code>serializedHash</code> / <code>predecessorHash</code>.</li>
 </ol>`,
       },
@@ -777,11 +777,11 @@ export const BB_CONSENT_MODULAR_BLOCKS: ContentBlock[] = [
         type: "sequence",
         title: "Flujo de captura, firma JWS ES256, retiro y proyección local",
         boundaryDescription:
-          "Interacción agnóstica entre la ciudadanía, el canal integrador, API Gateway, servicio bb-consent, base de datos documental, bus de eventos y sistema consumidor.",
+          "Interacción agnóstica entre el ciudadano, el canal integrador, API Gateway, servicio bb-consent, base de datos documental, bus de eventos y sistema consumidor.",
         format: "mermaid",
         code: `sequenceDiagram
   autonumber
-  actor Ciudadania as La Ciudadanía
+  actor Ciudadano as El Ciudadano
   participant Canal as Portal / App / Chatbot
   participant GW as API Gateway (OpenAPI 3.0.3)
   participant BB as Servicio bb-consent
@@ -789,19 +789,19 @@ export const BB_CONSENT_MODULAR_BLOCKS: ContentBlock[] = [
   participant Bus as Bus de Eventos (Kafka / MQTT)
   participant Consumer as Sistema Consumidor
 
-  Ciudadania->>Canal: Inicia trámite autenticado (JWT RS256)
+  Ciudadano->>Canal: Inicia trámite autenticado (JWT RS256)
   Canal->>GW: GET /agreement/{agreementId}
   GW->>BB: Valida contrato y reenvía solicitud
   BB->>DB: Consulta DataAgreement activo
   BB-->>Canal: Acuerdo + autorizaciones + expectedRevisionHash
-  Ciudadania->>Canal: Lee el acuerdo completo y responde
+  Ciudadano->>Canal: Lee el acuerdo completo y responde
   Canal->>GW: POST /consent-record (expectedRevisionHash, answers)
   GW->>BB: Valida revisión, seudonimiza (SHA-256 + UUID v5) y firma ES256
   BB->>DB: Persiste ConsentRecord y evento en outbox (CAS _etag)
   BB-->>Canal: 201 Created (state: signed, canContinue: true)
   BB->>Bus: Publica ConsentRecord.Given y AuthorizationStateChanged (AES-GCM)
   Bus->>Consumer: Actualiza proyección local de autorizaciones
-  Ciudadania->>Canal: Solicita retiro voluntario
+  Ciudadano->>Canal: Solicita retiro voluntario
   Canal->>GW: POST /consent-record/{id}/withdraw
   GW->>BB: Vacía respuestas vigentes y conserva historial firmado
   BB->>Bus: Publica ConsentRecord.Revoked y AuthorizationStateChanged
@@ -817,7 +817,7 @@ export const BB_CONSENT_MODULAR_BLOCKS: ContentBlock[] = [
       matrix: {
         title: "Escenarios de uso por canal de atención",
         description:
-          "Guía rápida de integración según el punto de contacto con la ciudadanía o el rol de supervisión.",
+          "Guía rápida de integración según el punto de contacto con el ciudadano o el rol de supervisión.",
         columns: [
           { key: "canal", label: "Canal / Rol" },
           { key: "modalidad", label: "Modalidad" },
@@ -919,7 +919,7 @@ export const BB_CONSENT_MODULAR_BLOCKS: ContentBlock[] = [
             id: "glos-titular",
             cells: {
               termino: "Titular / Individual",
-              equivalencia: "Individual · La ciudadanía",
+              equivalencia: "Individual · Ciudadano",
               definicion:
                 "Persona natural titular de los datos personales que otorga, modifica parcialmente o retira su consentimiento de manera voluntaria.",
             },
@@ -939,7 +939,7 @@ export const BB_CONSENT_MODULAR_BLOCKS: ContentBlock[] = [
               termino: "Acuerdo de Consentimiento",
               equivalencia: "DataAgreement · Solicitud de Autorización",
               definicion:
-                "Definición específica de finalidad, base legal, política congelada y autorizaciones tipadas que se presenta a la ciudadanía.",
+                "Definición específica de finalidad, base legal, política congelada y autorizaciones tipadas que se presenta al ciudadano.",
             },
           },
           {
@@ -948,7 +948,7 @@ export const BB_CONSENT_MODULAR_BLOCKS: ContentBlock[] = [
               termino: "Registro de Consentimiento",
               equivalencia: "ConsentRecord · Prueba de la Autorización",
               definicion:
-                "Evidencia auditable que almacena la decisión exacta de la ciudadanía (optIn, complete y respuestas) ligada a una revisión del acuerdo.",
+                "Evidencia auditable que almacena la decisión exacta del ciudadano (optIn, complete y respuestas) ligada a una revisión del acuerdo.",
             },
           },
           {
@@ -966,7 +966,7 @@ export const BB_CONSENT_MODULAR_BLOCKS: ContentBlock[] = [
               termino: "Seudonimización",
               equivalencia: "identityHash (SHA-256 + sal + UUID v5)",
               definicion:
-                "Transformación irreversible del identificador de la ciudadanía para operar consentimientos sin almacenar ni exponer el número de documento en claro.",
+                "Transformación irreversible del identificador del ciudadano para operar consentimientos sin almacenar ni exponer el número de documento en claro.",
             },
           },
         ],
@@ -1007,7 +1007,7 @@ export const BB_CONSENT_CMS_GUIDE: GuiaVinculacion = normalizeGuia({
   relatedGuides: ["guia-autenticacion", "guia-interoperabilidad", "guia-bb-implementacion-tecnica"],
   author: "Alcaldía de Bogotá",
   createdAt: "2026-11-11T09:00:00.000Z",
-  updatedAt: "2026-11-27T10:30:00.000Z",
+  updatedAt: "2026-12-15T20:15:00.000Z",
   ultimaModificacion: "2026-11-27T10:30:00.000Z",
   bloquesContenido: BB_CONSENT_MODULAR_BLOCKS,
   blocks: BB_CONSENT_MODULAR_BLOCKS,
@@ -1023,7 +1023,7 @@ export const BB_CONSENT_CMS_COMPONENT: ComponenteUI = {
   nombre: "sgab-consent-capture (@sgab-bb-consent/consent-capture)",
   categoria: "Formularios",
   descripcion:
-    "Web Component embebible (Modalidad A) para presentar acuerdos de consentimiento de la Alcaldía de Bogotá con lectura obligatoria, 6 tipos de autorización tipada, consentimiento parcial y bandera canContinue para la ciudadanía.",
+    "Web Component embebible (Modalidad A) para presentar acuerdos de consentimiento de la Alcaldía de Bogotá con lectura obligatoria, 6 tipos de autorización tipada, consentimiento parcial y bandera canContinue para el ciudadano.",
   estado: "Publicado",
   propsTabla: [
     {
@@ -1037,7 +1037,7 @@ export const BB_CONSENT_CMS_COMPONENT: ComponenteUI = {
       nombre: "agreement-id",
       tipo: "string",
       requerido: true,
-      descripcion: "Identificador del DataAgreement activo que se presentará a la ciudadanía.",
+      descripcion: "Identificador del DataAgreement activo que se presentará al ciudadano.",
     },
     {
       nombre: "organization-id",
@@ -1050,7 +1050,7 @@ export const BB_CONSENT_CMS_COMPONENT: ComponenteUI = {
       tipo: "string",
       requerido: true,
       descripcion:
-        "Token JWT RS256 de la ciudadanía. El componente opera sobre identidad seudonimizada sin exponer el documento al trámite.",
+        "Token JWT RS256 del ciudadano. El componente opera sobre identidad seudonimizada sin exponer el documento al trámite.",
     },
     {
       nombre: "require-full-read",
@@ -1077,7 +1077,7 @@ export const BB_CONSENT_CMS_APIS: EspecificacionAPI[] = [
     endpoint: "/api/portal-transaccional/bbconsent/consent-capture/agreement/{agreementId}",
     categoria: "Interoperabilidad",
     descripcion:
-      "Recupera la revisión vigente de un DataAgreement, su política congelada, las autorizaciones tipadas (1 a 20) y el expectedRevisionHash necesario para registrar la decisión de la ciudadanía.",
+      "Recupera la revisión vigente de un DataAgreement, su política congelada, las autorizaciones tipadas (1 a 20) y el expectedRevisionHash necesario para registrar la decisión del ciudadano.",
     estado: "Publicado",
     parametros: [
       {
@@ -1138,7 +1138,7 @@ export const BB_CONSENT_CMS_APIS: EspecificacionAPI[] = [
     endpoint: "/api/portal-transaccional/bbconsent/consent-capture/consent-record",
     categoria: "Interoperabilidad",
     descripcion:
-      "Registra o actualiza con control optimista (expectedRevisionHash) el ConsentRecord firmado con JWS ES256 de la ciudadanía. Soporta 6 tipos de autorización tipada, consentimiento parcial e idempotencia (already-given).",
+      "Registra o actualiza con control optimista (expectedRevisionHash) el ConsentRecord firmado con JWS ES256 del ciudadano. Soporta 6 tipos de autorización tipada, consentimiento parcial e idempotencia (already-given).",
     estado: "Publicado",
     parametros: [
       {
@@ -1160,7 +1160,7 @@ export const BB_CONSENT_CMS_APIS: EspecificacionAPI[] = [
         ubicacion: "body",
         tipo: "string",
         requerido: true,
-        descripcion: "Identificador del acuerdo exhibido a la ciudadanía.",
+        descripcion: "Identificador del acuerdo exhibido al ciudadano.",
       },
       {
         nombre: "expectedRevisionHash",
@@ -1246,12 +1246,12 @@ export const BB_CONSENT_CMS_APIS: EspecificacionAPI[] = [
         ubicacion: "path",
         tipo: "string (UUID v5)",
         requerido: true,
-        descripcion: "Identificador determinista del ConsentRecord otorgado por la ciudadanía.",
+        descripcion: "Identificador determinista del ConsentRecord otorgado por el ciudadano.",
       },
     ],
     requestEjemploJson: JSON.stringify(
       {
-        reason: "Revocatoria voluntaria ejercida por la ciudadanía bajo Ley 1581 de 2012",
+        reason: "Revocatoria voluntaria ejercida por el ciudadano bajo Ley 1581 de 2012",
       },
       null,
       2,

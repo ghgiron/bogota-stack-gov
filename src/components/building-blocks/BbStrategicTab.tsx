@@ -66,7 +66,7 @@ export const BbStrategicTab: React.FC = () => {
               Soberanía de Datos
             </span>
             <span className="text-xs sm:text-sm text-on-surface-variant leading-relaxed dark:text-gray-400">
-              Resguardo de la información tributaria y financiera de la ciudadanía en la nube
+              Resguardo de la información tributaria y financiera del ciudadano en la nube
               privada del Distrito.
             </span>
           </div>

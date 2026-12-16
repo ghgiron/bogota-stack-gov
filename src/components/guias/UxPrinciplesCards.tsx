@@ -43,7 +43,7 @@ const PRINCIPLES: UxPrinciple[] = [
     iconColorClass: "text-on-secondary-container",
     title: "Cero Callejones Sin Salida",
     description:
-      "Si una persona de la ciudadanía no cumple un prerrequisito o falta un documento emitido por un tercero, la interfaz jamás muestra un error genérico; despliega la ruta de rescate, agendamiento asistido en Red CADE o contacto directo con el gestor.",
+      "Si un ciudadano no cumple un prerrequisito o falta un documento emitido por un tercero, la interfaz jamás muestra un error genérico; despliega la ruta de rescate, agendamiento asistido en Red CADE o contacto directo con el gestor.",
     footerText: "Ruta de rescate obligatoria",
     footerColorClass: "text-on-secondary-container",
   },

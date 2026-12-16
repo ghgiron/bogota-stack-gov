@@ -82,7 +82,7 @@ const TYPOGRAPHY_SCALE = [
     weight: "400",
     role: "Cuerpo de lectura, instrucciones y campos de texto",
     sample:
-      "La ciudadanía podrá realizar la radicación de su documento presentando su cédula de ciudadanía original o contraseña vigente, previo agendamiento de cita en línea para garantizar una atención oportuna y sin filas.",
+      "El ciudadano podrá realizar la radicación de su documento presentando su cédula de ciudadanía original o contraseña vigente, previo agendamiento de cita en línea para garantizar una atención oportuna y sin filas.",
     tailwind: "font-body font-normal text-[16px] leading-relaxed",
   },
   {
@@ -496,7 +496,7 @@ export default function TipografiaPage() {
                         Pautas de Legibilidad y Lenguaje Claro
                       </h2>
                       <p className="font-body text-xs sm:text-sm text-on-surface-variant mt-1.5 leading-relaxed dark:text-gray-400">
-                        Recomendaciones ergonómicas para evitar fatiga cognitiva en la ciudadanía
+                        Recomendaciones ergonómicas para evitar fatiga cognitiva en el ciudadano
                         durante la realización de trámites distritales.
                       </p>
                     </div>

@@ -84,7 +84,7 @@ export default function BotonesComponentPage() {
                   Botones
                 </h1>
                 <p className="font-body text-sm sm:text-base text-on-surface-variant leading-relaxed max-w-3xl dark:text-gray-400">
-                  Son elementos interactivos que permiten a la ciudadanía ejecutar acciones dentro del
+                  Son elementos interactivos que permiten al ciudadano ejecutar acciones dentro del
                   sistema. Incluyen diferentes tipos como primarios, secundarios y terciarios, así
                   como sus distintos estados (hover, activo, deshabilitado). Están diseñados para
                   comunicar jerarquía de acciones, guiar la toma de decisiones y garantizar una

@@ -23,10 +23,11 @@ Cuando un integrante del equipo utiliza un asistente de programación con IA sob
    - **Para reglas de Cloud Firestore (`firestore.rules`):** Sigue estrictamente los 6 controles Red Team documentados en [`docs/SECURITY.md`](./SECURITY.md) y valida siempre en emulador local.
 
 ### Fase 2: Estándares Innegociables DURANTE LA EDICIÓN
-1. **Lenguaje Institucional Centrado en la Ciudadanía:**
-   - Utiliza siempre el término **"ciudadanía"** y la denominación **Alcaldía de Bogotá** en textos, descripciones, alertas y microcopy de servicios distritales.
-2. **Disciplina Visual (Kit UI Bogotá):**
-   - Usa superficies neutras limpias (`#FFFFFF`, `#F8F9FA`, `#E5E7EB`, `#1E1E1E`) y reserva **Rojo Bogotá (`#CC0E35`)** para botones primarios, enlaces activos y foco de teclado. Evita tarjetas anidadas y badges multicolores decorativos.
+1. **Fidelidad Terminológica y Lenguaje Claro:**
+   - Distingue entre menciones generales/colectivas (*"al servicio de la ciudadanía"*) y referencias técnicas o al usuario final (*"el ciudadano"*, *"los ciudadanos"*, *"Wallet del ciudadano"*, *"Individual · Ciudadano"*, *"trámite para el ciudadano"*). En contextos técnicos, flujos, APIs, tablas y diagramas referidos al usuario final, usa siempre **"ciudadano"** / **"ciudadanos"** fiel a los anexos, sin sustituirlo artificialmente por *"ciudadanía"*. Usa la denominación **Alcaldía de Bogotá**.
+2. **Disciplina Visual (Kit UI Bogotá — Máx. 3 colores + acento):**
+   - Usa superficies neutras limpias (`#FFFFFF`, `#F8F9FA`, `#E5E7EB`, `#1E1E1E`), reserva **Rojo Bogotá (`#CC0E35`)** como acento institucional y limita los apoyos a un máximo de 3 colores sobrios (alineado con `/soluciones-compartidas/sdk-interop`). Evita tarjetas anidadas, badges multicolores y títulos inventados en cajas/callouts que no estén en el documento fuente.
+   - Asegura separación vertical clara entre `<h2>`/`<h3>` y párrafos/listas (`prose` en `globals.css`), viñetas visibles, bloques `<code>`/`<pre>` estilizados, y diagramas completos sin prefijos `"Ilustración X"` ni `overflow-hidden` que los recorte.
 3. **Protección del Bootstrap de Next.js 14 App Router:**
    - En [`src/app/layout.tsx`](../src/app/layout.tsx), **jamás** agregues una etiqueta `<head>` manual; utiliza la API `metadata`/`viewport` de Next.js.
    - En [`src/app/globals.css`](../src/app/globals.css), mantén siempre `@tailwind base;`, `@tailwind components;` y `@tailwind utilities;` en las líneas 1 a 3 sin `@import` externos previos.

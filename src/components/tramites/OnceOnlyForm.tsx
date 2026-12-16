@@ -26,7 +26,7 @@ const DEFAULT_USER_DATA: OnceOnlyUserData = {
   apellidos: "Gómez Restrepo",
   tipoDocumento: "Cédula de Ciudadanía",
   numeroDocumento: "1.018.456.789",
-  entidadOrigen: "Carpeta de la Ciudadanía / Registraduría Nacional del Estado Civil",
+  entidadOrigen: "Carpeta del Ciudadano / Registraduría Nacional del Estado Civil",
   fechaValidacion: "21 de Septiembre de 2026, 08:30 AM",
 };
 
@@ -289,7 +289,7 @@ export const OnceOnlyForm: React.FC<OnceOnlyFormProps> = ({
                 </div>
               </div>
               <p id="nombres-help" className="text-[11px] text-gray-500 mt-1 dark:text-gray-400">
-                Verificado mediante Registraduría Nacional / Carpeta de la Ciudadanía.
+                Verificado mediante Registraduría Nacional / Carpeta del Ciudadano.
               </p>
             </div>
 

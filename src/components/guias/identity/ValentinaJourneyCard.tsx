@@ -104,7 +104,7 @@ export const ValentinaJourneyCard: React.FC = () => {
         </div>
         <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-white border border-gray-200 text-xs text-text-muted shadow-2xs shrink-0 dark:bg-[#111827] dark:border-gray-800 dark:text-gray-400">
           <Smartphone className="w-4 h-4 text-[#0049AE]" />
-          <span>Experiencia Omnicanal de la Ciudadanía</span>
+          <span>Experiencia Omnicanal del Ciudadano</span>
         </div>
       </div>
 
@@ -207,7 +207,7 @@ export const ValentinaJourneyCard: React.FC = () => {
             <strong className="text-text-main font-semibold dark:text-gray-50">
               &ldquo;La puerta de confianza&rdquo;:
             </strong>{" "}
-            Valida la identidad de la ciudadanía contra fuentes autoritativas y emite la{" "}
+            Valida la identidad del ciudadano contra fuentes autoritativas y emite la{" "}
             <strong>Credencial de Identidad Base</strong> en nombre de la Alcaldía de Bogotá.
           </p>
         </div>

@@ -1,3 +1,4 @@
+import { AUTENTICACION_CV_CMS_GUIDE } from "@/data/autenticacion-cv-data";
 import { BB_CONSENT_CMS_GUIDE } from "@/data/bb-consent-data";
 import { SDK_INTEROP_CMS_GUIDE } from "@/data/sdk-interop-data";
 import {
@@ -49,6 +50,7 @@ const CANONICAL_GUIDE_NUMBERS: Record<string, string> = {
   "accesibilidad-digital": "1.9",
   "bb-consent": "1.10",
   "sdk-interop": "1.11",
+  "autenticacion-cv": "1.12",
 };
 
 function compareGuideNumbers(a: string, b: string): number {
@@ -282,6 +284,20 @@ export async function getGuiaBySlug(slug: string): Promise<GuiaVinculacion | nul
           // Devolver semilla curada aunque Firestore no permita escritura
         }
         return applyCanonicalGuideNumber(seedSdkInterop);
+      }
+
+      // Fallback controlado para autenticacion-cv si Firestore ya estaba sembrado previamente
+      if (cleanSlug === "autenticacion-cv" || cleanSlug === "guia-autenticacion-cv") {
+        const seedAuthCv = normalizeGuia(AUTENTICACION_CV_CMS_GUIDE);
+        try {
+          await firestoreAdminDb
+            .collection(COLLECTION_NAME)
+            .doc(seedAuthCv.id || "guia-autenticacion-cv")
+            .set(cleanUndefined(seedAuthCv as unknown as Record<string, unknown>));
+        } catch {
+          // Devolver semilla curada aunque Firestore no permita escritura
+        }
+        return applyCanonicalGuideNumber(seedAuthCv);
       }
     } catch (err) {
       const msg = err instanceof Error ? err.message.split("\n")[0] : "lectura local";

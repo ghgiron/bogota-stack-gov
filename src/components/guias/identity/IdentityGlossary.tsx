@@ -46,7 +46,7 @@ const GLOSSARY_TERMS: GlossaryTerm[] = [
     category: "Protocolo",
     shortDef: "Protocolo seguro para presentar credenciales verificables ante un verificador.",
     fullDef:
-      "Estándar que permite a la ciudadanía presentar pruebas criptográficas desde BWallet hacia un trámite distrital en flujos Same-Device o Cross-Device (escaneando un código QR con la cámara del teléfono) sin enviar contraseñas ni revelar información no autorizada.",
+      "Estándar que permite al ciudadano presentar pruebas criptográficas desde BWallet hacia un trámite distrital en flujos Same-Device o Cross-Device (escaneando un código QR con la cámara del teléfono) sin enviar contraseñas ni revelar información no autorizada.",
     icon: Smartphone,
   },
   {

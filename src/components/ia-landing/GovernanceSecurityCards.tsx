@@ -53,7 +53,7 @@ export const GovernanceSecurityCards: React.FC = () => {
                       check
                     </span>
                     <span className="font-sans">
-                      Ningún dato de la ciudadanía se almacena para entrenar modelos o servicios externos.
+                      Ningún dato del ciudadano se almacena para entrenar modelos o servicios externos.
                     </span>
                   </li>
                   <li className="flex items-start gap-2">

@@ -59,7 +59,7 @@ const ICONS_SAMPLE: IconSampleItem[] = [
   },
   {
     icon: "search",
-    name: "Búsqueda de la Ciudadanía",
+    name: "Búsqueda del Ciudadano",
     category: "Acción",
     role: "Campos de búsqueda semántica y filtros",
   },
@@ -71,7 +71,7 @@ const ICONS_SAMPLE: IconSampleItem[] = [
   },
   {
     icon: "account_circle",
-    name: "Identidad de la Ciudadanía",
+    name: "Identidad del Ciudadano",
     category: "Usuario",
     role: "Perfil, autenticación y credenciales digitales",
   },

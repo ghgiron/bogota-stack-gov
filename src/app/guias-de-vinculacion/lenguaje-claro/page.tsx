@@ -27,7 +27,7 @@ const TOC_ITEMS: TocItem[] = [
 const SCREEN_RULES = [
   {
     rule: "Títulos cortos y directos",
-    detail: "Sin punto final y orientados a la tarea concreta que realiza la ciudadanía.",
+    detail: "Sin punto final y orientados a la tarea concreta que realiza el ciudadano.",
   },
   {
     rule: "Pirámide invertida",
@@ -51,8 +51,8 @@ const LANGUAGE_COMPARISONS = [
   },
   {
     aspect: "Precisión sin rodeos",
-    avoid: "La ciudadanía ha venido solicitando que se proceda a dar trámite oportuno a sus peticiones.",
-    apply: "La ciudadanía solicitó respuesta oportuna a sus peticiones.",
+    avoid: "El ciudadano ha venido solicitando que se proceda a dar trámite oportuno a sus peticiones.",
+    apply: "El ciudadano solicitó respuesta oportuna a sus peticiones.",
   },
   {
     aspect: "Botones y autorizaciones",
@@ -112,7 +112,7 @@ export default async function GuiaLenguajeClaroPage() {
               </p>
             </header>
 
-            <section id="voz-tono" tabIndex={-1} className="scroll-mt-28 space-y-3">
+            <section id="voz-tono" tabIndex={-1} className="scroll-mt-28 space-y-4">
               <h2 className="font-heading text-2xl font-bold text-[#1E1E1E] dark:text-gray-50">
                 1. Voz y tono institucional
               </h2>
@@ -174,11 +174,13 @@ export default async function GuiaLenguajeClaroPage() {
               className="scroll-mt-28 space-y-4 border-t border-[#E5E7EB] pt-10 dark:border-gray-800"
             >
               <h2 className="font-heading text-2xl font-bold text-[#1E1E1E] dark:text-gray-50">
-                3. Lenguaje incluyente accesible y uso de «ciudadanía»
+                3. Lenguaje incluyente accesible y fidelidad terminológica
               </h2>
               <p className="max-w-3xl text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-                Sustituye sistemáticamente el masculino genérico individual por el sustantivo
-                colectivo <strong>la ciudadanía</strong> o por formas directas sin sujeto explícito.
+                Redacta de forma clara y directa respetando la terminología exacta de los
+                documentos y anexos técnicos oficiales (por ejemplo, <strong>ciudadano</strong>,{" "}
+                <strong>ciudadanos</strong> o <strong>ciudadanía</strong> según corresponda al
+                contexto del servicio).
               </p>
               <div className="border-l-2 border-[#CC0E35] bg-[#F8F9FA] py-4 pr-4 pl-5 text-sm text-gray-700 dark:border-[#F43F5E] dark:bg-[#111827] dark:text-gray-300">
                 <strong className="font-semibold text-[#1E1E1E] dark:text-gray-50">

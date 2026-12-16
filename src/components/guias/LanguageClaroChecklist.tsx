@@ -34,11 +34,11 @@ const CHECKLIST_ITEMS: CheckItem[] = [
   {
     id: "regla-ciudadania",
     category: "Enfoque Distrital",
-    title: "¿Se aplica la regla oficial de 'la ciudadanía'?",
+    title: "¿Se respeta la terminología fiel de los anexos oficiales?",
     description:
-      "Uso sistemático del término institucional unificado 'la ciudadanía' o giros neutros en todo el contenido cívico.",
+      "Uso fiel de los términos del documento fuente ('el ciudadano', 'los ciudadanos' o 'ciudadanía' según corresponda) sin jerga burocrática.",
     auditQuestion:
-      "¿Se eliminaron las referencias en masculino genérico individual ('el solicitante', 'el usuario') en favor de 'la ciudadanía'?",
+      "¿Se eliminó la jerga burocrática opaca ('el administrado', 'el peticionario') en favor de lenguaje claro?",
   },
   {
     id: "cero-simbolos-inaccesibles",

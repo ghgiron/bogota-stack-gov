@@ -11,10 +11,10 @@ const FLOW_STEPS = [
   },
   {
     step: "2",
-    title: "Resguardo en Billetera Digital de la ciudadanía",
+    title: "Resguardo en Billetera Digital del ciudadano",
     protocol: "Custodia cifrada en dispositivo",
     description:
-      "La ciudadanía acepta la credencial mediante código QR o enlace directo y la almacena con biometría local sin copias en servidores.",
+      "El ciudadano acepta la credencial mediante código QR o enlace directo y la almacena con biometría local sin copias en servidores.",
     icon: Smartphone,
   },
   {
@@ -22,7 +22,7 @@ const FLOW_STEPS = [
     title: "Verificación instantánea en trámite",
     protocol: "OID4VP · Divulgación selectiva",
     description:
-      "Al realizar un trámite, la ciudadanía autoriza compartir únicamente los atributos requeridos, sin contraseñas ni soportes físicos.",
+      "Al realizar un trámite, el ciudadano autoriza compartir únicamente los atributos requeridos, sin contraseñas ni soportes físicos.",
     icon: ShieldCheck,
   },
 ];

@@ -57,7 +57,7 @@ export const TramiteLoginPage: React.FC = () => {
     // Escuchar el evento de autenticación exitosa emitido por el Web Component
     const handleAuthSuccess = (event: CustomEvent) => {
       const { idToken, identityHash, sessionState } = event.detail;
-      console.log("Sesión verificada para la ciudadanía:", { identityHash });
+      console.log("Sesión verificada para el ciudadano:", { identityHash });
       
       // Guardar token seguro en memoria / cookie HTTP-Only y navegar
       window.location.href = "/mi-tramite/formulario";

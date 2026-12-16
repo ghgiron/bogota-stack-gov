@@ -23,7 +23,7 @@ function createSimulatedStream(userQuery: string): ReadableStream<Uint8Array> {
   if (q.includes("once-only") || q.includes("una sola vez") || q.includes("datos")) {
     responseText = `### Aplicación del Principio Once-Only en el Trámite
 
-Como **Arquitecto Jefe del Bogotá Stack**, la regla fundamental es **no solicitar a la ciudadanía datos que el Distrito o el Estado ya poseen**:
+Como **Arquitecto Jefe del Bogotá Stack**, la regla fundamental es **no solicitar al ciudadano datos que el Distrito o el Estado ya poseen**:
 
 1. **Precarga Automática de Identidad y Residencia:**
    - Mediante la autenticación federada **SSO OIDC / Carpeta Ciudadana**, se deben precargar automáticamente:
@@ -47,7 +47,7 @@ Como **Arquitecto Jefe del Bogotá Stack**, la regla fundamental es **no solicit
   ) {
     responseText = `### Diseño de Trámite con Divulgación Progresiva (Steppers)
 
-Para evitar la saturación cognitiva de la ciudadanía, estructuramos el trámite en **4 pasos secuenciales accesibles**:
+Para evitar la saturación cognitiva del ciudadano, estructuramos el trámite en **4 pasos secuenciales accesibles**:
 
 \`\`\`
 [1. Validación Identidad] ➔ [2. Datos Específicos] ➔ [3. Liquidación B-Pay] ➔ [4. Radicado Oficial]
@@ -108,7 +108,7 @@ Como **Arquitecto Jefe del Bogotá Stack**, te sugiero el siguiente enfoque esta
    - Estructura el trámite en pasos claros y secuenciales: Validación previa ➔ Datos específicos ➔ Pago/Adjuntos ➔ Radicado.
 
 3. **Soluciones Compartidas Reutilizables:**
-   - Utiliza **Autenticación SSO OIDC** para inicio de sesión único de la ciudadanía.
+   - Utiliza **Autenticación SSO OIDC** para inicio de sesión único del ciudadano.
    - Utiliza **B-Pay** para recaudos y pasarelas de pago PSE.
    - Conecta el servicio de **Notificaciones Electrónicas** para enviar radicados por SMS y correo.
 

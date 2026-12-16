@@ -78,7 +78,7 @@ export const BUILDING_BLOCKS_CATALOG: Record<string, BuildingBlockDetail> = {
       },
       designUX: {
         summary:
-          "Las directrices de diseño de B-Pay garantizan que la ciudadanía nunca pierda el contexto de su trámite ni experimente redirecciones confusas a entidades no oficiales.",
+          "Las directrices de diseño de B-Pay garantizan que el ciudadano nunca pierda el contexto de su trámite ni experimente redirecciones confusas a entidades no oficiales.",
         rules: [
           {
             title: "Ubicación en el Stepper (Paso 3)",

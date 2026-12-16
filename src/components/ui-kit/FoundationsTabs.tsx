@@ -300,7 +300,7 @@ export const FoundationsTabs: React.FC = () => {
             </h2>
             <p className="font-body text-xs sm:text-sm text-on-surface-variant mt-1.5 leading-relaxed dark:text-gray-400">
               Aquí se define la paleta cromática del sistema y su uso dentro de la interfaz. Cada
-              color cumple un rol semántico específico para guiar la atención de la ciudadanía,
+              color cumple un rol semántico específico para guiar la atención del ciudadano,
               garantizar el contraste de legibilidad y mantener una identidad unificada en todos los
               trámites de Bogotá.
             </p>
@@ -608,7 +608,7 @@ export const FoundationsTabs: React.FC = () => {
                 </div>
                 <div className="lg:w-3/4">
                   <p className="font-body font-normal text-[16px] leading-relaxed text-on-surface-variant dark:text-gray-400">
-                    La ciudadanía podrá realizar la radicación de su documento presentando su cédula
+                    El ciudadano podrá realizar la radicación de su documento presentando su cédula
                     de ciudadanía original o contraseña vigente, previo agendamiento de cita en
                     línea para garantizar una atención oportuna y sin filas.
                   </p>

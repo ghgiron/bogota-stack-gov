@@ -12,7 +12,7 @@ const CHANNELS = [
   {
     channel: "SMS Transaccional",
     sla: "< 3 segundos",
-    usage: "Códigos de verificación, alertas críticas y recordatorios de citas para la ciudadanía.",
+    usage: "Códigos de verificación, alertas críticas y recordatorios de citas para el ciudadano.",
   },
   {
     channel: "Mensajería Instantánea Oficial",
@@ -53,7 +53,7 @@ export default function BbMessagingPage() {
           </h1>
           <p className="mt-3 max-w-3xl text-base leading-relaxed text-gray-600 dark:text-gray-400">
             Motor centralizado de comunicaciones transaccionales de la Alcaldía de Bogotá para
-            informar a la ciudadanía sobre el avance y resolución de sus trámites. Consulta el
+            informar al ciudadano sobre el avance y resolución de sus trámites. Consulta el
             endpoint técnico en la{" "}
             <Link
               href="/soluciones-compartidas/notificaciones-multicanal"

@@ -838,7 +838,7 @@ try {
               caso: "1. Trámite con consulta tributaria distrital",
               protocolo: "REST/HTTP + OAuth2 (@sgab-bb-interop/rest, @sgab-bb-interop/auth)",
               flujo:
-                "Un trámite para la ciudadanía requiere consultar información tributaria en tiempo real. AuthClient gestiona el token client_credentials con renovación proactiva, RestClient ejecuta la consulta con validación JSON Schema, reintentos automáticos y propagación de X-Correlation-Id para trazabilidad completa.",
+                "Un trámite para el ciudadano requiere consultar información tributaria en tiempo real. AuthClient gestiona el token client_credentials con renovación proactiva, RestClient ejecuta la consulta con validación JSON Schema, reintentos automáticos y propagación de X-Correlation-Id para trazabilidad completa.",
             },
             status: "success",
           },

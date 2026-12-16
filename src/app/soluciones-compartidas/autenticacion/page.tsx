@@ -12,7 +12,7 @@ const COMPARISON_ROWS = [
   {
     criterion: "Custodia de la identidad",
     federated: "Proveedor centralizado de identidad distrital.",
-    decentralized: "Billetera digital en el teléfono de la ciudadanía.",
+    decentralized: "Billetera digital en el teléfono del ciudadano.",
   },
   {
     criterion: "Conectividad requerida",
@@ -64,12 +64,12 @@ export default function AutenticacionDistritalPage() {
         </header>
 
         <ScrollReveal>
-        <section id="federada" className="scroll-mt-28 space-y-3">
+        <section id="federada" className="scroll-mt-28 space-y-4">
           <h2 className="font-heading text-2xl font-bold text-[#1E1E1E] dark:text-gray-50">
             1. Autenticación federada institucional (OIDC)
           </h2>
           <p className="max-w-3xl text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-            Permite a la ciudadanía iniciar sesión una sola vez y transitar de forma segura entre
+            Permite al ciudadano iniciar sesión una sola vez y transitar de forma segura entre
             los portales transaccionales de las entidades del Distrito mediante tokens JWT firmados
             con RS256, validación biométrica registral y autenticación multifactor.
           </p>
@@ -79,14 +79,14 @@ export default function AutenticacionDistritalPage() {
         <ScrollReveal delayMs={40}>
         <section
           id="descentralizada"
-          className="scroll-mt-28 space-y-3 border-t border-[#E5E7EB] pt-10 dark:border-gray-800"
+          className="scroll-mt-28 space-y-4 border-t border-[#E5E7EB] pt-10 dark:border-gray-800"
         >
           <h2 className="font-heading text-2xl font-bold text-[#1E1E1E] dark:text-gray-50">
             2. Autenticación descentralizada (Credenciales Verificables W3C)
           </h2>
           <p className="max-w-3xl text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-            Las acreditaciones expedidas por las entidades reposan bajo custodia exclusiva de la
-            ciudadanía en su billetera móvil, permitiendo demostrar mayoría de edad, residencia o
+            Las acreditaciones expedidas por las entidades reposan bajo custodia exclusiva del
+            ciudadano en su billetera móvil, permitiendo demostrar mayoría de edad, residencia o
             beneficios sociales mediante pruebas criptográficas sin exponer documentos físicos.
           </p>
         </section>
@@ -135,6 +135,13 @@ export default function AutenticacionDistritalPage() {
 
           <p className="pt-2 text-sm text-gray-600 dark:text-gray-400">
             Para vincular tu servicio al esquema de identidad distrital, consulta la{" "}
+            <Link
+              href="/soluciones-compartidas/autenticacion-cv"
+              className="font-medium text-[#CC0E35] underline dark:text-[#F43F5E]"
+            >
+              Guía de Autenticación con Credenciales Verificables
+            </Link>{" "}
+            o la{" "}
             <Link
               href="/guias-de-vinculacion/autenticacion"
               className="font-medium text-[#CC0E35] underline dark:text-[#F43F5E]"

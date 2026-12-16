@@ -29,13 +29,13 @@ export const C4ArchitectureDiagram: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-surface-container-high pb-4 dark:border-gray-800">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-[5px] bg-[#0049AE]/10 text-[#0049AE] font-heading font-bold text-[11px] uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-[5px] bg-[#F8F9FA] border border-[#E5E7EB] text-[#3366CC] font-heading font-bold text-[11px] uppercase tracking-wider dark:bg-[#0B0F17] dark:border-gray-800 dark:text-blue-300">
               Arquitectura Técnica y Gobernanza
             </span>
             <span className="text-xs text-text-muted dark:text-gray-400">• Estándar de Identidad Distrital</span>
           </div>
           <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-text-main flex items-center gap-2 dark:text-gray-50">
-            <Network className="w-5 h-5 text-[#0049AE]" />
+            <Network className="w-5 h-5 text-[#3366CC] dark:text-blue-300" />
             Arquitectura C4, Contratos de Frontera y Ciclo de Vida
           </h3>
         </div>
@@ -69,26 +69,22 @@ export const C4ArchitectureDiagram: React.FC = () => {
 
       {activeTab === "c4" ? (
         <div className="space-y-6">
-          {/* Convención de colores de los 4 bloques */}
+          {/* Convención de bloques */}
           <div className="flex flex-wrap items-center gap-3 text-xs">
             <span className="font-heading font-bold text-text-muted text-[11px] uppercase tracking-wider dark:text-gray-400">
               Bloques de Arquitectura:
             </span>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[5px] bg-blue-50 border border-blue-200 text-blue-900 font-semibold text-[11px] dark:bg-blue-950/35 dark:border-blue-900/60">
-              <span className="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
-              <span>🟦 Identity BB (bb-identity-access)</span>
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[5px] bg-[#F8F9FA] border border-[#E5E7EB] text-[#1E1E1E] font-semibold text-[11px] dark:bg-[#0B0F17] dark:border-gray-800 dark:text-gray-200">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#3366CC]"></span>
+              <span>Identity BB (bb-identity-access)</span>
             </div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[5px] bg-emerald-50 border border-emerald-200 text-emerald-900 font-semibold text-[11px] dark:bg-emerald-950/35 dark:border-emerald-900/60">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
-              <span>🟩 Autenticador / VC (Walt.id + vp-bridge)</span>
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[5px] bg-[#F8F9FA] border border-[#E5E7EB] text-[#1E1E1E] font-semibold text-[11px] dark:bg-[#0B0F17] dark:border-gray-800 dark:text-gray-200">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#CC0E35]"></span>
+              <span>Autenticador / VC (Walt.id + vp-bridge)</span>
             </div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[5px] bg-amber-50 border border-amber-200 text-amber-900 font-semibold text-[11px] dark:bg-amber-950/35 dark:border-amber-900/60">
-              <span className="w-2.5 h-2.5 rounded-full bg-amber-600"></span>
-              <span>🟧 Servicios Externos (RNEC / Azure)</span>
-            </div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[5px] bg-purple-50 border border-purple-200 text-purple-900 font-semibold text-[11px]">
-              <span className="w-2.5 h-2.5 rounded-full bg-purple-600"></span>
-              <span>🟨 IdP OIDC (SSO Distrital)</span>
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[5px] bg-[#F8F9FA] border border-[#E5E7EB] text-[#1E1E1E] font-semibold text-[11px] dark:bg-[#0B0F17] dark:border-gray-800 dark:text-gray-200">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#475569]"></span>
+              <span>Servicios Externos (RNEC / Azure) y IdP OIDC</span>
             </div>
           </div>
 
@@ -99,26 +95,26 @@ export const C4ArchitectureDiagram: React.FC = () => {
               onClick={() => setSelectedNode("bb-identity")}
               className={`p-5 rounded-[12px] border transition-all cursor-pointer ${
                 selectedNode === "bb-identity"
-                  ? "bg-blue-50/70 border-blue-500 ring-2 ring-blue-500/20 shadow-xs dark:bg-blue-950/35"
-                  : "bg-white border-blue-200 hover:border-blue-300 dark:bg-[#111827] dark:border-blue-900/60"
+                  ? "bg-[#F8F9FA] border-[#3366CC] ring-2 ring-[#3366CC]/20 shadow-xs dark:bg-[#0B0F17]"
+                  : "bg-white border-[#E5E7EB] hover:border-[#3366CC] dark:bg-[#111827] dark:border-gray-800"
               }`}
             >
               <div className="flex items-center justify-between mb-3">
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-600 text-white font-mono">
+                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#3366CC] text-white font-mono">
                   BLOQUE 1 • AUTORIDAD
                 </span>
-                <span className="text-[11px] font-bold text-blue-700 dark:text-blue-300">Bogotá Stack Core</span>
+                <span className="text-[11px] font-bold text-[#3366CC] dark:text-blue-300">Bogotá Stack Core</span>
               </div>
-              <h4 className="font-heading font-extrabold text-base text-blue-950 flex items-center gap-2 mb-2">
-                <Shield className="w-5 h-5 text-blue-600" />
+              <h4 className="font-heading font-extrabold text-base text-[#1E1E1E] flex items-center gap-2 mb-2 dark:text-gray-50">
+                <Shield className="w-5 h-5 text-[#3366CC]" />
                 bb-identity-access (Identity BB)
               </h4>
-              <p className="text-xs text-blue-900/80 leading-relaxed mb-3">
+              <p className="text-xs text-gray-600 leading-relaxed mb-3 dark:text-gray-300">
                 Autoridad de identidad y ciclo de vida de credenciales. Orquesta la verificación de
                 identidad, autoriza emisiones, gestiona revocaciones y almacena identificadores
                 seudónimos con <code className="font-mono font-bold">identityHash</code>.
               </p>
-              <div className="text-[11px] space-y-1 text-blue-800 dark:text-blue-300">
+              <div className="text-[11px] space-y-1 text-gray-700 dark:text-gray-300">
                 <div>
                   • <strong>Servicios:</strong> IdentityVerificationService,
                   IssuanceAuthorizationService, CredentialLifecycleService.
@@ -135,25 +131,25 @@ export const C4ArchitectureDiagram: React.FC = () => {
               onClick={() => setSelectedNode("walt-id")}
               className={`p-5 rounded-[12px] border transition-all cursor-pointer ${
                 selectedNode === "walt-id"
-                  ? "bg-emerald-50/70 border-emerald-500 ring-2 ring-emerald-500/20 shadow-xs dark:bg-emerald-950/35"
-                  : "bg-white border-emerald-200 hover:border-emerald-300 dark:bg-[#111827] dark:border-emerald-900/60"
+                  ? "bg-[#F8F9FA] border-[#CC0E35] ring-2 ring-[#CC0E35]/20 shadow-xs dark:bg-[#0B0F17]"
+                  : "bg-white border-[#E5E7EB] hover:border-[#CC0E35] dark:bg-[#111827] dark:border-gray-800"
               }`}
             >
               <div className="flex items-center justify-between mb-3">
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-600 text-white font-mono">
+                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#CC0E35] text-white font-mono">
                   BLOQUE 2 • PROTOCOLOS W3C
                 </span>
-                <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300">Walt.id Ecosystem</span>
+                <span className="text-[11px] font-bold text-[#CC0E35] dark:text-[#F43F5E]">Walt.id Ecosystem</span>
               </div>
-              <h4 className="font-heading font-extrabold text-base text-emerald-950 flex items-center gap-2 mb-2">
-                <Lock className="w-5 h-5 text-emerald-600" />
+              <h4 className="font-heading font-extrabold text-base text-[#1E1E1E] flex items-center gap-2 mb-2 dark:text-gray-50">
+                <Lock className="w-5 h-5 text-[#CC0E35]" />
                 Autenticador / VC &amp; vp-oidc-bridge
               </h4>
-              <p className="text-xs text-emerald-900/80 leading-relaxed mb-3">
+              <p className="text-xs text-gray-600 leading-relaxed mb-3 dark:text-gray-300">
                 Motor criptográfico de emisión y verificación conforme a W3C, OID4VCI y OID4VP.
                 Transforma presentaciones de billetera móvil en sesiones OIDC estándar.
               </p>
-              <div className="text-[11px] space-y-1 text-emerald-800 dark:text-emerald-300">
+              <div className="text-[11px] space-y-1 text-gray-700 dark:text-gray-300">
                 <div>
                   • <strong>Componentes:</strong> Walt.id Issuer, Walt.id Verifier, vp-oidc-bridge.
                 </div>
@@ -169,25 +165,25 @@ export const C4ArchitectureDiagram: React.FC = () => {
               onClick={() => setSelectedNode("external-kyc")}
               className={`p-5 rounded-[12px] border transition-all cursor-pointer ${
                 selectedNode === "external-kyc"
-                  ? "bg-amber-50/70 border-amber-500 ring-2 ring-amber-500/20 shadow-xs dark:bg-amber-950/35"
-                  : "bg-white border-amber-200 hover:border-amber-300 dark:bg-[#111827] dark:border-amber-900/60"
+                  ? "bg-[#F8F9FA] border-[#475569] ring-2 ring-[#475569]/20 shadow-xs dark:bg-[#0B0F17]"
+                  : "bg-white border-[#E5E7EB] hover:border-[#475569] dark:bg-[#111827] dark:border-gray-800"
               }`}
             >
               <div className="flex items-center justify-between mb-3">
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-600 text-white font-mono">
+                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#475569] text-white font-mono">
                   BLOQUE 3 • FUENTES OFICIALES
                 </span>
-                <span className="text-[11px] font-bold text-amber-700 dark:text-amber-300">Verificación Oficial</span>
+                <span className="text-[11px] font-bold text-[#475569] dark:text-gray-300">Verificación Oficial</span>
               </div>
-              <h4 className="font-heading font-extrabold text-base text-amber-950 flex items-center gap-2 mb-2">
-                <Cpu className="w-5 h-5 text-amber-600" />
+              <h4 className="font-heading font-extrabold text-base text-[#1E1E1E] flex items-center gap-2 mb-2 dark:text-gray-50">
+                <Cpu className="w-5 h-5 text-[#475569]" />
                 RNEC / ANI &amp; Azure Biometrics
               </h4>
-              <p className="text-xs text-amber-900/80 leading-relaxed mb-3">
+              <p className="text-xs text-gray-600 leading-relaxed mb-3 dark:text-gray-300">
                 Prueba de identidad autoritativa nacional e inteligencia artificial para validación
                 documental y facial en tiempo real sin retención contractual de datos.
               </p>
-              <div className="text-[11px] space-y-1 text-amber-800 dark:text-amber-300">
+              <div className="text-[11px] space-y-1 text-gray-700 dark:text-gray-300">
                 <div>
                   • <strong>Registraduría (ANI):</strong> Consulta SOAP consultarCedulas
                   (estadoCedula=VIGENTE).
@@ -204,26 +200,26 @@ export const C4ArchitectureDiagram: React.FC = () => {
               onClick={() => setSelectedNode("oidc-idp")}
               className={`p-5 rounded-[12px] border transition-all cursor-pointer ${
                 selectedNode === "oidc-idp"
-                  ? "bg-purple-50/70 border-purple-500 ring-2 ring-purple-500/20 shadow-xs"
-                  : "bg-white border-purple-200 hover:border-purple-300 dark:bg-[#111827]"
+                  ? "bg-[#F8F9FA] border-[#1E1E1E] ring-2 ring-[#1E1E1E]/15 shadow-xs dark:bg-[#0B0F17]"
+                  : "bg-white border-[#E5E7EB] hover:border-[#1E1E1E] dark:bg-[#111827] dark:border-gray-800"
               }`}
             >
               <div className="flex items-center justify-between mb-3">
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-600 text-white font-mono">
+                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#1E1E1E] text-white font-mono">
                   BLOQUE 4 • IDP CORPORATIVO
                 </span>
-                <span className="text-[11px] font-bold text-purple-700">SSO Distrital</span>
+                <span className="text-[11px] font-bold text-[#1E1E1E] dark:text-gray-300">SSO Distrital</span>
               </div>
-              <h4 className="font-heading font-extrabold text-base text-purple-950 flex items-center gap-2 mb-2">
-                <Server className="w-5 h-5 text-purple-600" />
+              <h4 className="font-heading font-extrabold text-base text-[#1E1E1E] flex items-center gap-2 mb-2 dark:text-gray-50">
+                <Server className="w-5 h-5 text-[#1E1E1E] dark:text-gray-300" />
                 IdP OIDC Distrital (OIDC + PKCE S256)
               </h4>
-              <p className="text-xs text-purple-900/80 leading-relaxed mb-3">
+              <p className="text-xs text-gray-600 leading-relaxed mb-3 dark:text-gray-300">
                 Punto central de inicio de sesión para trámites distritales. Emite tokens JWT de
                 sesión y se federa con el puente de credenciales verificables (Upstream
                 Federation).
               </p>
-              <div className="text-[11px] space-y-1 text-purple-800">
+              <div className="text-[11px] space-y-1 text-gray-700 dark:text-gray-300">
                 <div>
                   • <strong>Clientes:</strong> Trámites distritales (Relying Parties).
                 </div>
@@ -252,14 +248,14 @@ export const C4ArchitectureDiagram: React.FC = () => {
       ) : (
         /* Pestaña ADR-005: Reglas Invariantes del Ciclo de Vida */
         <div className="space-y-4">
-          <div className="p-4 rounded-[10px] bg-blue-50 border border-blue-200 text-xs sm:text-sm text-blue-900 dark:bg-blue-950/35 dark:border-blue-900/60">
+          <div className="p-4 rounded-[10px] bg-[#F8F9FA] border border-[#E5E7EB] text-xs sm:text-sm text-[#1E1E1E] dark:bg-[#0B0F17] dark:border-gray-800 dark:text-gray-200">
             <h4 className="font-heading font-bold text-base text-blue-950 mb-1 flex items-center gap-2">
               <CheckCircle2 className="w-5 h-5 text-[#0049AE]" />
               Decisión de Arquitectura ADR-005: CredentialLifecycleService
             </h4>
             <p className="leading-relaxed">
               Las credenciales verificables distritales se gobiernan bajo 4 reglas invariantes
-              estrictas para garantizar que la ciudadanía nunca quede desprotegida ni sufra bloqueos
+              estrictas para garantizar que el ciudadano nunca quede desprotegido ni sufra bloqueos
               durante trámites o renovaciones:
             </p>
           </div>
@@ -302,7 +298,7 @@ export const C4ArchitectureDiagram: React.FC = () => {
 
             <div className="p-5 rounded-[12px] bg-white border border-gray-200 shadow-2xs space-y-2 dark:bg-[#111827] dark:border-gray-800">
               <div className="flex items-center gap-2">
-                <span className="w-6 h-6 rounded-full bg-[#1B7A2E] text-white flex items-center justify-center font-bold text-xs font-mono">
+                <span className="w-6 h-6 rounded-full bg-[#475569] text-white flex items-center justify-center font-bold text-xs font-mono">
                   3
                 </span>
                 <h5 className="font-heading font-bold text-sm text-text-main dark:text-gray-50">
@@ -312,14 +308,14 @@ export const C4ArchitectureDiagram: React.FC = () => {
               <p className="text-xs text-text-muted leading-relaxed dark:text-gray-400">
                 Durante la renovación, la credencial previa se revoca{" "}
                 <strong>únicamente cuando la nueva credencial ha sido emitida y confirmada</strong>.
-                Si la sesión se interrumpe o la persona cierra la ventana, la credencial anterior
-                sigue activa, previniendo que la persona quede bloqueada.
+                Si la sesión se interrumpe o el ciudadano cierra la ventana, la credencial anterior
+                sigue activa, previniendo bloqueos.
               </p>
             </div>
 
             <div className="p-5 rounded-[12px] bg-white border border-gray-200 shadow-2xs space-y-2 dark:bg-[#111827] dark:border-gray-800">
               <div className="flex items-center gap-2">
-                <span className="w-6 h-6 rounded-full bg-[#FAB62D] text-gray-900 flex items-center justify-center font-bold text-xs font-mono dark:text-gray-50">
+                <span className="w-6 h-6 rounded-full bg-[#1E1E1E] text-white flex items-center justify-center font-bold text-xs font-mono dark:bg-gray-100 dark:text-[#1E1E1E]">
                   4
                 </span>
                 <h5 className="font-heading font-bold text-sm text-text-main dark:text-gray-50">

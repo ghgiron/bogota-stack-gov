@@ -74,7 +74,7 @@ const INITIAL_NORMATIVAS: NormativaDistrital[] = [
     id: "ley-2052-2020",
     titulo: "Ley 2052 de 2020 (Ley Antitrámites)",
     descripcion:
-      "Digitalización obligatoria de trámites, cero papel y prohibición de exigir documentos ya existentes a la ciudadanía",
+      "Digitalización obligatoria de trámites, cero papel y prohibición de exigir documentos ya existentes al ciudadano",
     entidadEmisora: "Congreso / Función Pública",
     tematica: "Trámites y SUIT",
     nivelObligatoriedad: "Ley Nacional",

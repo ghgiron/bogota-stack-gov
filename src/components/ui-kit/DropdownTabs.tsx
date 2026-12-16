@@ -140,7 +140,7 @@ export const DropdownTabs: React.FC = () => {
 
             <p className="font-body text-sm sm:text-base text-on-surface-variant leading-relaxed dark:text-gray-400">
               El selector desplegable (Dropdown) está pensado para simplificar la toma de decisiones
-              de la ciudadanía al presentar opciones excluyentes de manera compacta. Elegir el control
+              del ciudadano al presentar opciones excluyentes de manera compacta. Elegir el control
               correcto evita fricción y agiliza la radicación de trámites públicos.
             </p>
 
@@ -171,7 +171,7 @@ export const DropdownTabs: React.FC = () => {
                   <li className="flex items-start gap-2">
                     <span className="text-[#1B7A2E] font-bold">✓</span>
                     <span>
-                      <strong>Selección única obligatoria:</strong> Cuando la ciudadanía debe escoger
+                      <strong>Selección única obligatoria:</strong> Cuando el ciudadano debe escoger
                       una y solo una alternativa excluyente.
                     </span>
                   </li>

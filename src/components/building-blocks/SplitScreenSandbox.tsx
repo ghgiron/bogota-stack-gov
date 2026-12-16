@@ -179,7 +179,7 @@ export const SplitScreenSandbox: React.FC<SplitScreenSandboxProps> = ({ block })
           <p className="text-xs sm:text-sm text-text-muted leading-relaxed dark:text-gray-400">
             Inicializa una sesión de recaudación fiscal o cobro de trámite en la pasarela distrital
             B-Pay. Genera un identificador de pago único con trazabilidad de pago y enlace seguro
-            de liquidación para la ciudadanía.
+            de liquidación para el ciudadano.
           </p>
         </div>
 

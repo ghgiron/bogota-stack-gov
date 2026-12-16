@@ -1,3 +1,4 @@
+import { AUTENTICACION_CV_CMS_GUIDE } from "@/data/autenticacion-cv-data";
 import { BB_CONSENT_CMS_GUIDE } from "@/data/bb-consent-data";
 import { SDK_INTEROP_CMS_GUIDE } from "@/data/sdk-interop-data";
 import {
@@ -96,7 +97,7 @@ const RAW_INITIAL_GUIDES: Record<string, unknown>[] = [
             componentId: "stepper",
             componentName: "Navegación Paso a Paso",
             description:
-              "Flujo progresivo con validación accesible y autoguardado para la ciudadanía.",
+              "Flujo progresivo con validación accesible y autoguardado para el ciudadano.",
           },
         },
       },
@@ -123,9 +124,9 @@ const RAW_INITIAL_GUIDES: Record<string, unknown>[] = [
     titulo: "Contenido y Lenguaje Claro",
     slug: "lenguaje-claro",
     summary:
-      "Guía de redacción, microcopy accesible, tono institucional empático, uso de «ciudadanía» y eliminación de barreras léxicas.",
+      "Guía de redacción, microcopy accesible, tono institucional empático, lenguaje claro y eliminación de barreras léxicas.",
     resumenEjecutivo:
-      "Guía de redacción, microcopy accesible, tono institucional empático, uso de «ciudadanía» y eliminación de barreras léxicas.",
+      "Guía de redacción, microcopy accesible, tono institucional empático, lenguaje claro y eliminación de barreras léxicas.",
     category: "Diseño y UX",
     status: "Publicado",
     audiences: ["UX / UI"],
@@ -156,7 +157,7 @@ const RAW_INITIAL_GUIDES: Record<string, unknown>[] = [
             variant: "error",
             title: "Prohibición de Símbolos Inaccesibles (@, x, e)",
             message:
-              "Prohibido el uso de símbolos que rompen la síntesis fonética en lectores de pantalla (NVDA, JAWS). Usar obligatoriamente 'la ciudadanía'.",
+              "Evita el uso de símbolos que rompen la síntesis fonética en lectores de pantalla (NVDA, JAWS).",
           },
         },
       },
@@ -228,9 +229,9 @@ const RAW_INITIAL_GUIDES: Record<string, unknown>[] = [
     titulo: "Vinculación de Autenticación y Credenciales Verificables",
     slug: "autenticacion",
     summary:
-      "Implementación de inicio de sesión único (SSO) federado con OIDC + PKCE, verificación de identidad y credenciales verificables W3C para la ciudadanía.",
+      "Implementación de inicio de sesión único (SSO) federado con OIDC + PKCE, verificación de identidad y credenciales verificables W3C para el ciudadano.",
     resumenEjecutivo:
-      "Implementación de inicio de sesión único (SSO) federado con OIDC + PKCE, verificación de identidad y credenciales verificables W3C para la ciudadanía.",
+      "Implementación de inicio de sesión único (SSO) federado con OIDC + PKCE, verificación de identidad y credenciales verificables W3C para el ciudadano.",
     category: "Seguridad",
     status: "Publicado",
     audiences: ["Ingeniería"],
@@ -350,7 +351,7 @@ const RAW_INITIAL_GUIDES: Record<string, unknown>[] = [
         order: 1,
         content: {
           text: {
-            html: "<h2>1. Modelo Integral de la Ciudadanía</h2><p>Estructura unificada de la Alcaldía de Bogotá para consolidar el historial de interacciones con la ciudadanía sin duplicar datos personales en reposo.</p>",
+            html: "<h2>1. Modelo Integral del Ciudadano</h2><p>Estructura unificada de la Alcaldía de Bogotá para consolidar el historial de interacciones con la ciudadanía sin duplicar datos personales en reposo.</p>",
           },
         },
       },
@@ -396,6 +397,7 @@ export const INITIAL_CMS_GUIDES: GuiaVinculacion[] = [
   ...RAW_INITIAL_GUIDES.map((g) => normalizeGuia(g)),
   normalizeGuia(BB_CONSENT_CMS_GUIDE),
   normalizeGuia(SDK_INTEROP_CMS_GUIDE),
+  normalizeGuia(AUTENTICACION_CV_CMS_GUIDE),
 ];
 
 // Singleton en globalThis para conservar estado en hot-reload

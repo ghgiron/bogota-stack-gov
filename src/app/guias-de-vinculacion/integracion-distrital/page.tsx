@@ -27,7 +27,7 @@ const EXPERIENCE_MOMENTS = [
     title: "Conozco",
     stage: "Acceso público sin registro",
     description:
-      "La ciudadanía consulta requisitos, tarifas, plazos reales y canales disponibles antes de iniciar el trámite.",
+      "El ciudadano consulta requisitos, tarifas, plazos reales y canales disponibles antes de iniciar el trámite.",
   },
   {
     code: "1",
@@ -55,7 +55,7 @@ const EXPERIENCE_MOMENTS = [
     title: "Respuesta",
     stage: "Entrega y cierre",
     description:
-      "Descarga del acto o certificado firmado digitalmente, depósito en Carpeta de la Ciudadanía y evaluación del servicio.",
+      "Descarga del acto o certificado firmado digitalmente, depósito en Carpeta del Ciudadano y evaluación del servicio.",
   },
 ];
 
@@ -132,7 +132,7 @@ export default async function GuiaIntegracionDistritalPage() {
                 2. Momentos de Experiencia en el Portal Transaccional
               </h2>
               <p className="max-w-3xl text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-                Todo servicio vinculado organiza el recorrido de la ciudadanía en cinco momentos
+                Todo servicio vinculado organiza el recorrido del ciudadano en cinco momentos
                 consecutivos y predecibles, desde la consulta previa hasta el cierre del trámite.
               </p>
 
@@ -152,7 +152,7 @@ export default async function GuiaIntegracionDistritalPage() {
                         Etapa
                       </th>
                       <th scope="col" className="px-4 py-3">
-                        Alcance para la ciudadanía
+                        Alcance para el ciudadano
                       </th>
                     </tr>
                   </thead>

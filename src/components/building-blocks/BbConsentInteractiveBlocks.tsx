@@ -136,7 +136,7 @@ export function BbConsentTypedAuthorizations() {
           <code className="rounded bg-[#F8F9FA] px-1.5 py-0.5 font-mono text-xs text-[#1E1E1E] dark:bg-[#111827] dark:text-gray-50">
             canContinue
           </code>{" "}
-          habilita el avance del trámite de la ciudadanía.
+          habilita el avance del trámite del ciudadano.
         </p>
       </div>
 

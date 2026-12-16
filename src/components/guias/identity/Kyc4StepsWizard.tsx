@@ -99,7 +99,7 @@ export const Kyc4StepsWizard: React.FC = () => {
   ];
 
   return (
-    <div className="w-full overflow-hidden rounded-[8px] border border-[#E5E7EB] bg-white font-body dark:border-gray-800 dark:bg-[#111827]">
+    <div className="w-full max-w-full rounded-[8px] border border-[#E5E7EB] bg-white font-body dark:border-gray-800 dark:bg-[#111827]">
       {/* Cabecera compacta */}
       <div className="flex flex-col justify-between gap-3 border-b border-[#E5E7EB] bg-[#F8F9FA] p-4 sm:flex-row sm:items-center sm:px-5 dark:border-gray-800 dark:bg-[#111827]">
         <div>
@@ -328,7 +328,7 @@ export const Kyc4StepsWizard: React.FC = () => {
                   Paso 3: Residencia y normalización territorial
                 </h4>
                 <p className="mt-0.5 text-xs text-gray-600 dark:text-gray-400">
-                  Datos declarados por la ciudadanía para trámites y programas territoriales de la
+                  Datos declarados por el ciudadano para trámites y programas territoriales de la
                   Alcaldía de Bogotá.
                 </p>
               </div>

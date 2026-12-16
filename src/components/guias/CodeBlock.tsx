@@ -7,9 +7,15 @@ interface CodeBlockProps {
   code: string;
   language?: string;
   title?: string;
+  fullHeight?: boolean;
 }
 
-export default function CodeBlock({ code, language = "bash", title }: CodeBlockProps) {
+export default function CodeBlock({
+  code,
+  language = "bash",
+  title,
+  fullHeight = false,
+}: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -31,8 +37,8 @@ export default function CodeBlock({ code, language = "bash", title }: CodeBlockP
   };
 
   return (
-    <div className="flex w-full flex-col overflow-hidden rounded-[6px] border border-gray-800 bg-[#111827] font-mono text-xs">
-      <div className="flex items-center justify-between border-b border-gray-800 bg-[#0B1120] px-4 py-2 text-gray-400">
+    <div className="flex w-full max-w-full flex-col rounded-[6px] border border-gray-800 bg-[#111827] font-mono text-xs">
+      <div className="flex items-center justify-between rounded-t-[6px] border-b border-gray-800 bg-[#0B1120] px-4 py-2 text-gray-400">
         <div className="flex items-center gap-2">
           <Terminal className="h-3.5 w-3.5 text-gray-400" aria-hidden="true" />
           <span className="text-[11px] font-semibold text-gray-300">
@@ -64,7 +70,11 @@ export default function CodeBlock({ code, language = "bash", title }: CodeBlockP
         </span>
       </div>
 
-      <pre className="max-h-[420px] overflow-auto scroll-smooth p-4 text-xs leading-relaxed text-gray-100 sm:text-[13px]">
+      <pre
+        className={`overflow-x-auto scroll-smooth p-4 text-xs leading-relaxed text-gray-100 sm:text-[13px] ${
+          fullHeight ? "h-auto" : "max-h-[420px] overflow-y-auto"
+        }`}
+      >
         <code>{code}</code>
       </pre>
     </div>

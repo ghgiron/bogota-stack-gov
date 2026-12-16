@@ -11,6 +11,7 @@ import {
   BB_CONSENT_CMS_COMPONENT,
   BB_CONSENT_CMS_GUIDE,
 } from "@/data/bb-consent-data";
+import { AUTENTICACION_CV_CMS_GUIDE } from "@/data/autenticacion-cv-data";
 import { SDK_INTEROP_CMS_GUIDE } from "@/data/sdk-interop-data";
 import {
   INITIAL_CMS_GUIDES,
@@ -325,7 +326,7 @@ export function TablaEditorialDistrital({ caption, columns, rows }: TablaEditori
     nombre: "BannerEstadoTramite",
     categoria: "Retroalimentación",
     descripcion:
-      "Aviso sobrio de confirmación o subsanación con indicador textual explícito para informar avances del trámite a la ciudadanía.",
+      "Aviso sobrio de confirmación o subsanación con indicador textual explícito para informar avances del trámite al ciudadano.",
     estado: "Borrador",
     propsTabla: [
       {
@@ -395,14 +396,14 @@ const INITIAL_APIS_DISTRITALES: EspecificacionAPI[] = [
         ubicacion: "body",
         tipo: "string",
         requerido: false,
-        descripcion: "Descripción en lenguaje claro visible para la ciudadanía en el resumen.",
+        descripcion: "Descripción en lenguaje claro visible para el ciudadano en el resumen.",
       },
       {
         nombre: "urlRetorno",
         ubicacion: "body",
         tipo: "string (URL)",
         requerido: true,
-        descripcion: "Ruta HTTPS institucional para retornar a la ciudadanía tras el pago.",
+        descripcion: "Ruta HTTPS institucional para retornar al ciudadano tras el pago.",
       },
     ],
     requestEjemploJson: JSON.stringify(
@@ -447,7 +448,7 @@ const INITIAL_APIS_DISTRITALES: EspecificacionAPI[] = [
     endpoint: "/api/v1/pagos/{transaccionId}",
     categoria: "Pagos",
     descripcion:
-      "Obtiene el estado consolidado de conciliación bancaria, sello de tiempo y comprobante verificable de una transacción iniciada por la ciudadanía.",
+      "Obtiene el estado consolidado de conciliación bancaria, sello de tiempo y comprobante verificable de una transacción iniciada por el ciudadano.",
     estado: "Publicado",
     parametros: [
       {
@@ -571,7 +572,7 @@ const INITIAL_APIS_DISTRITALES: EspecificacionAPI[] = [
     endpoint: "/api/v1/notificaciones/enviar",
     categoria: "Notificaciones",
     descripcion:
-      "Envía avisos transaccionales en lenguaje claro por correo electrónico certificado, SMS y carpeta digital de la ciudadanía con acuse criptográfico de entrega.",
+      "Envía avisos transaccionales en lenguaje claro por correo electrónico certificado, SMS y carpeta digital del ciudadano con acuse criptográfico de entrega.",
     estado: "Publicado",
     parametros: [
       {
@@ -586,7 +587,7 @@ const INITIAL_APIS_DISTRITALES: EspecificacionAPI[] = [
         ubicacion: "body",
         tipo: '"EMAIL" | "SMS" | "CARPETA_DIGITAL"',
         requerido: true,
-        descripcion: "Canal oficial autorizado previamente por la ciudadanía.",
+        descripcion: "Canal oficial autorizado previamente por el ciudadano.",
       },
       {
         nombre: "destinatario",
@@ -606,7 +607,7 @@ const INITIAL_APIS_DISTRITALES: EspecificacionAPI[] = [
     requestEjemploJson: JSON.stringify(
       {
         canal: "EMAIL",
-        destinatario: "ciudadania@ejemplo.co",
+        destinatario: "ciudadano@ejemplo.gov.co",
         plantillaId: "RADICADO_EXITOSO_V2",
         variables: {
           radicado: "BOG-2026-551920",
@@ -630,7 +631,7 @@ const INITIAL_APIS_DISTRITALES: EspecificacionAPI[] = [
   -H "Content-Type: application/json" \\
   -d '{
     "canal": "EMAIL",
-    "destinatario": "ciudadania@ejemplo.co",
+    "destinatario": "ciudadano@ejemplo.gov.co",
     "plantillaId": "RADICADO_EXITOSO_V2",
     "variables": { "radicado": "BOG-2026-551920" }
   }'`,
@@ -644,7 +645,7 @@ const INITIAL_APIS_DISTRITALES: EspecificacionAPI[] = [
     endpoint: "/api/v1/catastro/predios/{chip}",
     categoria: "Interoperabilidad",
     descripcion:
-      "Recupera nomenclatura oficial y estado predial por interoperabilidad para prellenar formularios sin solicitar certificados físicos a la ciudadanía.",
+      "Recupera nomenclatura oficial y estado predial por interoperabilidad para prellenar formularios sin solicitar certificados físicos al ciudadano.",
     estado: "Publicado",
     parametros: [
       {
@@ -693,7 +694,7 @@ const INITIAL_APIS_DISTRITALES: EspecificacionAPI[] = [
     endpoint: "/api/v1/consentimientos/{autorizacionId}",
     categoria: "Interoperabilidad",
     descripcion:
-      "Registra la revocatoria inmediata de una autorización de tratamiento de datos personales solicitada por la ciudadanía bajo la Ley 1581 de 2012.",
+      "Registra la revocatoria inmediata de una autorización de tratamiento de datos personales solicitada por el ciudadano bajo la Ley 1581 de 2012.",
     estado: "Borrador",
     parametros: [
       {
@@ -792,6 +793,7 @@ function revalidarRutasCms(extraPaths: string[] = []) {
     "/soluciones-compartidas/apis",
     "/soluciones-compartidas/bb-consent",
     "/soluciones-compartidas/sdk-interop",
+    "/soluciones-compartidas/autenticacion-cv",
   ];
   for (const p of [...basePaths, ...extraPaths]) {
     try {
@@ -897,6 +899,22 @@ export async function listarGuias(filtro?: FiltroGuiaCMS): Promise<GuiaDistrital
           // Continuar con instancia en memoria si Firestore es solo lectura
         }
         lista.push(sdkInteropDoc);
+      }
+      // Garantizar disponibilidad de autenticacion-cv aunque Firestore ya tuviera semillas previas
+      const hasAuthCv = lista.some(
+        (g) => g.id === AUTENTICACION_CV_CMS_GUIDE.id || g.slug === AUTENTICACION_CV_CMS_GUIDE.slug,
+      );
+      if (!hasAuthCv) {
+        const authCvDoc = normalizarGuiaDistrital(AUTENTICACION_CV_CMS_GUIDE);
+        try {
+          await firestoreAdminDb
+            .collection(COL_GUIAS)
+            .doc(authCvDoc.id)
+            .set(cleanUndefinedDeep(authCvDoc) as unknown as Record<string, unknown>);
+        } catch {
+          // Continuar con instancia en memoria si Firestore es solo lectura
+        }
+        lista.push(authCvDoc);
       }
       state.guias = [...lista];
     } catch (err) {

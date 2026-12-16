@@ -289,7 +289,9 @@ export const GuiasCmsTable: React.FC<GuiasCmsTableProps> = ({ initialGuias }) =>
                             ? "/soluciones-compartidas/bb-consent"
                             : guia.slug === "sdk-interop"
                               ? "/soluciones-compartidas/sdk-interop"
-                              : `/guias-de-vinculacion/${guia.slug}`
+                              : guia.slug === "autenticacion-cv"
+                                ? "/soluciones-compartidas/autenticacion-cv"
+                                : `/guias-de-vinculacion/${guia.slug}`
                         }
                         target="_blank"
                         aria-label={`Ver guía ${guia.titulo} en el portal`}

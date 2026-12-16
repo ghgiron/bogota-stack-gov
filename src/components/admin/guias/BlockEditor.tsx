@@ -1,6 +1,11 @@
 "use client";
 
 import {
+  DiagramaPrincipioOidc,
+  MatrizResponsabilidadesVc,
+  SecuenciaFlujoVc,
+} from "@/components/guias/identity/VcAuthDiagrams";
+import {
   type AlertBlockContent,
   type CodeBlockContent,
   type ComponentBlockContent,
@@ -142,6 +147,30 @@ export const REGISTERED_COMPONENTS = [
     icon: CheckCircle2,
     badge: "bb-consent",
   },
+  {
+    id: "diagrama-principio-oidc",
+    name: "Principio de Integración OIDC [Credenciales Verificables]",
+    description:
+      "Diagrama interactivo de frontera entre la zona de integración de la entidad (Keycloak OIDC) y la zona interna desacoplada (vp-oidc-bridge, Walt.id Verifier, Wallet).",
+    icon: Network,
+    badge: "VC · OIDC",
+  },
+  {
+    id: "matriz-responsabilidades-vc",
+    name: "Matriz de Responsabilidades VC [Credenciales Verificables]",
+    description:
+      "Grilla comparativa de tres columnas: lo que define la aplicación, controles del servidor y elementos restringidos.",
+    icon: LayoutGrid,
+    badge: "VC · Gobernanza",
+  },
+  {
+    id: "secuencia-flujo-vc",
+    name: "Flujo de autenticación de una aplicación integradora [Credenciales Verificables]",
+    description:
+      "Diagrama de secuencia en 3 fases entre los 5 actores del ecosistema de credenciales verificables.",
+    icon: Workflow,
+    badge: "VC · Secuencia",
+  },
 ];
 
 const CODE_LANGUAGES = [
@@ -214,7 +243,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
             boundaryDescription:
               "Frontera segura entre bb-identity-access, Proveedor OIDC y Autenticador Walt.id",
             code: `graph TB
-  subgraph Ciudadania["La Ciudadanía"]
+  subgraph Ciudadano["El Ciudadano"]
     User["Persona Titular (BWallet Móvil)"]
   end
   subgraph Distrito["Ecosistema Distrital de Bogotá"]
@@ -234,7 +263,7 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
           matrix: {
             title: "Matriz de Tratamiento de Datos y Retención (Bogotá Stack)",
             description:
-              "Clasificación de PII y políticas de retención con criterio Once-Only para la ciudadanía",
+              "Clasificación de PII y políticas de retención con criterio Once-Only para el ciudadano",
             columns: [
               { key: "campo", label: "Dato / Atributo" },
               { key: "categoria", label: "Clasificación PII" },
@@ -378,6 +407,34 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
             componentId,
             componentName: meta?.name || componentId,
             description: meta?.description || "",
+            props: b.content.component?.props,
+          },
+        },
+      };
+    });
+    onChange(updated);
+  };
+
+  // Actualizar propiedades editables del componente dinámico
+  const handleUpdateComponentProps = (
+    id: string,
+    updates: { componentName?: string; title?: string; caption?: string },
+  ) => {
+    const updated = blocks.map((b) => {
+      if (b.id !== id || !b.content.component) return b;
+      const nextProps = {
+        ...(b.content.component.props || {}),
+        ...(updates.title !== undefined ? { title: updates.title } : {}),
+        ...(updates.caption !== undefined ? { caption: updates.caption } : {}),
+      };
+      return {
+        ...b,
+        content: {
+          ...b.content,
+          component: {
+            ...b.content.component,
+            componentName: updates.componentName ?? b.content.component.componentName,
+            props: nextProps,
           },
         },
       };
@@ -926,34 +983,121 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
 
                       {/* Tarjeta de previsualización del componente seleccionado */}
                       {(() => {
+                        const activeCompId = block.content.component?.componentId || "stepper";
                         const selectedComp = REGISTERED_COMPONENTS.find(
-                          (c) => c.id === (block.content.component?.componentId || "stepper"),
+                          (c) => c.id === activeCompId,
                         );
                         if (!selectedComp) return null;
                         const CompIcon = selectedComp.icon;
+                        const isVcDiagram =
+                          activeCompId === "diagrama-principio-oidc" ||
+                          activeCompId === "matriz-responsabilidades-vc" ||
+                          activeCompId === "secuencia-flujo-vc";
+                        const customTitle =
+                          typeof block.content.component?.props?.title === "string"
+                            ? block.content.component.props.title
+                            : block.content.component?.componentName || selectedComp.name;
+                        const customCaption =
+                          typeof block.content.component?.props?.caption === "string"
+                            ? block.content.component.props.caption
+                            : "";
 
                         return (
-                          <div className="p-4 rounded-card bg-purple-50/50 border border-purple-200 flex items-start gap-3.5">
-                            <div className="w-10 h-10 rounded-[8px] bg-purple-600 text-white flex items-center justify-center shrink-0">
-                              <CompIcon className="w-5 h-5" />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-center gap-2">
-                                <h5 className="font-heading font-bold text-sm text-text-main dark:text-gray-50">
-                                  {selectedComp.name}
-                                </h5>
-                                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-200 text-purple-800">
-                                  {selectedComp.badge}
-                                </span>
+                          <div className="space-y-4">
+                            <div className="p-4 rounded-card bg-purple-50/50 border border-purple-200 flex items-start gap-3.5 dark:bg-purple-950/20 dark:border-purple-900">
+                              <div className="w-10 h-10 rounded-[8px] bg-purple-600 text-white flex items-center justify-center shrink-0">
+                                <CompIcon className="w-5 h-5" />
                               </div>
-                              <p className="text-xs text-text-muted mt-1 leading-relaxed dark:text-gray-400">
-                                {selectedComp.description}
-                              </p>
-                              <div className="mt-2 text-[11px] text-purple-700 font-mono font-medium">
-                                Identificador de inyección:{" "}
-                                <code>&lt;Component id=&quot;{selectedComp.id}&quot; /&gt;</code>
+                              <div className="flex-1 min-w-0">
+                                <div className="flex items-center gap-2">
+                                  <h5 className="font-heading font-bold text-sm text-text-main dark:text-gray-50">
+                                    {selectedComp.name}
+                                  </h5>
+                                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-200 text-purple-800">
+                                    {selectedComp.badge}
+                                  </span>
+                                </div>
+                                <p className="text-xs text-text-muted mt-1 leading-relaxed dark:text-gray-400">
+                                  {selectedComp.description}
+                                </p>
+                                <div className="mt-2 text-[11px] text-purple-700 font-mono font-medium dark:text-purple-300">
+                                  Identificador de inyección:{" "}
+                                  <code>&lt;Component id=&quot;{selectedComp.id}&quot; /&gt;</code>
+                                </div>
                               </div>
                             </div>
+
+                            {isVcDiagram && (
+                              <div className="space-y-3 rounded-card border border-[#E5E7EB] bg-[#F8F9FA] p-4 dark:border-gray-800 dark:bg-[#0F1623]">
+                                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                  <div>
+                                    <label
+                                      htmlFor={`vc-title-${block.id}`}
+                                      className="block text-xs font-semibold text-text-main mb-1 dark:text-gray-50"
+                                    >
+                                      Título visible del diagrama
+                                    </label>
+                                    <input
+                                      id={`vc-title-${block.id}`}
+                                      type="text"
+                                      value={customTitle}
+                                      onChange={(e) =>
+                                        handleUpdateComponentProps(block.id, {
+                                          componentName: e.target.value,
+                                          title: e.target.value,
+                                        })
+                                      }
+                                      className="w-full h-9 px-3 text-xs rounded-md border border-gray-300 bg-white text-text-main focus:outline-none focus:ring-2 focus:ring-[#CC0E35] dark:border-gray-700 dark:bg-[#111827] dark:text-gray-50"
+                                    />
+                                  </div>
+                                  <div>
+                                    <label
+                                      htmlFor={`vc-caption-${block.id}`}
+                                      className="block text-xs font-semibold text-text-main mb-1 dark:text-gray-50"
+                                    >
+                                      Pie de ilustración / Fuente (opcional)
+                                    </label>
+                                    <input
+                                      id={`vc-caption-${block.id}`}
+                                      type="text"
+                                      value={customCaption}
+                                      onChange={(e) =>
+                                        handleUpdateComponentProps(block.id, {
+                                          caption: e.target.value,
+                                        })
+                                      }
+                                      placeholder="Fuente: Alcaldía de Bogotá, 2026."
+                                      className="w-full h-9 px-3 text-xs rounded-md border border-gray-300 bg-white text-text-main focus:outline-none focus:ring-2 focus:ring-[#CC0E35] dark:border-gray-700 dark:bg-[#111827] dark:text-gray-50"
+                                    />
+                                  </div>
+                                </div>
+
+                                <div>
+                                  <span className="mb-2 inline-flex items-center gap-1 text-[11px] font-heading font-bold uppercase tracking-wider text-[#3366CC] dark:text-blue-300">
+                                    <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+                                    <span>Previsualización en vivo</span>
+                                  </span>
+                                  {activeCompId === "diagrama-principio-oidc" && (
+                                    <DiagramaPrincipioOidc
+                                      title={customTitle || undefined}
+                                      caption={customCaption || undefined}
+                                    />
+                                  )}
+                                  {activeCompId === "matriz-responsabilidades-vc" && (
+                                    <MatrizResponsabilidadesVc
+                                      title={customTitle || undefined}
+                                      caption={customCaption || undefined}
+                                    />
+                                  )}
+                                  {activeCompId === "secuencia-flujo-vc" && (
+                                    <SecuenciaFlujoVc
+                                      title={customTitle || undefined}
+                                      caption={customCaption || undefined}
+                                    />
+                                  )}
+                                </div>
+                              </div>
+                            )}
                           </div>
                         );
                       })()}

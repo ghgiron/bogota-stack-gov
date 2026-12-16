@@ -413,7 +413,7 @@ export default function ColoresPage() {
                       <p className="font-body text-xs sm:text-sm text-on-surface-variant mt-1.5 leading-relaxed dark:text-gray-400">
                         Cada color en el Kit UI de Bogotá cumple una función psicológica y técnica
                         determinada. Está estrictamente prohibido alterar los roles funcionales para
-                        evitar confusión en la ciudadanía.
+                        evitar confusión en el ciudadano.
                       </p>
                     </div>
 

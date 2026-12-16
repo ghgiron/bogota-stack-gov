@@ -21,7 +21,7 @@ const MATURITY_LEVELS: MaturityLevelSpec[] = [
     level: "Nivel 1",
     name: "Electrónica",
     summary:
-      "Publicación clara de información del trámite en línea sin exigir registro previo a la ciudadanía.",
+      "Publicación clara de información del trámite en línea sin exigir registro previo al ciudadano.",
     dimensions: [
       {
         label: "Intercambio de Datos",
@@ -115,7 +115,7 @@ const MATURITY_LEVELS: MaturityLevelSpec[] = [
     dimensions: [
       {
         label: "Intercambio de Datos",
-        value: "Servicios proactivos en tiempo real con depósito automático en Carpeta de la Ciudadanía.",
+        value: "Servicios proactivos en tiempo real con depósito automático en Carpeta del Ciudadano.",
       },
       {
         label: "Arquitectura",
@@ -127,7 +127,7 @@ const MATURITY_LEVELS: MaturityLevelSpec[] = [
       },
       {
         label: "Interacción de Procesos",
-        value: "Atención continua y anticipatoria centrada en los eventos de vida de la ciudadanía.",
+        value: "Atención continua y anticipatoria centrada en los eventos de vida del ciudadano.",
       },
       {
         label: "Gobernanza / SLA",

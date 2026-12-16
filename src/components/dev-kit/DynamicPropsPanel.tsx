@@ -42,7 +42,7 @@ export const DynamicPropsPanel: React.FC<DynamicPropsPanelProps> = ({
           </span>
         </div>
 
-        {/* Selector de Contexto de la Ciudadanía Mock */}
+        {/* Selector de Contexto del Ciudadano Mock */}
         <div className="flex flex-col gap-1.5">
           <span className="text-xs font-bold text-on-surface uppercase tracking-wider font-heading dark:text-gray-50">
             Tipo de Solicitante

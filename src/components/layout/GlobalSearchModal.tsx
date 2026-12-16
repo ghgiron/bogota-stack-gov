@@ -64,6 +64,13 @@ const SEARCH_INDEX: SearchItem[] = [
     href: "/soluciones-compartidas",
   },
   {
+    id: "autenticacion-cv",
+    title: "Autenticación con Credenciales Verificables",
+    section: "Soluciones",
+    description: "Guía de uso para entidades: Keycloak OIDC, PKCE S256, dcql_query y OID4VP.",
+    href: "/soluciones-compartidas/autenticacion-cv",
+  },
+  {
     id: "sdk-interop",
     title: "SDK de Interoperabilidad",
     section: "Soluciones",

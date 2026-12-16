@@ -30,7 +30,7 @@ const PARADIGM_ROWS = [
   {
     criterion: "Custodia de credenciales",
     federated: "Proveedor de identidad federado de la Alcaldía de Bogotá.",
-    decentralized: "Billetera Digital en el dispositivo móvil de la ciudadanía.",
+    decentralized: "Billetera Digital en el dispositivo móvil del ciudadano.",
   },
   {
     criterion: "Estándar de protocolo",
@@ -114,7 +114,7 @@ export default async function GuiaAutenticacionPage() {
               <p className="mt-3 max-w-3xl text-base leading-relaxed text-gray-600 dark:text-gray-400">
                 Estándar técnico del bloque <code className="font-mono text-xs">bb-identity-access</code>{" "}
                 de la Alcaldía de Bogotá para articular el inicio de sesión único distrital (OIDC +
-                PKCE) y las credenciales verificables W3C custodiadas por la ciudadanía.
+                PKCE) y las credenciales verificables W3C custodiadas por el ciudadano.
               </p>
             </header>
 
@@ -195,7 +195,7 @@ export default async function GuiaAutenticacionPage() {
               </h2>
               <p className="max-w-3xl text-sm leading-relaxed text-gray-600 dark:text-gray-400">
                 Flujo de extremo a extremo para emitir credenciales firmadas (OID4VCI), custodiarlas
-                en la Billetera Digital de la ciudadanía y verificarlas instantáneamente en trámites
+                en la Billetera Digital del ciudadano y verificarlas instantáneamente en trámites
                 (OID4VP).
               </p>
               <WalletFlowDiagram />

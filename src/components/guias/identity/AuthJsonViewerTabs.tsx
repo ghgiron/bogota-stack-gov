@@ -18,7 +18,7 @@ const PAYLOAD_TABS: JsonPayloadTab[] = [
     label: "Credential Offer",
     endpoint: "POST /v1/issuance/authorizations",
     summary:
-      "Respuesta del servicio de identidad para ofrecer una credencial firmada (OID4VCI) hacia la Billetera Digital de la ciudadanía.",
+      "Respuesta del servicio de identidad para ofrecer una credencial firmada (OID4VCI) hacia la Billetera Digital del ciudadano.",
     json: `{
   "authorizationId": "auth_98f4e2a17c0b4d12",
   "credential_issuer": "https://identidad.bogota.co/issuer",
@@ -72,7 +72,7 @@ const PAYLOAD_TABS: JsonPayloadTab[] = [
     label: "Verification Callback",
     endpoint: "POST /api/verificacion/callback",
     summary:
-      "Notificación firmada que recibe el backend de la entidad una vez la ciudadanía aprueba la presentación.",
+      "Notificación firmada que recibe el backend de la entidad una vez el ciudadano aprueba la presentación.",
     json: `{
   "sessionId": "ver_74d20c91a8f34e01",
   "status": "VERIFIED",

@@ -32,7 +32,7 @@ export const AuthParadigmComparator: React.FC<AuthParadigmComparatorProps> = ({
   );
 
   return (
-    <div className="w-full bg-surface-container-lowest rounded-[15px] border border-surface-container-high shadow-xs overflow-hidden font-body dark:bg-[#111827] dark:border-gray-800">
+    <div className="w-full max-w-full bg-surface-container-lowest rounded-[15px] border border-surface-container-high shadow-xs font-body dark:bg-[#111827] dark:border-gray-800">
       {/* Encabezado del Componente */}
       <div className="p-5 sm:p-6 bg-surface-container-low border-b border-surface-container-high flex flex-col sm:flex-row sm:items-center justify-between gap-4 dark:bg-[#0F1623] dark:border-gray-800">
         <div>
@@ -97,7 +97,7 @@ export const AuthParadigmComparator: React.FC<AuthParadigmComparatorProps> = ({
               onClick={() => setSelectedParadigm("federada")}
               className={`p-5 rounded-[12px] border text-left transition-all cursor-pointer flex flex-col justify-between ${
                 selectedParadigm === "federada"
-                  ? "bg-[#EEF4FD] border-tertiary shadow-xs ring-2 ring-tertiary/20 dark:bg-blue-950/35"
+                  ? "bg-[#F8F9FA] border-[#3366CC] shadow-xs ring-2 ring-[#3366CC]/20 dark:bg-[#0B0F17]"
                   : "bg-surface-container-low border-surface-container-high hover:border-gray-300 dark:bg-[#0F1623] dark:hover:border-gray-700 dark:border-gray-800"
               }`}
             >
@@ -130,7 +130,7 @@ export const AuthParadigmComparator: React.FC<AuthParadigmComparatorProps> = ({
               onClick={() => setSelectedParadigm("descentralizada")}
               className={`p-5 rounded-[12px] border text-left transition-all cursor-pointer flex flex-col justify-between ${
                 selectedParadigm === "descentralizada"
-                  ? "bg-[#FEF8EA] border-[#BF871B] shadow-xs ring-2 ring-[#FAB62D]/30 dark:bg-amber-950/35"
+                  ? "bg-[#F8F9FA] border-[#CC0E35] shadow-xs ring-2 ring-[#CC0E35]/20 dark:border-[#F43F5E] dark:bg-[#0B0F17]"
                   : "bg-surface-container-low border-surface-container-high hover:border-gray-300 dark:bg-[#0F1623] dark:hover:border-gray-700 dark:border-gray-800"
               }`}
             >
@@ -179,7 +179,7 @@ export const AuthParadigmComparator: React.FC<AuthParadigmComparatorProps> = ({
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                   <div className="p-4 rounded-[8px] bg-white border border-gray-200 space-y-1.5 dark:bg-[#111827] dark:border-gray-800">
                     <span className="font-heading font-bold text-on-surface block dark:text-gray-50">
-                      ¿Cómo inicia sesión la ciudadanía?
+                      ¿Cómo inicia sesión el ciudadano?
                     </span>
                     <p className="text-on-surface-variant leading-relaxed dark:text-gray-400">
                       El trámite redirige al navegador a la URL de autorización del proveedor OIDC mediante
@@ -271,7 +271,7 @@ export const AuthParadigmComparator: React.FC<AuthParadigmComparatorProps> = ({
                   <ShieldCheck className="w-4 h-4 text-[#9E6900] shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-[#9E6900] font-bold">Privacidad por Separación: </strong>
-                    Cuando la ciudadanía presenta su credencial en una secretaría, el Emisor original no se
+                    Cuando el ciudadano presenta su credencial en una secretaría, el Emisor original no se
                     entera ni registra el momento de la consulta, eliminando el perfilamiento y la
                     correlación centralizada.
                   </div>

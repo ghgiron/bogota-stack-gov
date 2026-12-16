@@ -6,6 +6,11 @@ import {
 import CodeBlock from "@/components/guias/CodeBlock";
 import { GuideTocAside, type TocItem } from "@/components/guias/GuideTocAside";
 import { GuidesSidebarNav } from "@/components/guias/GuidesSidebarNav";
+import {
+  DiagramaPrincipioOidc,
+  MatrizResponsabilidadesVc,
+  SecuenciaFlujoVc,
+} from "@/components/guias/identity/VcAuthDiagrams";
 import { LanguageClaroChecklist } from "@/components/guias/LanguageClaroChecklist";
 import MaturityMatrixTable from "@/components/guias/MaturityMatrixTable";
 import { VerticalStepperPlayground } from "@/components/guias/VerticalStepperPlayground";
@@ -89,7 +94,7 @@ function renderContentBlock(block: ContentBlock, index: number) {
         className="scroll-mt-28 border-t border-[#E5E7EB] pt-10 first:border-t-0 first:pt-0 dark:border-gray-800"
       >
         <div
-          className="prose prose-slate dark:prose-invert max-w-none text-sm leading-relaxed text-[#1E1E1E] sm:text-base dark:text-gray-100 prose-headings:font-heading prose-headings:font-bold prose-headings:text-[#1E1E1E] prose-h2:mb-3 prose-h2:mt-0 prose-h2:text-xl sm:prose-h2:text-2xl prose-h3:mb-2.5 prose-h3:mt-8 prose-h3:text-base sm:prose-h3:text-lg prose-p:mb-4 prose-p:leading-relaxed prose-p:text-gray-600 prose-strong:font-semibold prose-strong:text-[#1E1E1E] prose-ul:mb-4 prose-ul:list-disc prose-ul:space-y-1.5 prose-ul:pl-5 prose-ol:mb-4 prose-ol:list-decimal prose-ol:space-y-1.5 prose-ol:pl-5 prose-li:leading-relaxed prose-li:text-gray-600 prose-code:rounded prose-code:bg-[#F8F9FA] prose-code:px-1.5 prose-code:py-0.5 prose-code:font-mono prose-code:text-xs prose-code:text-[#1E1E1E] dark:text-gray-50 dark:prose-headings:text-gray-50 dark:prose-p:text-gray-300 dark:prose-strong:text-gray-50 dark:prose-li:text-gray-300 dark:prose-code:bg-[#111827] dark:prose-code:text-gray-100"
+          className="prose prose-slate dark:prose-invert max-w-none text-sm leading-relaxed text-[#1E1E1E] sm:text-base dark:text-gray-100 prose-headings:font-heading prose-headings:font-bold prose-headings:text-[#1E1E1E] prose-h2:mb-5 prose-h2:mt-0 prose-h2:text-xl sm:prose-h2:text-2xl prose-h3:mb-3.5 prose-h3:mt-8 prose-h3:text-base sm:prose-h3:text-lg prose-h4:mb-2.5 prose-h4:mt-6 prose-p:mb-4 prose-p:leading-relaxed prose-p:text-gray-600 prose-strong:font-semibold prose-strong:text-[#1E1E1E] prose-ul:mb-5 prose-ul:list-disc prose-ul:space-y-2 prose-ul:pl-5 prose-ol:mb-5 prose-ol:list-decimal prose-ol:space-y-2 prose-ol:pl-5 prose-li:leading-relaxed prose-li:text-gray-600 prose-code:rounded prose-code:bg-[#F8F9FA] prose-code:px-1.5 prose-code:py-0.5 prose-code:font-mono prose-code:text-xs prose-code:text-[#1E1E1E] dark:text-gray-50 dark:prose-headings:text-gray-50 dark:prose-p:text-gray-300 dark:prose-strong:text-gray-50 dark:prose-li:text-gray-300 dark:prose-code:bg-[#111827] dark:prose-code:text-gray-100"
           // biome-ignore lint/security/noDangerouslySetInnerHtml: Contenido administrado desde el CMS institucional
           dangerouslySetInnerHTML={{ __html: block.content.text.html }}
         />
@@ -108,9 +113,9 @@ function renderContentBlock(block: ContentBlock, index: number) {
         className="scroll-mt-28 border-l-2 border-[#CC0E35] bg-[#F8F9FA] py-4 pr-4 pl-5 dark:border-[#F43F5E] dark:bg-[#111827]"
       >
         {alert.title && (
-          <h3 className="font-heading text-sm font-bold text-[#1E1E1E] dark:text-gray-50">{alert.title}</h3>
+          <h3 className="mb-2 font-heading text-sm font-bold text-[#1E1E1E] dark:text-gray-50">{alert.title}</h3>
         )}
-        <p className="mt-1 text-sm leading-relaxed text-gray-600 dark:text-gray-400">{alert.message}</p>
+        <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">{alert.message}</p>
       </section>
     );
   }
@@ -210,6 +215,54 @@ function renderContentBlock(block: ContentBlock, index: number) {
           className="scroll-mt-28 border-t border-[#E5E7EB] pt-8 dark:border-gray-800"
         >
           <BbConsentTypedAuthorizations />
+        </section>
+      );
+    }
+
+    if (cId === "diagrama-principio-oidc") {
+      return (
+        <section
+          id={anchorId}
+          tabIndex={-1}
+          key={block.id || `b-comp-${index}`}
+          className="scroll-mt-28 border-t border-[#E5E7EB] pt-8 dark:border-gray-800"
+        >
+          <DiagramaPrincipioOidc
+            title={typeof comp.props?.title === "string" ? comp.props.title : comp.componentName}
+            caption={typeof comp.props?.caption === "string" ? comp.props.caption : undefined}
+          />
+        </section>
+      );
+    }
+
+    if (cId === "matriz-responsabilidades-vc") {
+      return (
+        <section
+          id={anchorId}
+          tabIndex={-1}
+          key={block.id || `b-comp-${index}`}
+          className="scroll-mt-28 border-t border-[#E5E7EB] pt-8 dark:border-gray-800"
+        >
+          <MatrizResponsabilidadesVc
+            title={typeof comp.props?.title === "string" ? comp.props.title : comp.componentName}
+            caption={typeof comp.props?.caption === "string" ? comp.props.caption : undefined}
+          />
+        </section>
+      );
+    }
+
+    if (cId === "secuencia-flujo-vc") {
+      return (
+        <section
+          id={anchorId}
+          tabIndex={-1}
+          key={block.id || `b-comp-${index}`}
+          className="scroll-mt-28 border-t border-[#E5E7EB] pt-8 dark:border-gray-800"
+        >
+          <SecuenciaFlujoVc
+            title={typeof comp.props?.title === "string" ? comp.props.title : comp.componentName}
+            caption={typeof comp.props?.caption === "string" ? comp.props.caption : undefined}
+          />
         </section>
       );
     }

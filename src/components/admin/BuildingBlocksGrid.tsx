@@ -35,17 +35,17 @@ const INITIAL_BLOCKS: BuildingBlock[] = [
     version: "v2.1.0",
     endpoint: "https://api.alcaldiabogota.gov.co/api/v1/pagos/iniciar",
     description:
-      "Módulo centralizado para recaudos distritales con conciliación automática de transacciones de la ciudadanía.",
+      "Módulo centralizado para recaudos distritales con conciliación automática de transacciones del ciudadano.",
   },
   {
     id: "bb-carpeta",
-    name: "Conector Carpeta Digital de la Ciudadanía",
+    name: "Conector Carpeta Digital del Ciudadano",
     category: "Identidad",
     status: "Activo",
     version: "v1.4.2",
     endpoint: "https://api.alcaldiabogota.gov.co/api/v1/carpeta",
     description:
-      "Autenticación única y entrega de notificaciones electrónicas estandarizadas para la ciudadanía.",
+      "Autenticación única y entrega de notificaciones electrónicas estandarizadas para el ciudadano.",
   },
   {
     id: "bb-notificaciones",

@@ -59,7 +59,7 @@ const AUTH_PILLARS = [
   {
     title: "Autenticación Descentralizada (Credenciales Verificables)",
     description:
-      "Emisión y verificación criptográfica de Credenciales Verificables W3C en la billetera digital de la ciudadanía con divulgación selectiva y privacidad por diseño.",
+      "Emisión y verificación criptográfica de Credenciales Verificables W3C en la billetera digital del ciudadano con divulgación selectiva y privacidad por diseño.",
   },
   {
     title: "Autenticación Federada (SSO OIDC + PKCE)",
@@ -264,8 +264,15 @@ export default function SolucionesCompartidasPage() {
             </div>
             <div className="flex shrink-0 flex-wrap gap-3">
               <Link
-                href="/soluciones-compartidas/autenticacion"
+                href="/soluciones-compartidas/autenticacion-cv"
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[5px] bg-[#CC0E35] px-4 py-2 font-heading text-xs font-semibold text-white transition-colors hover:bg-[#A60B2B] dark:bg-[#E11D48] dark:hover:bg-[#BE123C]"
+              >
+                <span>Guía de Credenciales Verificables</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/soluciones-compartidas/autenticacion"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[5px] border border-[#E5E7EB] bg-white px-4 py-2 font-heading text-xs font-semibold text-[#1E1E1E] transition-colors hover:bg-[#F8F9FA] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50 dark:hover:bg-gray-800"
               >
                 <span>Ver API de Autenticación</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

@@ -46,7 +46,7 @@ const MANDATORY_PRINCIPLES = [
     code: "03",
     name: "Trazabilidad completa de la solicitud",
     detail:
-      "La ciudadanía conoce en todo momento el número de radicado, la etapa actual del trámite y la fecha estimada de respuesta.",
+      "El ciudadano conoce en todo momento el número de radicado, la etapa actual del trámite y la fecha estimada de respuesta.",
   },
 ];
 

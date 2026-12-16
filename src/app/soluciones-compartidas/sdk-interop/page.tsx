@@ -68,7 +68,7 @@ function renderModularBlock(block: ContentBlock, index: number) {
         }`}
       >
         <div
-          className="prose prose-slate dark:prose-invert max-w-none text-sm leading-relaxed text-[#1E1E1E] sm:text-base prose-headings:font-heading prose-headings:font-bold prose-headings:text-[#1E1E1E] prose-h2:mb-4 prose-h2:mt-0 prose-h2:text-xl sm:prose-h2:text-2xl prose-h3:mb-3 prose-h3:mt-6 prose-h3:text-base sm:prose-h3:text-lg prose-h3:text-[#1E1E1E] dark:prose-h3:text-gray-100 prose-p:mb-4 prose-p:leading-relaxed prose-p:text-gray-600 prose-strong:font-semibold prose-strong:text-[#1E1E1E] prose-ul:mb-5 prose-ul:list-disc prose-ul:space-y-2 prose-ul:pl-5 prose-ol:mb-5 prose-ol:list-decimal prose-ol:space-y-2.5 prose-ol:pl-5 prose-li:leading-relaxed prose-li:text-gray-600 prose-code:rounded-[5px] prose-code:bg-[#F8F9FA] prose-code:px-1.5 prose-code:py-0.5 prose-code:font-mono prose-code:text-xs prose-code:font-medium prose-code:text-[#1E1E1E] dark:text-gray-50 dark:prose-headings:text-gray-50 dark:prose-p:text-gray-300 dark:prose-strong:text-gray-50 dark:prose-li:text-gray-300 dark:prose-code:bg-[#111827] dark:prose-code:text-gray-100"
+          className="prose prose-slate dark:prose-invert max-w-none text-sm leading-relaxed text-[#1E1E1E] sm:text-base prose-headings:font-heading prose-headings:font-bold prose-headings:text-[#1E1E1E] prose-h2:mb-5 prose-h2:mt-0 prose-h2:text-xl sm:prose-h2:text-2xl prose-h3:mb-3.5 prose-h3:mt-8 prose-h3:text-base sm:prose-h3:text-lg prose-h3:text-[#1E1E1E] dark:prose-h3:text-gray-100 prose-h4:mb-2.5 prose-h4:mt-6 prose-p:mb-4 prose-p:leading-relaxed prose-p:text-gray-600 prose-strong:font-semibold prose-strong:text-[#1E1E1E] prose-ul:mb-5 prose-ul:list-disc prose-ul:space-y-2 prose-ul:pl-5 prose-ol:mb-5 prose-ol:list-decimal prose-ol:space-y-2.5 prose-ol:pl-5 prose-li:leading-relaxed prose-li:text-gray-600 prose-code:rounded-[5px] prose-code:bg-[#F8F9FA] prose-code:px-1.5 prose-code:py-0.5 prose-code:font-mono prose-code:text-xs prose-code:font-medium prose-code:text-[#1E1E1E] dark:text-gray-50 dark:prose-headings:text-gray-50 dark:prose-p:text-gray-300 dark:prose-strong:text-gray-50 dark:prose-li:text-gray-300 dark:prose-code:bg-[#111827] dark:prose-code:text-gray-100"
           // biome-ignore lint/security/noDangerouslySetInnerHtml: Contenido técnico administrado desde el Backoffice SGAB
           dangerouslySetInnerHTML={{ __html: block.content.text.html }}
         />
@@ -88,11 +88,11 @@ function renderModularBlock(block: ContentBlock, index: number) {
         className="scroll-mt-32 rounded-[6px] border border-gray-200 border-l-2 border-l-gray-400 bg-[#F8F9FA] px-5 py-4 dark:border-gray-800 dark:border-l-gray-600 dark:bg-[#111827]"
       >
         {alert.title && (
-          <h3 className="font-heading text-sm font-bold text-[#1E1E1E] dark:text-gray-50">
+          <h3 className="mb-2 font-heading text-sm font-bold text-[#1E1E1E] dark:text-gray-50">
             {alert.title}
           </h3>
         )}
-        <p className="mt-1.5 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+        <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-300">
           {alert.message}
         </p>
       </section>
@@ -105,7 +105,7 @@ function renderModularBlock(block: ContentBlock, index: number) {
         id={anchorId}
         tabIndex={-1}
         key={block.id || `sdk-code-${index}`}
-        className="scroll-mt-32 w-full overflow-hidden rounded-[6px]"
+        className="scroll-mt-32 w-full rounded-[6px]"
       >
         <CodeBlock
           code={block.content.code.code}
@@ -125,7 +125,7 @@ function renderModularBlock(block: ContentBlock, index: number) {
         key={block.id || `sdk-diag-${index}`}
         className="scroll-mt-32 space-y-3"
       >
-        <div className="space-y-1">
+        <div className="space-y-2">
           <span className="inline-block rounded-[4px] border border-gray-200 bg-[#F8F9FA] px-2 py-0.5 font-mono text-[11px] font-semibold text-gray-600 uppercase dark:border-gray-800 dark:bg-[#111827] dark:text-gray-300">
             Diagrama · {diag.type || "arquitectura"}
           </span>
@@ -138,11 +138,12 @@ function renderModularBlock(block: ContentBlock, index: number) {
             </p>
           )}
         </div>
-        <div className="overflow-hidden rounded-[6px]">
+        <div className="w-full max-w-full rounded-[6px]">
           <CodeBlock
             code={diag.code}
             language={diag.format || "mermaid"}
             title={`${diag.title || "diagrama"}.mmd`}
+            fullHeight
           />
         </div>
       </section>

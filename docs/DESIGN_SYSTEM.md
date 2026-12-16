@@ -11,7 +11,7 @@
 
 El Sistema de Diseño de **Bogotá Stack** articula la identidad oficial de la **Alcaldía Mayor de Bogotá D.C.** con los principios de ergonomía transaccional moderna:
 1. **Autoridad Institucional sin Rigidez Burocrática:** Uso disciplinado del Rojo Bogotá (`#CC0E35`) como acento de acción primaria y encabezado distrital, equilibrado sobre superficies cálidas neutras (`#FBF9F8` / `#FFFFFF`) que descansan la vista durante lecturas técnicas o trámites extensos.
-2. **Accesibilidad de Primera Clase para la Ciudadanía:** Cumplimiento estricto de contraste, tamaños táctiles de `44×44px` y triple codificación visual para que ninguna persona de la ciudadanía quede excluida por limitaciones visuales, motoras o cognitivas.
+2. **Accesibilidad de Primera Clase para la Ciudadanía:** Cumplimiento estricto de contraste, tamaños táctiles de `44×44px` y triple codificación visual para que ningún ciudadano quede excluido por limitaciones visuales, motoras o cognitivas.
 3. **Claridad Tipográfica:** Par tipográfico oficial entre **`Montserrat`** (estructura geométrica fuerte para títulos y navegación) y **`Work Sans`** (alta legibilidad en cuerpos de texto densos, tablas normativas y formularios).
 
 ---
@@ -98,7 +98,7 @@ Todo texto en **Bogotá Stack** (tanto en las plantillas de trámites como en la
 
 | Contexto | ❌ Evitar (Jerga Burocrática / Técnica Cruda) | ✅ Usar (Lenguaje Claro Centrado en la Ciudadanía) |
 |---|---|---|
-| **Sujeto de los servicios distritales** | "El administrado", "el peticionario", "los usuarios del distrito" | **"La ciudadanía"**, "la persona usuaria" |
+| **Sujeto de los servicios distritales** | "El administrado", "el peticionario", "los usuarios del distrito" | Respetar la terminología exacta de los anexos oficiales ("el ciudadano", "los ciudadanos" o "la ciudadanía" según el documento fuente) |
 | **Solicitud de datos precargados** | "Diligencie el formulario adjuntando fotocopia ampliada al 150% de su documento" | "Tus datos básicos ya fueron validados automáticamente con la Registraduría. Confirma si deseas actualizar tu dirección de contacto." |
 | **Mensajes de error de validación** | "Error 422: Campo `chip_code` inválido en request" | "El código CHIP debe tener 11 caracteres (por ejemplo: `AAA0123BDCF`). Encuéntralo en la esquina superior de tu recibo predial." |
 | **Botones de acción (CTAs)** | "Enviar", "Procesar", "OK" | Verbo de acción explícito: `"Consultar paz y salvo"`, `"Pagar con B-Pay"`, `"Guardar y publicar guía"` |
