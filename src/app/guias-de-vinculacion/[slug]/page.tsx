@@ -11,6 +11,11 @@ import {
   MatrizResponsabilidadesVc,
   SecuenciaFlujoVc,
 } from "@/components/guias/identity/VcAuthDiagrams";
+import {
+  DiagramaCicloIntegracion,
+  DiagramaMomentosTipologias,
+  MatrizAsociacionBb,
+} from "@/components/guias/integracion/IntegracionPortalDiagrams";
 import { LanguageClaroChecklist } from "@/components/guias/LanguageClaroChecklist";
 import MaturityMatrixTable from "@/components/guias/MaturityMatrixTable";
 import { VerticalStepperPlayground } from "@/components/guias/VerticalStepperPlayground";
@@ -267,6 +272,54 @@ function renderContentBlock(block: ContentBlock, index: number) {
       );
     }
 
+    if (cId === "diagrama-ciclo-integracion") {
+      return (
+        <section
+          id={anchorId}
+          tabIndex={-1}
+          key={block.id || `b-comp-${index}`}
+          className="scroll-mt-28 border-t border-[#E5E7EB] pt-8 dark:border-gray-800"
+        >
+          <DiagramaCicloIntegracion
+            title={typeof comp.props?.title === "string" ? comp.props.title : comp.componentName}
+            caption={typeof comp.props?.caption === "string" ? comp.props.caption : undefined}
+          />
+        </section>
+      );
+    }
+
+    if (cId === "diagrama-momentos-tipologias") {
+      return (
+        <section
+          id={anchorId}
+          tabIndex={-1}
+          key={block.id || `b-comp-${index}`}
+          className="scroll-mt-28 border-t border-[#E5E7EB] pt-8 dark:border-gray-800"
+        >
+          <DiagramaMomentosTipologias
+            title={typeof comp.props?.title === "string" ? comp.props.title : comp.componentName}
+            caption={typeof comp.props?.caption === "string" ? comp.props.caption : undefined}
+          />
+        </section>
+      );
+    }
+
+    if (cId === "matriz-asociacion-bb") {
+      return (
+        <section
+          id={anchorId}
+          tabIndex={-1}
+          key={block.id || `b-comp-${index}`}
+          className="scroll-mt-28 border-t border-[#E5E7EB] pt-8 dark:border-gray-800"
+        >
+          <MatrizAsociacionBb
+            title={typeof comp.props?.title === "string" ? comp.props.title : comp.componentName}
+            caption={typeof comp.props?.caption === "string" ? comp.props.caption : undefined}
+          />
+        </section>
+      );
+    }
+
     return (
       <section
         id={anchorId}
@@ -329,7 +382,7 @@ function renderContentBlock(block: ContentBlock, index: number) {
           <table className="w-full min-w-[520px] border-collapse text-left text-sm">
             <thead className="border-b border-gray-200 bg-[#F8F9FA] font-heading text-xs font-semibold text-[#1E1E1E] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50">
               <tr>
-                {m.columns?.slice(0, 4).map((col) => (
+                {m.columns?.map((col) => (
                   <th key={col.key} scope="col" className="px-4 py-3.5">
                     {col.label}
                   </th>
@@ -339,7 +392,7 @@ function renderContentBlock(block: ContentBlock, index: number) {
             <tbody className="divide-y divide-gray-200 bg-white dark:divide-gray-800 dark:bg-[#111827]">
               {m.rows?.map((row, rIdx) => (
                 <tr key={row.id || rIdx} className="align-top hover:bg-[#F8F9FA]/60 dark:hover:bg-gray-800">
-                  {m.columns?.slice(0, 4).map((col) => (
+                  {m.columns?.map((col) => (
                     <td key={col.key} className="px-4 py-3.5 text-xs leading-relaxed text-gray-600 dark:text-gray-400">
                       {row.cells[col.key] || "—"}
                     </td>

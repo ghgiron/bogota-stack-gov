@@ -1,9 +1,10 @@
 "use client";
 
 import type { GuiaVinculacion } from "@/types/guide";
+import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import Link from "next/link";
 import type React from "react";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 
 export interface MasterGuideNavItem {
   id: string;
@@ -110,6 +111,8 @@ export interface GuidesSidebarNavProps {
 }
 
 export const GuidesSidebarNav: React.FC<GuidesSidebarNavProps> = ({ activeGuideSlug, guides }) => {
+  const [isCollapsed, setIsCollapsed] = useState(false);
+
   const navTree = useMemo<MasterGuideNavItem[]>(() => {
     if (guides && guides.length > 0) {
       return guides
@@ -130,6 +133,26 @@ export const GuidesSidebarNav: React.FC<GuidesSidebarNavProps> = ({ activeGuideS
 
   const isOverviewActive = !activeGuideSlug || activeGuideSlug === "catalogo";
 
+  if (isCollapsed) {
+    return (
+      <aside
+        aria-label="Árbol de Guías de Vinculación (contraído)"
+        className="w-full shrink-0 lg:sticky lg:top-28 lg:w-auto lg:self-start"
+      >
+        <button
+          type="button"
+          onClick={() => setIsCollapsed(false)}
+          aria-expanded={false}
+          title="Mostrar menú de Guías de Vinculación"
+          className="inline-flex min-h-[40px] items-center gap-2 rounded-[6px] border border-[#E5E7EB] bg-[#F8F9FA] px-3 py-2 font-heading text-xs font-semibold text-[#1E1E1E] transition-colors hover:border-[#CC0E35] hover:text-[#CC0E35] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CC0E35] dark:border-gray-800 dark:bg-[#111827] dark:text-gray-50 dark:hover:border-[#F43F5E] dark:hover:text-[#F43F5E]"
+        >
+          <PanelLeftOpen className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span className="lg:sr-only">Mostrar guías</span>
+        </button>
+      </aside>
+    );
+  }
+
   return (
     <aside
       aria-label="Árbol de Guías de Vinculación"
@@ -137,9 +160,21 @@ export const GuidesSidebarNav: React.FC<GuidesSidebarNavProps> = ({ activeGuideS
     >
       <nav aria-label="Índice jerárquico de guías" className="flex flex-col gap-5">
         <div>
-          <p className="mb-2 font-heading text-xs font-bold tracking-wider text-[#1E1E1E] uppercase dark:text-gray-50">
-            Guías de Vinculación
-          </p>
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <p className="font-heading text-xs font-bold tracking-wider text-[#1E1E1E] uppercase dark:text-gray-50">
+              Guías de Vinculación
+            </p>
+            <button
+              type="button"
+              onClick={() => setIsCollapsed(true)}
+              aria-expanded={true}
+              title="Contraer menú lateral"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-[5px] border border-transparent text-gray-500 transition-colors hover:border-[#E5E7EB] hover:bg-[#F8F9FA] hover:text-[#1E1E1E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CC0E35] dark:text-gray-400 dark:hover:border-gray-800 dark:hover:bg-[#111827] dark:hover:text-gray-50"
+            >
+              <PanelLeftClose className="h-4 w-4" aria-hidden="true" />
+              <span className="sr-only">Contraer menú lateral</span>
+            </button>
+          </div>
           <ul className="flex flex-col border-l border-[#E5E7EB] dark:border-gray-800">
             <li>
               <Link

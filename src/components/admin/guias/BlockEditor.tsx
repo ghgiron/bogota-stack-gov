@@ -6,6 +6,11 @@ import {
   SecuenciaFlujoVc,
 } from "@/components/guias/identity/VcAuthDiagrams";
 import {
+  DiagramaCicloIntegracion,
+  DiagramaMomentosTipologias,
+  MatrizAsociacionBb,
+} from "@/components/guias/integracion/IntegracionPortalDiagrams";
+import {
   type AlertBlockContent,
   type CodeBlockContent,
   type ComponentBlockContent,
@@ -170,6 +175,30 @@ export const REGISTERED_COMPONENTS = [
       "Diagrama de secuencia en 3 fases entre los 5 actores del ecosistema de credenciales verificables.",
     icon: Workflow,
     badge: "VC · Secuencia",
+  },
+  {
+    id: "diagrama-ciclo-integracion",
+    name: "Fases del ciclo de integración (Fases 0 a 5) [Portal Transaccional]",
+    description:
+      "Diagrama interactivo de las 6 fases del ciclo de integración con propósito, criterios de salida y participantes.",
+    icon: Workflow,
+    badge: "Integración",
+  },
+  {
+    id: "diagrama-momentos-tipologias",
+    name: "Estructura común de momentos (M1–M5) por tipología [Portal Transaccional]",
+    description:
+      "Diagrama interactivo de los 5 momentos comunes filtrable por las tipologías de trámite T1 a T6.",
+    icon: Network,
+    badge: "Integración",
+  },
+  {
+    id: "matriz-asociacion-bb",
+    name: "Matriz de asociación de Building Blocks por tipología [Portal Transaccional]",
+    description:
+      "Tabla interactiva filtrable de obligatoriedad de Building Blocks para las tipologías T1 a T6.",
+    icon: LayoutGrid,
+    badge: "Integración",
   },
 ];
 
@@ -992,7 +1021,10 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                         const isVcDiagram =
                           activeCompId === "diagrama-principio-oidc" ||
                           activeCompId === "matriz-responsabilidades-vc" ||
-                          activeCompId === "secuencia-flujo-vc";
+                          activeCompId === "secuencia-flujo-vc" ||
+                          activeCompId === "diagrama-ciclo-integracion" ||
+                          activeCompId === "diagrama-momentos-tipologias" ||
+                          activeCompId === "matriz-asociacion-bb";
                         const customTitle =
                           typeof block.content.component?.props?.title === "string"
                             ? block.content.component.props.title
@@ -1091,6 +1123,24 @@ export const BlockEditor: React.FC<BlockEditorProps> = ({ blocks, onChange }) =>
                                   )}
                                   {activeCompId === "secuencia-flujo-vc" && (
                                     <SecuenciaFlujoVc
+                                      title={customTitle || undefined}
+                                      caption={customCaption || undefined}
+                                    />
+                                  )}
+                                  {activeCompId === "diagrama-ciclo-integracion" && (
+                                    <DiagramaCicloIntegracion
+                                      title={customTitle || undefined}
+                                      caption={customCaption || undefined}
+                                    />
+                                  )}
+                                  {activeCompId === "diagrama-momentos-tipologias" && (
+                                    <DiagramaMomentosTipologias
+                                      title={customTitle || undefined}
+                                      caption={customCaption || undefined}
+                                    />
+                                  )}
+                                  {activeCompId === "matriz-asociacion-bb" && (
+                                    <MatrizAsociacionBb
                                       title={customTitle || undefined}
                                       caption={customCaption || undefined}
                                     />

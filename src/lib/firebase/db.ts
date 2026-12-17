@@ -1,5 +1,6 @@
 import { AUTENTICACION_CV_CMS_GUIDE } from "@/data/autenticacion-cv-data";
 import { BB_CONSENT_CMS_GUIDE } from "@/data/bb-consent-data";
+import { INTEGRACION_DISTRITAL_CMS_GUIDE } from "@/data/integracion-distrital-data";
 import { SDK_INTEROP_CMS_GUIDE } from "@/data/sdk-interop-data";
 import {
   INITIAL_CMS_GUIDES,
@@ -212,7 +213,15 @@ export async function getGuiaBySlug(slug: string): Promise<GuiaVinculacion | nul
 
       if (!snapshot.empty) {
         const doc = snapshot.docs[0];
-        return applyCanonicalGuideNumber(normalizeGuia({ id: doc.id, ...doc.data() }));
+        const loaded = applyCanonicalGuideNumber(normalizeGuia({ id: doc.id, ...doc.data() }));
+        if (cleanSlug === "integracion-distrital" || cleanSlug === "guia-integracion-distrital") {
+          const loadedTime = Date.parse(loaded.updatedAt || "");
+          const seedTime = Date.parse(INTEGRACION_DISTRITAL_CMS_GUIDE.updatedAt || "");
+          if (!Number.isFinite(loadedTime) || loadedTime < seedTime) {
+            return applyCanonicalGuideNumber(normalizeGuia(INTEGRACION_DISTRITAL_CMS_GUIDE));
+          }
+        }
+        return loaded;
       }
 
       // Intento 2: Búsqueda directa por ID de documento

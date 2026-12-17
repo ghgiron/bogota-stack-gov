@@ -1,5 +1,6 @@
 import { AUTENTICACION_CV_CMS_GUIDE } from "@/data/autenticacion-cv-data";
 import { BB_CONSENT_CMS_GUIDE } from "@/data/bb-consent-data";
+import { INTEGRACION_DISTRITAL_CMS_GUIDE } from "@/data/integracion-distrital-data";
 import { SDK_INTEROP_CMS_GUIDE } from "@/data/sdk-interop-data";
 import {
   type AudienceType,
@@ -10,52 +11,6 @@ import {
 } from "@/types/guide";
 
 const RAW_INITIAL_GUIDES: Record<string, unknown>[] = [
-  {
-    id: "guia-integracion-distrital",
-    number: "1.1",
-    numeroIdentificador: "1.1",
-    title: "Guía de Integración Distrital al Portal Transaccional",
-    titulo: "Guía de Integración Distrital al Portal Transaccional",
-    slug: "integracion-distrital",
-    summary:
-      "Niveles de madurez distrital y momentos de experiencia para integrar trámites al Portal Transaccional de la Alcaldía de Bogotá.",
-    resumenEjecutivo:
-      "Niveles de madurez distrital y momentos de experiencia para integrar trámites al Portal Transaccional de la Alcaldía de Bogotá.",
-    category: "Interoperabilidad",
-    status: "Publicado",
-    audiences: ["Directivo"],
-    accessibilityLevel: "WCAG 2.2 AA",
-    badges: ["Portal Transaccional", "Madurez Distrital", "Momentos"],
-    repoUrl: "https://github.com/alcaldia-bogota/portal-transaccional",
-    relatedGuides: ["guia-diseno-usabilidad", "guia-interoperabilidad"],
-    author: "Alcaldía de Bogotá",
-    createdAt: "2026-08-15T09:00:00.000Z",
-    updatedAt: "2026-09-15T14:30:00.000Z",
-    blocks: [
-      {
-        id: "b-1",
-        type: "texto",
-        order: 1,
-        content: {
-          text: {
-            html: "<h2>1. Niveles de Madurez Distrital</h2><p>Marco vinculante de madurez técnica y operativa que acreditan las entidades de la Alcaldía de Bogotá para homologar sus trámites en el Portal Transaccional.</p>",
-          },
-        },
-      },
-      {
-        id: "b-2",
-        type: "componente",
-        order: 2,
-        content: {
-          component: {
-            componentId: "maturity-matrix",
-            componentName: "Niveles de Madurez Distrital",
-            description: "Selector interactivo de los 4 niveles de madurez y sus 5 dimensiones.",
-          },
-        },
-      },
-    ],
-  },
   {
     id: "guia-diseno-usabilidad",
     number: "1.2",
@@ -394,6 +349,7 @@ const RAW_INITIAL_GUIDES: Record<string, unknown>[] = [
 ];
 
 export const INITIAL_CMS_GUIDES: GuiaVinculacion[] = [
+  normalizeGuia(INTEGRACION_DISTRITAL_CMS_GUIDE),
   ...RAW_INITIAL_GUIDES.map((g) => normalizeGuia(g)),
   normalizeGuia(BB_CONSENT_CMS_GUIDE),
   normalizeGuia(SDK_INTEROP_CMS_GUIDE),

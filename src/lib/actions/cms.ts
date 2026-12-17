@@ -12,6 +12,7 @@ import {
   BB_CONSENT_CMS_GUIDE,
 } from "@/data/bb-consent-data";
 import { AUTENTICACION_CV_CMS_GUIDE } from "@/data/autenticacion-cv-data";
+import { INTEGRACION_DISTRITAL_CMS_GUIDE } from "@/data/integracion-distrital-data";
 import { SDK_INTEROP_CMS_GUIDE } from "@/data/sdk-interop-data";
 import {
   INITIAL_CMS_GUIDES,
@@ -788,6 +789,7 @@ function revalidarRutasCms(extraPaths: string[] = []) {
     "/admin/dashboard",
     "/admin/guias",
     "/guias-de-vinculacion",
+    "/guias-de-vinculacion/integracion-distrital",
     "/kit-ui",
     "/soluciones-compartidas",
     "/soluciones-compartidas/apis",
@@ -868,6 +870,30 @@ export async function listarGuias(filtro?: FiltroGuiaCMS): Promise<GuiaDistrital
     try {
       const snap = await firestoreAdminDb.collection(COL_GUIAS).get();
       lista = snap.docs.map((doc) => normalizarGuiaDistrital({ id: doc.id, ...doc.data() }));
+      // Garantizar versión vigente de integracion-distrital si Firestore tenía la semilla anterior
+      const intIdx = lista.findIndex(
+        (g) =>
+          g.id === INTEGRACION_DISTRITAL_CMS_GUIDE.id ||
+          g.slug === INTEGRACION_DISTRITAL_CMS_GUIDE.slug,
+      );
+      const intSeedTime = Date.parse(INTEGRACION_DISTRITAL_CMS_GUIDE.updatedAt || "");
+      const intCurrentTime = intIdx >= 0 ? Date.parse(lista[intIdx].fechaActualizacion || "") : 0;
+      if (intIdx < 0 || !Number.isFinite(intCurrentTime) || intCurrentTime < intSeedTime) {
+        const integracionDoc = normalizarGuiaDistrital(INTEGRACION_DISTRITAL_CMS_GUIDE);
+        try {
+          await firestoreAdminDb
+            .collection(COL_GUIAS)
+            .doc(integracionDoc.id)
+            .set(cleanUndefinedDeep(integracionDoc) as unknown as Record<string, unknown>);
+        } catch {
+          // Continuar con instancia en memoria si Firestore es solo lectura
+        }
+        if (intIdx >= 0) {
+          lista[intIdx] = integracionDoc;
+        } else {
+          lista.push(integracionDoc);
+        }
+      }
       // Garantizar disponibilidad de bb-consent aunque Firestore ya tuviera semillas previas
       const hasBbConsent = lista.some(
         (g) => g.id === BB_CONSENT_CMS_GUIDE.id || g.slug === BB_CONSENT_CMS_GUIDE.slug,
