@@ -32,7 +32,7 @@ export const INTEGRACION_DISTRITAL_METADATA: IntegracionDistritalMetadata = {
   slug: "integracion-distrital",
   guideId: "guia-integracion-distrital",
   guideNumber: "1.1",
-  eyebrow: "PORTAL TRANSACCIONAL · bogota.gov.co/servicios · ANEXO TÉCNICO",
+  eyebrow: "PORTAL TRANSACCIONAL",
   title: "Guía Técnica de Integración de Trámites y Servicios al Portal Transaccional",
   subtitle:
     "Marco, capacidades, estándares y criterios para orientar la integración de la oferta distrital al Portal Transaccional de Servicio a la Ciudadanía de la Alcaldía Mayor de Bogotá.",
